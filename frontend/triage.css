@@ -1,0 +1,180 @@
+.triage-shortcut {
+  transition: border-color 0.15s;
+}
+.triage-shortcut:hover {
+  border-color: #9abbe1;
+}
+.triage-shortcut .metric-note {
+  color: #29568f;
+  font-weight: 650;
+}
+.triage-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.triage-metric {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: clamp(12px, 2vw, 21px);
+}
+.triage-metric span {
+  color: #405675;
+  font-size: 13px;
+  font-weight: 650;
+}
+.triage-metric strong {
+  color: #172f51;
+  font-size: clamp(25px, 4vw, 36px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.triage-metric small,
+.triage-meta,
+.triage-no-baseline,
+.triage-toolbar p {
+  color: #526782;
+  font-size: 12px;
+}
+.triage-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  padding: 14px 18px;
+}
+.triage-toolbar h2 {
+  margin-bottom: 3px;
+  font-size: 15px;
+}
+.triage-toolbar p {
+  margin: 0;
+}
+.triage-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #354963;
+  font-size: 12px;
+  font-weight: 650;
+}
+.triage-toolbar select {
+  max-width: 100%;
+  min-height: 35px;
+  background: #fff;
+  border: 1px solid #bdcce0;
+  border-radius: 6px;
+  padding: 5px 8px;
+  color: #263d5a;
+}
+.triage-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.triage-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px 20px;
+  padding: 16px 18px;
+}
+.triage-card h2 {
+  margin-bottom: 6px;
+  color: #18304e;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.triage-meta {
+  display: flex;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+.triage-id {
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+}
+.triage-reason {
+  display: grid;
+  align-items: start;
+  justify-items: start;
+  gap: 5px;
+}
+.triage-reason-badge {
+  display: inline-block;
+  background: #f0f3f8;
+  color: #405675;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+.triage-reason-badge[data-reason="exit"] {
+  background: #fff0ef;
+  color: #9b3429;
+}
+.triage-reason-badge[data-reason="timeout"] {
+  background: #fff4d8;
+  color: #784b08;
+}
+.triage-reason p,
+.triage-empty p {
+  color: #526782;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+.triage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 335px;
+}
+.triage-no-baseline {
+  margin: 0;
+  max-width: 170px;
+}
+.triage-empty {
+  padding: 32px 16px;
+  text-align: center;
+}
+@media (max-width: 750px) {
+  .triage-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .triage-actions {
+    justify-content: flex-start;
+    max-width: none;
+  }
+}
+@media (max-width: 450px) {
+  .triage-heading {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .triage-heading button {
+    flex-shrink: 0;
+  }
+  .triage-metrics {
+    gap: 7px;
+  }
+  .triage-metric small {
+    display: none;
+  }
+  .triage-toolbar,
+  .triage-card {
+    padding: 12px;
+  }
+  .triage-reason p {
+    font-size: 12px;
+  }
+}

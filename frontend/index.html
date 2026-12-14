@@ -7,6 +7,7 @@
     <title>Jobs · Target</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/triage.css" />
     <script type="module" src="/app.js"></script>
   </head>
   <body>
@@ -28,6 +29,9 @@
             data-view="jobs"
             aria-current="page"
             ><span class="nav-icon" aria-hidden="true">▤</span> Jobs</a
+          >
+          <a class="nav-item" href="#triage" data-view="triage"
+            ><span class="nav-icon" aria-hidden="true">◇</span> Triage</a
           >
           <a class="nav-item" href="#compare" data-view="compare"
             ><span class="nav-icon" aria-hidden="true">⇄</span> Compare</a
@@ -121,11 +125,11 @@
               ><strong id="metric-succeeded">—</strong
               ><span class="metric-note">Completed without errors</span>
             </div>
-            <div class="metric">
+            <a href="#triage" class="metric triage-shortcut">
               <span class="metric-label">Failed</span
               ><strong id="metric-failed">—</strong
-              ><span class="metric-note">Includes timed out runs</span>
-            </div>
+              ><span class="metric-note">Open failure triage ↗</span>
+            </a>
             <div class="metric">
               <span class="metric-label">In progress</span
               ><strong id="metric-active">—</strong
@@ -288,7 +292,7 @@
                   </dl>
                 </details>
                 <details class="input-details">
-                  <summary>Run timeline</summary>
+                  <summary id="timeline-heading">Run timeline</summary>
                   <p id="timeline-empty" class="output-note" hidden>
                     No lifecycle events were captured for this older run.
                   </p>
@@ -304,7 +308,7 @@
                   </button>
                 </div>
                 <div class="output-heading">
-                  <h3 id="output-heading">Ansible output</h3>
+                  <h3 id="output-heading" tabindex="-1">Ansible output</h3>
                   <span id="output-state">stdout + stderr</span>
                 </div>
                 <pre
@@ -324,6 +328,68 @@
           <p class="prototype-note">
             Local worker · approved localhost workflows · no remote hosts or
             credentials
+          </p>
+        </section>
+        <section
+          id="triage-view"
+          class="content"
+          aria-label="Failure triage"
+          hidden
+        >
+          <div class="page-heading triage-heading">
+            <div>
+              <p class="eyebrow">EXECUTION REVIEW</p>
+              <h1 tabindex="-1">Failure triage</h1>
+              <p class="intro">
+                Find the next run to investigate and see what changed since a
+                previous success.
+              </p>
+            </div>
+            <button type="button" class="secondary-button" id="triage-refresh">
+              Refresh runs
+            </button>
+          </div>
+          <section class="triage-metrics" aria-label="Failure summary">
+            <div class="panel triage-metric">
+              <span>Failures</span><strong id="triage-count">—</strong
+              ><small>Failed or timed out</small>
+            </div>
+            <div class="panel triage-metric">
+              <span>Timed out</span><strong id="triage-timed-out">—</strong
+              ><small>Reached the run deadline</small>
+            </div>
+            <div class="panel triage-metric">
+              <span>With a baseline</span
+              ><strong id="triage-with-baseline">—</strong
+              ><small>Earlier success on the same template</small>
+            </div>
+          </section>
+          <p id="triage-status" class="notice error" role="status" hidden></p>
+          <div class="panel triage-toolbar">
+            <div>
+              <h2>Recent failures</h2>
+              <p id="triage-visible-count" aria-live="polite">
+                Loading recent runs…
+              </p>
+            </div>
+            <label
+              >Reason
+              <select id="triage-filter" disabled></select
+            ></label>
+          </div>
+          <ul
+            id="triage-list"
+            class="triage-list"
+            aria-label="Recent failures"
+            hidden
+          ></ul>
+          <div id="triage-empty" class="panel triage-empty" hidden>
+            <h2 id="triage-empty-title"></h2>
+            <p id="triage-empty-message"></p>
+          </div>
+          <p class="prototype-note">
+            Latest 100 local runs · Reasons describe recorded evidence, not a
+            diagnosis.
           </p>
         </section>
         <section id="compare-view" class="content" aria-label="Compare" hidden>

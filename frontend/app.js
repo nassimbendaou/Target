@@ -1,6 +1,7 @@
 import { compareFrom, updateComparison } from "./compare-view.js";
 import { renderInventory } from "./inventory.js";
 import { createTemplateView } from "./template-view.js";
+import { createTriageView } from "./triage-view.js";
 
 const elements = {
   launch: document.querySelector("#launch-button"),
@@ -30,7 +31,7 @@ let session = null;
 let historyState = "loading";
 let historyRequest = 0;
 let loadingHistory = false;
-let inspectOnReturn = false;
+let inspectOnReturn = null;
 
 function updateSession(value) {
   session = value;
@@ -42,10 +43,11 @@ function updateSession(value) {
   if (!session) {
     historyRequest++;
     loadingHistory = false;
-    inspectOnReturn = false;
+    inspectOnReturn = null;
     historyState = "signed-out";
     jobs = [];
     updateComparison(jobs, historyState);
+    triageView.render(jobs, historyState);
     for (const field of elements.detailContent.querySelectorAll(
       "dd, #detail-name, #detail-status, #run-timeline, #detail-output",
     )) {
@@ -79,7 +81,9 @@ async function api(url, options = {}) {
 
 function showView(focus = false) {
   const name = location.hash.slice(1);
-  const view = ["jobs", "compare", "templates", "inventory"].includes(name)
+  const view = ["jobs", "triage", "compare", "templates", "inventory"].includes(
+    name,
+  )
     ? name
     : "jobs";
   const label = view[0].toUpperCase() + view.slice(1);
@@ -94,11 +98,12 @@ function showView(focus = false) {
   document.querySelector("#current-section").textContent = label;
   document.title = `${label} · Target`;
   if (view === "compare" && session) updateComparison(jobs, historyState);
+  if (view === "triage" && session) triageView.render(jobs, historyState);
   if (focus && session) {
     if (view === "jobs" && inspectOnReturn) {
-      focusInspector();
+      focusInspector(inspectOnReturn);
     } else document.querySelector(`#${view}-view h1`).focus();
-    inspectOnReturn = false;
+    inspectOnReturn = null;
   }
 }
 
@@ -186,8 +191,16 @@ function showNotice(message, error = false) {
   elements.notice.hidden = !message;
 }
 
-function focusInspector() {
-  const title = document.querySelector("#detail-heading");
+function focusInspector(target = "detail") {
+  const anchors = {
+    detail: "#detail-heading",
+    output: "#output-heading",
+    timeline: "#timeline-heading",
+  };
+  const title = document.querySelector(anchors[target]);
+  if (target === "output")
+    elements.output.scrollTop = elements.output.scrollHeight;
+  if (target === "timeline") title.parentElement.open = true;
   title.focus({ preventScroll: true });
   title.scrollIntoView({ block: "start" });
 }
@@ -282,6 +295,24 @@ function renderDetails() {
   elements.cancel.disabled = false;
 }
 
+function matchesJobFilters(job) {
+  const query = elements.search.value.trim().toLowerCase();
+  const status = elements.filter.value;
+  const group = elements.groupFilter.value;
+  const template = elements.templateFilter.value;
+  return (
+    (status === "all" || job.status === status) &&
+    (!group || job.template.group === group) &&
+    (!template || job.template.id === template) &&
+    (!query ||
+      job.id.toLowerCase().includes(query) ||
+      job.status.includes(query) ||
+      `${job.template.name} ${job.template.group} ${job.template.inventory.name} ${job.template.target_group} ${job.template.target_hosts.join(" ")}`
+        .toLowerCase()
+        .includes(query))
+  );
+}
+
 function render() {
   const active = jobs.some((job) =>
     ["queued", "running", "cancelling"].includes(job.status),
@@ -308,22 +339,7 @@ function render() {
     ["queued", "running", "cancelling"].includes(job.status),
   ).length;
 
-  const query = elements.search.value.trim().toLowerCase();
-  const status = elements.filter.value;
-  const group = elements.groupFilter.value;
-  const template = elements.templateFilter.value;
-  const visible = jobs.filter(
-    (job) =>
-      (status === "all" || job.status === status) &&
-      (!group || job.template.group === group) &&
-      (!template || job.template.id === template) &&
-      (!query ||
-        job.id.toLowerCase().includes(query) ||
-        job.status.includes(query) ||
-        `${job.template.name} ${job.template.group} ${job.template.inventory.name} ${job.template.target_group} ${job.template.target_hosts.join(" ")}`
-          .toLowerCase()
-          .includes(query)),
-  );
+  const visible = jobs.filter(matchesJobFilters);
   elements.body.replaceChildren(
     ...visible.map((job) => {
       const row = document.createElement("tr");
@@ -366,6 +382,8 @@ function render() {
   renderDetails();
   if (location.hash === "#compare" && session)
     updateComparison(jobs, historyState);
+  if (location.hash === "#triage" && session)
+    triageView.render(jobs, historyState);
 }
 
 async function loadJobs() {
@@ -388,7 +406,9 @@ async function loadJobs() {
     if (request !== historyRequest) return;
     historyState = "error";
     updateComparison([], historyState);
-    showNotice(`Could not load jobs. ${error.message}`, true);
+    triageView.render(jobs, historyState);
+    if (location.hash !== "#triage")
+      showNotice(`Could not load jobs. ${error.message}`, true);
   } finally {
     if (request === historyRequest) loadingHistory = false;
   }
@@ -452,7 +472,7 @@ document
 for (const side of ["baseline", "candidate"]) {
   document.querySelector(`#inspect-${side}`).addEventListener("click", () => {
     selectedId = document.querySelector(`#${side}-run`).value;
-    inspectOnReturn = true;
+    inspectOnReturn = "detail";
     location.hash = "jobs";
     render();
   });
@@ -478,6 +498,7 @@ async function initialize() {
       templateView.failed(error.message);
       historyState = "error";
       updateComparison([], historyState);
+      triageView.render(jobs, historyState);
     }
     showNotice(
       `Could not load workflows and inventory. ${error.message}`,
@@ -494,6 +515,27 @@ document.querySelector("#logout-button").addEventListener("click", async () => {
   } catch (error) {
     showNotice(error.message, true);
   }
+});
+
+function inspectFromTriage(jobId, target) {
+  const job = jobs.find(({ id }) => id === jobId);
+  if (!job) return;
+  if (!matchesJobFilters(job)) {
+    elements.search.value = "";
+    elements.filter.value = "all";
+    elements.groupFilter.value = "";
+    elements.templateFilter.value = "";
+  }
+  selectedId = jobId;
+  inspectOnReturn = target;
+  location.hash = "jobs";
+  render();
+}
+
+const triageView = createTriageView({
+  inspect: inspectFromTriage,
+  compare: compareFrom,
+  refresh: refreshHistory,
 });
 
 const templateView = createTemplateView({
