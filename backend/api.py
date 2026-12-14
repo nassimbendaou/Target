@@ -12,6 +12,7 @@ from requests import RequestException
 
 from .auth import FLOW_COOKIE, ORIGIN, can_manage_templates, can_operate, cookie
 from . import monitoring
+from .schedules import ScheduleConflict
 from .templates import TemplateConflict
 
 
@@ -100,10 +101,13 @@ def make_handler(app, auth, monitoring_token=None):
                         **session,
                         "can_operate": can_operate(session),
                         "can_manage_templates": can_manage_templates(session),
+                        "can_manage_schedules": can_manage_templates(session),
                     },
                 )
             if path == "/api/catalog":
                 return self.respond(200, app.catalog_view())
+            if path == "/api/schedules":
+                return self.respond(200, {"schedules": app.schedules.list()})
             if path == "/api/jobs":
                 return self.respond(200, app.jobs())
             if path.startswith("/api/jobs/"):
@@ -178,7 +182,10 @@ def make_handler(app, auth, monitoring_token=None):
             }:
                 return self.respond(403, {"error": "Invalid origin"})
             layout_path = path == "/api/templates" or path.startswith("/api/templates/")
-            limit = 4096 if layout_path else 1024
+            schedule_path = path == "/api/schedules" or path.startswith(
+                "/api/schedules/"
+            )
+            limit = 4096 if layout_path or schedule_path else 1024
             length = self.headers.get("Content-Length", "0")
             if (
                 self.headers.get("Transfer-Encoding")
@@ -198,6 +205,8 @@ def make_handler(app, auth, monitoring_token=None):
                 return self.respond(403, {"error": "Invalid CSRF token"})
             if layout_path:
                 return self.mutate_template(path, length, session)
+            if schedule_path:
+                return self.mutate_schedule(path, length, session)
             if self.command != "POST":
                 return self.respond(405, {"error": "Unsupported method"})
             if path == "/api/auth/logout":
@@ -253,6 +262,37 @@ def make_handler(app, auth, monitoring_token=None):
                     return self.respond(409, {"error": "Job is no longer running"})
                 return self.respond(202, job)
             return self.respond(400, {"error": "Unsupported request"})
+
+        def mutate_schedule(self, path, length, session):
+            if not can_manage_templates(session):
+                return self.respond(403, {"error": "Administrator role required"})
+            schedule_id = None
+            if path == "/api/schedules" and self.command == "POST":
+                operation = "create"
+            elif path.startswith("/api/schedules/"):
+                segment = path.removeprefix("/api/schedules/")
+                schedule_id, slash, action = segment.partition("/")
+                if not schedule_id.startswith("schedule-") or len(schedule_id) != 45:
+                    return self.respond(404, {"error": "Schedule not found"})
+                if not slash and self.command == "PUT":
+                    operation = "update"
+                elif self.command == "POST" and action in {"pause", "resume", "remove"}:
+                    operation = action
+                else:
+                    return self.respond(405, {"error": "Unsupported method"})
+            else:
+                return self.respond(405, {"error": "Unsupported method"})
+            try:
+                result = app.save_schedule(
+                    self.read_json(length), schedule_id, operation
+                )
+            except KeyError:
+                return self.respond(404, {"error": "Schedule not found"})
+            except ScheduleConflict as error:
+                return self.respond(409, {"error": str(error)})
+            except ValueError as error:
+                return self.respond(400, {"error": str(error)})
+            return self.respond(201 if operation == "create" else 200, result)
 
         def mutate_template(self, path, length, session):
             if not can_manage_templates(session):

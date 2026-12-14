@@ -58,8 +58,9 @@ def validate(value, operation):
 
 
 class TemplateStore:
-    def __init__(self, store):
+    def __init__(self, store, on_input_change=None):
         self.store = store
+        self.on_input_change = on_input_change
         with self.store.connect() as db:
             db.execute("""CREATE TABLE IF NOT EXISTS custom_templates (
                 id TEXT PRIMARY KEY,
@@ -123,6 +124,8 @@ class TemplateStore:
                         "UPDATE custom_templates SET archived_at = ?, updated_at = ?, version = version + 1 WHERE id = ?",
                         (at, at, template_id),
                     )
+                    if self.on_input_change:
+                        self.on_input_change(db, template_id, True)
                     return {"id": template_id, "archived": True}
                 db.execute(
                     """UPDATE custom_templates SET name = ?, description = ?, "group" = ?,
@@ -130,4 +133,9 @@ class TemplateStore:
                         WHERE id = ?""",
                     (*(value[field] for field in FIELDS), at, template_id),
                 )
+                if self.on_input_change and any(
+                    current[field] != value[field]
+                    for field in ("playbook_id", "inventory_id", "target_group")
+                ):
+                    self.on_input_change(db, template_id, False)
             return self.get(db, template_id)

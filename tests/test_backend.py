@@ -32,6 +32,7 @@ class ServerStartupTest(unittest.TestCase):
                 server.BaseHTTPRequestHandler,
             )
         )
+        application.return_value.start_scheduler.assert_called_once()
         application.return_value.close.assert_called_once()
         http_server.return_value.server_close.assert_called_once()
 

@@ -2,6 +2,7 @@ import { compareFrom, updateComparison } from "./compare-view.js";
 import { renderInventory } from "./inventory.js";
 import { createTemplateView } from "./template-view.js";
 import { createTriageView } from "./triage-view.js";
+import { createScheduleView } from "./schedule-view.js";
 
 const elements = {
   launch: document.querySelector("#launch-button"),
@@ -57,6 +58,7 @@ function updateSession(value) {
     displayedId = null;
     catalog = null;
     templateView.clear();
+    schedulesView.clear();
     elements.launchTemplate.replaceChildren(
       new Option("Loading templates…", ""),
     );
@@ -82,9 +84,14 @@ async function api(url, options = {}) {
 
 function showView(focus = false) {
   const name = location.hash.slice(1);
-  const view = ["jobs", "triage", "compare", "templates", "inventory"].includes(
-    name,
-  )
+  const view = [
+    "jobs",
+    "triage",
+    "compare",
+    "templates",
+    "schedules",
+    "inventory",
+  ].includes(name)
     ? name
     : "jobs";
   const label = view[0].toUpperCase() + view.slice(1);
@@ -100,6 +107,7 @@ function showView(focus = false) {
   document.title = `${label} · Target`;
   if (view === "compare" && session) updateComparison(jobs, historyState);
   if (view === "triage" && session) triageView.render(jobs, historyState);
+  if (view === "schedules" && session) schedulesView.refresh().catch(() => {});
   if (focus && session) {
     if (view === "jobs" && inspectOnReturn) {
       focusInspector(inspectOnReturn);
@@ -154,6 +162,7 @@ async function loadCatalog() {
     elements.launchTemplate.value = selected;
   updateFilters();
   templateView.render(catalog);
+  schedulesView.updateCatalog();
   renderInventory(catalog.inventories[0]);
   render();
 }
@@ -238,7 +247,10 @@ function renderDetails() {
       if (event.actor) {
         const actor = document.createElement("span");
         actor.className = "event-actor";
-        actor.textContent = `By ${event.actor.name} · ${event.actor.sub}`;
+        actor.textContent =
+          event.actor.kind === "system"
+            ? `Local scheduler · ${event.actor.schedule_name} · Scheduled for ${date(event.actor.scheduled_for)}`
+            : `By ${event.actor.name} · ${event.actor.sub}`;
         item.append(actor);
       }
       return item;
@@ -329,16 +341,24 @@ function render() {
     : launchPending
       ? "Launching…"
       : "Run template";
-  document.querySelector("#metric-total").textContent = jobs.length;
-  document.querySelector("#metric-succeeded").textContent = jobs.filter(
-    (job) => job.status === "succeeded",
-  ).length;
-  document.querySelector("#metric-failed").textContent = jobs.filter(
-    (job) => job.status === "failed" || job.status === "timed_out",
-  ).length;
-  document.querySelector("#metric-active").textContent = jobs.filter((job) =>
-    ["queued", "running", "cancelling"].includes(job.status),
-  ).length;
+  const counts = {
+    total: jobs.length,
+    succeeded: jobs.filter(({ status }) => status === "succeeded").length,
+    failed: jobs.filter(
+      ({ status }) => status === "failed" || status === "timed_out",
+    ).length,
+    active: jobs.filter(({ status }) =>
+      ["queued", "running", "cancelling"].includes(status),
+    ).length,
+  };
+  const hasHistory = historyState === "ready" || jobs.length > 0;
+  for (const [metric, count] of Object.entries(counts)) {
+    document.querySelector("#metric-" + metric).textContent = hasHistory
+      ? count
+      : historyState === "error"
+        ? "–"
+        : "…";
+  }
 
   const visible = jobs.filter(matchesJobFilters);
   elements.body.replaceChildren(
@@ -374,12 +394,25 @@ function render() {
     }),
   );
   elements.empty.hidden = visible.length > 0;
-  elements.empty.querySelector("h3").textContent = jobs.length
-    ? "No matching runs"
-    : "No runs yet";
-  elements.empty.querySelector("p").textContent = jobs.length
-    ? "Try another search or filter."
-    : "Choose an approved template to see its status and Ansible output here.";
+  const empty =
+    historyState === "loading"
+      ? ["Loading recent runs", "Fetching the available run history."]
+      : historyState === "error"
+        ? ["Run history unavailable", "Use Refresh to try again."]
+        : jobs.length
+          ? ["No matching runs", "Try another search or filter."]
+          : [
+              "No runs yet",
+              "Run a template to see its status and Ansible output here.",
+            ];
+  elements.empty.dataset.state = historyState;
+  for (const [selector, value] of [
+    ["h3", empty[0]],
+    ["p", empty[1]],
+  ]) {
+    const field = elements.empty.querySelector(selector);
+    if (field.textContent !== value) field.textContent = value;
+  }
   renderDetails();
   if (location.hash === "#compare" && session)
     updateComparison(jobs, historyState);
@@ -390,6 +423,10 @@ function render() {
 async function loadJobs() {
   const request = ++historyRequest;
   loadingHistory = true;
+  if (!jobs.length && historyState !== "ready") {
+    historyState = "loading";
+    render();
+  }
   try {
     const response = await api("/api/jobs");
     if (!response.ok) throw new Error(`Server returned ${response.status}`);
@@ -410,6 +447,7 @@ async function loadJobs() {
     triageView.render(jobs, historyState);
     if (location.hash !== "#triage")
       showNotice(`Could not load jobs. ${error.message}`, true);
+    render();
   } finally {
     if (request === historyRequest) loadingHistory = false;
   }
@@ -498,6 +536,7 @@ async function initialize() {
     if (session) {
       templateView.failed(error.message);
       historyState = "error";
+      render();
       updateComparison([], historyState);
       triageView.render(jobs, historyState);
     }
@@ -539,6 +578,18 @@ const triageView = createTriageView({
   refresh: refreshHistory,
 });
 
+const schedulesView = createScheduleView({
+  api,
+  canManage: () => Boolean(session?.can_manage_schedules),
+  getCatalog: () => catalog,
+  openRun: async (id) => {
+    if (!jobs.some((job) => job.id === id)) await loadJobs();
+    if (!jobs.some((job) => job.id === id)) return false;
+    inspectFromTriage(id, "timeline");
+    return true;
+  },
+});
+
 const templateView = createTemplateView({
   api,
   canManage: () => Boolean(session?.can_manage_templates),
@@ -560,3 +611,12 @@ setInterval(() => {
   )
     loadJobs();
 }, 2000);
+
+setInterval(() => {
+  if (
+    session &&
+    location.hash === "#schedules" &&
+    document.visibilityState === "visible"
+  )
+    schedulesView.refresh({ quiet: true }).catch(() => {});
+}, 10000);

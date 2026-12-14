@@ -13,8 +13,9 @@
           packages = [
             (pkgs.python313.withPackages (ps: [ ps.authlib ps.requests ]))
             pkgs.ansible pkgs.nodejs_24 pkgs.prettier pkgs.ruff pkgs.actionlint
-            pkgs.keycloak
+            pkgs.keycloak pkgs.tzdata
           ];
+          PYTHONTZPATH = "${pkgs.tzdata}/share/zoneinfo";
         };
       });
     };

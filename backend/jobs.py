@@ -2,6 +2,7 @@
 
 import fcntl
 import json
+import logging
 import os
 import shutil
 import sqlite3
@@ -16,6 +17,14 @@ from pathlib import Path
 
 from .catalog import JobCatalog, playbook_ref
 from .environment import execution_environment
+from .schedules import (
+    LATE_SECONDS,
+    POLL_SECONDS,
+    ScheduleStore,
+    execution_revision,
+    iso,
+    next_after,
+)
 from .storage import JobStore, now, record_event
 from .templates import TemplateStore
 
@@ -35,7 +44,10 @@ class TargetApp:
     def __init__(self, database, ansible_bin, catalog=None):
         self.catalog = catalog or JobCatalog(shutil.which("ansible-inventory"))
         self.store = JobStore(database)
-        self.templates = TemplateStore(self.store)
+        self.schedules = ScheduleStore(self.store)
+        self.templates = TemplateStore(
+            self.store, on_input_change=self.schedules.block_template
+        )
         self.execution_catalog = self.catalog
         self.ansible_bin = ansible_bin
         self.approved = {
@@ -46,6 +58,8 @@ class TargetApp:
         self.processes = {}
         self.threads = set()
         self.closing = False
+        self.scheduler_stop = threading.Event()
+        self.scheduler_thread = None
         self.workspaces = self.store.database.parent / "worker-runs"
         self.workspaces.mkdir(mode=0o700, exist_ok=True)
         if self.workspaces.is_symlink() or not self.workspaces.is_dir():
@@ -109,38 +123,152 @@ class TargetApp:
                 )
         return result
 
+    def _resolve_template(self, db, template_id):
+        if template_id in self.approved:
+            return self.approved[template_id]
+        row = self.templates.get(db, template_id)
+        return self.execution_catalog.custom_snapshot(row)
+
+    @staticmethod
+    def _active_job(db):
+        return db.execute(
+            "SELECT 1 FROM jobs WHERE status IN ('queued', 'running', 'cancelling') LIMIT 1"
+        ).fetchone()
+
+    @staticmethod
+    def _enqueue(db, template, files, actor):
+        job_id = str(uuid.uuid4())
+        db.execute(
+            "INSERT INTO jobs (id, status, created_at, template) VALUES (?, 'queued', ?, ?)",
+            (job_id, now(), json.dumps(template)),
+        )
+        db.execute(
+            "INSERT INTO job_inputs (job_id, files) VALUES (?, ?)",
+            (job_id, json.dumps(files)),
+        )
+        record_event(db, job_id, "queued", actor)
+        return job_id
+
+    def _start_job(self, job_id):
+        thread = threading.Thread(target=self._run_job, args=(job_id,), daemon=True)
+        self.threads.add(thread)
+        thread.start()
+
     def launch(self, template_id="local-smoke", actor=None):
         with self.lock:
             if self.closing:
                 return None
             with self.store.connect() as db:
-                # The definition read and snapshot insertion are one transaction,
-                # serialized against another client editing or archiving a template.
+                # The definition read and snapshot insertion are serialized
+                # against edits and scheduled dispatches.
                 db.execute("BEGIN IMMEDIATE")
-                if template_id in self.approved:
-                    template, files = self.approved[template_id]
-                else:
-                    row = self.templates.get(db, template_id)
-                    template, files = self.execution_catalog.custom_snapshot(row)
-                active = db.execute(
-                    "SELECT 1 FROM jobs WHERE status IN ('queued', 'running', 'cancelling') LIMIT 1"
-                ).fetchone()
-                if active:
+                template, files = self._resolve_template(db, template_id)
+                if self._active_job(db):
                     return None
-                job_id = str(uuid.uuid4())
-                db.execute(
-                    "INSERT INTO jobs (id, status, created_at, template) VALUES (?, 'queued', ?, ?)",
-                    (job_id, now(), json.dumps(template)),
-                )
-                db.execute(
-                    "INSERT INTO job_inputs (job_id, files) VALUES (?, ?)",
-                    (job_id, json.dumps(files)),
-                )
-                record_event(db, job_id, "queued", actor)
-            thread = threading.Thread(target=self._run_job, args=(job_id,), daemon=True)
-            self.threads.add(thread)
-            thread.start()
+                job_id = self._enqueue(db, template, files, actor)
+            self._start_job(job_id)
             return self.job(job_id)
+
+    def save_schedule(self, payload, schedule_id, operation):
+        return self.schedules.save(
+            payload, schedule_id, operation, time.time(), self._resolve_template
+        )
+
+    def start_scheduler(self):
+        with self.lock:
+            if self.scheduler_thread is not None or self.closing:
+                return
+            self.scheduler_thread = threading.Thread(
+                target=self._schedule_loop,
+                args=(time.time(),),
+                name="target-scheduler",
+                daemon=True,
+            )
+            self.scheduler_thread.start()
+
+    def _schedule_loop(self, started_at):
+        check_all = True
+        while not self.scheduler_stop.is_set():
+            try:
+                self.tick_schedules(time.time(), started_at, check_all=check_all)
+            except sqlite3.Error:
+                logging.getLogger(__name__).warning(
+                    "Could not check the local schedule queue"
+                )
+            else:
+                check_all = False
+            self.scheduler_stop.wait(POLL_SECONDS)
+
+    def tick_schedules(self, instant, started_at, check_all=False):
+        with self.lock:
+            if self.closing:
+                return
+            job_id = None
+            with self.store.connect() as db:
+                db.execute("BEGIN IMMEDIATE")
+                for schedule in self.schedules.due(db, instant, check_all):
+                    try:
+                        template, files = self._resolve_template(
+                            db, schedule["template_id"]
+                        )
+                    except (KeyError, ValueError):
+                        self.schedules.block(
+                            db,
+                            schedule,
+                            "Template unavailable. Choose an approved template.",
+                        )
+                        continue
+                    if execution_revision(template) != schedule["approved_revision"]:
+                        self.schedules.block(
+                            db,
+                            schedule,
+                            "Template inputs changed. Review and re-enable this schedule.",
+                        )
+                        continue
+                    due = schedule["next_run_at"]
+                    if due is None:
+                        self.schedules.block(
+                            db,
+                            schedule,
+                            "Next occurrence unavailable. Review this schedule.",
+                        )
+                        continue
+                    if due > instant:
+                        continue
+                    try:
+                        following = next_after(json.loads(schedule["spec"]), instant)
+                    except (ValueError, KeyError, TypeError):
+                        self.schedules.block(
+                            db,
+                            schedule,
+                            "Recurrence unavailable. Review the timing and time zone.",
+                        )
+                        continue
+                    if due < started_at or instant - due > LATE_SECONDS:
+                        self.schedules.record(db, schedule, following, "missed")
+                    elif job_id or self._active_job(db):
+                        self.schedules.record(db, schedule, following, "busy")
+                    else:
+                        job_id = self._enqueue(
+                            db,
+                            template,
+                            files,
+                            {
+                                "issuer": "target:local-scheduler",
+                                "sub": schedule["id"],
+                                "name": "Local scheduler",
+                                "kind": "system",
+                                "schedule_name": schedule["name"],
+                                "scheduled_for": iso(due),
+                            },
+                        )
+                        # Cursor advancement and the durable queued job commit
+                        # together. A restart never repeats this occurrence.
+                        self.schedules.record(
+                            db, schedule, following, "launched", job_id
+                        )
+            if job_id:
+                self._start_job(job_id)
 
     def _run_job(self, job_id):
         try:
@@ -152,9 +280,12 @@ class TargetApp:
     def close(self):
         with self.lock:
             self.closing = True
+            self.scheduler_stop.set()
             for process in self.processes.values():
                 kill_group(process)
             threads = self.threads.copy()
+        if self.scheduler_thread is not None:
+            self.scheduler_thread.join(timeout=POLL_SECONDS + 5)
         for thread in threads:
             thread.join(timeout=WORKER_START_SECONDS + 2)
 
