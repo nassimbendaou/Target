@@ -864,145 +864,149 @@
                 role="alert"
                 hidden
               ></p>
-              <fieldset
-                id="schedule-editor-fields"
-                class="schedule-fields"
-                aria-label="Schedule definition"
-              >
-                <label
-                  >Name
-                  <input
-                    name="name"
-                    required
-                    maxlength="80"
-                    placeholder="Monday connectivity check"
-                /></label>
-                <label
-                  ><span id="sched-label-template_id">Template</span>
-                  <select
-                    aria-labelledby="sched-label-template_id"
-                    name="template_id"
-                    required
-                  ></select
-                ></label>
-                <p
-                  id="schedule-template-info"
-                  class="schedule-wide schedule-help"
-                ></p>
-                <label
-                  ><span id="sched-label-frequency">Repeat</span>
-                  <select
-                    aria-labelledby="sched-label-frequency"
-                    name="frequency"
-                  >
-                    <option value="daily">Daily</option>
-                    <option value="weekly">Weekly</option>
-                    <option value="monthly_date">Monthly by date</option>
-                    <option value="monthly_weekday">Monthly by weekday</option>
-                  </select></label
-                >
-                <label
-                  >Local time
-                  <input
-                    name="time"
-                    type="time"
-                    step="60"
-                    required
-                    value="09:00"
-                /></label>
-                <label class="schedule-wide"
-                  >Time zone
-                  <input
-                    name="timezone"
-                    required
-                    list="schedule-zones"
-                    maxlength="80"
-                    value="Europe/Paris"
-                    aria-describedby="schedule-time-help"
-                /></label>
-                <datalist id="schedule-zones">
-                  <option value="Europe/Paris"></option>
-                  <option value="UTC"></option>
-                  <option value="Europe/London"></option>
-                  <option value="America/New_York"></option>
-                </datalist>
-                <p id="schedule-time-help" class="schedule-wide schedule-help">
-                  Times follow the chosen zone. A skipped clock hour is missed;
-                  a repeated time runs once at its first occurrence.
-                </p>
+              <div id="schedule-fields-scroll">
                 <fieldset
-                  class="schedule-wide schedule-weekdays"
-                  data-rule="weekly"
-                  hidden
+                  id="schedule-editor-fields"
+                  class="schedule-fields"
+                  aria-label="Schedule definition"
                 >
-                  <legend>Days of the week</legend>
                   <label
-                    ><input type="checkbox" name="weekday_choice" value="1" />
-                    Mon</label
+                    >Name
+                    <input
+                      name="name"
+                      required
+                      maxlength="80"
+                      placeholder="Monday connectivity check"
+                  /></label>
+                  <label
+                    ><span id="sched-label-template_id">Template</span>
+                    <select
+                      aria-labelledby="sched-label-template_id"
+                      name="template_id"
+                      required
+                    ></select
+                  ></label>
+                  <p
+                    id="schedule-template-info"
+                    class="schedule-wide schedule-help"
+                  ></p>
+                  <label
+                    ><span id="sched-label-frequency">Repeat</span>
+                    <select
+                      aria-labelledby="sched-label-frequency"
+                      name="frequency"
+                    >
+                      <option value="daily">Daily</option>
+                      <option value="weekly">Weekly</option>
+                      <option value="monthly_date">Monthly by date</option>
+                      <option value="monthly_weekday">
+                        Monthly by weekday
+                      </option>
+                    </select></label
                   >
-                  <label
-                    ><input type="checkbox" name="weekday_choice" value="2" />
-                    Tue</label
+                  <label data-rule="single_time"
+                    >Local time
+                    <input
+                      name="time"
+                      type="time"
+                      step="60"
+                      required
+                      value="09:00"
+                  /></label>
+                  <label class="schedule-wide"
+                    >Time zone
+                    <input
+                      name="timezone"
+                      required
+                      list="schedule-zones"
+                      maxlength="80"
+                      value="Europe/Paris"
+                      aria-describedby="schedule-time-help"
+                  /></label>
+                  <datalist id="schedule-zones">
+                    <option value="Europe/Paris"></option>
+                    <option value="UTC"></option>
+                    <option value="Europe/London"></option>
+                    <option value="America/New_York"></option>
+                  </datalist>
+                  <p
+                    id="schedule-time-help"
+                    class="schedule-wide schedule-help"
                   >
-                  <label
-                    ><input type="checkbox" name="weekday_choice" value="3" />
-                    Wed</label
+                    Times follow the chosen zone. A skipped clock hour is
+                    missed; a repeated time runs once at its first occurrence.
+                  </p>
+                  <fieldset
+                    class="schedule-wide schedule-weekdays"
+                    data-rule="weekly"
+                    hidden
                   >
-                  <label
-                    ><input type="checkbox" name="weekday_choice" value="4" />
-                    Thu</label
+                    <legend>Days of the week</legend>
+                    <label
+                      ><input type="checkbox" name="weekday_choice" value="1" />
+                      Mon</label
+                    >
+                    <label
+                      ><input type="checkbox" name="weekday_choice" value="2" />
+                      Tue</label
+                    >
+                    <label
+                      ><input type="checkbox" name="weekday_choice" value="3" />
+                      Wed</label
+                    >
+                    <label
+                      ><input type="checkbox" name="weekday_choice" value="4" />
+                      Thu</label
+                    >
+                    <label
+                      ><input type="checkbox" name="weekday_choice" value="5" />
+                      Fri</label
+                    >
+                    <label
+                      ><input type="checkbox" name="weekday_choice" value="6" />
+                      Sat</label
+                    >
+                    <label
+                      ><input type="checkbox" name="weekday_choice" value="7" />
+                      Sun</label
+                    >
+                  </fieldset>
+                  <label data-rule="monthly_date" hidden
+                    >Day of month
+                    <input name="day" type="number" min="1" max="31" value="1"
+                  /></label>
+                  <p
+                    class="schedule-help schedule-wide"
+                    data-rule="monthly_date"
+                    hidden
                   >
-                  <label
-                    ><input type="checkbox" name="weekday_choice" value="5" />
-                    Fri</label
+                    Months without that date are skipped.
+                  </p>
+                  <fieldset
+                    class="schedule-wide schedule-monthly"
+                    data-rule="monthly_weekday"
+                    hidden
                   >
-                  <label
-                    ><input type="checkbox" name="weekday_choice" value="6" />
-                    Sat</label
-                  >
-                  <label
-                    ><input type="checkbox" name="weekday_choice" value="7" />
-                    Sun</label
+                    <legend>Monthly times</legend>
+                    <p class="schedule-help">
+                      Each row runs in the time zone above. Overlapping rows run
+                      once at the same time.
+                    </p>
+                    <ol id="schedule-monthly-slots"></ol>
+                    <button
+                      type="button"
+                      class="secondary-button"
+                      id="schedule-add-slot"
+                    >
+                      Add monthly time
+                    </button>
+                  </fieldset>
+                  <label class="schedule-wide schedule-enable"
+                    ><input type="checkbox" name="enabled" checked /> Enable
+                    recurring runs</label
                   >
                 </fieldset>
-                <label data-rule="monthly_date" hidden
-                  >Day of month
-                  <input name="day" type="number" min="1" max="31" value="1"
-                /></label>
-                <p
-                  class="schedule-help schedule-wide"
-                  data-rule="monthly_date"
-                  hidden
-                >
-                  Months without that date are skipped.
-                </p>
-                <label data-rule="monthly_weekday" hidden
-                  ><span id="sched-label-ordinal">Occurrence</span>
-                  <select aria-labelledby="sched-label-ordinal" name="ordinal">
-                    <option value="1">First</option>
-                    <option value="2">Second</option>
-                    <option value="3">Third</option>
-                    <option value="4">Fourth</option>
-                    <option value="-1">Last</option>
-                  </select></label
-                >
-                <label data-rule="monthly_weekday" hidden
-                  ><span id="sched-label-weekday">Weekday</span>
-                  <select aria-labelledby="sched-label-weekday" name="weekday">
-                    <option value="1">Monday</option>
-                    <option value="2">Tuesday</option>
-                    <option value="3">Wednesday</option>
-                    <option value="4">Thursday</option>
-                    <option value="5">Friday</option>
-                    <option value="6">Saturday</option>
-                    <option value="7">Sunday</option>
-                  </select></label
-                >
-                <label class="schedule-wide schedule-enable"
-                  ><input type="checkbox" name="enabled" checked /> Enable
-                  recurring runs</label
-                >
-              </fieldset>
+              </div>
               <div id="schedule-confirm" class="schedule-confirm" hidden>
                 <p>
                   Remove this schedule? Already queued jobs and past runs are

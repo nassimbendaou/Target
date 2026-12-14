@@ -22,6 +22,29 @@ const ordinals = {
   4: "Fourth",
   "-1": "Last",
 };
+const ordinalOrder = [1, 2, 3, 4, -1];
+const maxMonthlySlots = 12;
+const slotList = get("schedule-monthly-slots");
+const addSlotButton = get("schedule-add-slot");
+
+function monthlySlots(rule) {
+  return (
+    rule.slots ?? [
+      { ordinal: rule.ordinal, weekday: rule.weekday, time: rule.time },
+    ]
+  );
+}
+
+function duplicateSlotIndex(slots) {
+  const seen = new Set();
+  return slots.findIndex((slot) => {
+    const key = JSON.stringify(slot);
+    if (seen.has(key)) return true;
+    seen.add(key);
+    return false;
+  });
+}
+
 const outcomes = {
   launched: "Run created",
   busy: "Skipped: worker busy",
@@ -35,9 +58,10 @@ function el(tag, value = "", css = "") {
   return node;
 }
 
-function notice(id, message, error = false) {
+function notice(id, message, error = false, context = "") {
   const item = get(id);
   item.textContent = message;
+  item.dataset.context = context;
   item.classList.toggle("error", error);
   item.hidden = !message;
 }
@@ -48,8 +72,18 @@ function pattern(rule) {
     daysLabel = rule.weekdays.map((day) => days[day].slice(0, 3)).join(", ");
   else if (rule.frequency === "monthly_date")
     daysLabel = `Day ${rule.day} of each month`;
-  else if (rule.frequency === "monthly_weekday")
-    daysLabel = `${ordinals[rule.ordinal]} ${days[rule.weekday]} of each month`;
+  else if (rule.frequency === "monthly_weekday") {
+    const slots = monthlySlots(rule);
+    const entries = slots.map(
+      (slot) =>
+        `${ordinals[slot.ordinal]} ${days[slot.weekday]} at ${slot.time}`,
+    );
+    if (slots.length === 1) {
+      const [slot] = slots;
+      return `${ordinals[slot.ordinal]} ${days[slot.weekday]} of each month at ${slot.time} · ${rule.timezone}`;
+    }
+    return `Monthly · ${entries.join("; ")} · ${rule.timezone}`;
+  }
   return `${daysLabel} at ${rule.time} · ${rule.timezone}`;
 }
 
@@ -84,6 +118,136 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
   let selected;
   let pending = false;
   let confirming = false;
+
+  function readSlots() {
+    return [...slotList.children].map((row) => ({
+      ordinal: Number(row.querySelector('[data-slot="ordinal"]').value),
+      weekday: Number(row.querySelector('[data-slot="weekday"]').value),
+      time: row.querySelector('[data-slot="time"]').value,
+    }));
+  }
+
+  function clearResolvedDuplicate() {
+    const error = get("schedule-editor-error");
+    if (
+      error.dataset.context === "duplicate-slot" &&
+      (field("frequency").value !== "monthly_weekday" ||
+        duplicateSlotIndex(readSlots()) === -1)
+    )
+      notice("schedule-editor-error", "");
+  }
+
+  function updateSlotControls() {
+    const rows = [...slotList.children];
+    addSlotButton.disabled = pending || rows.length >= maxMonthlySlots;
+    for (const [index, row] of rows.entries()) {
+      const n = index + 1;
+      row.querySelector("legend").textContent = `Monthly time ${n}`;
+      for (const control of row.querySelectorAll("[data-slot-label]"))
+        control.setAttribute(
+          "aria-label",
+          `${control.dataset.slotLabel} for monthly time ${n}`,
+        );
+      const remove = row.querySelector("button");
+      remove.hidden = rows.length === 1;
+      remove.disabled = pending;
+      remove.setAttribute("aria-label", `Remove monthly time ${n}`);
+    }
+  }
+
+  function slotField(row, key, label, value, options = null) {
+    const wrapper = el("label");
+    wrapper.append(el("span", label));
+    const input = el(options ? "select" : "input");
+    input.dataset.slot = key;
+    input.dataset.slotLabel = label;
+    if (options)
+      input.replaceChildren(
+        ...options.map(([id, name]) => new Option(name, String(id))),
+      );
+    else {
+      input.type = "time";
+      input.step = "60";
+      input.required = true;
+    }
+    input.value = String(value);
+    wrapper.append(input);
+    row.append(wrapper);
+  }
+
+  function addSlot(slot, focus = false) {
+    if (slotList.children.length >= maxMonthlySlots) return;
+    const item = el("li");
+    const row = el("fieldset", "", "schedule-slot");
+    row.append(el("legend", "", "sr-only"));
+    slotField(
+      row,
+      "ordinal",
+      "Occurrence",
+      slot.ordinal,
+      ordinalOrder.map((id) => [id, ordinals[id]]),
+    );
+    slotField(
+      row,
+      "weekday",
+      "Weekday",
+      slot.weekday,
+      days.slice(1).map((day, i) => [i + 1, day]),
+    );
+    slotField(row, "time", "Local time", slot.time);
+    row.append(
+      button(
+        "Remove",
+        "",
+        () => {
+          if (slotList.children.length <= 1 || pending) return;
+          const nearby = item.nextElementSibling ?? item.previousElementSibling;
+          item.remove();
+          updateSlotControls();
+          nearby?.querySelector("select").focus();
+        },
+        "text-button",
+      ),
+    );
+    item.append(row);
+    slotList.append(item);
+    updateSlotControls();
+    if (focus) item.querySelector("select").focus();
+  }
+
+  function anotherSlot() {
+    const rows = readSlots();
+    const last = rows.at(-1) || {
+      ordinal: -1,
+      weekday: 1,
+      time: field("time").value,
+    };
+    const time = last.time || "09:00";
+    const i = ordinalOrder.indexOf(last.ordinal) + 1;
+    const choices = [...ordinalOrder.slice(i), ...ordinalOrder.slice(0, i)];
+    const weekdays = [
+      last.weekday,
+      ...days
+        .slice(1)
+        .map((_, i) => i + 1)
+        .filter((day) => day !== last.weekday),
+    ];
+    for (const weekday of weekdays) {
+      for (const ordinal of choices) {
+        if (
+          !rows.some(
+            (row) =>
+              row.ordinal === ordinal &&
+              row.weekday === weekday &&
+              row.time === time,
+          )
+        ) {
+          addSlot({ ordinal, weekday, time }, true);
+          return;
+        }
+      }
+    }
+  }
 
   function availableTemplates() {
     return (
@@ -240,8 +404,15 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
   }
 
   function showRules() {
+    const frequency = field("frequency").value;
+    clearResolvedDuplicate();
+    if (frequency === "monthly_weekday" && !slotList.children.length)
+      addSlot({ ordinal: 1, weekday: 1, time: field("time").value || "09:00" });
     for (const section of form.querySelectorAll("[data-rule]")) {
-      const visible = section.dataset.rule === field("frequency").value;
+      const visible =
+        section.dataset.rule === "single_time"
+          ? frequency !== "monthly_weekday"
+          : section.dataset.rule === frequency;
       section.hidden = !visible;
       for (const input of section.matches("label")
         ? section.querySelectorAll("input,select")
@@ -264,7 +435,7 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
   function showConfirm(show) {
     confirming = show;
     get("schedule-confirm").hidden = !show;
-    get("schedule-editor-fields").hidden = show;
+    get("schedule-fields-scroll").hidden = show;
     get("schedule-remove").hidden = !selected || show;
     get("schedule-save").hidden = show;
     if (show) get("schedule-keep").focus();
@@ -274,6 +445,7 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
     if (!canManage() || pending) return;
     selected = schedule;
     form.reset();
+    slotList.replaceChildren();
     const templates = availableTemplates();
     field("template_id").replaceChildren(
       new Option("Choose a template…", ""),
@@ -286,16 +458,11 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
       )
         ? schedule.template_id
         : "";
-      for (const key of [
-        "frequency",
-        "time",
-        "timezone",
-        "day",
-        "ordinal",
-        "weekday",
-      ])
+      for (const key of ["frequency", "time", "timezone", "day"])
         if (schedule.rule[key] !== undefined)
           field(key).value = schedule.rule[key];
+      if (schedule.rule.frequency === "monthly_weekday")
+        for (const slot of monthlySlots(schedule.rule)) addSlot(slot);
       for (const item of form.querySelectorAll('[name="weekday_choice"]'))
         item.checked =
           schedule.rule.weekdays?.includes(Number(item.value)) ?? false;
@@ -320,19 +487,18 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
   }
 
   function definition() {
-    const rule = Object.fromEntries(
-      ["frequency", "time", "timezone"].map((key) => [key, field(key).value]),
-    );
+    const rule = {
+      frequency: field("frequency").value,
+      timezone: field("timezone").value,
+    };
+    if (rule.frequency === "monthly_weekday") rule.slots = readSlots();
+    else rule.time = field("time").value;
     if (rule.frequency === "weekly")
       rule.weekdays = [
         ...form.querySelectorAll('[name="weekday_choice"]:checked'),
       ].map((item) => Number(item.value));
     if (rule.frequency === "monthly_date")
       rule.day = Number(field("day").value);
-    if (rule.frequency === "monthly_weekday") {
-      rule.ordinal = Number(field("ordinal").value);
-      rule.weekday = Number(field("weekday").value);
-    }
     return {
       name: field("name").value,
       template_id: field("template_id").value,
@@ -385,6 +551,21 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
       form.querySelector('[name="weekday_choice"]').focus();
       return;
     }
+    if (data.rule?.frequency === "monthly_weekday") {
+      const duplicate = duplicateSlotIndex(data.rule.slots);
+      if (duplicate >= 0) {
+        notice(
+          "schedule-editor-error",
+          `Monthly time ${duplicate + 1} duplicates an earlier row. Change it or remove it.`,
+          true,
+          "duplicate-slot",
+        );
+        slotList.children[duplicate]
+          .querySelector('[data-slot="time"]')
+          .focus();
+        return;
+      }
+    }
     pending = true;
     updateControls();
     notice("schedule-editor-error", "");
@@ -419,6 +600,7 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
     pending = false;
     for (const item of form.querySelectorAll("button, #schedule-editor-fields"))
       item.disabled = false;
+    updateSlotControls();
     updateControls();
   }
 
@@ -444,6 +626,9 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
   }
 
   create.addEventListener("click", () => open());
+  addSlotButton.addEventListener("click", anotherSlot);
+  slotList.addEventListener("input", clearResolvedDuplicate);
+  slotList.addEventListener("change", clearResolvedDuplicate);
   field("frequency").addEventListener("change", showRules);
   field("template_id").addEventListener("change", templateInfo);
   form.addEventListener("submit", (event) => {
@@ -482,6 +667,7 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
       fetchTask = null;
       selected = null;
       form.reset();
+      slotList.replaceChildren();
       if (dialog.open) dialog.close();
       field("template_id").replaceChildren();
       get("schedule-template-info").textContent = "";
