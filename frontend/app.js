@@ -1,3 +1,4 @@
+import { compareFrom, updateComparison } from "./compare-view.js";
 import { renderInventory } from "./inventory.js";
 
 const elements = {
@@ -25,16 +26,31 @@ let displayedId = null;
 let catalog = null;
 let launchPending = false;
 let session = null;
+let historyState = "loading";
+let historyRequest = 0;
+let loadingHistory = false;
+let inspectOnReturn = false;
 
 function updateSession(value) {
   session = value;
   document.querySelector("#signin-panel").hidden = Boolean(session);
   document.querySelector("#logout-button").hidden = !session;
   document.querySelector("#session-user").textContent = session
-    ? `${session.user.name} · ${session.user.roles.join(", ")}`
+    ? [...new Set([session.user.name, ...session.user.roles])].join(" · ")
     : "Signed out";
   if (!session) {
+    historyRequest++;
+    loadingHistory = false;
+    inspectOnReturn = false;
+    historyState = "signed-out";
     jobs = [];
+    updateComparison(jobs, historyState);
+    for (const field of elements.detailContent.querySelectorAll(
+      "dd, #detail-name, #detail-status, #run-timeline, #detail-output",
+    )) {
+      field.replaceChildren();
+    }
+    displayedId = null;
     catalog = null;
     selectedId = null;
   }
@@ -57,7 +73,7 @@ async function api(url, options = {}) {
 
 function showView(focus = false) {
   const name = location.hash.slice(1);
-  const view = ["jobs", "templates", "inventory"].includes(name)
+  const view = ["jobs", "compare", "templates", "inventory"].includes(name)
     ? name
     : "jobs";
   const label = view[0].toUpperCase() + view.slice(1);
@@ -71,7 +87,13 @@ function showView(focus = false) {
   }
   document.querySelector("#current-section").textContent = label;
   document.title = `${label} · Target`;
-  if (focus && session) document.querySelector(`#${view}-view h1`).focus();
+  if (view === "compare" && session) updateComparison(jobs, historyState);
+  if (focus && session) {
+    if (view === "jobs" && inspectOnReturn) {
+      focusInspector();
+    } else document.querySelector(`#${view}-view h1`).focus();
+    inspectOnReturn = false;
+  }
 }
 
 function addOption(select, value, label) {
@@ -160,8 +182,16 @@ function showNotice(message, error = false) {
   elements.notice.hidden = !message;
 }
 
+function focusInspector() {
+  const title = document.querySelector("#detail-heading");
+  title.focus({ preventScroll: true });
+  title.scrollIntoView({ block: "start" });
+}
+
 function renderDetails() {
   const job = jobs.find((item) => item.id === selectedId);
+  document.querySelector("#compare-selected").hidden =
+    !job || ["queued", "running", "cancelling"].includes(job.status);
   elements.detailEmpty.hidden = Boolean(job);
   elements.detailContent.hidden = !job;
   if (!job) return;
@@ -305,6 +335,7 @@ function render() {
       button.addEventListener("click", () => {
         selectedId = job.id;
         render();
+        focusInspector();
       });
       const shortId = document.createElement("span");
       shortId.className = "run-id";
@@ -328,13 +359,20 @@ function render() {
     ? "Try another search or filter."
     : "Choose an approved template to see its status and Ansible output here.";
   renderDetails();
+  if (location.hash === "#compare" && session)
+    updateComparison(jobs, historyState);
 }
 
 async function loadJobs() {
+  const request = ++historyRequest;
+  loadingHistory = true;
   try {
     const response = await api("/api/jobs");
     if (!response.ok) throw new Error(`Server returned ${response.status}`);
-    jobs = await response.json();
+    const history = await response.json();
+    if (request !== historyRequest || !session) return;
+    historyState = "ready";
+    jobs = history;
     for (const template of [
       ...(catalog?.templates || []),
       ...jobs.map((job) => job.template),
@@ -348,7 +386,12 @@ async function loadJobs() {
     showNotice("");
     render();
   } catch (error) {
+    if (request !== historyRequest) return;
+    historyState = "error";
+    updateComparison([], historyState);
     showNotice(`Could not load jobs. ${error.message}`, true);
+  } finally {
+    if (request === historyRequest) loadingHistory = false;
   }
 }
 
@@ -397,9 +440,24 @@ elements.cancel.addEventListener("click", async () => {
     elements.cancel.disabled = false;
   }
 });
-elements.refresh.addEventListener("click", () =>
-  catalog ? loadJobs() : initialize(),
-);
+function refreshHistory() {
+  return catalog ? loadJobs() : initialize();
+}
+elements.refresh.addEventListener("click", refreshHistory);
+document
+  .querySelector("#refresh-comparison")
+  .addEventListener("click", refreshHistory);
+document
+  .querySelector("#compare-selected")
+  .addEventListener("click", () => compareFrom(selectedId));
+for (const side of ["baseline", "candidate"]) {
+  document.querySelector(`#inspect-${side}`).addEventListener("click", () => {
+    selectedId = document.querySelector(`#${side}-run`).value;
+    inspectOnReturn = true;
+    location.hash = "jobs";
+    render();
+  });
+}
 elements.search.addEventListener("input", render);
 elements.filter.addEventListener("change", render);
 elements.groupFilter.addEventListener("change", render);
@@ -420,6 +478,10 @@ async function initialize() {
     renderCatalog();
     await loadJobs();
   } catch (error) {
+    if (session) {
+      historyState = "error";
+      updateComparison([], historyState);
+    }
     showNotice(
       `Could not load workflows and inventory. ${error.message}`,
       true,
@@ -442,6 +504,7 @@ window.addEventListener("hashchange", () => showView(true));
 initialize();
 setInterval(() => {
   if (
+    !loadingHistory &&
     jobs.some((job) => ["queued", "running", "cancelling"].includes(job.status))
   )
     loadJobs();
