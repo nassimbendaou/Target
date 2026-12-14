@@ -14,14 +14,19 @@ from pathlib import Path
 # the per-run working directory or allow user site initialization.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from backend.catalog import TEMPLATES  # noqa: E402
+from backend.catalog import INVENTORY_ID, PLAYBOOKS, TARGET_GROUPS  # noqa: E402
 
 FILES = frozenset({"inventory.yml", "playbook.yml", "ansible.cfg"})
 REQUEST_LIMIT = 1024
 
 
 def _template(request):
-    if not isinstance(request, dict) or set(request) != {"template_id", "hashes"}:
+    if not isinstance(request, dict) or set(request) != {
+        "playbook_id",
+        "inventory_id",
+        "target_group",
+        "hashes",
+    }:
         raise ValueError("Invalid worker request")
     hashes = request["hashes"]
     if not isinstance(hashes, dict) or set(hashes) != FILES:
@@ -32,7 +37,13 @@ def _template(request):
             raise ValueError("Invalid worker input file")
         if hashlib.sha256(path.read_bytes()).hexdigest() != hashes[name]:
             raise ValueError("Worker input integrity check failed")
-    return TEMPLATES[request["template_id"]]["target_group"]
+    if (
+        request["inventory_id"] != INVENTORY_ID
+        or request["playbook_id"] not in PLAYBOOKS
+        or request["target_group"] not in TARGET_GROUPS
+    ):
+        raise ValueError("Worker requires approved local execution references")
+    return request["target_group"]
 
 
 def _watch_parent():

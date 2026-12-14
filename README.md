@@ -34,6 +34,14 @@ nix develop --command npm run build
 
 The Nix flake pins Python, Ansible, Node, and Prettier. `package-lock.json` pins Vite and its dependencies. Frontend source lives in `frontend/`; Vite proxies `/api` to the Python server on port 8000 and restricts file serving to that directory. The API does not serve the frontend. Job history is saved in `.data/target.sqlite3` and is ignored by Git.
 
+## Custom templates and grouping
+
+From **Templates**, an administrator can use **New template** to set a name, description, workflow group, approved playbook, inventory, and inventory target group. The workflow group is a display label; the target group is a selection from the approved local inventory. Use **Group by** to browse the same templates by workflow group or inventory. Target currently has one approved inventory, **Local development**.
+
+Viewers can browse templates and runs. Operators can run templates, and administrators can also create, edit, or archive custom templates. Built-in templates are read-only. Custom definitions persist in SQLite. An edit affects future runs only; jobs already queued or finished retain their original definitions and captured files. Archiving removes a template from launch options, not from historical runs. If another tab changes a template while you're editing it, refresh and reopen it rather than overwriting the newer version.
+
+For a new playbook, add it to `playbooks/` in a reviewed change and register its stable ID, friendly name, and bundled file in `PLAYBOOKS` in `backend/catalog.py`. Only self-contained, read-only playbooks compatible with the approved localhost target groups belong in this catalog. Restart the API to pick up the change. The editor accepts references only: it does not upload YAML, add inventories, execute scripts, or pass arbitrary paths, extra variables, credentials, or flags to Ansible.
+
 ## Compare runs
 
 Open **Compare** or choose **Compare run** from a finished job's details to make it the candidate. All signed-in roles can compare runs. This view uses the latest 100 jobs already returned by the authenticated history API, independently of the Jobs filters. It does not launch jobs, send logs elsewhere or save selections outside the page.
@@ -58,14 +66,15 @@ backend/
 ├── worker.py           Per-run launcher for approved Ansible playbooks
 ├── storage.py          SQLite schema, recovery, connections, and history
 ├── environment.py      Allowlisted child-process environment
-└── catalog.py          Approved templates and resolved inventory
+├── catalog.py          Approved playbooks, built-in templates, resolved inventory
+└── templates.py        Validated, versioned custom definitions in SQLite
 ```
 
-`TargetApp` coordinates execution using `JobStore`. Job-state changes and lifecycle events still share one transaction; process start, cancellation, and completion still share one lock. The HTTP interface, database location, history format, and `python server.py` command are unchanged. You can also start it with `python -m backend.server`. Ruff checks the entire repository so new Python modules are covered automatically.
+`TargetApp` coordinates execution using `JobStore`. Job-state changes and lifecycle events still share one transaction; process start, cancellation, and completion still share one lock. The existing jobs endpoints, database location, history format, and `python server.py` command are unchanged. You can also start it with `python -m backend.server`. Ruff checks the entire repository so new Python modules are covered automatically.
 
 ## Local worker
 
-**Run template** starts the fixed Ansible command for the chosen bundled playbook. There is no separate worker service to start. The API stages only the startup-approved snapshot and hands the template ID and manifest to a per-job worker over anonymous, inherited pipes. The worker has no network listener, session credentials, or database handle. Only its private result pipe can report a start or a return code; Ansible output is just log text. The worker selects the approved target group itself and always forces the local connection. Browser users cannot supply scripts, CLI flags, inventory paths, variables, or destination hosts.
+**Run template** starts the fixed Ansible command for the chosen bundled playbook. There is no separate worker service to start. The API stages only the startup-approved snapshot and hands approved playbook and target references plus the manifest to a per-job worker over anonymous, inherited pipes. The worker has no network listener, session credentials, or database handle. Only its private result pipe can report a start or a return code; Ansible output is just log text. The worker selects the approved target group itself and always forces the local connection. Browser users cannot supply scripts, CLI flags, inventory paths, variables, or destination hosts.
 
 The API owns the 90-second deadline, cancellation, output retention and job history. It kills the worker's process group on timeout, cancellation or shutdown. Loss of the controller pipe also stops the group if the API is killed. On restart, unfinished runs are marked interrupted, never automatically rerun. A private file lease prevents a new worker from dispatching while the previous group is still supervised. Staging is cleaned on completion; after an abrupt API stop, the next startup or launch reclaims leftover staging once the worker lease is available.
 
@@ -95,7 +104,7 @@ Launch and cancellation events record the verified user's issuer, stable subject
 
 The API requires authentication for catalog and job reads and writes; there is no development bypass. Roles come only from verified Keycloak ID tokens, never request headers or launch parameters. Authlib handles authorization-code/PKCE operations and OIDC claim validation, with joserfc verifying RS256 signatures. Issuer, audience, expiry, and nonce are checked. Login state is bound to an HttpOnly browser cookie, expires after five minutes, and is consumed once. Callback query strings are omitted from API request logs.
 
-The browser receives an opaque HttpOnly, SameSite=Lax cookie, not identity-provider tokens. Session identifiers are hashed in SQLite; sessions expire within five minutes or at the ID token's expiry, whichever comes first. Mutating requests also require an allowed Origin and the session's CSRF token. Signing out of Target revokes its local session but does not terminate Keycloak SSO. Role changes and account revocation take effect at the next sign-in or session expiry, not immediately. The current admin role has the same job permissions as operator; user administration remains in Keycloak.
+The browser receives an opaque HttpOnly, SameSite=Lax cookie, not identity-provider tokens. Session identifiers are hashed in SQLite; sessions expire within five minutes or at the ID token's expiry, whichever comes first. Mutating requests also require an allowed Origin and the session's CSRF token. Signing out of Target revokes its local session but does not terminate Keycloak SSO. Role changes and account revocation take effect at the next sign-in or session expiry, not immediately. The admin role has operator job permissions and can manage custom template definitions; user administration remains in Keycloak.
 
 This is **localhost development only**: cookies are not Secure because the local URLs use HTTP. Keycloak has local caching, no cluster discovery, and a loopback-only HTTP listener. Other applications on the same machine are not isolated by these cookies. HTTPS, Secure cookies, provider logout/revocation integration, and deployment configuration are required before shared or production use.
 
@@ -120,7 +129,7 @@ Local development
 
 The **Inventory** view uses `ansible-inventory --list` to resolve this hierarchy. Group counts include inherited hosts without double-counting them. Selecting a host shows its direct groups and all inherited memberships. Host variables are not exposed through the API.
 
-Inventory and template definitions are managed in the repository, not edited in the browser. Restart the API after changing them. This version accepts only localhost with a local connection. The launch API accepts an approved `template_id`, never a playbook path, inventory path, host pattern, or command. An empty launch request remains compatible with the original smoke-check API.
+Inventory, approved playbooks, and built-in templates are managed in the repository. Restart the API after changing them. Administrators can save custom templates in the browser using only these approved inputs. This version accepts only localhost with a local connection. The launch API accepts an approved `template_id`, never a playbook path, inventory path, host pattern, or command. An empty launch request remains compatible with the original smoke-check API.
 
 ### Execution input snapshots
 

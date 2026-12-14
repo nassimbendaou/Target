@@ -14,9 +14,10 @@ from contextlib import ExitStack
 from hashlib import sha256
 from pathlib import Path
 
-from .catalog import JobCatalog
+from .catalog import JobCatalog, playbook_ref
 from .environment import execution_environment
 from .storage import JobStore, now, record_event
+from .templates import TemplateStore
 
 from .supervisor import (
     OUTPUT_LIMIT,
@@ -34,6 +35,8 @@ class TargetApp:
     def __init__(self, database, ansible_bin, catalog=None):
         self.catalog = catalog or JobCatalog(shutil.which("ansible-inventory"))
         self.store = JobStore(database)
+        self.templates = TemplateStore(self.store)
+        self.execution_catalog = self.catalog
         self.ansible_bin = ansible_bin
         self.approved = {
             template["id"]: (template, self.catalog.execution_files(template["id"]))
@@ -63,12 +66,62 @@ class TargetApp:
     def job(self, job_id):
         return self.store.job(job_id)
 
+    def catalog_view(self):
+        result = self.execution_catalog.describe()
+        result["templates"] = [
+            {
+                **snapshot,
+                "kind": "built-in",
+                "available": True,
+                "playbook_id": playbook_ref(snapshot["playbook"]),
+            }
+            for snapshot, _ in self.approved.values()
+        ]
+        for row in self.templates.current():
+            try:
+                snapshot, _ = self.execution_catalog.custom_snapshot(row)
+            except ValueError:
+                inventory = self.execution_catalog.inventory
+                result["templates"].append(
+                    {
+                        **row,
+                        "kind": "custom",
+                        "available": False,
+                        "inventory": {
+                            "id": row["inventory_id"],
+                            "name": inventory["name"]
+                            if row["inventory_id"] == inventory["id"]
+                            else "Inventory unavailable",
+                        },
+                        "target_hosts": [],
+                    }
+                )
+            else:
+                result["templates"].append(
+                    {
+                        **snapshot,
+                        "kind": "custom",
+                        "available": True,
+                        "playbook_id": row["playbook_id"],
+                        "version": row["version"],
+                        "updated_at": row["updated_at"],
+                    }
+                )
+        return result
+
     def launch(self, template_id="local-smoke", actor=None):
-        template, files = self.approved[template_id]
         with self.lock:
             if self.closing:
                 return None
             with self.store.connect() as db:
+                # The definition read and snapshot insertion are one transaction,
+                # serialized against another client editing or archiving a template.
+                db.execute("BEGIN IMMEDIATE")
+                if template_id in self.approved:
+                    template, files = self.approved[template_id]
+                else:
+                    row = self.templates.get(db, template_id)
+                    template, files = self.execution_catalog.custom_snapshot(row)
                 active = db.execute(
                     "SELECT 1 FROM jobs WHERE status IN ('queued', 'running', 'cancelling') LIMIT 1"
                 ).fetchone()
@@ -134,7 +187,12 @@ class TargetApp:
                     for name, content in files.items()
                 ):
                     raise ValueError("Execution snapshot failed integrity verification")
-                if self.approved.get(template["id"]) != (job["template"], files):
+                approved = self.approved.get(template["id"])
+                if (
+                    approved != (job["template"], files)
+                    if approved
+                    else not self.execution_catalog.approves_snapshot(template, files)
+                ):
                     raise ValueError(
                         "Execution snapshot does not match the approved local catalog"
                     )

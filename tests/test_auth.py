@@ -151,7 +151,7 @@ class AuthenticatedAPITest(unittest.TestCase):
         self.app = SimpleNamespace(
             jobs=Mock(return_value=[]),
             job=Mock(return_value=None),
-            catalog=SimpleNamespace(describe=Mock(return_value={})),
+            catalog_view=Mock(return_value={}),
             launch=Mock(return_value={"id": "new"}),
             cancel=Mock(return_value=(202, {})),
         )

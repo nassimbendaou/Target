@@ -12,6 +12,26 @@ from .environment import execution_environment
 
 ROOT = Path(__file__).resolve().parent.parent
 INVENTORY_SOURCE = ROOT / "inventories" / "local.yml"
+# Review additions in the repository. Only bundled, self-contained, read-only
+# playbooks suitable for every approved local target belong here.
+PLAYBOOKS = {
+    "smoke": {"name": "Local smoke check", "path": "playbooks/smoke.yml"},
+    "connectivity": {
+        "name": "Local connectivity check",
+        "path": "playbooks/connectivity.yml",
+    },
+}
+TARGET_GROUPS = ("control", "development")
+INVENTORY_ID = "local"
+
+
+def playbook_ref(path):
+    return next(
+        (ref for ref, definition in PLAYBOOKS.items() if definition["path"] == path),
+        None,
+    )
+
+
 TEMPLATES = {
     "local-smoke": {
         "name": "Local smoke check",
@@ -49,17 +69,16 @@ class JobCatalog:
         self._templates = deepcopy(TEMPLATES)
         inventory = INVENTORY_SOURCE.read_bytes().decode("utf-8")
         config = (ROOT / "ansible.cfg").read_bytes().decode("utf-8")
-        # shortcut: snapshot self-contained playbooks only; bundle roles, vars, and includes before accepting external projects.
-        self._files = {
-            template_id: {
+        self._files = {}
+        for ref, entry in PLAYBOOKS.items():
+            path = (ROOT / entry["path"]).resolve()
+            if not path.is_relative_to((ROOT / "playbooks").resolve()):
+                raise ValueError("Approved playbooks must be bundled with Target")
+            self._files[ref] = {
                 "inventory.yml": inventory,
                 "ansible.cfg": config,
-                "playbook.yml": (ROOT / template["playbook"])
-                .read_bytes()
-                .decode("utf-8"),
+                "playbook.yml": path.read_bytes().decode("utf-8"),
             }
-            for template_id, template in self._templates.items()
-        }
         with tempfile.TemporaryDirectory(prefix="target-catalog-") as directory:
             directory = Path(directory)
             (directory / "inventory.yml").write_bytes(inventory.encode("utf-8"))
@@ -83,7 +102,7 @@ class JobCatalog:
                 "The local inventory must contain only localhost with a local connection"
             )
         self.inventory = {
-            "id": "local",
+            "id": INVENTORY_ID,
             "name": "Local development",
             "description": "Repository-managed inventory. One real host on this machine.",
             "groups": {
@@ -117,9 +136,19 @@ class JobCatalog:
                 if "localhost" in self.group_hosts(name)
             ],
         )
+        for group in TARGET_GROUPS:
+            if group not in self.inventory["groups"] or self.group_hosts(group) != [
+                "localhost"
+            ]:
+                raise ValueError(
+                    "Every approved target group must resolve to localhost"
+                )
         for template in self._templates.values():
-            if self.group_hosts(template["target_group"]) != ["localhost"]:
-                raise ValueError("Every approved template must target the local host")
+            if (
+                template["target_group"] not in TARGET_GROUPS
+                or playbook_ref(template["playbook"]) not in self._files
+            ):
+                raise ValueError("Invalid built-in job template")
 
     def group_hosts(self, name):
         pending, visited, hosts = [name], set(), set()
@@ -134,7 +163,9 @@ class JobCatalog:
         return sorted(hosts)
 
     def template(self, template_id):
-        definition = self._templates[template_id]
+        return self._snapshot(template_id, self._templates[template_id])
+
+    def _snapshot(self, template_id, definition):
         template = {
             "id": template_id,
             **definition,
@@ -142,7 +173,9 @@ class JobCatalog:
             "target_hosts": self.group_hosts(definition["target_group"]),
             "source_hashes": {
                 name: sha256(content.encode("utf-8")).hexdigest()
-                for name, content in self._files[template_id].items()
+                for name, content in self._files[
+                    playbook_ref(definition["playbook"])
+                ].items()
             },
         }
         template["revision"] = sha256(
@@ -156,7 +189,42 @@ class JobCatalog:
                 self.template(template_id) for template_id in self._templates
             ],
             "inventories": [self.inventory],
+            "playbooks": [
+                {"id": ref, "name": definition["name"]}
+                for ref, definition in PLAYBOOKS.items()
+            ],
+            "template_targets": [
+                {"inventory_id": INVENTORY_ID, "groups": list(TARGET_GROUPS)}
+            ],
         }
 
     def execution_files(self, template_id):
-        return self._files[template_id].copy()
+        return self._files[
+            playbook_ref(self._templates[template_id]["playbook"])
+        ].copy()
+
+    def custom_snapshot(self, row):
+        if (
+            row["inventory_id"] != INVENTORY_ID
+            or row["target_group"] not in TARGET_GROUPS
+        ):
+            raise ValueError("Select an approved inventory and target group")
+        if row["playbook_id"] not in self._files:
+            raise ValueError("Select an approved playbook")
+        definition = {
+            key: row[key] for key in ("name", "description", "group", "target_group")
+        }
+        definition["playbook"] = PLAYBOOKS[row["playbook_id"]]["path"]
+        return self._snapshot(row["id"], definition), self._files[
+            row["playbook_id"]
+        ].copy()
+
+    def approves_snapshot(self, template, files):
+        # The saved definition can change after the queue commit; it is metadata,
+        # not authorization. Revalidate execution inputs against the startup bytes.
+        return (
+            template.get("inventory", {}).get("id") == INVENTORY_ID
+            and template.get("target_group") in TARGET_GROUPS
+            and template.get("target_hosts") == ["localhost"]
+            and self._files.get(playbook_ref(template.get("playbook"))) == files
+        )
