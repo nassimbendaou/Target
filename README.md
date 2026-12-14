@@ -49,7 +49,7 @@ Use **Schedules → Create schedule** as an administrator. Choose an approved lo
 - **Daily** at a local time.
 - **Weekly** on one or more weekdays at a local time.
 - **Monthly by date** on day 1–31. A month without that date is skipped.
-- **Monthly by weekday** on the first, second, third, fourth, or last selected weekday. For example, choose **Second → Monday** at **09:00** in **Europe/Paris**.
+- **Monthly by weekday** on the first, second, third, fourth, or last selected weekday. Add up to 12 times to a single schedule, for example **First → Tuesday at 09:00** and **Second → Thursday at 16:30**, both in **Europe/Paris**. Each row has its own local time and uses the schedule's time zone. If two rows land on the same instant (for example **Fourth** and **Last** Thursday at the same time), Target creates only one run. Existing single-time schedules keep working without a migration.
 
 The next occurrence and the most recent attempt are displayed in the schedule's time zone. If a local time does not exist when the clock jumps forward, it is skipped. When the clock goes back and a time happens twice, only its first occurrence is eligible. Schedule dates are calculated with Python's [IANA time-zone support](https://docs.python.org/3/library/zoneinfo.html).
 

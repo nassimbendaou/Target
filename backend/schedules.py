@@ -10,6 +10,7 @@ from datetime import datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 MAX_SCHEDULES = 100
+MAX_MONTHLY_SLOTS = 12
 POLL_SECONDS = 3
 LATE_SECONDS = 30
 UTC = timezone.utc
@@ -41,23 +42,61 @@ def _zone(key):
         ) from None
 
 
+def _validate_time(value):
+    if not isinstance(value, str) or not re.fullmatch(
+        r"(?:[01][0-9]|2[0-3]):[0-5][0-9]", value
+    ):
+        raise ValueError("Enter a local time in HH:MM format")
+
+
+def _monthly_slots(slots):
+    if not isinstance(slots, list) or not 1 <= len(slots) <= MAX_MONTHLY_SLOTS:
+        raise ValueError(f"Choose between 1 and {MAX_MONTHLY_SLOTS} monthly times")
+    unique = set()
+    for slot in slots:
+        if not isinstance(slot, dict) or set(slot) != {"ordinal", "weekday", "time"}:
+            raise ValueError(
+                "Each monthly time needs an occurrence, weekday and local time"
+            )
+        ordinal, weekday, clock = slot["ordinal"], slot["weekday"], slot["time"]
+        if not (
+            (_integer(ordinal, 1, 4) or _integer(ordinal, -1, -1))
+            and _integer(weekday, 1, 7)
+        ):
+            raise ValueError("Choose the first, second, third, fourth, or last weekday")
+        _validate_time(clock)
+        unique.add((ordinal, weekday, clock))
+    return [
+        {"ordinal": ordinal, "weekday": weekday, "time": clock}
+        for ordinal, weekday, clock in sorted(
+            unique, key=lambda slot: (slot[0] if slot[0] > 0 else 5, slot[1], slot[2])
+        )
+    ]
+
+
 def validate_rule(value):
-    required = {"frequency", "time", "timezone"}
-    extra = {
-        "daily": set(),
-        "weekly": {"weekdays"},
-        "monthly_date": {"day"},
-        "monthly_weekday": {"ordinal", "weekday"},
-    }
     if not isinstance(value, dict) or type(value.get("frequency")) is not str:
         raise ValueError("Choose a supported recurrence")
     frequency = value["frequency"]
-    if frequency not in extra or set(value) != required | extra[frequency]:
+    core = {"frequency", "timezone"}
+    if frequency == "monthly_weekday":
+        if set(value) == core | {"ordinal", "weekday", "time"}:
+            # Existing records and clients still speak the single-row shape.
+            _monthly_slots(
+                [{key: value[key] for key in ("ordinal", "weekday", "time")}]
+            )
+            _zone(value["timezone"])
+            return value
+        if set(value) == core | {"slots"}:
+            slots = _monthly_slots(value["slots"])
+            _zone(value["timezone"])
+            return {**value, "slots": slots}
         raise ValueError("Recurrence fields do not match the selected frequency")
-    if not isinstance(value["time"], str) or not re.fullmatch(
-        r"(?:[01][0-9]|2[0-3]):[0-5][0-9]", value["time"]
-    ):
-        raise ValueError("Enter a local time in HH:MM format")
+
+    extra = {"daily": set(), "weekly": {"weekdays"}, "monthly_date": {"day"}}
+    if frequency not in extra or set(value) != core | {"time"} | extra[frequency]:
+        raise ValueError("Recurrence fields do not match the selected frequency")
+    _validate_time(value["time"])
     _zone(value["timezone"])
     if frequency == "weekly":
         days = value["weekdays"]
@@ -71,48 +110,64 @@ def validate_rule(value):
         value = {**value, "weekdays": sorted(days)}
     elif frequency == "monthly_date" and not _integer(value["day"], 1, 31):
         raise ValueError("Choose a day from 1 to 31")
-    elif frequency == "monthly_weekday" and (
-        (
-            not _integer(value["ordinal"], 1, 4)
-            and not _integer(value["ordinal"], -1, -1)
-        )
-        or not _integer(value["weekday"], 1, 7)
-    ):
-        raise ValueError("Choose the first, second, third, fourth, or last weekday")
     return value
 
 
-def _matches(day, rule):
-    frequency = rule["frequency"]
-    if frequency == "daily":
-        return True
-    if frequency == "weekly":
-        return day.isoweekday() in rule["weekdays"]
-    if frequency == "monthly_date":
-        return day.day == rule["day"]
-    if day.isoweekday() != rule["weekday"]:
+def _canonical_rule(rule):
+    rule = validate_rule(rule)
+    if rule["frequency"] == "monthly_weekday" and "slots" not in rule:
+        return {
+            "frequency": "monthly_weekday",
+            "timezone": rule["timezone"],
+            "slots": [{key: rule[key] for key in ("ordinal", "weekday", "time")}],
+        }
+    return rule
+
+
+def _matches_ordinal(day, ordinal, weekday):
+    if day.isoweekday() != weekday:
         return False
-    if rule["ordinal"] == -1:
+    if ordinal == -1:
         return day.day + 7 > calendar.monthrange(day.year, day.month)[1]
-    return (day.day - 1) // 7 + 1 == rule["ordinal"]
+    return (day.day - 1) // 7 + 1 == ordinal
+
+
+def _clocks_for_date(day, rule):
+    frequency = rule["frequency"]
+    if frequency == "monthly_weekday":
+        # Different rules can resolve to the same date and time: fourth and
+        # last Tuesday overlap in some months. An instant is due only once.
+        return sorted(
+            {
+                slot["time"]
+                for slot in rule["slots"]
+                if _matches_ordinal(day, slot["ordinal"], slot["weekday"])
+            }
+        )
+    if (
+        frequency == "daily"
+        or (frequency == "weekly" and day.isoweekday() in rule["weekdays"])
+        or (frequency == "monthly_date" and day.day == rule["day"])
+    ):
+        return [rule["time"]]
+    return []
 
 
 def next_after(rule, after):
     """First matching instant strictly after Unix time, without catch-up."""
+    rule = _canonical_rule(rule)
     zone = _zone(rule["timezone"])
-    clock = time.fromisoformat(rule["time"])
     day = datetime.fromtimestamp(after, zone).date()
     # Scan civil dates, not seconds. Even monthly day 31 cannot wait a year.
     for offset in range(370):
         date = day + timedelta(days=offset)
-        if not _matches(date, rule):
-            continue
-        wall = datetime.combine(date, clock)
-        instant = wall.replace(tzinfo=zone, fold=0).astimezone(UTC)
-        if instant.astimezone(zone).replace(tzinfo=None) != wall:
-            continue  # Nonexistent local minute; do not silently shift it.
-        if instant.timestamp() > after:
-            return int(instant.timestamp())
+        for clock in _clocks_for_date(date, rule):
+            wall = datetime.combine(date, time.fromisoformat(clock))
+            instant = wall.replace(tzinfo=zone, fold=0).astimezone(UTC)
+            if instant.astimezone(zone).replace(tzinfo=None) != wall:
+                continue  # Nonexistent local minute; do not silently shift it.
+            if instant.timestamp() > after:
+                return int(instant.timestamp())
     raise ValueError("No matching date could be found for this recurrence")
 
 
@@ -293,7 +348,8 @@ class ScheduleStore:
                 and not current["pause_reason"]
                 and template_id == current["template_id"]
                 and revision == current["approved_revision"]
-                and rule == json.loads(current["spec"])
+                and _canonical_rule(rule)
+                == _canonical_rule(json.loads(current["spec"]))
             ):
                 # A title-only edit must not consume a due occurrence.
                 next_run = current["next_run_at"]
