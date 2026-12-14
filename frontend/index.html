@@ -3,24 +3,29 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#111b2c" />
+    <meta name="theme-color" content="#17211c" />
     <title>Jobs · Target</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/triage.css" />
+    <link rel="stylesheet" href="/control-room.css" />
     <script type="module" src="/app.js"></script>
   </head>
   <body>
     <div class="app-shell">
       <aside class="sidebar" aria-label="Workspace">
-        <a class="brand" href="/" aria-label="Target home"
-          ><img src="/favicon.svg" width="30" height="30" alt="" /><span
-            >Target</span
+        <a class="brand" href="/"
+          ><img src="/favicon.svg" width="36" height="36" alt="" /><span
+            class="brand-word"
+            >Target<small>CONTROL ROOM</small></span
           ></a
         >
-        <div class="workspace-label">WORKSPACE</div>
+        <div class="workspace-label">EXECUTION SCOPE</div>
         <div class="workspace-name">
-          <span class="workspace-icon">L</span><span>Local development</span>
+          <span class="workspace-icon"
+            ><svg class="icon" aria-hidden="true" focusable="false">
+              <use href="/target-symbols.svg#inventory"></use></svg></span
+          ><span>Local workspace<small>127.0.0.1</small></span>
         </div>
         <nav aria-label="Primary navigation">
           <a
@@ -28,19 +33,34 @@
             href="#jobs"
             data-view="jobs"
             aria-current="page"
-            ><span class="nav-icon" aria-hidden="true">▤</span> Jobs</a
+            ><svg class="nav-icon icon" aria-hidden="true" focusable="false">
+              <use href="/target-symbols.svg#jobs"></use></svg
+            ><span>Jobs</span
+            ><small class="nav-index" aria-hidden="true">01</small></a
           >
           <a class="nav-item" href="#triage" data-view="triage"
-            ><span class="nav-icon" aria-hidden="true">◇</span> Triage</a
+            ><svg class="nav-icon icon" aria-hidden="true" focusable="false">
+              <use href="/target-symbols.svg#triage"></use></svg
+            ><span>Triage</span
+            ><small class="nav-index" aria-hidden="true">02</small></a
           >
           <a class="nav-item" href="#compare" data-view="compare"
-            ><span class="nav-icon" aria-hidden="true">⇄</span> Compare</a
+            ><svg class="nav-icon icon" aria-hidden="true" focusable="false">
+              <use href="/target-symbols.svg#compare"></use></svg
+            ><span>Compare</span
+            ><small class="nav-index" aria-hidden="true">03</small></a
           >
           <a class="nav-item" href="#templates" data-view="templates"
-            ><span class="nav-icon" aria-hidden="true">▦</span> Templates</a
+            ><svg class="nav-icon icon" aria-hidden="true" focusable="false">
+              <use href="/target-symbols.svg#templates"></use></svg
+            ><span>Templates</span
+            ><small class="nav-index" aria-hidden="true">04</small></a
           >
           <a class="nav-item" href="#inventory" data-view="inventory"
-            ><span class="nav-icon" aria-hidden="true">▧</span> Inventory</a
+            ><svg class="nav-icon icon" aria-hidden="true" focusable="false">
+              <use href="/target-symbols.svg#inventory"></use></svg
+            ><span>Inventory</span
+            ><small class="nav-index" aria-hidden="true">05</small></a
           >
         </nav>
         <div class="sidebar-bottom">
@@ -51,9 +71,10 @@
 
       <main class="main-content">
         <header class="topbar">
-          <span>Automation</span><span class="topbar-separator">/</span
+          <span>Control room</span
+          ><span class="topbar-separator" aria-hidden="true">/</span
           ><strong id="current-section">Jobs</strong
-          ><span class="environment-tag">LOCAL PREVIEW</span>
+          ><span class="environment-tag">LOCAL ONLY</span>
           <span id="session-user" class="session-user"></span>
           <button
             id="logout-button"
@@ -61,7 +82,10 @@
             type="button"
             hidden
           >
-            Sign out of Target
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="/target-symbols.svg#logout"></use>
+            </svg>
+            <span>Sign out of Target</span>
           </button>
         </header>
         <div
@@ -87,16 +111,26 @@
           </p>
         </div>
         <section id="jobs-view" class="content" aria-label="Jobs">
-          <div class="page-heading">
-            <div>
-              <p class="eyebrow">EXECUTION OVERVIEW</p>
-              <h1 tabindex="-1">Jobs</h1>
+          <div class="page-heading execution-hero">
+            <div class="hero-copy">
+              <p class="eyebrow">01 / EXECUTION</p>
+              <h1 tabindex="-1">Execution desk</h1>
               <p class="intro">
-                Run an approved Ansible playbook on localhost and inspect its
-                results.
+                Run approved Ansible playbooks and inspect the evidence.
+              </p>
+              <p class="execution-scope">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/target-symbols.svg#inventory"></use></svg
+                ><span>localhost</span><span>Approved playbooks</span>
               </p>
             </div>
             <div class="launch-controls">
+              <p class="launch-caption">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/target-symbols.svg#terminal"></use>
+                </svg>
+                Launch console
+              </p>
               <label class="launch-template"
                 ><span>Job template</span
                 ><select id="launch-template" disabled>
@@ -109,7 +143,10 @@
                 type="button"
                 disabled
               >
-                ＋ Run template
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/target-symbols.svg#execute"></use>
+                </svg>
+                <span id="launch-label">Run template</span>
               </button>
             </div>
           </div>
@@ -128,7 +165,11 @@
             <a href="#triage" class="metric triage-shortcut">
               <span class="metric-label">Failed</span
               ><strong id="metric-failed">—</strong
-              ><span class="metric-note">Open failure triage ↗</span>
+              ><span class="metric-note"
+                >Open failure triage
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/target-symbols.svg#inspect"></use></svg
+              ></span>
             </a>
             <div class="metric">
               <span class="metric-label">In progress</span
@@ -145,17 +186,21 @@
                   <p>Latest 100 executions on this machine</p>
                 </div>
                 <button id="refresh-button" class="text-button" type="button">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/target-symbols.svg#refresh"></use>
+                  </svg>
                   Refresh
                 </button>
               </div>
               <div class="filters">
                 <label class="search-field"
                   ><span class="sr-only">Search jobs</span
-                  ><span aria-hidden="true">⌕</span
+                  ><svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/target-symbols.svg#search"></use></svg
                   ><input
                     id="search"
                     type="search"
-                    placeholder="Search runs or templates" /></label
+                    placeholder="Search runs" /></label
                 ><label class="status-field"
                   ><span class="sr-only">Filter by status</span
                   ><select id="status-filter">
@@ -198,7 +243,11 @@
                 </table>
               </div>
               <div id="empty-state" class="empty-state" hidden>
-                <div class="empty-icon" aria-hidden="true">▤</div>
+                <div class="empty-icon" aria-hidden="true">
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/target-symbols.svg#jobs"></use>
+                  </svg>
+                </div>
                 <h3>No runs yet</h3>
                 <p>
                   Choose an approved template to see its status and Ansible
@@ -213,7 +262,12 @@
             >
               <div class="panel-heading">
                 <div>
-                  <h2 id="detail-heading" tabindex="-1">Run details</h2>
+                  <h2 id="detail-heading" tabindex="-1">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/target-symbols.svg#aperture"></use>
+                    </svg>
+                    Run details
+                  </h2>
                   <p>Execution evidence</p>
                 </div>
                 <button
@@ -308,7 +362,12 @@
                   </button>
                 </div>
                 <div class="output-heading">
-                  <h3 id="output-heading" tabindex="-1">Ansible output</h3>
+                  <h3 id="output-heading" tabindex="-1">
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/target-symbols.svg#terminal"></use>
+                    </svg>
+                    Ansible output
+                  </h3>
                   <span id="output-state">stdout + stderr</span>
                 </div>
                 <pre
@@ -338,7 +397,7 @@
         >
           <div class="page-heading triage-heading">
             <div>
-              <p class="eyebrow">EXECUTION REVIEW</p>
+              <p class="eyebrow">02 / INCIDENT EVIDENCE</p>
               <h1 tabindex="-1">Failure triage</h1>
               <p class="intro">
                 Find the next run to investigate and see what changed since a
@@ -346,6 +405,9 @@
               </p>
             </div>
             <button type="button" class="secondary-button" id="triage-refresh">
+              <svg class="icon" aria-hidden="true" focusable="false">
+                <use href="/target-symbols.svg#refresh"></use>
+              </svg>
               Refresh runs
             </button>
           </div>
@@ -395,7 +457,7 @@
         <section id="compare-view" class="content" aria-label="Compare" hidden>
           <div class="page-heading">
             <div>
-              <p class="eyebrow">EXECUTION EVIDENCE</p>
+              <p class="eyebrow">03 / COMPARISON</p>
               <h1 tabindex="-1">Compare runs</h1>
               <p class="intro">
                 Check what changed between two completed runs from the latest
@@ -407,6 +469,9 @@
               class="secondary-button"
               type="button"
             >
+              <svg class="icon" aria-hidden="true" focusable="false">
+                <use href="/target-symbols.svg#refresh"></use>
+              </svg>
               Refresh runs
             </button>
           </div>
@@ -441,7 +506,10 @@
                     type="button"
                     aria-label="Inspect baseline run"
                   >
-                    Inspect ↗
+                    Inspect
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/target-symbols.svg#inspect"></use>
+                    </svg>
                   </button>
                 </div>
               </section>
@@ -452,7 +520,9 @@
                 aria-label="Swap baseline and candidate"
                 title="Swap baseline and candidate"
               >
-                <span aria-hidden="true">⇄</span>
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/target-symbols.svg#swap"></use>
+                </svg>
               </button>
               <section class="panel run-card" aria-labelledby="candidate-label">
                 <div class="run-label">
@@ -475,7 +545,10 @@
                     type="button"
                     aria-label="Inspect candidate run"
                   >
-                    Inspect ↗
+                    Inspect
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                      <use href="/target-symbols.svg#inspect"></use>
+                    </svg>
                   </button>
                 </div>
               </section>
@@ -558,7 +631,7 @@
         >
           <div class="page-heading">
             <div>
-              <p class="eyebrow">AUTOMATION LIBRARY</p>
+              <p class="eyebrow">04 / AUTOMATION LIBRARY</p>
               <h1 tabindex="-1">Templates</h1>
               <p class="intro">
                 Customize approved playbooks, targets and workflow groups.
@@ -570,7 +643,10 @@
               type="button"
               hidden
             >
-              ＋ New template
+              <svg class="icon" aria-hidden="true" focusable="false">
+                <use href="/target-symbols.svg#new"></use>
+              </svg>
+              New template
             </button>
           </div>
           <div class="panel template-toolbar">
@@ -588,6 +664,9 @@
                 class="secondary-button"
                 id="template-reload"
               >
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="/target-symbols.svg#refresh"></use>
+                </svg>
                 Refresh templates
               </button>
             </div>
@@ -616,7 +695,9 @@
                   class="secondary-button"
                   aria-label="Close template editor"
                 >
-                  ×
+                  <svg class="icon" aria-hidden="true" focusable="false">
+                    <use href="/target-symbols.svg#close"></use>
+                  </svg>
                 </button>
               </div>
               <p id="editor-error" class="notice error" role="alert" hidden></p>
@@ -717,7 +798,7 @@
         >
           <div class="page-heading">
             <div>
-              <p class="eyebrow">EXECUTION TARGETS</p>
+              <p class="eyebrow">05 / EXECUTION TARGETS</p>
               <h1 tabindex="-1">Inventory</h1>
               <p class="intro">
                 Explore inventories, nested host groups, and their actual hosts.

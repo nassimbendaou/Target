@@ -1,3 +1,5 @@
+import { icon } from "./icons.js";
+
 export function renderInventory(inventory) {
   document.querySelector("#inventory-heading").textContent = inventory.name;
   document.querySelector("#inventory-summary").textContent =
@@ -49,7 +51,7 @@ export function renderInventory(inventory) {
       button.type = "button";
       button.className = "host-link";
       button.dataset.host = name;
-      button.textContent = name;
+      button.append(icon("inventory"), name);
       button.setAttribute("aria-label", `Inspect host ${name}`);
       button.addEventListener("click", () => inspectHost(name));
       leaf.append(button);

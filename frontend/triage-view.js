@@ -1,3 +1,4 @@
+import { icon } from "./icons.js";
 import { failureRows, triageCategories } from "./triage.js";
 
 const get = (id) => document.getElementById(id);
@@ -11,13 +12,14 @@ function element(tag, value = "", className = "") {
   return node;
 }
 
-function action(label, detail, primary, onClick) {
+function action(label, detail, symbol, primary, onClick) {
   const button = element(
     "button",
     label,
     primary ? "primary-button" : "secondary-button",
   );
   button.type = "button";
+  button.prepend(icon(symbol));
   button.setAttribute("aria-label", `${label}: ${detail}`);
   button.addEventListener("click", onClick);
   return button;
@@ -67,10 +69,17 @@ function card(row, inspect, compare) {
     output: "View output",
     detail: "Inspect run",
   }[evidence];
-  actions.append(action(label, target, true, () => inspect(row.id, evidence)));
+  const symbol = {
+    timeline: "timeline",
+    output: "terminal",
+    detail: "inspect",
+  }[evidence];
+  actions.append(
+    action(label, target, symbol, true, () => inspect(row.id, evidence)),
+  );
   if (row.baselineId) {
     actions.append(
-      action("Compare with previous success", target, false, () =>
+      action("Compare with previous success", target, "compare", false, () =>
         compare(row.id, row.baselineId),
       ),
     );

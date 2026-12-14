@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="270" viewBox="0 0 510 270" fill="none">
+  <!-- Decorative drafting lines: not a plot, status indicator or measurement. -->
+  <g stroke="#597061" stroke-opacity=".42">
+    <path d="M10 45h464M10 85h464M10 125h464M10 165h464M10 205h464M10 245h464M45 10v248m40-248v248m40-248v248m40-248v248m40-248v248m40-248v248m40-248v248m40-248v248m40-248v248m40-248v248m40-248v248" stroke-width=".6"/>
+    <path d="M63 230h91l108-108h153m-352 8h36l62-62h105M140 230v23m227-131 38-38h55"/>
+    <circle cx="262" cy="122" r="67"/>
+    <circle cx="262" cy="122" r="88" stroke-dasharray="3 7"/>
+    <path d="M262 20v204M162 122h200m-200-52 200 102m-200 0L362 70" stroke-dasharray="3 8"/>
+  </g>
+  <g stroke="#bce274" stroke-opacity=".67">
+    <path d="M207 96V81l12-12h15m57 0h15l12 12v15m0 52v14l-12 12h-15m-57 0h-15l-12-12v-14" stroke-width="1.25"/>
+    <path d="m262 84 38 38-38 38-38-38 38-38Z"/>
+    <path d="M253 122h18m-9-9v18"/>
+    <circle cx="63" cy="230" r="2" fill="#bce274"/>
+    <circle cx="415" cy="122" r="2" fill="#bce274"/>
+    <circle cx="161" cy="68" r="2" fill="#bce274"/>
+  </g>
+</svg>

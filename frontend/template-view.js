@@ -1,3 +1,4 @@
+import { icon } from "./icons.js";
 import { groupTemplates } from "./template-groups.js";
 
 const get = (id) => document.getElementById(id);
@@ -81,6 +82,7 @@ export function createTemplateView({
         );
         const title = node("h3", template.name);
         title.dir = "auto";
+        type.prepend(icon(isCustom ? "aperture" : "templates"));
         card.append(type, title);
         if (template.description) {
           const description = node(
@@ -128,6 +130,7 @@ export function createTemplateView({
         const actions = node("div", "", "template-actions");
         const run = node("button", "Run template", "primary-button");
         run.type = "button";
+        run.prepend(icon("execute"));
         run.dataset.templateRun = template.id;
         run.dataset.unavailable = String(!template.available);
         run.setAttribute("aria-label", `Run template: ${template.name}`);
@@ -137,6 +140,7 @@ export function createTemplateView({
         if (isCustom && canManage()) {
           const edit = node("button", "Edit", "secondary-button");
           edit.type = "button";
+          edit.prepend(icon("edit"));
           edit.dataset.templateEdit = template.id;
           edit.setAttribute("aria-label", `Edit ${template.name}`);
           edit.addEventListener("click", () => open(template));
