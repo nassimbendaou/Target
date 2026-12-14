@@ -1,11 +1,10 @@
 """Job lifecycle, captured inputs, and cancellable local execution."""
 
-import codecs
+import fcntl
 import json
 import os
-import selectors
 import shutil
-import signal
+import sqlite3
 import subprocess
 import tempfile
 import threading
@@ -19,8 +18,16 @@ from .catalog import JobCatalog
 from .environment import execution_environment
 from .storage import JobStore, now, record_event
 
+from .supervisor import (
+    OUTPUT_LIMIT,
+    WORKER_START_SECONDS,
+    await_start,
+    collect,
+    kill_group,
+    start_worker,
+)
+
 RUN_TIMEOUT_SECONDS = 90
-OUTPUT_LIMIT = 100_000
 
 
 class TargetApp:
@@ -28,8 +35,27 @@ class TargetApp:
         self.catalog = catalog or JobCatalog(shutil.which("ansible-inventory"))
         self.store = JobStore(database)
         self.ansible_bin = ansible_bin
+        self.approved = {
+            template["id"]: (template, self.catalog.execution_files(template["id"]))
+            for template in self.catalog.describe()["templates"]
+        }
         self.lock = threading.Lock()
         self.processes = {}
+        self.threads = set()
+        self.closing = False
+        self.workspaces = self.store.database.parent / "worker-runs"
+        self.workspaces.mkdir(mode=0o700, exist_ok=True)
+        if self.workspaces.is_symlink() or not self.workspaces.is_dir():
+            raise ValueError("Invalid local worker workspace directory")
+        # A previous API may have died before its TemporaryDirectory cleanup.
+        # Only prune our staging folders while holding the same worker lease.
+        with ExitStack() as resources:
+            try:
+                self._lease(resources)
+            except BlockingIOError:
+                pass  # The old worker will stop when its control pipe closes.
+            else:
+                self._clear_abandoned_workspaces()
 
     def jobs(self):
         return self.store.jobs()
@@ -38,9 +64,10 @@ class TargetApp:
         return self.store.job(job_id)
 
     def launch(self, template_id="local-smoke", actor=None):
-        template = self.catalog.template(template_id)
-        files = self.catalog.execution_files(template_id)
+        template, files = self.approved[template_id]
         with self.lock:
+            if self.closing:
+                return None
             with self.store.connect() as db:
                 active = db.execute(
                     "SELECT 1 FROM jobs WHERE status IN ('queued', 'running', 'cancelling') LIMIT 1"
@@ -57,8 +84,26 @@ class TargetApp:
                     (job_id, json.dumps(files)),
                 )
                 record_event(db, job_id, "queued", actor)
-            threading.Thread(target=self.run, args=(job_id,), daemon=True).start()
+            thread = threading.Thread(target=self._run_job, args=(job_id,), daemon=True)
+            self.threads.add(thread)
+            thread.start()
             return self.job(job_id)
+
+    def _run_job(self, job_id):
+        try:
+            self.run(job_id)
+        finally:
+            with self.lock:
+                self.threads.discard(threading.current_thread())
+
+    def close(self):
+        with self.lock:
+            self.closing = True
+            for process in self.processes.values():
+                kill_group(process)
+            threads = self.threads.copy()
+        for thread in threads:
+            thread.join(timeout=WORKER_START_SECONDS + 2)
 
     def run(self, job_id):
         job = self.job(job_id)
@@ -89,9 +134,19 @@ class TargetApp:
                     for name, content in files.items()
                 ):
                     raise ValueError("Execution snapshot failed integrity verification")
+                if self.approved.get(template["id"]) != (job["template"], files):
+                    raise ValueError(
+                        "Execution snapshot does not match the approved local catalog"
+                    )
+                lease_fd = self._lease(resources, timeout=2)
+                self._clear_abandoned_workspaces()
                 directory = Path(
                     resources.enter_context(
-                        tempfile.TemporaryDirectory(prefix="target-run-")
+                        tempfile.TemporaryDirectory(
+                            dir=self.workspaces,
+                            prefix="target-run-",
+                            ignore_cleanup_errors=True,
+                        )
                     )
                 )
                 for name, content in files.items():
@@ -100,6 +155,7 @@ class TargetApp:
                     path.chmod(0o600)
                 environment = execution_environment(directory)
             except (OSError, ValueError, KeyError, TypeError) as error:
+                resources.close()
                 with self.lock, self.store.connect() as db:
                     changed = db.execute(
                         "UPDATE jobs SET status = 'failed', finished_at = ?, output = ? WHERE id = ? AND status = 'queued'",
@@ -112,95 +168,119 @@ class TargetApp:
                     if changed.rowcount:
                         record_event(db, job_id, "failed")
                 return
-            self._execute(job_id, directory, environment)
+            self._execute(job_id, directory, environment, lease_fd, resources)
 
-    def _execute(self, job_id, directory, environment):
+    def _execute(self, job_id, directory, environment, lease_fd, resources):
         with self.lock:
             job = self.job(job_id)
             if job["status"] != "queued":
                 return
-            command = [
-                self.ansible_bin,
-                "-i",
-                str(directory / "inventory.yml"),
-                "-c",
-                "local",
-                "--limit",
-                job["template"]["target_group"],
-                str(directory / "playbook.yml"),
-            ]
-            try:
-                process = subprocess.Popen(
-                    command,
-                    cwd=directory,
-                    env=environment,
-                    stdout=subprocess.PIPE,
-                    stderr=subprocess.STDOUT,
-                    start_new_session=True,
+            if self.closing:
+                resources.close()
+                self._finish(
+                    job_id,
+                    "failed",
+                    None,
+                    "Target stopped before the run started.",
+                    event="interrupted",
                 )
-            except (OSError, subprocess.SubprocessError) as error:
-                with self.store.connect() as db:
-                    db.execute(
-                        "UPDATE jobs SET status = 'failed', finished_at = ?, output = ? WHERE id = ?",
-                        (now(), f"Could not start Ansible: {error}", job_id),
-                    )
-                    record_event(db, job_id, "failed")
                 return
-            self.processes[job_id] = process
-            with self.store.connect() as db:
-                db.execute(
-                    "UPDATE jobs SET status = 'running', started_at = ? WHERE id = ?",
-                    (now(), job_id),
+            try:
+                process, result_fd = start_worker(
+                    self.ansible_bin,
+                    job["template"],
+                    directory,
+                    environment,
+                    lease_fd,
+                    resources,
                 )
-                record_event(db, job_id, "started")
-
-        output = ""
-        persisted_output = ""
-        decoder = codecs.getincrementaldecoder("utf-8")(errors="replace")
-        deadline = time.monotonic() + RUN_TIMEOUT_SECONDS
-        next_flush = 0
-        timed_out = False
-        with process.stdout, selectors.DefaultSelector() as selector:
-            selector.register(process.stdout, selectors.EVENT_READ)
-            while selector.get_map() or process.poll() is None:
-                if not timed_out and time.monotonic() >= deadline:
-                    try:
-                        os.killpg(process.pid, signal.SIGKILL)
-                    except ProcessLookupError:
-                        pass
-                    timed_out = True
-                for key, _ in selector.select(timeout=0.25):
-                    chunk = os.read(key.fd, 8192)
-                    if chunk:
-                        output = (output + decoder.decode(chunk))[-OUTPUT_LIMIT:]
-                    else:
-                        selector.unregister(key.fileobj)
-                if output != persisted_output and time.monotonic() >= next_flush:
+                started = await_start(process, result_fd)
+                if started:
                     with self.store.connect() as db:
                         db.execute(
-                            "UPDATE jobs SET output = ? WHERE id = ?", (output, job_id)
+                            "UPDATE jobs SET status = 'running', started_at = ? WHERE id = ?",
+                            (now(), job_id),
                         )
-                    persisted_output = output
-                    next_flush = time.monotonic() + 0.25
-        process.wait()
-        output = (output + decoder.decode(b"", final=True))[-OUTPUT_LIMIT:]
-        status = "succeeded" if process.returncode == 0 else "failed"
-        if timed_out:
-            output += f"\nTarget stopped this run after {RUN_TIMEOUT_SECONDS} seconds."
-            status = "timed_out"
+                        record_event(db, job_id, "started")
+            except (OSError, sqlite3.Error, subprocess.SubprocessError):
+                resources.close()
+                self._finish(
+                    job_id, "failed", None, "Could not start the local worker."
+                )
+                return
+            self.processes[job_id] = process
 
+        result = ("failed", None, "Could not collect the local worker result.")
+        try:
+
+            def persist_output(output):
+                with self.store.connect() as db:
+                    db.execute(
+                        "UPDATE jobs SET output = ? WHERE id = ?", (output, job_id)
+                    )
+
+            result = collect(
+                process, result_fd, started, RUN_TIMEOUT_SECONDS, persist_output
+            )
+        except (OSError, sqlite3.Error):
+            pass
+        finally:
+            self._finalize(job_id, resources, result)
+
+    def _finalize(self, job_id, resources, result):
+        status, return_code, output = result
         with self.lock:
-            self.processes.pop(job_id)
-            if self.job(job_id)["status"] == "cancelling":
+            self.processes.pop(job_id, None)
+            resources.close()
+            state = self.job(job_id)["status"]
+            if state == "cancelled":
+                return
+            if state == "cancelling":
                 status = "cancelled"
                 output += "\nTarget cancelled this run."
-            with self.store.connect() as db:
-                db.execute(
-                    """UPDATE jobs SET status = ?, finished_at = ?, return_code = ?, output = ?
-                    WHERE id = ?""",
-                    (status, now(), process.returncode, output[-OUTPUT_LIMIT:], job_id),
+            elif self.closing:
+                self._finish(
+                    job_id,
+                    "failed",
+                    None,
+                    output + "\nTarget stopped before the run finished.",
+                    event="interrupted",
                 )
-                record_event(db, job_id, status)
+                return
+            self._finish(job_id, status, return_code, output)
+
+    def _lease(self, resources, timeout=0):
+        # The worker holds this lease as well. If the API is killed, a new
+        # worker cannot overlap the old one before its pipe watchdog stops it.
+        lease_fd = os.open(
+            self.store.database.parent / ".runner.lock",
+            os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW,
+            0o600,
+        )
+        resources.callback(os.close, lease_fd)
+        deadline = time.monotonic() + timeout
+        while True:
+            try:
+                fcntl.flock(lease_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                return lease_fd
+            except BlockingIOError:
+                if time.monotonic() >= deadline:
+                    raise
+                time.sleep(0.025)
+
+    def _clear_abandoned_workspaces(self):
+        for path in self.workspaces.glob("target-run-*"):
+            if path.is_dir() and not path.is_symlink():
+                shutil.rmtree(path, ignore_errors=True)
+
+    def _finish(self, job_id, status, return_code, output, event=None):
+        with self.store.connect() as db:
+            db.execute(
+                """UPDATE jobs SET status = ?, finished_at = ?, return_code = ?, output = ?
+                WHERE id = ?""",
+                (status, now(), return_code, output[-OUTPUT_LIMIT:], job_id),
+            )
+            record_event(db, job_id, event or status)
 
     def cancel(self, job_id, actor=None):
         with self.lock:
@@ -215,18 +295,15 @@ class TargetApp:
                     )
                     record_event(db, job_id, "cancelled", actor)
             elif job["status"] == "running":
-                process = self.processes[job_id]
-                if process.poll() is not None:
+                process = self.processes.get(job_id)
+                if process is None:
                     return 409, job
                 with self.store.connect() as db:
                     db.execute(
                         "UPDATE jobs SET status = 'cancelling' WHERE id = ?", (job_id,)
                     )
                     record_event(db, job_id, "cancellation_requested", actor)
-                try:
-                    os.killpg(process.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
+                kill_group(process)
             elif job["status"] != "cancelling":
                 return 409, job
             return 202, self.job(job_id)
