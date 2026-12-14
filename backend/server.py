@@ -29,6 +29,7 @@ def main():
     )
     print("Target API is ready at http://127.0.0.1:8000", flush=True)
     try:
+        app.start_scheduler()
         server.serve_forever()
     except KeyboardInterrupt:
         pass

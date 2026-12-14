@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="510" height="270" viewBox="0 0 510 270" fill="none">
-  <!-- Decorative drafting lines: not a plot, status indicator or measurement. -->
+  <!-- The aperture repeats the Target mark. These paths are not telemetry. -->
   <g stroke="#597061" stroke-opacity=".42">
-    <path d="M10 45h464M10 85h464M10 125h464M10 165h464M10 205h464M10 245h464M45 10v248m40-248v248m40-248v248m40-248v248m40-248v248m40-248v248m40-248v248m40-248v248m40-248v248m40-248v248m40-248v248" stroke-width=".6"/>
     <path d="M63 230h91l108-108h153m-352 8h36l62-62h105M140 230v23m227-131 38-38h55"/>
     <circle cx="262" cy="122" r="67"/>
     <circle cx="262" cy="122" r="88" stroke-dasharray="3 7"/>

@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/triage.css" />
     <link rel="stylesheet" href="/control-room.css" />
+    <link rel="stylesheet" href="/schedules.css" />
     <script type="module" src="/app.js"></script>
   </head>
   <body>
@@ -56,11 +57,17 @@
             ><span>Templates</span
             ><small class="nav-index" aria-hidden="true">04</small></a
           >
+          <a class="nav-item" href="#schedules" data-view="schedules"
+            ><svg class="nav-icon icon" aria-hidden="true" focusable="false">
+              <use href="/target-symbols.svg#schedule"></use></svg
+            ><span>Schedules</span>
+            <small class="nav-index" aria-hidden="true">05</small></a
+          >
           <a class="nav-item" href="#inventory" data-view="inventory"
             ><svg class="nav-icon icon" aria-hidden="true" focusable="false">
               <use href="/target-symbols.svg#inventory"></use></svg
             ><span>Inventory</span
-            ><small class="nav-index" aria-hidden="true">05</small></a
+            ><small class="nav-index" aria-hidden="true">06</small></a
           >
         </nav>
         <div class="sidebar-bottom">
@@ -242,7 +249,12 @@
                   <tbody id="jobs-body"></tbody>
                 </table>
               </div>
-              <div id="empty-state" class="empty-state" hidden>
+              <div
+                id="empty-state"
+                class="empty-state job-history-state"
+                role="status"
+                hidden
+              >
                 <div class="empty-icon" aria-hidden="true">
                   <svg class="icon" aria-hidden="true" focusable="false">
                     <use href="/target-symbols.svg#jobs"></use>
@@ -791,6 +803,250 @@
           </dialog>
         </section>
         <section
+          id="schedules-view"
+          class="content"
+          aria-label="Schedules"
+          hidden
+        >
+          <div class="page-heading schedule-heading">
+            <div>
+              <p class="eyebrow">05 / SCHEDULES</p>
+              <h1 tabindex="-1">Scheduled runs</h1>
+              <p class="intro">
+                Run approved localhost templates on a calendar. Keep the local
+                API running at the scheduled time.
+              </p>
+            </div>
+            <button
+              type="button"
+              class="primary-button"
+              id="schedule-new"
+              hidden
+            >
+              Create schedule
+            </button>
+          </div>
+          <section
+            class="panel schedule-board"
+            aria-labelledby="schedule-board-title"
+          >
+            <header class="schedule-board-header">
+              <h2 id="schedule-board-title" tabindex="-1">Schedule</h2>
+              <button type="button" class="text-button" id="schedule-refresh">
+                Refresh schedules
+              </button>
+            </header>
+            <p id="schedule-notice" class="notice" role="status" hidden></p>
+            <p id="schedule-empty" class="schedule-empty" role="status">
+              Loading schedules…
+            </p>
+            <ul id="schedule-list" class="schedule-list"></ul>
+          </section>
+          <p class="schedule-policy">
+            Missed occurrences and runs blocked by a busy worker are skipped,
+            not retried.
+          </p>
+          <dialog
+            id="schedule-editor"
+            class="schedule-editor"
+            aria-labelledby="schedule-editor-title"
+          >
+            <form id="schedule-form">
+              <div class="schedule-editor-heading">
+                <h2 id="schedule-editor-title">Create schedule</h2>
+                <p id="schedule-editor-intro">
+                  Choose an approved template and its next recurring time.
+                </p>
+              </div>
+              <p
+                id="schedule-editor-error"
+                class="notice error"
+                role="alert"
+                hidden
+              ></p>
+              <fieldset
+                id="schedule-editor-fields"
+                class="schedule-fields"
+                aria-label="Schedule definition"
+              >
+                <label
+                  >Name
+                  <input
+                    name="name"
+                    required
+                    maxlength="80"
+                    placeholder="Monday connectivity check"
+                /></label>
+                <label
+                  ><span id="sched-label-template_id">Template</span>
+                  <select
+                    aria-labelledby="sched-label-template_id"
+                    name="template_id"
+                    required
+                  ></select
+                ></label>
+                <p
+                  id="schedule-template-info"
+                  class="schedule-wide schedule-help"
+                ></p>
+                <label
+                  ><span id="sched-label-frequency">Repeat</span>
+                  <select
+                    aria-labelledby="sched-label-frequency"
+                    name="frequency"
+                  >
+                    <option value="daily">Daily</option>
+                    <option value="weekly">Weekly</option>
+                    <option value="monthly_date">Monthly by date</option>
+                    <option value="monthly_weekday">Monthly by weekday</option>
+                  </select></label
+                >
+                <label
+                  >Local time
+                  <input
+                    name="time"
+                    type="time"
+                    step="60"
+                    required
+                    value="09:00"
+                /></label>
+                <label class="schedule-wide"
+                  >Time zone
+                  <input
+                    name="timezone"
+                    required
+                    list="schedule-zones"
+                    maxlength="80"
+                    value="Europe/Paris"
+                    aria-describedby="schedule-time-help"
+                /></label>
+                <datalist id="schedule-zones">
+                  <option value="Europe/Paris"></option>
+                  <option value="UTC"></option>
+                  <option value="Europe/London"></option>
+                  <option value="America/New_York"></option>
+                </datalist>
+                <p id="schedule-time-help" class="schedule-wide schedule-help">
+                  Times follow the chosen zone. A skipped clock hour is missed;
+                  a repeated time runs once at its first occurrence.
+                </p>
+                <fieldset
+                  class="schedule-wide schedule-weekdays"
+                  data-rule="weekly"
+                  hidden
+                >
+                  <legend>Days of the week</legend>
+                  <label
+                    ><input type="checkbox" name="weekday_choice" value="1" />
+                    Mon</label
+                  >
+                  <label
+                    ><input type="checkbox" name="weekday_choice" value="2" />
+                    Tue</label
+                  >
+                  <label
+                    ><input type="checkbox" name="weekday_choice" value="3" />
+                    Wed</label
+                  >
+                  <label
+                    ><input type="checkbox" name="weekday_choice" value="4" />
+                    Thu</label
+                  >
+                  <label
+                    ><input type="checkbox" name="weekday_choice" value="5" />
+                    Fri</label
+                  >
+                  <label
+                    ><input type="checkbox" name="weekday_choice" value="6" />
+                    Sat</label
+                  >
+                  <label
+                    ><input type="checkbox" name="weekday_choice" value="7" />
+                    Sun</label
+                  >
+                </fieldset>
+                <label data-rule="monthly_date" hidden
+                  >Day of month
+                  <input name="day" type="number" min="1" max="31" value="1"
+                /></label>
+                <p
+                  class="schedule-help schedule-wide"
+                  data-rule="monthly_date"
+                  hidden
+                >
+                  Months without that date are skipped.
+                </p>
+                <label data-rule="monthly_weekday" hidden
+                  ><span id="sched-label-ordinal">Occurrence</span>
+                  <select aria-labelledby="sched-label-ordinal" name="ordinal">
+                    <option value="1">First</option>
+                    <option value="2">Second</option>
+                    <option value="3">Third</option>
+                    <option value="4">Fourth</option>
+                    <option value="-1">Last</option>
+                  </select></label
+                >
+                <label data-rule="monthly_weekday" hidden
+                  ><span id="sched-label-weekday">Weekday</span>
+                  <select aria-labelledby="sched-label-weekday" name="weekday">
+                    <option value="1">Monday</option>
+                    <option value="2">Tuesday</option>
+                    <option value="3">Wednesday</option>
+                    <option value="4">Thursday</option>
+                    <option value="5">Friday</option>
+                    <option value="6">Saturday</option>
+                    <option value="7">Sunday</option>
+                  </select></label
+                >
+                <label class="schedule-wide schedule-enable"
+                  ><input type="checkbox" name="enabled" checked /> Enable
+                  recurring runs</label
+                >
+              </fieldset>
+              <div id="schedule-confirm" class="schedule-confirm" hidden>
+                <p>
+                  Remove this schedule? Already queued jobs and past runs are
+                  kept.
+                </p>
+                <button
+                  type="button"
+                  id="schedule-confirm-remove"
+                  class="cancel-button"
+                >
+                  Remove schedule
+                </button>
+                <button
+                  type="button"
+                  id="schedule-keep"
+                  class="secondary-button"
+                >
+                  Keep schedule
+                </button>
+              </div>
+              <div class="schedule-editor-actions">
+                <button
+                  type="button"
+                  id="schedule-remove"
+                  class="text-button"
+                  hidden
+                >
+                  Remove schedule…
+                </button>
+                <button
+                  type="button"
+                  id="schedule-cancel"
+                  class="secondary-button"
+                >
+                  Cancel
+                </button>
+                <button type="submit" id="schedule-save" class="primary-button">
+                  Save schedule
+                </button>
+              </div>
+            </form>
+          </dialog>
+        </section>
+        <section
           id="inventory-view"
           class="content"
           aria-label="Inventory"
@@ -798,7 +1054,7 @@
         >
           <div class="page-heading">
             <div>
-              <p class="eyebrow">05 / EXECUTION TARGETS</p>
+              <p class="eyebrow">06 / EXECUTION TARGETS</p>
               <h1 tabindex="-1">Inventory</h1>
               <p class="intro">
                 Explore inventories, nested host groups, and their actual hosts.

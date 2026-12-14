@@ -42,6 +42,21 @@ Viewers can browse templates and runs. Operators can run templates, and administ
 
 For a new playbook, add it to `playbooks/` in a reviewed change and register its stable ID, friendly name, and bundled file in `PLAYBOOKS` in `backend/catalog.py`. Only self-contained, read-only playbooks compatible with the approved localhost target groups belong in this catalog. Restart the API to pick up the change. The editor accepts references only: it does not upload YAML, add inventories, execute scripts, or pass arbitrary paths, extra variables, credentials, or flags to Ansible.
 
+## Scheduled runs
+
+Use **Schedules → Create schedule** as an administrator. Choose an approved local template and an IANA time zone, such as `Europe/Paris`. Supported recurrence options:
+
+- **Daily** at a local time.
+- **Weekly** on one or more weekdays at a local time.
+- **Monthly by date** on day 1–31. A month without that date is skipped.
+- **Monthly by weekday** on the first, second, third, fourth, or last selected weekday. For example, choose **Second → Monday** at **09:00** in **Europe/Paris**.
+
+The next occurrence and the most recent attempt are displayed in the schedule's time zone. If a local time does not exist when the clock jumps forward, it is skipped. When the clock goes back and a time happens twice, only its first occurrence is eligible. Schedule dates are calculated with Python's [IANA time-zone support](https://docs.python.org/3/library/zoneinfo.html).
+
+The local API must be running at the scheduled time; the browser can be closed. An occurrence during downtime, more than 30 seconds late, or blocked by the single active worker is skipped. Missed intervals are never backfilled. The job and next schedule cursor are saved in one SQLite transaction, so overlapping ticks or a restart cannot repeat a dispatched occurrence. If the API stops after creating the job, normal run recovery records the interruption instead of silently retrying it.
+
+All signed-in users can read schedules; only administrators can create, edit, pause, enable, or remove them. Removing a schedule does not remove jobs or cancel an already queued run. A template rename does not change execution. If its approved playbook bytes, inventory, configuration, or target changes, review the schedule before enabling it again. Archived templates cannot dispatch. Scheduled jobs use the same local worker and immutable input snapshots as manual launches. The run timeline records the local scheduler, schedule name, and intended occurrence as a system event.
+
 ## Compare runs
 
 Open **Compare** or choose **Compare run** from a finished job's details to make it the candidate. All signed-in roles can compare runs. This view uses the latest 100 jobs already returned by the authenticated history API, independently of the Jobs filters. It does not launch jobs, send logs elsewhere or save selections outside the page.
@@ -71,6 +86,7 @@ backend/
 ├── supervisor.py       Private worker pipes, log streaming and process termination
 ├── worker.py           Per-run launcher for approved Ansible playbooks
 ├── storage.py          SQLite schema, recovery, connections, and history
+├── schedules.py        Time-zone recurrence and durable schedule state
 ├── environment.py      Allowlisted child-process environment
 ├── catalog.py          Approved playbooks, built-in templates, resolved inventory
 └── templates.py        Validated, versioned custom definitions in SQLite
