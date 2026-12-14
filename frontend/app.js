@@ -5,6 +5,7 @@ import { createTriageView } from "./triage-view.js";
 
 const elements = {
   launch: document.querySelector("#launch-button"),
+  launchLabel: document.querySelector("#launch-label"),
   launchTemplate: document.querySelector("#launch-template"),
   refresh: document.querySelector("#refresh-button"),
   search: document.querySelector("#search"),
@@ -323,11 +324,11 @@ function render() {
   for (const button of document.querySelectorAll("[data-template-run]"))
     button.disabled =
       elements.launch.disabled || button.dataset.unavailable === "true";
-  elements.launch.textContent = active
+  elements.launchLabel.textContent = active
     ? "Run in progress"
     : launchPending
       ? "Launching…"
-      : "＋ Run template";
+      : "Run template";
   document.querySelector("#metric-total").textContent = jobs.length;
   document.querySelector("#metric-succeeded").textContent = jobs.filter(
     (job) => job.status === "succeeded",

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Original Target aperture set. Each motif uses a 24-unit drafting grid. -->
+  <symbol id="aperture" viewBox="0 0 24 24">
+    <path d="M3 9V5l2-2h4m6 0h4l2 2v4m0 6v4l-2 2h-4m-6 0H5l-2-2v-4"/>
+    <path d="m12 6 6 6-6 6-6-6 6-6Z"/>
+    <path d="M10 12h4m-2-2v4"/>
+  </symbol>
+  <symbol id="jobs" viewBox="0 0 24 24">
+    <path d="M4 20V6l2-2h14v14l-2 2H4Z"/>
+    <path d="M4 9h16M7 15h3l2-3 2 5 2-2h2"/>
+    <path d="M7 6.5h2"/>
+  </symbol>
+  <symbol id="triage" viewBox="0 0 24 24">
+    <path d="m12 3 8.5 8.5-2.8 2.8M4 12l8 8 3-3M8 7l4-4"/>
+    <path d="M3 15v4l2 2h4M15 5h4l2 2v4M12 8.5v4m0 3v.1"/>
+  </symbol>
+  <symbol id="compare" viewBox="0 0 24 24">
+    <path d="M7 4H4v7h7V7L7 4Zm6 9h4l3 3v4h-7v-7Z"/>
+    <path d="M10 18H6v-4m8-8h4v4M6.5 7.5h2m7 9h2"/>
+  </symbol>
+  <symbol id="templates" viewBox="0 0 24 24">
+    <path d="M7 3h7l4 4v11H7V3Z"/>
+    <path d="M14 3v5h4M4 6v15h11M10 11h5m-5 3h3"/>
+  </symbol>
+  <symbol id="inventory" viewBox="0 0 24 24">
+    <path d="m12 3 5 3v5l-5 3-5-3V6l5-3Zm-5 3 5 3 5-3m-5 3v5"/>
+    <path d="M12 14v3H5v3m7-3h7v3M3 20h4m10 0h4"/>
+  </symbol>
+  <symbol id="execute" viewBox="0 0 24 24">
+    <path d="M4 12h5m-3 3h3m2-10 10 7-10 7V5Z"/>
+  </symbol>
+  <symbol id="refresh" viewBox="0 0 24 24">
+    <path d="M4 10V6h4m12 8v4h-4M5 8l3-3h7l3 3m1 8-3 3H9l-3-3"/>
+  </symbol>
+  <symbol id="search" viewBox="0 0 24 24">
+    <path d="M5 8l3-3h6l3 3v6l-3 3H8l-3-3V8Zm10 7 5 5M9 10h4"/>
+  </symbol>
+  <symbol id="inspect" viewBox="0 0 24 24">
+    <path d="M12 5H5v14h14v-7m-6-7h6v6m0-6-8 8"/>
+  </symbol>
+  <symbol id="swap" viewBox="0 0 24 24">
+    <path d="M4 8h15l-4-4m4 4-4 4M20 16H5l4-4m-4 4 4 4"/>
+  </symbol>
+  <symbol id="new" viewBox="0 0 24 24">
+    <path d="M4 9V6l2-2h3m6 0h3l2 2v3m0 6v3l-2 2h-3m-6 0H6l-2-2v-3m8-7v8m-4-4h8"/>
+  </symbol>
+  <symbol id="close" viewBox="0 0 24 24">
+    <path d="m6 6 12 12M18 6 6 18"/>
+  </symbol>
+  <symbol id="terminal" viewBox="0 0 24 24">
+    <path d="M4 6l2-2h14v14l-2 2H4V6Z"/>
+    <path d="m8 9 3 3-3 3m6 0h3"/>
+  </symbol>
+  <symbol id="edit" viewBox="0 0 24 24">
+    <path d="M12 5H5v14h14v-7m-3-7 3 3m-9 5 7-7 2 2-7 7-3 1 1-3Z"/>
+  </symbol>
+  <symbol id="timeline" viewBox="0 0 24 24">
+    <path d="M4 5h4v4H4zM10 10h4v4h-4zM16 15h4v4h-4zM6 9v3h4m2 2v3h4"/>
+  </symbol>
+  <symbol id="logout" viewBox="0 0 24 24">
+    <path d="M12 4H5v16h7m-2-8h10m-4-4 4 4-4 4"/>
+  </symbol>
+</svg>
