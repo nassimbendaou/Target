@@ -10,6 +10,8 @@ import sys
 import time
 from pathlib import Path
 
+from .catalog import playbook_ref
+
 WORKER = Path(__file__).with_name("worker.py").resolve()
 WORKER_START_SECONDS = 5
 OUTPUT_LIMIT = 100_000
@@ -42,7 +44,9 @@ def start_worker(ansible_bin, template, directory, environment, lease_fd, resour
         os.close(child_fd)
     resources.callback(dispose, process)
     request = {
-        "template_id": template["id"],
+        "playbook_id": playbook_ref(template["playbook"]),
+        "inventory_id": template["inventory"]["id"],
+        "target_group": template["target_group"],
         "hashes": template["source_hashes"],
     }
     process.stdin.write(json.dumps(request).encode() + b"\n")

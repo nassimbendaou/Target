@@ -1,5 +1,6 @@
 import { compareFrom, updateComparison } from "./compare-view.js";
 import { renderInventory } from "./inventory.js";
+import { createTemplateView } from "./template-view.js";
 
 const elements = {
   launch: document.querySelector("#launch-button"),
@@ -52,6 +53,11 @@ function updateSession(value) {
     }
     displayedId = null;
     catalog = null;
+    templateView.clear();
+    elements.launchTemplate.replaceChildren(
+      new Option("Loading templates…", ""),
+    );
+    updateFilters();
     selectedId = null;
   }
   showView();
@@ -96,56 +102,54 @@ function showView(focus = false) {
   }
 }
 
-function addOption(select, value, label) {
-  if (![...select.options].some((option) => option.value === value))
-    select.add(new Option(label, value));
+function replaceOptions(select, label, options) {
+  const prior = select.value;
+  select.replaceChildren(
+    new Option(label, ""),
+    ...[...options]
+      .sort((a, b) => a[1].localeCompare(b[1]))
+      .map(([value, text]) => new Option(text, value)),
+  );
+  if (options.has(prior)) select.value = prior;
 }
 
-function renderCatalog() {
-  elements.launchTemplate.replaceChildren(
-    ...catalog.templates.map(
-      (template) => new Option(template.name, template.id),
-    ),
+function updateFilters() {
+  // Jobs arrive newest-first. Later map entries win, so an archived
+  // template keeps its most recent historical name in the picker.
+  const history = [...jobs].reverse().map((job) => job.template);
+  const known = [...history, ...(catalog?.templates || [])];
+  replaceOptions(
+    elements.groupFilter,
+    "All workflow groups",
+    new Map(known.map(({ group }) => [group, group])),
   );
-  const container = document.querySelector("#template-catalog");
-  container.replaceChildren();
-  for (const group of new Set(
-    catalog.templates.map((template) => template.group),
-  )) {
-    const section = document.createElement("section");
-    section.className = "template-group";
-    const heading = document.createElement("h2");
-    heading.textContent = group;
-    const cards = document.createElement("div");
-    cards.className = "template-grid";
-    for (const template of catalog.templates.filter(
-      (template) => template.group === group,
-    )) {
-      const card = document.createElement("article");
-      card.className = "panel template-card";
-      const name = document.createElement("h3");
-      name.textContent = template.name;
-      const description = document.createElement("p");
-      description.className = "intro";
-      description.textContent = template.description;
-      const target = document.createElement("a");
-      target.className = "template-target";
-      target.href = "#inventory";
-      target.textContent = `${template.inventory.name} / ${template.target_group} · ${template.target_hosts.length} host`;
-      const run = document.createElement("button");
-      run.type = "button";
-      run.className = "primary-button";
-      run.dataset.templateRun = template.id;
-      run.textContent = "Run template";
-      run.setAttribute("aria-label", `Run ${template.name}`);
-      run.addEventListener("click", () => launch(template.id));
-      card.append(name, description, target, run);
-      cards.append(card);
-    }
-    section.append(heading, cards);
-    container.append(section);
-  }
+  replaceOptions(
+    elements.templateFilter,
+    "All templates",
+    new Map(known.map(({ id, name }) => [id, name])),
+  );
+}
+
+async function loadCatalog() {
+  const identity = session;
+  const response = await api("/api/catalog");
+  if (!response.ok) throw new Error(`Server returned ${response.status}`);
+  const result = await response.json();
+  if (identity !== session) return;
+  catalog = result;
+  const selected = elements.launchTemplate.value;
+  const templateOptions = catalog.templates.filter(
+    (template) => template.available,
+  );
+  elements.launchTemplate.replaceChildren(
+    ...templateOptions.map(({ name, id }) => new Option(name, id)),
+  );
+  if (templateOptions.some((template) => template.id === selected))
+    elements.launchTemplate.value = selected;
+  updateFilters();
+  templateView.render(catalog);
   renderInventory(catalog.inventories[0]);
+  render();
 }
 
 function date(value) {
@@ -286,7 +290,8 @@ function render() {
     active || launchPending || !catalog || !session?.can_operate;
   elements.launchTemplate.disabled = elements.launch.disabled;
   for (const button of document.querySelectorAll("[data-template-run]"))
-    button.disabled = elements.launch.disabled;
+    button.disabled =
+      elements.launch.disabled || button.dataset.unavailable === "true";
   elements.launch.textContent = active
     ? "Run in progress"
     : launchPending
@@ -310,8 +315,8 @@ function render() {
   const visible = jobs.filter(
     (job) =>
       (status === "all" || job.status === status) &&
-      (group === "all" || job.template.group === group) &&
-      (template === "all" || job.template.id === template) &&
+      (!group || job.template.group === group) &&
+      (!template || job.template.id === template) &&
       (!query ||
         job.id.toLowerCase().includes(query) ||
         job.status.includes(query) ||
@@ -373,13 +378,7 @@ async function loadJobs() {
     if (request !== historyRequest || !session) return;
     historyState = "ready";
     jobs = history;
-    for (const template of [
-      ...(catalog?.templates || []),
-      ...jobs.map((job) => job.template),
-    ]) {
-      addOption(elements.groupFilter, template.group, template.group);
-      addOption(elements.templateFilter, template.id, template.name);
-    }
+    updateFilters();
     if (selectedId && !jobs.some((job) => job.id === selectedId))
       selectedId = null;
     if (!selectedId && jobs.length) selectedId = jobs[0].id;
@@ -472,13 +471,11 @@ async function initialize() {
     }
     if (!identity.ok) throw new Error(`Server returned ${identity.status}`);
     updateSession(await identity.json());
-    const response = await api("/api/catalog");
-    if (!response.ok) throw new Error(`Server returned ${response.status}`);
-    catalog = await response.json();
-    renderCatalog();
+    await loadCatalog();
     await loadJobs();
   } catch (error) {
     if (session) {
+      templateView.failed(error.message);
       historyState = "error";
       updateComparison([], historyState);
     }
@@ -499,6 +496,17 @@ document.querySelector("#logout-button").addEventListener("click", async () => {
   }
 });
 
+const templateView = createTemplateView({
+  api,
+  canManage: () => Boolean(session?.can_manage_templates),
+  canRun: () => !elements.launch.disabled,
+  launch,
+  refresh: async () => {
+    await loadCatalog();
+    if (session) await loadJobs();
+  },
+});
+templateView.render(null);
 showView();
 window.addEventListener("hashchange", () => showView(true));
 initialize();

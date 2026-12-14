@@ -9,7 +9,8 @@ from authlib.common.errors import AuthlibBaseError
 from joserfc.errors import JoseError
 from requests import RequestException
 
-from .auth import FLOW_COOKIE, ORIGIN, can_operate, cookie
+from .auth import FLOW_COOKIE, ORIGIN, can_manage_templates, can_operate, cookie
+from .templates import TemplateConflict
 
 
 def make_handler(app, auth):
@@ -90,10 +91,15 @@ def make_handler(app, auth):
                 return self.respond(401, {"error": "Sign in with Keycloak"})
             if path == "/api/auth/session":
                 return self.respond(
-                    200, {**session, "can_operate": can_operate(session)}
+                    200,
+                    {
+                        **session,
+                        "can_operate": can_operate(session),
+                        "can_manage_templates": can_manage_templates(session),
+                    },
                 )
             if path == "/api/catalog":
-                return self.respond(200, app.catalog.describe())
+                return self.respond(200, app.catalog_view())
             if path == "/api/jobs":
                 return self.respond(200, app.jobs())
             if path.startswith("/api/jobs/"):
@@ -105,7 +111,28 @@ def make_handler(app, auth):
                 )
             return self.respond(404, {"error": "Not found"})
 
+        def read_json(self, length):
+            if not length or (
+                self.headers.get("Content-Type", "").split(";")[0].strip()
+                != "application/json"
+            ):
+                raise ValueError("Expected JSON")
+            try:
+                self.connection.settimeout(5)
+                body = self.rfile.read(length)
+                if len(body) != length:
+                    raise ValueError("Incomplete JSON body")
+                return json.loads(body)
+            except (ValueError, UnicodeDecodeError, OSError):
+                raise ValueError("Invalid JSON") from None
+
         def do_POST(self):
+            self.mutate()
+
+        def do_PUT(self):
+            self.mutate()
+
+        def mutate(self):
             if not self.allowed_host():
                 return self.respond(403, {"error": "Invalid host"})
             origin = self.headers.get("Origin")
@@ -119,13 +146,15 @@ def make_handler(app, auth):
             }:
                 return self.respond(403, {"error": "Invalid origin"})
             path = urlsplit(self.path).path
+            layout_path = path == "/api/templates" or path.startswith("/api/templates/")
+            limit = 4096 if layout_path else 1024
             length = self.headers.get("Content-Length", "0")
             if (
                 self.headers.get("Transfer-Encoding")
                 or len(length) > 4
                 or not length.isascii()
                 or not length.isdigit()
-                or int(length) > 1024
+                or int(length) > limit
             ):
                 return self.respond(400, {"error": "Unsupported request"})
             length = int(length)
@@ -136,6 +165,10 @@ def make_handler(app, auth):
                 self.headers.get("X-CSRF-Token", "").encode(), session["csrf"].encode()
             ):
                 return self.respond(403, {"error": "Invalid CSRF token"})
+            if layout_path:
+                return self.mutate_template(path, length, session)
+            if self.command != "POST":
+                return self.respond(405, {"error": "Unsupported method"})
             if path == "/api/auth/logout":
                 if length:
                     return self.respond(400, {"error": "Unsupported request"})
@@ -150,16 +183,10 @@ def make_handler(app, auth):
             if path == "/api/jobs":
                 template_id = "local-smoke"
                 if length:
-                    if (
-                        self.headers.get("Content-Type", "").split(";")[0].strip()
-                        != "application/json"
-                    ):
-                        return self.respond(400, {"error": "Expected JSON"})
                     try:
-                        self.connection.settimeout(5)
-                        parameters = json.loads(self.rfile.read(length))
-                    except (ValueError, UnicodeDecodeError, OSError):
-                        return self.respond(400, {"error": "Invalid JSON"})
+                        parameters = self.read_json(length)
+                    except ValueError as error:
+                        return self.respond(400, {"error": str(error)})
                     if (
                         not isinstance(parameters, dict)
                         or set(parameters) != {"template_id"}
@@ -173,6 +200,10 @@ def make_handler(app, auth):
                     job = app.launch(template_id, actor=actor)
                 except KeyError:
                     return self.respond(404, {"error": "Unknown job template"})
+                except ValueError:
+                    return self.respond(
+                        409, {"error": "Template inputs are no longer approved"}
+                    )
                 return (
                     self.respond(201, job)
                     if job
@@ -191,5 +222,34 @@ def make_handler(app, auth):
                     return self.respond(409, {"error": "Job is no longer running"})
                 return self.respond(202, job)
             return self.respond(400, {"error": "Unsupported request"})
+
+        def mutate_template(self, path, length, session):
+            if not can_manage_templates(session):
+                return self.respond(403, {"error": "Administrator role required"})
+            template_id = None
+            if path == "/api/templates" and self.command == "POST":
+                operation = "create"
+            elif path.startswith("/api/templates/"):
+                segment = path.removeprefix("/api/templates/")
+                if self.command == "PUT":
+                    template_id, operation = segment, "update"
+                elif self.command == "POST" and segment.endswith("/archive"):
+                    template_id, operation = segment.removesuffix("/archive"), "archive"
+                else:
+                    return self.respond(405, {"error": "Unsupported method"})
+                if not template_id.startswith("custom-") or "/" in template_id:
+                    return self.respond(404, {"error": "Custom template not found"})
+            else:
+                return self.respond(405, {"error": "Unsupported method"})
+            try:
+                payload = self.read_json(length)
+                result = app.templates.save(payload, operation, template_id)
+            except KeyError:
+                return self.respond(404, {"error": "Custom template not found"})
+            except TemplateConflict as error:
+                return self.respond(409, {"error": str(error)})
+            except ValueError as error:
+                return self.respond(400, {"error": str(error)})
+            return self.respond(201 if operation == "create" else 200, result)
 
     return Handler

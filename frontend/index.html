@@ -170,13 +170,13 @@
                 <label class="status-field"
                   ><span class="sr-only">Filter by workflow group</span
                   ><select id="group-filter">
-                    <option value="all">All workflow groups</option>
+                    <option value="">All workflow groups</option>
                   </select></label
                 >
                 <label class="status-field"
                   ><span class="sr-only">Filter by template</span
                   ><select id="template-filter">
-                    <option value="all">All templates</option>
+                    <option value="">All templates</option>
                   </select></label
                 >
               </div>
@@ -492,18 +492,156 @@
         >
           <div class="page-heading">
             <div>
-              <p class="eyebrow">APPROVED WORKFLOWS</p>
+              <p class="eyebrow">AUTOMATION LIBRARY</p>
               <h1 tabindex="-1">Templates</h1>
               <p class="intro">
-                Repeatable automation with a defined inventory and target group.
+                Customize approved playbooks, targets and workflow groups.
               </p>
             </div>
+            <button
+              id="template-new"
+              class="primary-button"
+              type="button"
+              hidden
+            >
+              ＋ New template
+            </button>
           </div>
+          <div class="panel template-toolbar">
+            <p id="template-count" role="status"></p>
+            <div class="template-tools">
+              <label for="template-group-by"
+                ><span>Group by</span>
+                <select id="template-group-by">
+                  <option value="group">Workflow group</option>
+                  <option value="inventory">Inventory</option>
+                </select>
+              </label>
+              <button
+                type="button"
+                class="secondary-button"
+                id="template-reload"
+              >
+                Refresh templates
+              </button>
+            </div>
+          </div>
+          <p id="template-notice" class="notice" role="status" hidden></p>
           <div id="template-catalog" class="template-catalog"></div>
           <p class="prototype-note">
-            Templates are reviewed in the repository. Both bundled workflows are
-            read-only.
+            Playbooks and inventory are reviewed in the repository. Target only
+            runs approved workflows on localhost.
           </p>
+          <dialog
+            id="template-editor"
+            class="template-editor"
+            aria-labelledby="template-editor-title"
+          >
+            <form id="template-form">
+              <div class="editor-heading">
+                <div>
+                  <p class="eyebrow">LOCAL WORKER</p>
+                  <h2 id="template-editor-title">New template</h2>
+                  <p>Choose an approved playbook and where to run it.</p>
+                </div>
+                <button
+                  id="editor-close"
+                  type="button"
+                  class="secondary-button"
+                  aria-label="Close template editor"
+                >
+                  ×
+                </button>
+              </div>
+              <p id="editor-error" class="notice error" role="alert" hidden></p>
+              <fieldset id="editor-fields" class="editor-fields">
+                <legend class="sr-only">Template definition</legend>
+                <label
+                  >Name
+                  <input
+                    name="name"
+                    required
+                    maxlength="80"
+                    placeholder="Morning health check"
+                /></label>
+                <label
+                  >Workflow group
+                  <input
+                    name="group"
+                    list="template-group-options"
+                    required
+                    maxlength="48"
+                    placeholder="Operations"
+                /></label>
+                <datalist id="template-group-options"></datalist>
+                <label class="editor-wide"
+                  >Description
+                  <textarea
+                    name="description"
+                    rows="2"
+                    maxlength="300"
+                    placeholder="What should someone know before running this?"
+                  ></textarea>
+                </label>
+                <label class="editor-wide"
+                  >Approved playbook
+                  <select name="playbook_id" required></select
+                ></label>
+                <label
+                  >Inventory
+                  <select name="inventory_id" required></select
+                ></label>
+                <label
+                  >Target group
+                  <select name="target_group" required></select
+                ></label>
+              </fieldset>
+              <div
+                id="template-archive-confirmation"
+                class="editor-confirmation"
+                hidden
+              >
+                <p>
+                  Archive this template? It will no longer be launchable.
+                  Previous runs will still be visible.
+                </p>
+                <button
+                  id="template-confirm-archive"
+                  class="cancel-button"
+                  type="button"
+                >
+                  Confirm archive
+                </button>
+                <button
+                  id="template-keep"
+                  class="secondary-button"
+                  type="button"
+                >
+                  Keep template
+                </button>
+              </div>
+              <div class="editor-actions">
+                <button
+                  id="template-archive"
+                  type="button"
+                  class="text-button"
+                  hidden
+                >
+                  Archive template
+                </button>
+                <button
+                  id="editor-cancel"
+                  type="button"
+                  class="secondary-button"
+                >
+                  Cancel
+                </button>
+                <button id="template-save" type="submit" class="primary-button">
+                  Save template
+                </button>
+              </div>
+            </form>
+          </dialog>
         </section>
         <section
           id="inventory-view"

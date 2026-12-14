@@ -218,3 +218,7 @@ def can_operate(session):
     return bool(
         session and {"operator", "admin"}.intersection(session["user"]["roles"])
     )
+
+
+def can_manage_templates(session):
+    return bool(session and "admin" in session["user"]["roles"])
