@@ -13,7 +13,9 @@
     <div class="app-shell">
       <aside class="sidebar" aria-label="Workspace">
         <a class="brand" href="/" aria-label="Target home"
-          ><span class="brand-mark">T</span><span>Target</span></a
+          ><img src="/favicon.svg" width="30" height="30" alt="" /><span
+            >Target</span
+          ></a
         >
         <div class="workspace-label">WORKSPACE</div>
         <div class="workspace-name">
@@ -26,6 +28,9 @@
             data-view="jobs"
             aria-current="page"
             ><span class="nav-icon" aria-hidden="true">▤</span> Jobs</a
+          >
+          <a class="nav-item" href="#compare" data-view="compare"
+            ><span class="nav-icon" aria-hidden="true">⇄</span> Compare</a
           >
           <a class="nav-item" href="#templates" data-view="templates"
             ><span class="nav-icon" aria-hidden="true">▦</span> Templates</a
@@ -203,9 +208,17 @@
             >
               <div class="panel-heading">
                 <div>
-                  <h2 id="detail-heading">Run details</h2>
+                  <h2 id="detail-heading" tabindex="-1">Run details</h2>
                   <p>Execution evidence</p>
                 </div>
+                <button
+                  class="secondary-button"
+                  id="compare-selected"
+                  type="button"
+                  hidden
+                >
+                  Compare run
+                </button>
               </div>
               <div id="detail-empty" class="detail-empty">
                 Select a run to inspect its output.
@@ -311,6 +324,164 @@
             Local prototype · approved localhost workflows · no remote hosts or
             credentials
           </p>
+        </section>
+        <section id="compare-view" class="content" aria-label="Compare" hidden>
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">EXECUTION EVIDENCE</p>
+              <h1 tabindex="-1">Compare runs</h1>
+              <p class="intro">
+                Check what changed between two completed runs from the latest
+                100 jobs.
+              </p>
+            </div>
+            <button
+              id="refresh-comparison"
+              class="secondary-button"
+              type="button"
+            >
+              Refresh runs
+            </button>
+          </div>
+          <div class="panel empty-state" id="compare-placeholder" role="status">
+            <p id="comparison-message">Loading recent runs…</p>
+            <a class="text-button" href="#jobs">View jobs</a>
+          </div>
+          <div id="compare-workspace" hidden>
+            <p class="notice" role="status" id="selection-note" hidden>
+              A selected run left recent history. Check the new pair below.
+            </p>
+            <p id="compare-summary" class="sr-only" role="status"></p>
+            <div class="pair-grid">
+              <section class="panel run-card" aria-labelledby="baseline-label">
+                <div class="run-label">
+                  <label id="baseline-label" for="baseline-run"
+                    ><span class="side-marker">A</span>Baseline</label
+                  >
+                  <span id="baseline-status"></span>
+                </div>
+                <select id="baseline-run"></select>
+                <div class="run-stats">
+                  <span id="baseline-time"></span>
+                  <strong id="baseline-duration"></strong>
+                  <span>Exit <strong id="baseline-exit"></strong></span>
+                </div>
+                <div class="run-source">
+                  <span class="mono" id="baseline-id"></span>
+                  <button
+                    id="inspect-baseline"
+                    class="text-button"
+                    type="button"
+                    aria-label="Inspect baseline run"
+                  >
+                    Inspect ↗
+                  </button>
+                </div>
+              </section>
+              <button
+                id="swap-runs"
+                class="secondary-button"
+                type="button"
+                aria-label="Swap baseline and candidate"
+                title="Swap baseline and candidate"
+              >
+                <span aria-hidden="true">⇄</span>
+              </button>
+              <section class="panel run-card" aria-labelledby="candidate-label">
+                <div class="run-label">
+                  <label id="candidate-label" for="candidate-run"
+                    ><span class="side-marker">B</span>Candidate</label
+                  >
+                  <span id="candidate-status"></span>
+                </div>
+                <select id="candidate-run"></select>
+                <div class="run-stats">
+                  <span id="candidate-time"></span>
+                  <strong id="candidate-duration"></strong>
+                  <span>Exit <strong id="candidate-exit"></strong></span>
+                </div>
+                <div class="run-source">
+                  <span class="mono" id="candidate-id"></span>
+                  <button
+                    id="inspect-candidate"
+                    class="text-button"
+                    type="button"
+                    aria-label="Inspect candidate run"
+                  >
+                    Inspect ↗
+                  </button>
+                </div>
+              </section>
+            </div>
+            <section
+              class="panel evidence-panel"
+              aria-labelledby="evidence-heading"
+            >
+              <div class="panel-heading">
+                <div>
+                  <h2 id="evidence-heading">Execution changes</h2>
+                  <p id="field-count"></p>
+                </div>
+                <div class="evidence-options">
+                  <label
+                    ><input id="changes-only" type="checkbox" />Hide
+                    unchanged</label
+                  >
+                  <label
+                    ><input id="show-hashes" type="checkbox" />Full
+                    SHA-256</label
+                  >
+                </div>
+              </div>
+              <table
+                class="comparison-table"
+                aria-labelledby="evidence-heading"
+              >
+                <thead>
+                  <tr>
+                    <th scope="col">Field</th>
+                    <th scope="col">A · Baseline</th>
+                    <th scope="col">B · Candidate</th>
+                    <th scope="col">Result</th>
+                  </tr>
+                </thead>
+                <tbody id="comparison-fields"></tbody>
+              </table>
+              <p id="comparison-empty" hidden role="status">
+                No changes in the recorded fields.
+              </p>
+            </section>
+            <div class="compare-notes">
+              <section class="panel">
+                <h2>Duration change</h2>
+                <strong id="duration-delta"></strong>
+                <p>
+                  Candidate minus baseline. Only successful runs with the same
+                  captured revision are compared.
+                </p>
+              </section>
+              <section class="panel">
+                <h2>Retained output</h2>
+                <strong id="output-state-compare"></strong>
+                <p>
+                  Latest 100,000 characters per run. Inspect a run for its full
+                  retained log.
+                </p>
+              </section>
+            </div>
+            <section class="panel log-diff" id="output-difference" hidden>
+              <h2>First differing line</h2>
+              <p>Excerpt around the first mismatch. ↵ marks a line break.</p>
+              <div>
+                <span class="side-marker">A</span
+                ><code id="baseline-output"></code>
+              </div>
+              <div>
+                <span class="side-marker">B</span
+                ><code id="candidate-output"></code>
+              </div>
+            </section>
+          </div>
         </section>
         <section
           id="templates-view"
