@@ -242,7 +242,9 @@ class TargetServerTest(unittest.TestCase):
         launched = self.queue_without_running()
         with (
             patch.dict(os.environ, ambient),
-            patch("backend.jobs.subprocess.Popen", wraps=subprocess.Popen) as started,
+            patch(
+                "backend.supervisor.subprocess.Popen", wraps=subprocess.Popen
+            ) as started,
         ):
             self.app.run(launched["id"])
         passed_environment = started.call_args.kwargs["env"]
@@ -316,6 +318,8 @@ class TargetServerTest(unittest.TestCase):
             destination = repository / name
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, destination)
+        playbook = repository / "playbooks/smoke.yml"
+        playbook.write_text(playbook.read_text() + "\n# frozen startup snapshot\n")
         with (
             patch("backend.catalog.ROOT", repository),
             patch(
@@ -324,7 +328,7 @@ class TargetServerTest(unittest.TestCase):
         ):
             catalog = JobCatalog(shutil.which("ansible-inventory"))
         originals = catalog.execution_files("local-smoke")
-        self.app.catalog = catalog
+        self.app = TargetApp(self.database, shutil.which("true"), catalog)
         for name in ["inventories/local.yml", "ansible.cfg", "playbooks/smoke.yml"]:
             (repository / name).write_text("changed before launch")
         self.program(
@@ -373,7 +377,7 @@ class TargetServerTest(unittest.TestCase):
                             "UPDATE jobs SET template = ? WHERE id = ?",
                             (json.dumps(template), launched["id"]),
                         )
-                with patch("backend.jobs.subprocess.Popen") as process:
+                with patch("backend.supervisor.subprocess.Popen") as process:
                     self.app.run(launched["id"])
                     process.assert_not_called()
                 job = self.app.job(launched["id"])
@@ -385,7 +389,7 @@ class TargetServerTest(unittest.TestCase):
         launched = self.queue_without_running()
         with self.app.store.connect() as db:
             db.execute("DELETE FROM job_inputs WHERE job_id = ?", (launched["id"],))
-        with patch("backend.jobs.subprocess.Popen") as process:
+        with patch("backend.supervisor.subprocess.Popen") as process:
             self.app.run(launched["id"])
             process.assert_not_called()
         self.assertEqual(self.app.job(launched["id"])["status"], "failed")

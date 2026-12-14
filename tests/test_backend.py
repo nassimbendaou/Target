@@ -32,6 +32,7 @@ class ServerStartupTest(unittest.TestCase):
                 server.BaseHTTPRequestHandler,
             )
         )
+        application.return_value.close.assert_called_once()
         http_server.return_value.server_close.assert_called_once()
 
     def test_missing_ansible_exits_without_opening_a_database_or_listener(self):

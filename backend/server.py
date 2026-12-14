@@ -1,4 +1,4 @@
-"""Start the single-process local Target API."""
+"""Start the local Target API and supervise its per-run workers."""
 
 import shutil
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -26,6 +26,7 @@ def main():
     except KeyboardInterrupt:
         pass
     finally:
+        app.close()
         server.server_close()
 
 

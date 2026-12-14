@@ -45,7 +45,7 @@ Open **Compare** or choose **Compare run** from a finished job's details to make
 
 ## Backend layout
 
-The backend remains one process, with no new dependencies or network interfaces:
+The local API starts a short-lived worker process for each run, with no new dependencies or network interfaces:
 
 ```text
 server.py               Root launcher
@@ -53,13 +53,23 @@ backend/
 ├── server.py           Entry point and server lifetime
 ├── api.py              HTTP routes, validation, and response headers
 ├── auth.py             Keycloak login, server-side sessions, role policy
-├── jobs.py             Job lifecycle, snapshots, execution, cancellation
+├── jobs.py             Job lifecycle, snapshots, worker supervision, cancellation
+├── supervisor.py       Private worker pipes, log streaming and process termination
+├── worker.py           Per-run launcher for approved Ansible playbooks
 ├── storage.py          SQLite schema, recovery, connections, and history
 ├── environment.py      Allowlisted child-process environment
 └── catalog.py          Approved templates and resolved inventory
 ```
 
 `TargetApp` coordinates execution using `JobStore`. Job-state changes and lifecycle events still share one transaction; process start, cancellation, and completion still share one lock. The HTTP interface, database location, history format, and `python server.py` command are unchanged. You can also start it with `python -m backend.server`. Ruff checks the entire repository so new Python modules are covered automatically.
+
+## Local worker
+
+**Run template** starts the fixed Ansible command for the chosen bundled playbook. There is no separate worker service to start. The API stages only the startup-approved snapshot and hands the template ID and manifest to a per-job worker over anonymous, inherited pipes. The worker has no network listener, session credentials, or database handle. Only its private result pipe can report a start or a return code; Ansible output is just log text. The worker selects the approved target group itself and always forces the local connection. Browser users cannot supply scripts, CLI flags, inventory paths, variables, or destination hosts.
+
+The API owns the 90-second deadline, cancellation, output retention and job history. It kills the worker's process group on timeout, cancellation or shutdown. Loss of the controller pipe also stops the group if the API is killed. On restart, unfinished runs are marked interrupted, never automatically rerun. A private file lease prevents a new worker from dispatching while the previous group is still supervised. Staging is cleaned on completion; after an abrupt API stop, the next startup or launch reclaims leftover staging once the worker lease is available.
+
+**Process separation is not a security sandbox.** The worker and Ansible still run as the local API user; do not run Target as root or put untrusted playbooks in the catalog. The bundled playbooks do not request privilege escalation. No remote target, external credential, public listener, or autonomous invocation is supported. A shared production installation would need OS-level isolation, identity and least-privilege policies before those controls could be offered.
 
 ## Pull request checks
 
@@ -116,7 +126,7 @@ Inventory and template definitions are managed in the repository, not edited in 
 
 At startup, Target captures the bundled playbooks, inventory, and Ansible configuration. Ansible resolves the captured inventory, so the hierarchy shown in the dashboard describes the same inventory used for execution. Repository edits take effect only after restarting the API.
 
-Each launch stores its captured files privately in SQLite alongside the template definition. The worker verifies their SHA-256 hashes and the input revision before executing copies in a temporary working directory. A missing or inconsistent snapshot fails the run without falling back to live repository files. Temporary files are removed after execution, including cancellation and timeout. The run inspector's **Execution inputs** section shows the revision and individual file hashes; source contents are not returned as API metadata. Older runs show that snapshots were not captured.
+Each launch stores its captured files privately in SQLite alongside the template definition. The API verifies their SHA-256 hashes and input revision against its startup catalog. The worker verifies the staged files again before running them. A missing, altered or unapproved snapshot fails the run without falling back to live repository files. Temporary files are removed after execution, including cancellation and timeout. The run inspector's **Execution inputs** section shows the revision and individual file hashes; source contents are not returned as API metadata. Older runs show that snapshots were not captured.
 
 This covers the bundled self-contained playbooks, not external roles, includes, variable files, secrets, or the host's state. Hashes identify inputs and detect accidental inconsistency; they are not signed audit records or execution isolation. Keep the SQLite database private.
 
@@ -128,4 +138,4 @@ This is not a sandbox: approved playbooks still run as the API's operating-syste
 
 Both servers listen on `127.0.0.1` only. The API checks the host and browser origin, allows one job at a time across all templates, limits a run to 90 seconds, and records the result. Cancelling sends SIGKILL to the local job's process group and records it as cancelled. The UI shows no simulated hosts or jobs.
 
-This is a development slice, not a production automation service. There is no approval record, customer worker, container isolation, remote inventory, or secrets integration yet. Do not expose the local API through a reverse proxy or run it on a shared machine. Those boundaries are required before any remote execution.
+This is a development slice, not a production automation service. There is no approval record, remote worker, container isolation, remote inventory, or secrets integration yet. Do not expose the local API through a reverse proxy or run it on a shared machine. Those boundaries are required before any remote execution.
