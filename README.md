@@ -51,6 +51,12 @@ Open **Compare** or choose **Compare run** from a finished job's details to make
 - The duration change is candidate minus baseline, only for successful runs of the same captured revision and target. Interrupted or unstarted executions have no reliable duration. These are individual observations, not a performance benchmark.
 - The output preview locates the first differing line in the retained text, not necessarily the complete logs. It doesn't normalize temporary paths, timestamps or whitespace. Missing output is reported as unavailable.
 
+## Monitoring integrations
+
+Target can expose read-only, aggregate run counts by status through a Prometheus scrape endpoint, a REST endpoint usable by a Zabbix HTTP agent, and a local MCP stdio tool. These integrations are disabled by default and use a dedicated monitoring token. They do not expose job logs or let external tools launch runs.
+
+See [Monitoring integration setup](docs/INTEGRATIONS.md) for copyable configuration and localhost requirements.
+
 ## Backend layout
 
 The local API starts a short-lived worker process for each run, with no new dependencies or network interfaces:

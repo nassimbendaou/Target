@@ -15,10 +15,10 @@ const changes = get("changes-only");
 const hashes = get("show-hashes");
 let runs = [];
 let pair = {};
-let requestedId = null;
+let requested = null;
 
-export function compareFrom(id) {
-  requestedId = id;
+export function compareFrom(candidateId, baselineId = null) {
+  requested = { candidateId, baselineId };
   location.hash = "compare";
 }
 
@@ -119,7 +119,7 @@ export function updateComparison(jobs, state) {
   const same =
     next.length === runs.length &&
     next.every((job, i) => job.id === runs[i].id);
-  if (state === "ready" && same && pair.baseline && !requestedId) return;
+  if (state === "ready" && same && pair.baseline && !requested) return;
   runs = next;
   const available = runs.length >= 2 && state === "ready";
   get("compare-workspace").hidden = !available;
@@ -129,7 +129,7 @@ export function updateComparison(jobs, state) {
       pair = {};
       changes.checked = false;
       hashes.checked = false;
-      requestedId = null;
+      requested = null;
       left.replaceChildren();
       right.replaceChildren();
       get("comparison-fields").replaceChildren();
@@ -159,16 +159,17 @@ export function updateComparison(jobs, state) {
   const old = pair;
   pair = selectPair(
     runs,
-    requestedId ? null : old.baseline?.id,
-    requestedId ?? old.candidate?.id,
+    requested ? requested.baselineId : old.baseline?.id,
+    requested?.candidateId ?? old.candidate?.id,
   );
-  const replaced = requestedId
-    ? pair.candidate.id !== requestedId
+  const replaced = requested
+    ? pair.candidate.id !== requested.candidateId ||
+      (requested.baselineId && pair.baseline.id !== requested.baselineId)
     : old.baseline &&
       (pair.baseline.id !== old.baseline.id ||
         pair.candidate.id !== old.candidate.id);
   get("selection-note").hidden = !replaced;
-  requestedId = null;
+  requested = null;
   renderPair();
 }
 

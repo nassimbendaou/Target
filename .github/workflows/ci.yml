@@ -40,8 +40,10 @@ jobs:
       - name: Check workflow and frontend formatting
         run: |
           actionlint
-          prettier --check frontend/*.js frontend/*.html frontend/*.css inventories/*.yml playbooks/*.yml package.json package-lock.json vite.config.js README.md .github/workflows/*.yml
+          prettier --check frontend/*.js frontend/*.html frontend/*.css tests/*.test.js inventories/*.yml playbooks/*.yml package.json package-lock.json vite.config.js README.md .github/workflows/*.yml
       - name: Test API and real localhost playbooks
         run: python -m unittest discover -s tests -v
+      - name: Test frontend logic
+        run: npm test
       - name: Build Vite frontend
         run: npm run build

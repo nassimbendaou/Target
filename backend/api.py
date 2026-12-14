@@ -2,6 +2,7 @@
 
 import json
 import hmac
+import sqlite3
 from http.server import BaseHTTPRequestHandler
 from urllib.parse import urlsplit
 
@@ -10,10 +11,11 @@ from joserfc.errors import JoseError
 from requests import RequestException
 
 from .auth import FLOW_COOKIE, ORIGIN, can_manage_templates, can_operate, cookie
+from . import monitoring
 from .templates import TemplateConflict
 
 
-def make_handler(app, auth):
+def make_handler(app, auth, monitoring_token=None):
     class Handler(BaseHTTPRequestHandler):
         def log_request(self, code="-", size="-"):
             self.log_message(
@@ -57,6 +59,8 @@ def make_handler(app, auth):
             if not self.allowed_host():
                 return self.respond(403, {"error": "Invalid host"})
             path = urlsplit(self.path).path
+            if path in monitoring.PATHS:
+                return self.read_monitoring(path)
             if path in {"/api/auth/login", "/api/auth/callback"}:
                 try:
                     if path == "/api/auth/login":
@@ -111,6 +115,27 @@ def make_handler(app, auth):
                 )
             return self.respond(404, {"error": "Not found"})
 
+        def read_monitoring(self, path):
+            if monitoring_token is None:
+                return self.respond(404, {"error": "Not found"})
+            if not monitoring.authorized(self.headers, monitoring_token):
+                return self.respond(
+                    401,
+                    {"error": "Monitoring bearer token required"},
+                    headers=[("WWW-Authenticate", "Bearer")],
+                )
+            try:
+                status = monitoring.snapshot(app.store)
+            except sqlite3.Error:
+                return self.respond(503, {"error": "Monitoring snapshot unavailable"})
+            if path == monitoring.STATUS_PATH:
+                return self.respond(200, status)
+            return self.respond(
+                200,
+                monitoring.exposition(status),
+                "text/plain; version=0.0.4; charset=utf-8",
+            )
+
         def read_json(self, length):
             if not length or (
                 self.headers.get("Content-Type", "").split(";")[0].strip()
@@ -135,6 +160,13 @@ def make_handler(app, auth):
         def mutate(self):
             if not self.allowed_host():
                 return self.respond(403, {"error": "Invalid host"})
+            path = urlsplit(self.path).path
+            if path in monitoring.PATHS:
+                if monitoring_token is None:
+                    return self.respond(404, {"error": "Not found"})
+                return self.respond(
+                    405, {"error": "Unsupported method"}, headers=[("Allow", "GET")]
+                )
             origin = self.headers.get("Origin")
             if origin not in {
                 f"http://127.0.0.1:{self.server.server_port}",
@@ -145,7 +177,6 @@ def make_handler(app, auth):
                 "http://localhost:4173",
             }:
                 return self.respond(403, {"error": "Invalid origin"})
-            path = urlsplit(self.path).path
             layout_path = path == "/api/templates" or path.startswith("/api/templates/")
             limit = 4096 if layout_path else 1024
             length = self.headers.get("Content-Length", "0")

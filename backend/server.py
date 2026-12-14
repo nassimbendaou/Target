@@ -7,6 +7,7 @@ from pathlib import Path
 from .api import make_handler
 from .auth import AuthManager
 from .jobs import TargetApp
+from .monitoring import load_token
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -17,9 +18,15 @@ def main():
         raise SystemExit(
             "ansible-playbook is required; run with nix develop --command python server.py"
         )
+    try:
+        monitoring_token = load_token()
+    except (OSError, ValueError):
+        raise SystemExit("Cannot read a valid TARGET_MONITORING_TOKEN_FILE") from None
     server = ThreadingHTTPServer(("127.0.0.1", 8000), BaseHTTPRequestHandler)
     app = TargetApp(ROOT / ".data" / "target.sqlite3", ansible_bin)
-    server.RequestHandlerClass = make_handler(app, AuthManager(app.store))
+    server.RequestHandlerClass = make_handler(
+        app, AuthManager(app.store), monitoring_token
+    )
     print("Target API is ready at http://127.0.0.1:8000", flush=True)
     try:
         server.serve_forever()
