@@ -13,6 +13,7 @@ MAX_SCHEDULES = 100
 MAX_MONTHLY_SLOTS = 12
 DEFAULT_PREVIEW_COUNT = 5
 MAX_PREVIEW_COUNT = 10
+COLLISION_HORIZON_SECONDS = 30 * 24 * 60 * 60
 DEFAULT_JOURNAL_LIMIT = 20
 MAX_JOURNAL_LIMIT = 50
 JOURNAL_RETENTION = 100
@@ -172,6 +173,14 @@ def _clocks_for_date(day, rule):
     return []
 
 
+def _instants_for_date(date, rule, zone):
+    for clock in _clocks_for_date(date, rule):
+        wall = datetime.combine(date, time.fromisoformat(clock))
+        instant = wall.replace(tzinfo=zone, fold=0).astimezone(UTC)
+        if instant.astimezone(zone).replace(tzinfo=None) == wall:
+            yield int(instant.timestamp())
+
+
 def next_after(rule, after):
     """First matching instant strictly after Unix time, without catch-up."""
     rule = _canonical_rule(rule)
@@ -180,13 +189,9 @@ def next_after(rule, after):
     # Scan civil dates, not seconds. Even monthly day 31 cannot wait a year.
     for offset in range(370):
         date = day + timedelta(days=offset)
-        for clock in _clocks_for_date(date, rule):
-            wall = datetime.combine(date, time.fromisoformat(clock))
-            instant = wall.replace(tzinfo=zone, fold=0).astimezone(UTC)
-            if instant.astimezone(zone).replace(tzinfo=None) != wall:
-                continue  # Nonexistent local minute; do not silently shift it.
-            if instant.timestamp() > after:
-                return int(instant.timestamp())
+        for instant in _instants_for_date(date, rule, zone):
+            if instant > after:
+                return instant
     raise ValueError("No matching date could be found for this recurrence")
 
 
@@ -250,22 +255,38 @@ def preview_dates(rule, instant, count, state="draft", floor=None, maintenance=N
         "occurrences": occurrences,
         "maintenance": maintenance,
         "maintenance_occurrences": maintenance_occurrences,
+        "collisions": [],
     }
 
 
-def draft_preview(payload, instant):
+def draft_preview(payload, instant, floor=None):
     if (
         not isinstance(payload, dict)
         or "rule" not in payload
-        or set(payload) - {"rule", "count", "maintenance"}
+        or set(payload)
+        - {"rule", "count", "maintenance", "schedule_id", "enabled", "template_id"}
     ):
-        raise ValueError(
-            "Expected a recurrence rule, optional preview count and maintenance window"
+        raise ValueError("Expected schedule preview fields")
+    if "schedule_id" in payload and (
+        not isinstance(payload["schedule_id"], str)
+        or not re.fullmatch(
+            r"schedule-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}",
+            payload["schedule_id"],
         )
+    ):
+        raise ValueError("Invalid schedule ID")
+    if "enabled" in payload and type(payload["enabled"]) is not bool:
+        raise ValueError("Choose whether the schedule is enabled")
+    if "template_id" in payload and (
+        not isinstance(payload["template_id"], str)
+        or not 1 <= len(payload["template_id"]) <= 80
+    ):
+        raise ValueError("Choose an approved template")
     return preview_dates(
         payload["rule"],
         instant,
         payload.get("count", DEFAULT_PREVIEW_COUNT),
+        floor=floor,
         maintenance=validate_maintenance(payload.get("maintenance")),
     )
 
@@ -287,8 +308,9 @@ def execution_revision(template):
 
 
 class ScheduleStore:
-    def __init__(self, store):
+    def __init__(self, store, resolve):
         self.store = store
+        self.resolve = resolve
         with self.store.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             db.execute("""CREATE TABLE IF NOT EXISTS schedules (
@@ -365,25 +387,138 @@ class ScheduleStore:
             raise KeyError(schedule_id)
         return row
 
+    def _current_revision(self, db, template_id):
+        try:
+            template, _ = self.resolve(db, template_id)
+        except (KeyError, ValueError):
+            return None
+        return execution_revision(template)
+
+    def _with_collisions(self, db, preview, instant, schedule_id):
+        blocked = set(preview["maintenance_occurrences"])
+        horizon = instant + COLLISION_HORIZON_SECONDS
+        overlaps = {}
+        for date in preview["occurrences"]:
+            due = int(datetime.fromisoformat(date).timestamp())
+            if date not in blocked and due <= horizon:
+                overlaps[due] = {"scheduled_for": date, "schedules": []}
+        if not overlaps:
+            return preview
+
+        revisions = {}
+        rows = db.execute(
+            """SELECT * FROM schedules
+               WHERE enabled = 1 AND pause_reason IS NULL AND id IS NOT ?
+                 AND next_run_at <= ?
+               ORDER BY name COLLATE NOCASE, id""",
+            (schedule_id, max(overlaps)),
+        )
+        for row in rows:
+            try:
+                rule = _canonical_rule(json.loads(row["spec"]))
+                zone = _zone(rule["timezone"])
+                maintenance = validate_maintenance(self.maintenance(row))
+            except (ValueError, KeyError, TypeError):
+                # Old persisted definitions can lose their zone after a
+                # tzdata update. They cannot dispatch, nor block other previews.
+                continue
+            matches = []
+            for due in overlaps:
+                if (
+                    due < row["next_run_at"]
+                    or (
+                        row["last_occurrence"] is not None
+                        and due <= row["last_occurrence"]
+                    )
+                    or in_maintenance(maintenance, due)
+                ):
+                    continue
+                local_date = datetime.fromtimestamp(due, zone).date()
+                if due in _instants_for_date(local_date, rule, zone):
+                    matches.append(due)
+            if not matches:
+                continue
+            template_id = row["template_id"]
+            if template_id not in revisions:
+                revisions[template_id] = self._current_revision(db, template_id)
+            if revisions[template_id] != row["approved_revision"]:
+                continue
+            for due in matches:
+                overlaps[due]["schedules"].append(
+                    {"id": row["id"], "name": row["name"], "timezone": rule["timezone"]}
+                )
+        preview["collisions"] = [
+            entry for entry in overlaps.values() if entry["schedules"]
+        ]
+        return preview
+
     def preview(self, schedule_id, instant, count):
         with self.store.connect() as db:
+            db.execute("BEGIN")
             row = self._get(db, schedule_id)
-        if row["pause_reason"]:
-            state = "review_required"
-        else:
-            state = "enabled" if row["enabled"] else "paused"
-        floor = row["last_occurrence"]
-        if state == "enabled" and row["next_run_at"] is not None:
-            # Honor a future durable cursor, even when the clock rolled back.
-            floor = max(floor or 0, row["next_run_at"] - 1)
-        return preview_dates(
-            json.loads(row["spec"]),
-            instant,
-            count,
-            state,
-            floor,
-            self.maintenance(row),
-        )
+            if row["pause_reason"] or (
+                row["enabled"]
+                and (
+                    row["next_run_at"] is None
+                    or self._current_revision(db, row["template_id"])
+                    != row["approved_revision"]
+                )
+            ):
+                state = "review_required"
+            else:
+                state = "enabled" if row["enabled"] else "paused"
+            floor = row["last_occurrence"]
+            if state == "enabled":
+                # Honor a future durable cursor, even when the clock rolled back.
+                existing = row["next_run_at"] - 1
+                floor = max(floor, existing) if floor is not None else existing
+            preview = preview_dates(
+                json.loads(row["spec"]),
+                instant,
+                count,
+                state,
+                floor,
+                self.maintenance(row),
+            )
+            if state != "enabled":
+                return preview
+            return self._with_collisions(db, preview, instant, schedule_id)
+
+    def preview_draft(self, payload, instant):
+        preview = draft_preview(payload, instant)
+        if not payload.get("enabled", True):
+            return preview
+        schedule_id = payload.get("schedule_id")
+        with self.store.connect() as db:
+            db.execute("BEGIN")
+            revision = (
+                self._current_revision(db, payload["template_id"])
+                if "template_id" in payload
+                else None
+            )
+            if "template_id" in payload and revision is None:
+                return preview
+            if schedule_id is not None:
+                row = db.execute(
+                    "SELECT * FROM schedules WHERE id = ?", (schedule_id,)
+                ).fetchone()
+                if row is not None:
+                    floor = row["last_occurrence"]
+                    if (
+                        row["enabled"]
+                        and not row["pause_reason"]
+                        and row["next_run_at"] is not None
+                        and row["template_id"] == payload.get("template_id")
+                        and row["approved_revision"] == revision
+                        and _canonical_rule(payload["rule"])
+                        == _canonical_rule(json.loads(row["spec"]))
+                    ):
+                        # An unchanged cadence keeps its saved cursor, as an edit does.
+                        existing = row["next_run_at"] - 1
+                        floor = max(floor, existing) if floor is not None else existing
+                    if floor is not None and floor > instant:
+                        preview = draft_preview(payload, instant, floor)
+            return self._with_collisions(db, preview, instant, schedule_id)
 
     def journal(self, schedule_id, limit):
         if not _integer(limit, 1, MAX_JOURNAL_LIMIT):

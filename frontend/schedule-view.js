@@ -146,7 +146,7 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
       trigger.disabled = false;
       return;
     }
-    const { rule, maintenance } = data;
+    const { rule, maintenance, enabled, template_id } = data;
     trigger.disabled = true;
     dates.replaceChildren();
     status.textContent = "Calculating projected dates…";
@@ -154,6 +154,9 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
       const result = await persist("/api/schedules/preview", "POST", {
         rule,
         maintenance,
+        enabled,
+        ...(template_id ? { template_id } : {}),
+        ...(selected?.id ? { schedule_id: selected.id } : {}),
         count: 5,
       });
       if (sequence !== draftSequence) return;
@@ -165,6 +168,7 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
         result.occurrences,
         rule.timezone,
         result.maintenance_occurrences,
+        result.collisions,
       );
     } catch (error) {
       if (sequence === draftSequence) status.textContent = error.message;

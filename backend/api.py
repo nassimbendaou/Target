@@ -17,7 +17,6 @@ from .schedules import (
     DEFAULT_JOURNAL_LIMIT,
     DEFAULT_PREVIEW_COUNT,
     ScheduleConflict,
-    draft_preview,
 )
 from .templates import TemplateConflict
 
@@ -341,9 +340,13 @@ def make_handler(app, auth, monitoring_token=None, diagnostics_token=None):
                 return self.respond(403, {"error": "Administrator role required"})
             if path == "/api/schedules/preview" and self.command == "POST":
                 try:
-                    result = draft_preview(self.read_json(length), time.time())
+                    result = app.schedules.preview_draft(
+                        self.read_json(length), time.time()
+                    )
                 except ValueError as error:
                     return self.respond(400, {"error": str(error)})
+                except sqlite3.Error:
+                    return self.respond(503, {"error": "Schedule evidence unavailable"})
                 return self.respond(200, result)
             schedule_id = None
             if path == "/api/schedules" and self.command == "POST":
