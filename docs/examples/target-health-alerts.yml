@@ -1,0 +1,25 @@
+groups:
+  - name: target-local-health
+    rules:
+      - alert: TargetScrapeUnavailable
+        expr: up{job="target"} == 0
+        for: 2m
+        annotations:
+          summary: Target metrics are not reachable or readable.
+      - alert: TargetSchedulerHeartbeatStale
+        expr: |
+          (target_scheduler_last_success_age_seconds{job="target"} >= 60)
+          and (target_scheduler_last_success_known{job="target"} == 1)
+          and (up{job="target"} == 1)
+        for: 2m
+        annotations:
+          summary: Target is reachable, but its last successful scheduler tick is stale.
+      - alert: TargetJobWaitingTooLong
+        expr: |
+          (target_queue_oldest_wait_seconds{job="target"} >= 120)
+          and (target_queue_oldest_wait_known{job="target"} == 1)
+          and (target_queue_has_waiting_jobs{job="target"} == 1)
+          and (up{job="target"} == 1)
+        for: 2m
+        annotations:
+          summary: Target has a queued job waiting longer than expected.

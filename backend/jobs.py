@@ -61,6 +61,7 @@ class TargetApp:
         self.closing = False
         self.scheduler_stop = threading.Event()
         self.scheduler_thread = None
+        self._scheduler_last_success = None
         self.workspaces = self.store.database.parent / "worker-runs"
         self.workspaces.mkdir(mode=0o700, exist_ok=True)
         if self.workspaces.is_symlink() or not self.workspaces.is_dir():
@@ -187,6 +188,11 @@ class TargetApp:
             )
             self.scheduler_thread.start()
 
+    def scheduler_last_success_age(self):
+        # One process-local timestamp, read without waiting on the worker lock.
+        last = self._scheduler_last_success
+        return int(max(0, time.monotonic() - last)) if last is not None else None
+
     def _schedule_loop(self, started_at):
         check_all = True
         while not self.scheduler_stop.is_set():
@@ -197,6 +203,10 @@ class TargetApp:
                     "Could not check the local schedule queue"
                 )
             else:
+                # A no-op pass (e.g. no due schedules) is a real success;
+                # a failed pass or an early return due to shutdown is not.
+                if not self.scheduler_stop.is_set():
+                    self._scheduler_last_success = time.monotonic()
                 check_all = False
             self.scheduler_stop.wait(POLL_SECONDS)
 
