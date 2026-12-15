@@ -19,17 +19,15 @@ STATES = (
 )
 
 
-def load_token():
-    path = os.environ.get("TARGET_MONITORING_TOKEN_FILE")
+def load_token(variable="TARGET_MONITORING_TOKEN_FILE"):
+    path = os.environ.get(variable)
     if not path:
         return None
     with Path(path).open("rb") as file:
         raw = file.read(67)
     token = raw.rstrip(b"\r\n")
     if not re.fullmatch(rb"[0-9a-f]{64}(?:\r?\n)?", raw):
-        raise ValueError(
-            "Monitoring token file must contain 64 lowercase hex characters"
-        )
+        raise ValueError("Machine token file must contain 64 lowercase hex characters")
     return token.decode("ascii")
 
 

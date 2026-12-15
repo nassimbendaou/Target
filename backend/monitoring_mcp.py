@@ -1,9 +1,11 @@
-"""Local stdio MCP adapter; one parameterless read-only tool."""
+"""Local stdio MCP adapter with separately opted-in read-only tools."""
 
 import http.client
 import json
 import sys
+from urllib.parse import urlencode
 
+from . import diagnostics
 from .monitoring import STATES, STATUS_PATH, load_token
 
 VERSION = "2025-11-25"
@@ -11,6 +13,26 @@ TOOL = {
     "name": "target_job_status",
     "description": "Count stored Target Ansible runs by status, without logs or run details.",
     "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+    "annotations": {"readOnlyHint": True, "openWorldHint": False},
+}
+
+
+DIAGNOSTICS_TOOL = {
+    "name": "target_run_diagnostics",
+    "description": "Read one bounded page of local Target run IDs, status categories, and recorded failure categories. No logs or job actions.",
+    "inputSchema": {
+        "type": "object",
+        "properties": {
+            "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": diagnostics.MAX_LIMIT,
+                "default": diagnostics.DEFAULT_LIMIT,
+            },
+            "cursor": {"type": "string", "pattern": "^[A-Za-z0-9_-]{32}$"},
+        },
+        "additionalProperties": False,
+    },
     "annotations": {"readOnlyHint": True, "openWorldHint": False},
 }
 
@@ -48,7 +70,32 @@ def read_status(token):
         conn.close()
 
 
-def serve(reader, writer, token):
+def read_diagnostics(token, limit, cursor):
+    params = {"limit": limit}
+    if cursor:
+        params["cursor"] = cursor
+    path = f"{diagnostics.PATH}?{urlencode(params)}"
+    conn = http.client.HTTPConnection("127.0.0.1", 8000, timeout=3)
+    try:
+        conn.request("GET", path, headers={"Authorization": f"Bearer {token}"})
+        with conn.getresponse() as response:
+            if response.status != 200:
+                raise ValueError("Unsuccessful diagnostics request")
+            raw = response.read(8193)
+            if len(raw) > 8192:
+                raise ValueError("Oversized diagnostics response")
+            return diagnostics.validate_response(json.loads(raw), limit, token)
+    finally:
+        conn.close()
+
+
+def serve(reader, writer, token, diagnostics_token=None):
+    diagnostics.require_distinct(token, diagnostics_token)
+    tools = []
+    if token is not None:
+        tools.append(TOOL)
+    if diagnostics_token is not None:
+        tools.append(DIAGNOSTICS_TOOL)
     phase = "new"
 
     def send(payload):
@@ -98,13 +145,28 @@ def serve(reader, writer, token):
             error(request_id, -32002, "Server not initialized")
             continue
         elif method == "tools/list":
-            result = {"tools": [TOOL]}
+            result = {"tools": tools}
         elif method == "tools/call":
-            if params.get("name") != TOOL["name"] or params.get("arguments", {}) != {}:
+            name = params.get("name")
+            arguments = params.get("arguments", {})
+            if name == TOOL["name"] and token is not None and arguments == {}:
+
+                def read():
+                    return read_status(token)
+            elif name == DIAGNOSTICS_TOOL["name"] and diagnostics_token is not None:
+                try:
+                    limit, cursor = diagnostics.page_args(arguments)
+                except ValueError:
+                    error(request_id, -32602, "Unknown tool or invalid arguments")
+                    continue
+
+                def read():
+                    return read_diagnostics(diagnostics_token, limit, cursor)
+            else:
                 error(request_id, -32602, "Unknown tool or invalid arguments")
                 continue
             try:
-                status = read_status(token)
+                status = read()
                 result = {"content": [{"type": "text", "text": json.dumps(status)}]}
             except (OSError, ValueError, http.client.HTTPException):
                 result = {
@@ -112,7 +174,7 @@ def serve(reader, writer, token):
                     "content": [
                         {
                             "type": "text",
-                            "text": "Target monitoring unavailable. Check that the local API is running and uses the same token file.",
+                            "text": "Target integration unavailable. Check the local API and the corresponding token file.",
                         }
                     ],
                 }
@@ -126,10 +188,19 @@ def main():
     try:
         token = load_token()
     except (OSError, ValueError):
-        token = None
-    if token is None:
-        raise SystemExit("Set TARGET_MONITORING_TOKEN_FILE to a valid local token file")
-    serve(sys.stdin.buffer, sys.stdout, token)
+        raise SystemExit("Cannot read a valid TARGET_MONITORING_TOKEN_FILE") from None
+    try:
+        diagnostics_token = diagnostics.load_token()
+    except (OSError, ValueError):
+        raise SystemExit("Cannot read a valid TARGET_DIAGNOSTICS_TOKEN_FILE") from None
+    if token is None and diagnostics_token is None:
+        raise SystemExit(
+            "Set TARGET_MONITORING_TOKEN_FILE or TARGET_DIAGNOSTICS_TOKEN_FILE"
+        )
+    try:
+        serve(sys.stdin.buffer, sys.stdout, token, diagnostics_token)
+    except ValueError as error:
+        raise SystemExit(str(error)) from None
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@ import shutil
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from . import diagnostics
 from .api import make_handler
 from .auth import AuthManager
 from .jobs import TargetApp
@@ -22,10 +23,18 @@ def main():
         monitoring_token = load_token()
     except (OSError, ValueError):
         raise SystemExit("Cannot read a valid TARGET_MONITORING_TOKEN_FILE") from None
+    try:
+        diagnostics_token = diagnostics.load_token()
+    except (OSError, ValueError):
+        raise SystemExit("Cannot read a valid TARGET_DIAGNOSTICS_TOKEN_FILE") from None
+    try:
+        diagnostics.require_distinct(monitoring_token, diagnostics_token)
+    except ValueError as error:
+        raise SystemExit(str(error)) from None
     server = ThreadingHTTPServer(("127.0.0.1", 8000), BaseHTTPRequestHandler)
     app = TargetApp(ROOT / ".data" / "target.sqlite3", ansible_bin)
     server.RequestHandlerClass = make_handler(
-        app, AuthManager(app.store), monitoring_token
+        app, AuthManager(app.store), monitoring_token, diagnostics_token
     )
     print("Target API is ready at http://127.0.0.1:8000", flush=True)
     try:

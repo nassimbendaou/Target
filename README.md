@@ -70,7 +70,9 @@ Open **Compare** or choose **Compare run** from a finished job's details to make
 
 Target can expose read-only, aggregate run counts by status through a Prometheus scrape endpoint, a REST endpoint usable by a Zabbix HTTP agent, and a local MCP stdio tool. These integrations are disabled by default and use a dedicated monitoring token. They do not expose job logs or let external tools launch runs.
 
-See [Monitoring integration setup](docs/INTEGRATIONS.md) for copyable configuration and localhost requirements.
+A separate, opt-in diagnostics scope can list a bounded page of run IDs and recorded outcome categories through REST and MCP. It never includes logs, users, host data, command parameters, or timestamps, and neither token grants application access.
+
+See [Monitoring and diagnostics setup](docs/INTEGRATIONS.md) for configuration and localhost requirements.
 
 ## Backend layout
 
