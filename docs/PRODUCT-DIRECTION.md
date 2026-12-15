@@ -40,3 +40,13 @@ delivery or an automation trigger.
 Start with the in-app receipt and regression tests that prove history is stable
 after an edit. Add redacted export only after its field allowlist and access
 rules are verified.
+
+## Compare two existing receipts
+
+In **Schedules → Recorded decisions**, select two occurrences from the
+current schedule's displayed journal. The comparison separates what the
+scheduler decided, the linked run's current state, and the captured input
+fingerprint. A matching fingerprint describes captured inputs, not the
+execution environment; different fingerprints do not explain why a run
+failed. If either fingerprint is unavailable, the comparison says Unknown.
+Comparing receipts does not change or launch anything.

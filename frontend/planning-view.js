@@ -63,6 +63,12 @@ export function describeReceipt(entry) {
   };
 }
 
+export function compareReceiptFingerprints(left, right) {
+  const a = describeReceipt(left).revision;
+  const b = describeReceipt(right).revision;
+  return !a || !b ? "Unknown" : a === b ? "Same" : "Different";
+}
+
 function node(tag, value) {
   const item = document.createElement(tag);
   item.textContent = value;
@@ -145,6 +151,102 @@ export function renderProjection(
   );
 }
 
+function createReceiptComparison(get) {
+  const selectorA = get("receipt-compare-a");
+  const selectorB = get("receipt-compare-b");
+  const reset = get("receipt-compare-reset");
+  const recap = get("receipt-compare-recap");
+  const cards = get("receipt-compare-cards");
+  let source = null;
+  let entries = new Map();
+
+  function card(entry, label) {
+    const section = node("section", "");
+    section.className = "receipt-compare-card";
+    const title = node("h4", label);
+    const scheduled = node("p", "");
+    scheduled.append(time(entry.scheduled_for, "UTC", true), " UTC due");
+    const recorded = node("p", "Recorded ");
+    recorded.append(time(entry.recorded_at, "UTC", true), " UTC");
+    const { status, revision } = describeReceipt(entry);
+    const rows = document.createElement("dl");
+    rows.append(
+      node("dt", "Scheduler decision"),
+      node("dd", describeDecision(entry.decision)[0]),
+      node("dt", "Linked run · current state"),
+      node("dd", status),
+      node("dt", "Captured input fingerprint · SHA-256"),
+    );
+    const fingerprint = node("dd", "");
+    fingerprint.append(
+      revision ? node("code", revision) : node("span", "Unavailable"),
+    );
+    rows.append(fingerprint);
+    section.append(title, scheduled, recorded, rows);
+    return section;
+  }
+
+  function draw() {
+    const left = entries.get(selectorA.value);
+    const right = entries.get(selectorB.value);
+    // Keep the selected option enabled, but prevent choosing the opposite side.
+    for (const [select, other] of [
+      [selectorA, selectorB],
+      [selectorB, selectorA],
+    ]) {
+      for (const option of select.options)
+        option.disabled = Boolean(
+          option.value &&
+          option.value === other.value &&
+          option.value !== select.value,
+        );
+    }
+    reset.disabled = !left && !right;
+    cards.replaceChildren();
+    if (entries.size < 2) {
+      recap.textContent = "Two recorded occurrences are needed to compare.";
+    } else if (!left || !right || left === right) {
+      recap.textContent = "Choose two different receipts from this schedule.";
+    } else {
+      recap.textContent = `Captured fingerprints: ${compareReceiptFingerprints(left, right)}.`;
+      cards.append(card(left, "Receipt A"), card(right, "Receipt B"));
+    }
+  }
+
+  selectorA.addEventListener("change", draw);
+  selectorB.addEventListener("change", draw);
+  reset.addEventListener("click", () => {
+    selectorA.value = "";
+    selectorB.value = "";
+    draw();
+    selectorA.focus();
+  });
+  return {
+    update(scheduleId, rows) {
+      const current =
+        source === scheduleId ? [selectorA.value, selectorB.value] : ["", ""];
+      source = scheduleId;
+      entries = new Map(rows.map((entry) => [entry.scheduled_for, entry]));
+      for (const [index, select] of [selectorA, selectorB].entries()) {
+        select.replaceChildren(
+          new Option("Choose a receipt…", ""),
+          ...Array.from(
+            entries,
+            ([key, entry]) =>
+              new Option(
+                `${time(key, "UTC", true).textContent} UTC · ${describeDecision(entry.decision)[0]}`,
+                key,
+              ),
+          ),
+        );
+        select.value = entries.has(current[index]) ? current[index] : "";
+        select.disabled = entries.size < 2;
+      }
+      draw();
+    },
+  };
+}
+
 export function createPlanningView({ api, openRun }) {
   const get = (id) => document.getElementById(id);
   const select = get("planning-schedule");
@@ -152,6 +254,7 @@ export function createPlanningView({ api, openRun }) {
   const message = get("planning-status");
   const projection = get("planning-projection");
   const journal = get("planning-journal");
+  const comparison = createReceiptComparison(get);
   const content = get("planning-content");
   let schedules = [];
   let generation = 0;
@@ -216,6 +319,7 @@ export function createPlanningView({ api, openRun }) {
         preview.occurrences.length,
       );
       get("planning-no-journal").hidden = Boolean(history.entries.length);
+      comparison.update(schedule.id, history.entries);
       for (const entry of history.entries) {
         const item = document.createElement("li");
         const [title, detail] = describeDecision(entry.decision);
@@ -322,6 +426,7 @@ export function createPlanningView({ api, openRun }) {
     clear() {
       generation++;
       schedules = [];
+      comparison.update(null, []);
       previous = "";
       loaded = false;
       select.replaceChildren();
