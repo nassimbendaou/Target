@@ -65,7 +65,38 @@ export function projectionRows(values, blocked = []) {
   }));
 }
 
-export function renderProjection(list, values, zone, blocked = []) {
+export function collisionPeersByTime(collisions = []) {
+  const slots = new Map();
+  for (const { scheduled_for, schedules } of collisions) {
+    const instant = Date.parse(scheduled_for);
+    if (!Number.isFinite(instant)) continue;
+    const peers = slots.get(instant) || new Map();
+    for (const schedule of schedules) peers.set(schedule.id, schedule);
+    slots.set(instant, peers);
+  }
+  return slots;
+}
+
+function collisionNote(value, peers) {
+  const group = node("div", "");
+  group.className = "planning-collision";
+  group.append(node("strong", "Same-time schedules · Shared worker risk"));
+  for (const { name, timezone } of peers.values()) {
+    const detail = node("p", `${name} · `);
+    detail.append(time(value, timezone), ` · ${timezone}`);
+    group.append(detail);
+  }
+  return group;
+}
+
+export function renderProjection(
+  list,
+  values,
+  zone,
+  blocked = [],
+  collisions = [],
+) {
+  const peersByTime = collisionPeersByTime(collisions);
   list.replaceChildren(
     ...projectionRows(values, blocked).map(({ value, skipped }) => {
       const item = document.createElement("li");
@@ -75,6 +106,8 @@ export function renderProjection(list, values, zone, blocked = []) {
         label.className = "planning-maintenance";
         item.append(label);
       }
+      const peers = peersByTime.get(Date.parse(value));
+      if (!skipped && peers?.size) item.append(collisionNote(value, peers));
       return item;
     }),
   );
@@ -134,6 +167,7 @@ export function createPlanningView({ api, openRun }) {
         preview.occurrences,
         zone,
         preview.maintenance_occurrences,
+        preview.collisions,
       );
       const window = get("planning-maintenance-window");
       window.hidden = !preview.maintenance;

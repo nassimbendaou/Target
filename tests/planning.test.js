@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  collisionPeersByTime,
   describeDecision,
   projectedDates,
   projectionRows,
@@ -38,4 +39,24 @@ test("maintenance annotates but never hides projected dates and cannot add dates
     describeDecision("maintenance_window").join(" "),
     /Skipped.*Maintenance.*Not replayed/,
   );
+});
+
+test("collision radar keys by instant across time zones, not by clock text", () => {
+  const peers = collisionPeersByTime([
+    {
+      scheduled_for: "2026-03-23T09:00:00Z",
+      schedules: [{ id: "eu", name: "Europe", timezone: "Europe/Paris" }],
+    },
+    {
+      scheduled_for: "2026-03-23T05:00:00-04:00",
+      schedules: [{ id: "us", name: "US", timezone: "America/New_York" }],
+    },
+    { scheduled_for: "not-an-instant", schedules: [] },
+  ]);
+  assert.equal(peers.size, 1);
+  assert.deepEqual(
+    [...peers.get(Date.parse("2026-03-23T10:00:00+01:00")).keys()],
+    ["eu", "us"],
+  );
+  assert.equal(collisionPeersByTime().size, 0);
 });

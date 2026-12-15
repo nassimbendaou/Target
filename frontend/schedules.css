@@ -468,3 +468,21 @@
   color: var(--ink);
   font-size: 12px;
 }
+
+.planning-columns .planning-radar-help,
+.planning-draft .planning-radar-help {
+  margin-block-start: 5px;
+}
+.planning-collision {
+  margin-block-start: 6px;
+  padding: 6px 9px;
+  border-inline-start: 2px solid currentColor;
+  background: var(--subtle);
+  overflow-wrap: anywhere;
+}
+.planning-collision strong {
+  font-size: 12px;
+}
+.planning-collision p {
+  margin: 3px 0 0;
+}

@@ -67,6 +67,12 @@ The latest 100 observed decisions per schedule are retained. Changes to a schedu
 
 Signed-in users can read `GET /api/schedules/{id}/preview?count=5` (range 1–10) and `GET /api/schedules/{id}/journal?limit=20` (range 1–50). Administrators can use `POST /api/schedules/preview` with `{"rule": ..., "count": 5}` for a draft, using the existing local-origin and CSRF checks. These are application routes, not part of the machine integration credentials.
 
+### Schedule collision radar
+
+Preview flags when another eligible schedule is due at the exact same instant, even if its local time or time zone differs. It checks the requested projected occurrences (up to 10) within the first 30 elapsed UTC days. Both schedules must be eligible for that occurrence: paused schedules, templates awaiting review, and times covered by maintenance are not included. It neither predicts the winner or a skipped run nor estimates overlap based on run duration. Both schedules compete for one worker, but this read-only warning changes no scheduling or dispatch behavior.
+
+In the authenticated preview response, `collisions` is an array of `{scheduled_for, schedules: [{id, name, timezone}]}` entries. Each uses the existing UTC occurrence timestamp and lists only the other eligible schedules. For a draft preview, optional `schedule_id` excludes the saved copy being edited; pass `enabled: false` for a paused draft and `template_id` to validate the proposed approved template. These fields are read-only and not exposed via machine REST or MCP.
+
 ### Temporary maintenance
 
 Each schedule can have one optional, non-recurring maintenance window. It applies to that schedule only and skips due occurrences from the start (inclusive) to the end (exclusive). The intended occurrence time governs, not the scheduler's poll time. The recurrence stays enabled and continues normally after the window ends; skipped runs are never queued later. Manual launches, already queued or running jobs, and other schedules are unaffected. The calendar retains and labels dates covered by the window. Only normally eligible occurrences that the scheduler actually skips because of maintenance receive a maintenance journal entry. Startup and late skips retain their original decisions. Changing or clearing the window does not rewrite the journal.

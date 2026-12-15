@@ -44,6 +44,7 @@ class CalendarEvidenceTests(unittest.TestCase):
                 "state": "draft",
                 "maintenance": None,
                 "maintenance_occurrences": [],
+                "collisions": [],
                 "occurrences": [
                     "2026-03-30T00:30:00+00:00",
                     "2026-03-31T00:30:00+00:00",
@@ -86,7 +87,7 @@ class CalendarEvidenceTests(unittest.TestCase):
             {"rule": RULE, "count": 0},
             {"rule": RULE, "count": 11},
             {"rule": RULE, "count": 1.0},
-            {"rule": RULE, "template_id": "local-smoke"},
+            {"rule": RULE, "playbook_id": "local-smoke"},
             {"rule": RULE | {"timezone": "Not/IANA"}},
             {"rule": RULE | {"command": "ignored"}},
         ]

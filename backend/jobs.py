@@ -45,7 +45,7 @@ class TargetApp:
     def __init__(self, database, ansible_bin, catalog=None):
         self.catalog = catalog or JobCatalog(shutil.which("ansible-inventory"))
         self.store = JobStore(database)
-        self.schedules = ScheduleStore(self.store)
+        self.schedules = ScheduleStore(self.store, self._resolve_template)
         self.templates = TemplateStore(
             self.store, on_input_change=self.schedules.block_template
         )
