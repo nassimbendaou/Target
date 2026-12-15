@@ -486,3 +486,37 @@
 .planning-collision p {
   margin: 3px 0 0;
 }
+
+.planning-receipt {
+  margin-block-start: 7px;
+}
+.planning-receipt summary {
+  display: list-item;
+  color: var(--ink);
+  font-weight: 650;
+  cursor: pointer;
+  padding: 6px 0;
+}
+.planning-receipt dl {
+  margin: 3px 0 7px;
+  padding: 6px 9px;
+  border-inline-start: 2px solid var(--rule);
+  background: var(--subtle);
+}
+.planning-receipt dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+.planning-receipt dd {
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+.planning-receipt dd:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 660px) {
+  .planning-receipt summary {
+    min-height: 44px;
+    align-content: center;
+  }
+}

@@ -153,6 +153,7 @@ class JournalEvidenceTests(unittest.TestCase):
                     "recorded_at": iso(startup),
                     "decision": "before_scheduler_start",
                     "job_id": None,
+                    "receipt": {"job_status": None, "snapshot_revision": None},
                 }
             ],
         )
@@ -201,8 +202,11 @@ class JournalEvidenceTests(unittest.TestCase):
         restarted = TargetApp(self.database, self.app.ansible_bin, self.catalog)
         self.addCleanup(restarted.close)
         restarted.tick_schedules(self.due + 5, self.due + 3, check_all=True)
+        expected = journal[0] | {
+            "receipt": journal[0]["receipt"] | {"job_status": "failed"}
+        }
         self.assertEqual(
-            restarted.schedules.journal(schedule["id"], 20)["entries"], journal
+            restarted.schedules.journal(schedule["id"], 20)["entries"], [expected]
         )
         self.assertEqual(restarted.job(job_id)["events"][-1]["event"], "interrupted")
         self.save({"version": schedule["version"]}, schedule["id"], "remove")

@@ -173,6 +173,7 @@ class MaintenanceRuntimeTests(unittest.TestCase):
                     "recorded_at": iso(DUE + 2),
                     "decision": "maintenance_window",
                     "job_id": None,
+                    "receipt": {"job_status": None, "snapshot_revision": None},
                 }
             ],
         )
