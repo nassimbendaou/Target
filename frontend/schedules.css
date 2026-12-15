@@ -520,3 +520,55 @@
     align-content: center;
   }
 }
+
+#receipt-comparison {
+  padding: 10px 0;
+  margin-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+#receipt-comparison h4 {
+  margin: 0 0 4px;
+}
+.receipt-compare-controls,
+.receipt-compare-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0;
+}
+.receipt-compare-controls label {
+  min-width: 0;
+}
+.receipt-compare-controls select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+}
+.receipt-compare-controls button {
+  justify-self: start;
+  min-height: 44px;
+}
+.receipt-compare-card {
+  background: var(--subtle);
+  border-inline-start: 2px solid var(--rule);
+  padding: 8px;
+  min-width: 0;
+}
+.receipt-compare-card dl {
+  margin: 5px 0 0;
+}
+.receipt-compare-card dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+.receipt-compare-card dd {
+  margin: 0 0 5px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 850px) {
+  .receipt-compare-controls,
+  .receipt-compare-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -880,6 +880,39 @@
                 <p id="planning-no-journal" hidden>
                   No decisions recorded for this schedule.
                 </p>
+                <section
+                  id="receipt-comparison"
+                  aria-labelledby="receipt-compare-title"
+                >
+                  <h4 id="receipt-compare-title">Compare receipts</h4>
+                  <p class="planning-note">
+                    Matching fingerprints do not prove the environments or
+                    causes were the same.
+                  </p>
+                  <div class="receipt-compare-controls">
+                    <label
+                      >Receipt A
+                      <select id="receipt-compare-a" disabled></select
+                    ></label>
+                    <label
+                      >Receipt B
+                      <select id="receipt-compare-b" disabled></select
+                    ></label>
+                    <button
+                      type="button"
+                      class="text-button"
+                      id="receipt-compare-reset"
+                      disabled
+                    >
+                      Reset comparison
+                    </button>
+                  </div>
+                  <p id="receipt-compare-recap" role="status"></p>
+                  <div
+                    id="receipt-compare-cards"
+                    class="receipt-compare-cards"
+                  ></div>
+                </section>
                 <ol class="planning-entries" id="planning-journal"></ol>
               </div>
             </div>

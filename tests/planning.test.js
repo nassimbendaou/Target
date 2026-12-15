@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   collisionPeersByTime,
+  compareReceiptFingerprints,
   describeDecision,
   describeReceipt,
   projectedDates,
@@ -91,4 +92,35 @@ test("receipt reports known skips separately from an unavailable linked run", ()
     status: "Linked run unavailable",
     revision: null,
   });
+});
+
+test("two receipts compare captured fingerprints only, with missing evidence unknown", () => {
+  const receipt = (digest, decision, status) => ({
+    job_id: "job-id",
+    decision,
+    receipt: { job_status: status, snapshot_revision: digest },
+  });
+  const a = receipt("a".repeat(64), "enqueued", "failed");
+  assert.equal(
+    compareReceiptFingerprints(
+      a,
+      receipt("a".repeat(64), "enqueued", "succeeded"),
+    ),
+    "Same",
+  );
+  assert.equal(
+    compareReceiptFingerprints(
+      a,
+      receipt("b".repeat(64), "enqueued", "failed"),
+    ),
+    "Different",
+  );
+  assert.equal(
+    compareReceiptFingerprints(a, { decision: "worker_busy" }),
+    "Unknown",
+  );
+  assert.equal(
+    compareReceiptFingerprints(a, receipt("invalid", "enqueued", null)),
+    "Unknown",
+  );
 });
