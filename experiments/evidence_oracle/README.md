@@ -1,0 +1,7 @@
+# Frozen synthetic evidence oracle v1
+
+Fixtures only; no evaluator or runtime integration. No production data. Of 73 cases, 60 form the core: 10 valid witnesses and five one-field mutations per witness. Conflict adds one opposing record to the observations field. Thirteen supplemental edge cases do not count toward the core threshold. Within the core, each mutant fails one admissibility criterion or changes evidence availability or agreement. TTL boundary and seconds-precision witnesses are retained separately in supplemental fixtures.
+
+To be admissible, an observation must precisely match change, target, version and control. In UTC: change end < measured <= received <= review, and review minus measured <= TTL. A successful Ansible task is not evidence itself. A positive admissible result without an admissible contradiction qualifies as verified under this synthetic policy only. An admissible failure on its own yields failed, not indeterminate. Contradictions cite both records, order-independent. Expired, future-received and out-of-scope oppositions do not retroactively revoke a valid result. Reasons and references are expected outputs; reference existence is not admissibility.
+
+Evaluator gate when implemented independently: 10/10 accepted witnesses, 0/50 false greens, 50/50 exact core mutant reasons and reference sets, and all supplemental cases match. Freeze these expectations before evaluator work. This does not measure sensor trust or production reliability.

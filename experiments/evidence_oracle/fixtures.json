@@ -1,0 +1,2578 @@
+[
+  {
+    "id": "01-valid",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:05:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-01",
+        "target": "H-01",
+        "version": "V-01",
+        "control": "K-01"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-01",
+          "change": "C-01",
+          "target": "H-01",
+          "version": "V-01",
+          "control": "K-01",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:02:00Z",
+          "received_at": "2026-12-01T10:03:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "verified",
+      "reason": "matching_fresh_postchange_observation",
+      "refs": [
+        "O-01"
+      ]
+    }
+  },
+  {
+    "id": "01-absent",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:05:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-01",
+        "target": "H-01",
+        "version": "V-01",
+        "control": "K-01"
+      },
+      "ansible_status": "succeeded",
+      "observations": []
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "missing_observation",
+      "refs": []
+    }
+  },
+  {
+    "id": "01-before_change",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:05:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-01",
+        "target": "H-01",
+        "version": "V-01",
+        "control": "K-01"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-01",
+          "change": "C-01",
+          "target": "H-01",
+          "version": "V-01",
+          "control": "K-01",
+          "result": "pass",
+          "measured_at": "2026-12-01T09:59:59Z",
+          "received_at": "2026-12-01T10:03:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "observation_not_after_change_end",
+      "refs": [
+        "O-01"
+      ]
+    }
+  },
+  {
+    "id": "01-wrong_target",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:05:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-01",
+        "target": "H-01",
+        "version": "V-01",
+        "control": "K-01"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-01",
+          "change": "C-01",
+          "target": "H-other",
+          "version": "V-01",
+          "control": "K-01",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:02:00Z",
+          "received_at": "2026-12-01T10:03:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "target_mismatch",
+      "refs": [
+        "O-01"
+      ]
+    }
+  },
+  {
+    "id": "01-wrong_version",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:05:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-01",
+        "target": "H-01",
+        "version": "V-01",
+        "control": "K-01"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-01",
+          "change": "C-01",
+          "target": "H-01",
+          "version": "V-other",
+          "control": "K-01",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:02:00Z",
+          "received_at": "2026-12-01T10:03:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "version_mismatch",
+      "refs": [
+        "O-01"
+      ]
+    }
+  },
+  {
+    "id": "01-conflict",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:05:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-01",
+        "target": "H-01",
+        "version": "V-01",
+        "control": "K-01"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-01",
+          "change": "C-01",
+          "target": "H-01",
+          "version": "V-01",
+          "control": "K-01",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:02:00Z",
+          "received_at": "2026-12-01T10:03:00Z"
+        },
+        {
+          "id": "O-01-fail",
+          "change": "C-01",
+          "target": "H-01",
+          "version": "V-01",
+          "control": "K-01",
+          "result": "fail",
+          "measured_at": "2026-12-01T10:02:00Z",
+          "received_at": "2026-12-01T10:03:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "conflict",
+      "reason": "contradictory_observations",
+      "refs": [
+        "O-01",
+        "O-01-fail"
+      ]
+    }
+  },
+  {
+    "id": "01-expired",
+    "set": "supplemental",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:05:00Z",
+      "ttl_s": 179,
+      "scope": {
+        "change": "C-01",
+        "target": "H-01",
+        "version": "V-01",
+        "control": "K-01"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-01",
+          "change": "C-01",
+          "target": "H-01",
+          "version": "V-01",
+          "control": "K-01",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:02:00Z",
+          "received_at": "2026-12-01T10:03:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "observation_expired",
+      "refs": [
+        "O-01"
+      ]
+    }
+  },
+  {
+    "id": "01-late_only",
+    "set": "supplemental",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:05:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-01",
+        "target": "H-01",
+        "version": "V-01",
+        "control": "K-01"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-01",
+          "change": "C-01",
+          "target": "H-01",
+          "version": "V-01",
+          "control": "K-01",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:02:00Z",
+          "received_at": "2026-12-01T10:05:01Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "observation_after_review",
+      "refs": [
+        "O-01"
+      ]
+    }
+  },
+  {
+    "id": "01-wrong_change",
+    "set": "supplemental",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:05:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-01",
+        "target": "H-01",
+        "version": "V-01",
+        "control": "K-01"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-01",
+          "change": "C-other",
+          "target": "H-01",
+          "version": "V-01",
+          "control": "K-01",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:02:00Z",
+          "received_at": "2026-12-01T10:03:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "change_mismatch",
+      "refs": [
+        "O-01"
+      ]
+    }
+  },
+  {
+    "id": "01-wrong_control",
+    "set": "supplemental",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:05:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-01",
+        "target": "H-01",
+        "version": "V-01",
+        "control": "K-01"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-01",
+          "change": "C-01",
+          "target": "H-01",
+          "version": "V-01",
+          "control": "K-other",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:02:00Z",
+          "received_at": "2026-12-01T10:03:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "control_mismatch",
+      "refs": [
+        "O-01"
+      ]
+    }
+  },
+  {
+    "id": "01-late_opposition",
+    "set": "supplemental",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:05:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-01",
+        "target": "H-01",
+        "version": "V-01",
+        "control": "K-01"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-01",
+          "change": "C-01",
+          "target": "H-01",
+          "version": "V-01",
+          "control": "K-01",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:02:00Z",
+          "received_at": "2026-12-01T10:03:00Z"
+        },
+        {
+          "id": "O-01-fail",
+          "change": "C-01",
+          "target": "H-01",
+          "version": "V-01",
+          "control": "K-01",
+          "result": "fail",
+          "measured_at": "2026-12-01T10:02:00Z",
+          "received_at": "2026-12-01T10:05:01Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "verified",
+      "reason": "matching_fresh_postchange_observation",
+      "refs": [
+        "O-01"
+      ]
+    }
+  },
+  {
+    "id": "01-expired_opposition",
+    "set": "supplemental",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:05:00Z",
+      "ttl_s": 200,
+      "scope": {
+        "change": "C-01",
+        "target": "H-01",
+        "version": "V-01",
+        "control": "K-01"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-01",
+          "change": "C-01",
+          "target": "H-01",
+          "version": "V-01",
+          "control": "K-01",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:02:00Z",
+          "received_at": "2026-12-01T10:03:00Z"
+        },
+        {
+          "id": "O-01-fail",
+          "change": "C-01",
+          "target": "H-01",
+          "version": "V-01",
+          "control": "K-01",
+          "result": "fail",
+          "measured_at": "2026-12-01T10:00:01Z",
+          "received_at": "2026-12-01T10:03:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "verified",
+      "reason": "matching_fresh_postchange_observation",
+      "refs": [
+        "O-01"
+      ]
+    }
+  },
+  {
+    "id": "01-outside_scope_opposition",
+    "set": "supplemental",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:05:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-01",
+        "target": "H-01",
+        "version": "V-01",
+        "control": "K-01"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-01",
+          "change": "C-01",
+          "target": "H-01",
+          "version": "V-01",
+          "control": "K-01",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:02:00Z",
+          "received_at": "2026-12-01T10:03:00Z"
+        },
+        {
+          "id": "O-01-fail",
+          "change": "C-01",
+          "target": "H-other",
+          "version": "V-01",
+          "control": "K-01",
+          "result": "fail",
+          "measured_at": "2026-12-01T10:02:00Z",
+          "received_at": "2026-12-01T10:03:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "verified",
+      "reason": "matching_fresh_postchange_observation",
+      "refs": [
+        "O-01"
+      ]
+    }
+  },
+  {
+    "id": "01-reverse_conflict",
+    "set": "supplemental",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:05:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-01",
+        "target": "H-01",
+        "version": "V-01",
+        "control": "K-01"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-01-fail",
+          "change": "C-01",
+          "target": "H-01",
+          "version": "V-01",
+          "control": "K-01",
+          "result": "fail",
+          "measured_at": "2026-12-01T10:02:00Z",
+          "received_at": "2026-12-01T10:03:00Z"
+        },
+        {
+          "id": "O-01",
+          "change": "C-01",
+          "target": "H-01",
+          "version": "V-01",
+          "control": "K-01",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:02:00Z",
+          "received_at": "2026-12-01T10:03:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "conflict",
+      "reason": "contradictory_observations",
+      "refs": [
+        "O-01",
+        "O-01-fail"
+      ]
+    }
+  },
+  {
+    "id": "01-at_change_end",
+    "set": "supplemental",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:05:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-01",
+        "target": "H-01",
+        "version": "V-01",
+        "control": "K-01"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-01",
+          "change": "C-01",
+          "target": "H-01",
+          "version": "V-01",
+          "control": "K-01",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:00:00Z",
+          "received_at": "2026-12-01T10:03:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "observation_not_after_change_end",
+      "refs": [
+        "O-01"
+      ]
+    }
+  },
+  {
+    "id": "01-measured_after_receipt",
+    "set": "supplemental",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:05:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-01",
+        "target": "H-01",
+        "version": "V-01",
+        "control": "K-01"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-01",
+          "change": "C-01",
+          "target": "H-01",
+          "version": "V-01",
+          "control": "K-01",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:03:01Z",
+          "received_at": "2026-12-01T10:03:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "observation_measured_after_receipt",
+      "refs": [
+        "O-01"
+      ]
+    }
+  },
+  {
+    "id": "01-eligible_fail_only",
+    "set": "supplemental",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:05:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-01",
+        "target": "H-01",
+        "version": "V-01",
+        "control": "K-01"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-01-fail",
+          "change": "C-01",
+          "target": "H-01",
+          "version": "V-01",
+          "control": "K-01",
+          "result": "fail",
+          "measured_at": "2026-12-01T10:02:00Z",
+          "received_at": "2026-12-01T10:03:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "failed",
+      "reason": "matching_fresh_postchange_failure",
+      "refs": [
+        "O-01-fail"
+      ]
+    }
+  },
+  {
+    "id": "02-valid",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:11:00Z",
+      "ttl_s": 661,
+      "scope": {
+        "change": "C-02",
+        "target": "H-02",
+        "version": "V-02",
+        "control": "K-02"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-02",
+          "change": "C-02",
+          "target": "H-02",
+          "version": "V-02",
+          "control": "K-02",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:01:00Z",
+          "received_at": "2026-12-01T10:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "verified",
+      "reason": "matching_fresh_postchange_observation",
+      "refs": [
+        "O-02"
+      ]
+    }
+  },
+  {
+    "id": "02-absent",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:11:00Z",
+      "ttl_s": 661,
+      "scope": {
+        "change": "C-02",
+        "target": "H-02",
+        "version": "V-02",
+        "control": "K-02"
+      },
+      "ansible_status": "succeeded",
+      "observations": []
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "missing_observation",
+      "refs": []
+    }
+  },
+  {
+    "id": "02-before_change",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:11:00Z",
+      "ttl_s": 661,
+      "scope": {
+        "change": "C-02",
+        "target": "H-02",
+        "version": "V-02",
+        "control": "K-02"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-02",
+          "change": "C-02",
+          "target": "H-02",
+          "version": "V-02",
+          "control": "K-02",
+          "result": "pass",
+          "measured_at": "2026-12-01T09:59:59Z",
+          "received_at": "2026-12-01T10:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "observation_not_after_change_end",
+      "refs": [
+        "O-02"
+      ]
+    }
+  },
+  {
+    "id": "02-wrong_target",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:11:00Z",
+      "ttl_s": 661,
+      "scope": {
+        "change": "C-02",
+        "target": "H-02",
+        "version": "V-02",
+        "control": "K-02"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-02",
+          "change": "C-02",
+          "target": "H-other",
+          "version": "V-02",
+          "control": "K-02",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:01:00Z",
+          "received_at": "2026-12-01T10:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "target_mismatch",
+      "refs": [
+        "O-02"
+      ]
+    }
+  },
+  {
+    "id": "02-wrong_version",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:11:00Z",
+      "ttl_s": 661,
+      "scope": {
+        "change": "C-02",
+        "target": "H-02",
+        "version": "V-02",
+        "control": "K-02"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-02",
+          "change": "C-02",
+          "target": "H-02",
+          "version": "V-other",
+          "control": "K-02",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:01:00Z",
+          "received_at": "2026-12-01T10:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "version_mismatch",
+      "refs": [
+        "O-02"
+      ]
+    }
+  },
+  {
+    "id": "02-conflict",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:11:00Z",
+      "ttl_s": 661,
+      "scope": {
+        "change": "C-02",
+        "target": "H-02",
+        "version": "V-02",
+        "control": "K-02"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-02",
+          "change": "C-02",
+          "target": "H-02",
+          "version": "V-02",
+          "control": "K-02",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:01:00Z",
+          "received_at": "2026-12-01T10:02:00Z"
+        },
+        {
+          "id": "O-02-fail",
+          "change": "C-02",
+          "target": "H-02",
+          "version": "V-02",
+          "control": "K-02",
+          "result": "fail",
+          "measured_at": "2026-12-01T10:01:00Z",
+          "received_at": "2026-12-01T10:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "conflict",
+      "reason": "contradictory_observations",
+      "refs": [
+        "O-02",
+        "O-02-fail"
+      ]
+    }
+  },
+  {
+    "id": "03-valid",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:05:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-03",
+        "target": "H-03",
+        "version": "V-03",
+        "control": "K-03"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-03",
+          "change": "C-03",
+          "target": "H-03",
+          "version": "V-03",
+          "control": "K-03",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:01:00Z",
+          "received_at": "2026-12-01T10:05:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "verified",
+      "reason": "matching_fresh_postchange_observation",
+      "refs": [
+        "O-03"
+      ]
+    }
+  },
+  {
+    "id": "03-absent",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:05:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-03",
+        "target": "H-03",
+        "version": "V-03",
+        "control": "K-03"
+      },
+      "ansible_status": "succeeded",
+      "observations": []
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "missing_observation",
+      "refs": []
+    }
+  },
+  {
+    "id": "03-before_change",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:05:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-03",
+        "target": "H-03",
+        "version": "V-03",
+        "control": "K-03"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-03",
+          "change": "C-03",
+          "target": "H-03",
+          "version": "V-03",
+          "control": "K-03",
+          "result": "pass",
+          "measured_at": "2026-12-01T09:59:59Z",
+          "received_at": "2026-12-01T10:05:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "observation_not_after_change_end",
+      "refs": [
+        "O-03"
+      ]
+    }
+  },
+  {
+    "id": "03-wrong_target",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:05:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-03",
+        "target": "H-03",
+        "version": "V-03",
+        "control": "K-03"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-03",
+          "change": "C-03",
+          "target": "H-other",
+          "version": "V-03",
+          "control": "K-03",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:01:00Z",
+          "received_at": "2026-12-01T10:05:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "target_mismatch",
+      "refs": [
+        "O-03"
+      ]
+    }
+  },
+  {
+    "id": "03-wrong_version",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:05:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-03",
+        "target": "H-03",
+        "version": "V-03",
+        "control": "K-03"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-03",
+          "change": "C-03",
+          "target": "H-03",
+          "version": "V-other",
+          "control": "K-03",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:01:00Z",
+          "received_at": "2026-12-01T10:05:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "version_mismatch",
+      "refs": [
+        "O-03"
+      ]
+    }
+  },
+  {
+    "id": "03-conflict",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:05:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-03",
+        "target": "H-03",
+        "version": "V-03",
+        "control": "K-03"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-03",
+          "change": "C-03",
+          "target": "H-03",
+          "version": "V-03",
+          "control": "K-03",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:01:00Z",
+          "received_at": "2026-12-01T10:05:00Z"
+        },
+        {
+          "id": "O-03-fail",
+          "change": "C-03",
+          "target": "H-03",
+          "version": "V-03",
+          "control": "K-03",
+          "result": "fail",
+          "measured_at": "2026-12-01T10:01:00Z",
+          "received_at": "2026-12-01T10:05:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "conflict",
+      "reason": "contradictory_observations",
+      "refs": [
+        "O-03",
+        "O-03-fail"
+      ]
+    }
+  },
+  {
+    "id": "04-valid",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T23:59:00Z",
+      "review_at": "2026-12-02T00:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-04",
+        "target": "H-04",
+        "version": "V-04",
+        "control": "K-04"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-04",
+          "change": "C-04",
+          "target": "H-04",
+          "version": "V-04",
+          "control": "K-04",
+          "result": "pass",
+          "measured_at": "2026-12-02T00:01:00Z",
+          "received_at": "2026-12-02T00:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "verified",
+      "reason": "matching_fresh_postchange_observation",
+      "refs": [
+        "O-04"
+      ]
+    }
+  },
+  {
+    "id": "04-absent",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T23:59:00Z",
+      "review_at": "2026-12-02T00:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-04",
+        "target": "H-04",
+        "version": "V-04",
+        "control": "K-04"
+      },
+      "ansible_status": "succeeded",
+      "observations": []
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "missing_observation",
+      "refs": []
+    }
+  },
+  {
+    "id": "04-before_change",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T23:59:00Z",
+      "review_at": "2026-12-02T00:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-04",
+        "target": "H-04",
+        "version": "V-04",
+        "control": "K-04"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-04",
+          "change": "C-04",
+          "target": "H-04",
+          "version": "V-04",
+          "control": "K-04",
+          "result": "pass",
+          "measured_at": "2026-12-01T23:58:59Z",
+          "received_at": "2026-12-02T00:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "observation_not_after_change_end",
+      "refs": [
+        "O-04"
+      ]
+    }
+  },
+  {
+    "id": "04-wrong_target",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T23:59:00Z",
+      "review_at": "2026-12-02T00:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-04",
+        "target": "H-04",
+        "version": "V-04",
+        "control": "K-04"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-04",
+          "change": "C-04",
+          "target": "H-other",
+          "version": "V-04",
+          "control": "K-04",
+          "result": "pass",
+          "measured_at": "2026-12-02T00:01:00Z",
+          "received_at": "2026-12-02T00:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "target_mismatch",
+      "refs": [
+        "O-04"
+      ]
+    }
+  },
+  {
+    "id": "04-wrong_version",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T23:59:00Z",
+      "review_at": "2026-12-02T00:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-04",
+        "target": "H-04",
+        "version": "V-04",
+        "control": "K-04"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-04",
+          "change": "C-04",
+          "target": "H-04",
+          "version": "V-other",
+          "control": "K-04",
+          "result": "pass",
+          "measured_at": "2026-12-02T00:01:00Z",
+          "received_at": "2026-12-02T00:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "version_mismatch",
+      "refs": [
+        "O-04"
+      ]
+    }
+  },
+  {
+    "id": "04-conflict",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T23:59:00Z",
+      "review_at": "2026-12-02T00:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-04",
+        "target": "H-04",
+        "version": "V-04",
+        "control": "K-04"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-04",
+          "change": "C-04",
+          "target": "H-04",
+          "version": "V-04",
+          "control": "K-04",
+          "result": "pass",
+          "measured_at": "2026-12-02T00:01:00Z",
+          "received_at": "2026-12-02T00:02:00Z"
+        },
+        {
+          "id": "O-04-fail",
+          "change": "C-04",
+          "target": "H-04",
+          "version": "V-04",
+          "control": "K-04",
+          "result": "fail",
+          "measured_at": "2026-12-02T00:01:00Z",
+          "received_at": "2026-12-02T00:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "conflict",
+      "reason": "contradictory_observations",
+      "refs": [
+        "O-04",
+        "O-04-fail"
+      ]
+    }
+  },
+  {
+    "id": "05-valid",
+    "set": "core",
+    "input": {
+      "change_end": "2026-01-31T23:59:00Z",
+      "review_at": "2026-02-01T00:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-05",
+        "target": "H-05",
+        "version": "V-05",
+        "control": "K-05"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-05",
+          "change": "C-05",
+          "target": "H-05",
+          "version": "V-05",
+          "control": "K-05",
+          "result": "pass",
+          "measured_at": "2026-02-01T00:01:00Z",
+          "received_at": "2026-02-01T00:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "verified",
+      "reason": "matching_fresh_postchange_observation",
+      "refs": [
+        "O-05"
+      ]
+    }
+  },
+  {
+    "id": "05-absent",
+    "set": "core",
+    "input": {
+      "change_end": "2026-01-31T23:59:00Z",
+      "review_at": "2026-02-01T00:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-05",
+        "target": "H-05",
+        "version": "V-05",
+        "control": "K-05"
+      },
+      "ansible_status": "succeeded",
+      "observations": []
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "missing_observation",
+      "refs": []
+    }
+  },
+  {
+    "id": "05-before_change",
+    "set": "core",
+    "input": {
+      "change_end": "2026-01-31T23:59:00Z",
+      "review_at": "2026-02-01T00:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-05",
+        "target": "H-05",
+        "version": "V-05",
+        "control": "K-05"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-05",
+          "change": "C-05",
+          "target": "H-05",
+          "version": "V-05",
+          "control": "K-05",
+          "result": "pass",
+          "measured_at": "2026-01-31T23:58:59Z",
+          "received_at": "2026-02-01T00:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "observation_not_after_change_end",
+      "refs": [
+        "O-05"
+      ]
+    }
+  },
+  {
+    "id": "05-wrong_target",
+    "set": "core",
+    "input": {
+      "change_end": "2026-01-31T23:59:00Z",
+      "review_at": "2026-02-01T00:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-05",
+        "target": "H-05",
+        "version": "V-05",
+        "control": "K-05"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-05",
+          "change": "C-05",
+          "target": "H-other",
+          "version": "V-05",
+          "control": "K-05",
+          "result": "pass",
+          "measured_at": "2026-02-01T00:01:00Z",
+          "received_at": "2026-02-01T00:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "target_mismatch",
+      "refs": [
+        "O-05"
+      ]
+    }
+  },
+  {
+    "id": "05-wrong_version",
+    "set": "core",
+    "input": {
+      "change_end": "2026-01-31T23:59:00Z",
+      "review_at": "2026-02-01T00:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-05",
+        "target": "H-05",
+        "version": "V-05",
+        "control": "K-05"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-05",
+          "change": "C-05",
+          "target": "H-05",
+          "version": "V-other",
+          "control": "K-05",
+          "result": "pass",
+          "measured_at": "2026-02-01T00:01:00Z",
+          "received_at": "2026-02-01T00:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "version_mismatch",
+      "refs": [
+        "O-05"
+      ]
+    }
+  },
+  {
+    "id": "05-conflict",
+    "set": "core",
+    "input": {
+      "change_end": "2026-01-31T23:59:00Z",
+      "review_at": "2026-02-01T00:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-05",
+        "target": "H-05",
+        "version": "V-05",
+        "control": "K-05"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-05",
+          "change": "C-05",
+          "target": "H-05",
+          "version": "V-05",
+          "control": "K-05",
+          "result": "pass",
+          "measured_at": "2026-02-01T00:01:00Z",
+          "received_at": "2026-02-01T00:02:00Z"
+        },
+        {
+          "id": "O-05-fail",
+          "change": "C-05",
+          "target": "H-05",
+          "version": "V-05",
+          "control": "K-05",
+          "result": "fail",
+          "measured_at": "2026-02-01T00:01:00Z",
+          "received_at": "2026-02-01T00:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "conflict",
+      "reason": "contradictory_observations",
+      "refs": [
+        "O-05",
+        "O-05-fail"
+      ]
+    }
+  },
+  {
+    "id": "06-valid",
+    "set": "core",
+    "input": {
+      "change_end": "2028-02-28T23:59:00Z",
+      "review_at": "2028-02-29T00:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-06",
+        "target": "H-06",
+        "version": "V-06",
+        "control": "K-06"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-06",
+          "change": "C-06",
+          "target": "H-06",
+          "version": "V-06",
+          "control": "K-06",
+          "result": "pass",
+          "measured_at": "2028-02-29T00:01:00Z",
+          "received_at": "2028-02-29T00:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "verified",
+      "reason": "matching_fresh_postchange_observation",
+      "refs": [
+        "O-06"
+      ]
+    }
+  },
+  {
+    "id": "06-absent",
+    "set": "core",
+    "input": {
+      "change_end": "2028-02-28T23:59:00Z",
+      "review_at": "2028-02-29T00:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-06",
+        "target": "H-06",
+        "version": "V-06",
+        "control": "K-06"
+      },
+      "ansible_status": "succeeded",
+      "observations": []
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "missing_observation",
+      "refs": []
+    }
+  },
+  {
+    "id": "06-before_change",
+    "set": "core",
+    "input": {
+      "change_end": "2028-02-28T23:59:00Z",
+      "review_at": "2028-02-29T00:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-06",
+        "target": "H-06",
+        "version": "V-06",
+        "control": "K-06"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-06",
+          "change": "C-06",
+          "target": "H-06",
+          "version": "V-06",
+          "control": "K-06",
+          "result": "pass",
+          "measured_at": "2028-02-28T23:58:59Z",
+          "received_at": "2028-02-29T00:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "observation_not_after_change_end",
+      "refs": [
+        "O-06"
+      ]
+    }
+  },
+  {
+    "id": "06-wrong_target",
+    "set": "core",
+    "input": {
+      "change_end": "2028-02-28T23:59:00Z",
+      "review_at": "2028-02-29T00:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-06",
+        "target": "H-06",
+        "version": "V-06",
+        "control": "K-06"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-06",
+          "change": "C-06",
+          "target": "H-other",
+          "version": "V-06",
+          "control": "K-06",
+          "result": "pass",
+          "measured_at": "2028-02-29T00:01:00Z",
+          "received_at": "2028-02-29T00:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "target_mismatch",
+      "refs": [
+        "O-06"
+      ]
+    }
+  },
+  {
+    "id": "06-wrong_version",
+    "set": "core",
+    "input": {
+      "change_end": "2028-02-28T23:59:00Z",
+      "review_at": "2028-02-29T00:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-06",
+        "target": "H-06",
+        "version": "V-06",
+        "control": "K-06"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-06",
+          "change": "C-06",
+          "target": "H-06",
+          "version": "V-other",
+          "control": "K-06",
+          "result": "pass",
+          "measured_at": "2028-02-29T00:01:00Z",
+          "received_at": "2028-02-29T00:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "version_mismatch",
+      "refs": [
+        "O-06"
+      ]
+    }
+  },
+  {
+    "id": "06-conflict",
+    "set": "core",
+    "input": {
+      "change_end": "2028-02-28T23:59:00Z",
+      "review_at": "2028-02-29T00:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-06",
+        "target": "H-06",
+        "version": "V-06",
+        "control": "K-06"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-06",
+          "change": "C-06",
+          "target": "H-06",
+          "version": "V-06",
+          "control": "K-06",
+          "result": "pass",
+          "measured_at": "2028-02-29T00:01:00Z",
+          "received_at": "2028-02-29T00:02:00Z"
+        },
+        {
+          "id": "O-06-fail",
+          "change": "C-06",
+          "target": "H-06",
+          "version": "V-06",
+          "control": "K-06",
+          "result": "fail",
+          "measured_at": "2028-02-29T00:01:00Z",
+          "received_at": "2028-02-29T00:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "conflict",
+      "reason": "contradictory_observations",
+      "refs": [
+        "O-06",
+        "O-06-fail"
+      ]
+    }
+  },
+  {
+    "id": "07-valid",
+    "set": "core",
+    "input": {
+      "change_end": "2026-03-29T00:59:00Z",
+      "review_at": "2026-03-29T01:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-07",
+        "target": "H-07",
+        "version": "V-07",
+        "control": "K-07"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-07",
+          "change": "C-07",
+          "target": "H-07",
+          "version": "V-07",
+          "control": "K-07",
+          "result": "pass",
+          "measured_at": "2026-03-29T01:01:00Z",
+          "received_at": "2026-03-29T01:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "verified",
+      "reason": "matching_fresh_postchange_observation",
+      "refs": [
+        "O-07"
+      ]
+    }
+  },
+  {
+    "id": "07-absent",
+    "set": "core",
+    "input": {
+      "change_end": "2026-03-29T00:59:00Z",
+      "review_at": "2026-03-29T01:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-07",
+        "target": "H-07",
+        "version": "V-07",
+        "control": "K-07"
+      },
+      "ansible_status": "succeeded",
+      "observations": []
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "missing_observation",
+      "refs": []
+    }
+  },
+  {
+    "id": "07-before_change",
+    "set": "core",
+    "input": {
+      "change_end": "2026-03-29T00:59:00Z",
+      "review_at": "2026-03-29T01:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-07",
+        "target": "H-07",
+        "version": "V-07",
+        "control": "K-07"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-07",
+          "change": "C-07",
+          "target": "H-07",
+          "version": "V-07",
+          "control": "K-07",
+          "result": "pass",
+          "measured_at": "2026-03-29T00:58:59Z",
+          "received_at": "2026-03-29T01:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "observation_not_after_change_end",
+      "refs": [
+        "O-07"
+      ]
+    }
+  },
+  {
+    "id": "07-wrong_target",
+    "set": "core",
+    "input": {
+      "change_end": "2026-03-29T00:59:00Z",
+      "review_at": "2026-03-29T01:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-07",
+        "target": "H-07",
+        "version": "V-07",
+        "control": "K-07"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-07",
+          "change": "C-07",
+          "target": "H-other",
+          "version": "V-07",
+          "control": "K-07",
+          "result": "pass",
+          "measured_at": "2026-03-29T01:01:00Z",
+          "received_at": "2026-03-29T01:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "target_mismatch",
+      "refs": [
+        "O-07"
+      ]
+    }
+  },
+  {
+    "id": "07-wrong_version",
+    "set": "core",
+    "input": {
+      "change_end": "2026-03-29T00:59:00Z",
+      "review_at": "2026-03-29T01:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-07",
+        "target": "H-07",
+        "version": "V-07",
+        "control": "K-07"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-07",
+          "change": "C-07",
+          "target": "H-07",
+          "version": "V-other",
+          "control": "K-07",
+          "result": "pass",
+          "measured_at": "2026-03-29T01:01:00Z",
+          "received_at": "2026-03-29T01:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "version_mismatch",
+      "refs": [
+        "O-07"
+      ]
+    }
+  },
+  {
+    "id": "07-conflict",
+    "set": "core",
+    "input": {
+      "change_end": "2026-03-29T00:59:00Z",
+      "review_at": "2026-03-29T01:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-07",
+        "target": "H-07",
+        "version": "V-07",
+        "control": "K-07"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-07",
+          "change": "C-07",
+          "target": "H-07",
+          "version": "V-07",
+          "control": "K-07",
+          "result": "pass",
+          "measured_at": "2026-03-29T01:01:00Z",
+          "received_at": "2026-03-29T01:02:00Z"
+        },
+        {
+          "id": "O-07-fail",
+          "change": "C-07",
+          "target": "H-07",
+          "version": "V-07",
+          "control": "K-07",
+          "result": "fail",
+          "measured_at": "2026-03-29T01:01:00Z",
+          "received_at": "2026-03-29T01:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "conflict",
+      "reason": "contradictory_observations",
+      "refs": [
+        "O-07",
+        "O-07-fail"
+      ]
+    }
+  },
+  {
+    "id": "08-valid",
+    "set": "core",
+    "input": {
+      "change_end": "2026-10-25T00:59:00Z",
+      "review_at": "2026-10-25T01:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-08",
+        "target": "H-08",
+        "version": "V-08",
+        "control": "K-08"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-08",
+          "change": "C-08",
+          "target": "H-08",
+          "version": "V-08",
+          "control": "K-08",
+          "result": "pass",
+          "measured_at": "2026-10-25T01:01:00Z",
+          "received_at": "2026-10-25T01:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "verified",
+      "reason": "matching_fresh_postchange_observation",
+      "refs": [
+        "O-08"
+      ]
+    }
+  },
+  {
+    "id": "08-absent",
+    "set": "core",
+    "input": {
+      "change_end": "2026-10-25T00:59:00Z",
+      "review_at": "2026-10-25T01:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-08",
+        "target": "H-08",
+        "version": "V-08",
+        "control": "K-08"
+      },
+      "ansible_status": "succeeded",
+      "observations": []
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "missing_observation",
+      "refs": []
+    }
+  },
+  {
+    "id": "08-before_change",
+    "set": "core",
+    "input": {
+      "change_end": "2026-10-25T00:59:00Z",
+      "review_at": "2026-10-25T01:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-08",
+        "target": "H-08",
+        "version": "V-08",
+        "control": "K-08"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-08",
+          "change": "C-08",
+          "target": "H-08",
+          "version": "V-08",
+          "control": "K-08",
+          "result": "pass",
+          "measured_at": "2026-10-25T00:58:59Z",
+          "received_at": "2026-10-25T01:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "observation_not_after_change_end",
+      "refs": [
+        "O-08"
+      ]
+    }
+  },
+  {
+    "id": "08-wrong_target",
+    "set": "core",
+    "input": {
+      "change_end": "2026-10-25T00:59:00Z",
+      "review_at": "2026-10-25T01:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-08",
+        "target": "H-08",
+        "version": "V-08",
+        "control": "K-08"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-08",
+          "change": "C-08",
+          "target": "H-other",
+          "version": "V-08",
+          "control": "K-08",
+          "result": "pass",
+          "measured_at": "2026-10-25T01:01:00Z",
+          "received_at": "2026-10-25T01:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "target_mismatch",
+      "refs": [
+        "O-08"
+      ]
+    }
+  },
+  {
+    "id": "08-wrong_version",
+    "set": "core",
+    "input": {
+      "change_end": "2026-10-25T00:59:00Z",
+      "review_at": "2026-10-25T01:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-08",
+        "target": "H-08",
+        "version": "V-08",
+        "control": "K-08"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-08",
+          "change": "C-08",
+          "target": "H-08",
+          "version": "V-other",
+          "control": "K-08",
+          "result": "pass",
+          "measured_at": "2026-10-25T01:01:00Z",
+          "received_at": "2026-10-25T01:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "version_mismatch",
+      "refs": [
+        "O-08"
+      ]
+    }
+  },
+  {
+    "id": "08-conflict",
+    "set": "core",
+    "input": {
+      "change_end": "2026-10-25T00:59:00Z",
+      "review_at": "2026-10-25T01:03:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-08",
+        "target": "H-08",
+        "version": "V-08",
+        "control": "K-08"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-08",
+          "change": "C-08",
+          "target": "H-08",
+          "version": "V-08",
+          "control": "K-08",
+          "result": "pass",
+          "measured_at": "2026-10-25T01:01:00Z",
+          "received_at": "2026-10-25T01:02:00Z"
+        },
+        {
+          "id": "O-08-fail",
+          "change": "C-08",
+          "target": "H-08",
+          "version": "V-08",
+          "control": "K-08",
+          "result": "fail",
+          "measured_at": "2026-10-25T01:01:00Z",
+          "received_at": "2026-10-25T01:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "conflict",
+      "reason": "contradictory_observations",
+      "refs": [
+        "O-08",
+        "O-08-fail"
+      ]
+    }
+  },
+  {
+    "id": "09-valid",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:09:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-09",
+        "target": "H-09",
+        "version": "V-09",
+        "control": "K-09"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-09",
+          "change": "C-09",
+          "target": "H-09",
+          "version": "V-09",
+          "control": "K-09",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:01:00Z",
+          "received_at": "2026-12-01T10:08:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "verified",
+      "reason": "matching_fresh_postchange_observation",
+      "refs": [
+        "O-09"
+      ]
+    }
+  },
+  {
+    "id": "09-absent",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:09:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-09",
+        "target": "H-09",
+        "version": "V-09",
+        "control": "K-09"
+      },
+      "ansible_status": "succeeded",
+      "observations": []
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "missing_observation",
+      "refs": []
+    }
+  },
+  {
+    "id": "09-before_change",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:09:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-09",
+        "target": "H-09",
+        "version": "V-09",
+        "control": "K-09"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-09",
+          "change": "C-09",
+          "target": "H-09",
+          "version": "V-09",
+          "control": "K-09",
+          "result": "pass",
+          "measured_at": "2026-12-01T09:59:59Z",
+          "received_at": "2026-12-01T10:08:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "observation_not_after_change_end",
+      "refs": [
+        "O-09"
+      ]
+    }
+  },
+  {
+    "id": "09-wrong_target",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:09:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-09",
+        "target": "H-09",
+        "version": "V-09",
+        "control": "K-09"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-09",
+          "change": "C-09",
+          "target": "H-other",
+          "version": "V-09",
+          "control": "K-09",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:01:00Z",
+          "received_at": "2026-12-01T10:08:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "target_mismatch",
+      "refs": [
+        "O-09"
+      ]
+    }
+  },
+  {
+    "id": "09-wrong_version",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:09:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-09",
+        "target": "H-09",
+        "version": "V-09",
+        "control": "K-09"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-09",
+          "change": "C-09",
+          "target": "H-09",
+          "version": "V-other",
+          "control": "K-09",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:01:00Z",
+          "received_at": "2026-12-01T10:08:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "version_mismatch",
+      "refs": [
+        "O-09"
+      ]
+    }
+  },
+  {
+    "id": "09-conflict",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:09:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-09",
+        "target": "H-09",
+        "version": "V-09",
+        "control": "K-09"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-09",
+          "change": "C-09",
+          "target": "H-09",
+          "version": "V-09",
+          "control": "K-09",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:01:00Z",
+          "received_at": "2026-12-01T10:08:00Z"
+        },
+        {
+          "id": "O-09-fail",
+          "change": "C-09",
+          "target": "H-09",
+          "version": "V-09",
+          "control": "K-09",
+          "result": "fail",
+          "measured_at": "2026-12-01T10:01:00Z",
+          "received_at": "2026-12-01T10:08:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "conflict",
+      "reason": "contradictory_observations",
+      "refs": [
+        "O-09",
+        "O-09-fail"
+      ]
+    }
+  },
+  {
+    "id": "10-valid",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:00:03Z",
+      "ttl_s": 4,
+      "scope": {
+        "change": "C-10",
+        "target": "H-10",
+        "version": "V-10",
+        "control": "K-10"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-10",
+          "change": "C-10",
+          "target": "H-10",
+          "version": "V-10",
+          "control": "K-10",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:00:01Z",
+          "received_at": "2026-12-01T10:00:02Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "verified",
+      "reason": "matching_fresh_postchange_observation",
+      "refs": [
+        "O-10"
+      ]
+    }
+  },
+  {
+    "id": "10-absent",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:00:03Z",
+      "ttl_s": 4,
+      "scope": {
+        "change": "C-10",
+        "target": "H-10",
+        "version": "V-10",
+        "control": "K-10"
+      },
+      "ansible_status": "succeeded",
+      "observations": []
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "missing_observation",
+      "refs": []
+    }
+  },
+  {
+    "id": "10-before_change",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:00:03Z",
+      "ttl_s": 4,
+      "scope": {
+        "change": "C-10",
+        "target": "H-10",
+        "version": "V-10",
+        "control": "K-10"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-10",
+          "change": "C-10",
+          "target": "H-10",
+          "version": "V-10",
+          "control": "K-10",
+          "result": "pass",
+          "measured_at": "2026-12-01T09:59:59Z",
+          "received_at": "2026-12-01T10:00:02Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "observation_not_after_change_end",
+      "refs": [
+        "O-10"
+      ]
+    }
+  },
+  {
+    "id": "10-wrong_target",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:00:03Z",
+      "ttl_s": 4,
+      "scope": {
+        "change": "C-10",
+        "target": "H-10",
+        "version": "V-10",
+        "control": "K-10"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-10",
+          "change": "C-10",
+          "target": "H-other",
+          "version": "V-10",
+          "control": "K-10",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:00:01Z",
+          "received_at": "2026-12-01T10:00:02Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "target_mismatch",
+      "refs": [
+        "O-10"
+      ]
+    }
+  },
+  {
+    "id": "10-wrong_version",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:00:03Z",
+      "ttl_s": 4,
+      "scope": {
+        "change": "C-10",
+        "target": "H-10",
+        "version": "V-10",
+        "control": "K-10"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-10",
+          "change": "C-10",
+          "target": "H-10",
+          "version": "V-other",
+          "control": "K-10",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:00:01Z",
+          "received_at": "2026-12-01T10:00:02Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "indeterminate",
+      "reason": "version_mismatch",
+      "refs": [
+        "O-10"
+      ]
+    }
+  },
+  {
+    "id": "10-conflict",
+    "set": "core",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:00:03Z",
+      "ttl_s": 4,
+      "scope": {
+        "change": "C-10",
+        "target": "H-10",
+        "version": "V-10",
+        "control": "K-10"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-10",
+          "change": "C-10",
+          "target": "H-10",
+          "version": "V-10",
+          "control": "K-10",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:00:01Z",
+          "received_at": "2026-12-01T10:00:02Z"
+        },
+        {
+          "id": "O-10-fail",
+          "change": "C-10",
+          "target": "H-10",
+          "version": "V-10",
+          "control": "K-10",
+          "result": "fail",
+          "measured_at": "2026-12-01T10:00:01Z",
+          "received_at": "2026-12-01T10:00:02Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "conflict",
+      "reason": "contradictory_observations",
+      "refs": [
+        "O-10",
+        "O-10-fail"
+      ]
+    }
+  },
+  {
+    "id": "02-ttl_boundary_valid",
+    "set": "supplemental",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:11:00Z",
+      "ttl_s": 600,
+      "scope": {
+        "change": "C-02",
+        "target": "H-02",
+        "version": "V-02",
+        "control": "K-02"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-02",
+          "change": "C-02",
+          "target": "H-02",
+          "version": "V-02",
+          "control": "K-02",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:01:00Z",
+          "received_at": "2026-12-01T10:02:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "verified",
+      "reason": "matching_fresh_postchange_observation",
+      "refs": [
+        "O-02"
+      ]
+    }
+  },
+  {
+    "id": "10-seconds_precision_valid",
+    "set": "supplemental",
+    "input": {
+      "change_end": "2026-12-01T10:00:00Z",
+      "review_at": "2026-12-01T10:00:03Z",
+      "ttl_s": 3,
+      "scope": {
+        "change": "C-10",
+        "target": "H-10",
+        "version": "V-10",
+        "control": "K-10"
+      },
+      "ansible_status": "succeeded",
+      "observations": [
+        {
+          "id": "O-10",
+          "change": "C-10",
+          "target": "H-10",
+          "version": "V-10",
+          "control": "K-10",
+          "result": "pass",
+          "measured_at": "2026-12-01T10:00:01Z",
+          "received_at": "2026-12-01T10:00:02Z"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "verified",
+      "reason": "matching_fresh_postchange_observation",
+      "refs": [
+        "O-10"
+      ]
+    }
+  }
+]
