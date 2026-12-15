@@ -1,3 +1,5 @@
+import { createPassagesView } from "./passages-view.js";
+
 const decisions = {
   maintenance_window: [
     "Skipped · Maintenance window",
@@ -346,7 +348,9 @@ export function createPlanningView({ api, openRun }) {
         };
         row("Scheduled for", stamp(entry.scheduled_for));
         row("Decision recorded", stamp(entry.recorded_at));
-        row("Scheduler decision", node("dd", title));
+        const decision = node("dd", title);
+        decision.tabIndex = -1;
+        row("Scheduler decision", decision);
         const values = describeReceipt(entry);
         row("Linked run · current state", node("dd", values.status));
         const digest = document.createElement("dd");
@@ -375,6 +379,15 @@ export function createPlanningView({ api, openRun }) {
           });
           receipt.append(inspect);
         }
+        receipt.append(
+          createPassagesView({
+            api,
+            scheduleId: schedule.id,
+            entry,
+            decision,
+            openRun,
+          }),
+        );
         item.append(receipt);
         journal.append(item);
       }

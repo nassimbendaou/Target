@@ -12,7 +12,7 @@ from joserfc.errors import JoseError
 from requests import RequestException
 
 from .auth import FLOW_COOKIE, ORIGIN, can_manage_templates, can_operate, cookie
-from . import diagnostics, monitoring
+from . import diagnostics, monitoring, passages
 from .schedules import (
     DEFAULT_JOURNAL_LIMIT,
     DEFAULT_PREVIEW_COUNT,
@@ -37,7 +37,9 @@ def _optional_count(query, name, default):
     return int(count)
 
 
-def make_handler(app, auth, monitoring_token=None, diagnostics_token=None):
+def make_handler(
+    app, auth, monitoring_token=None, diagnostics_token=None, passages_ranker=None
+):
     diagnostics.require_distinct(monitoring_token, diagnostics_token)
 
     class Handler(BaseHTTPRequestHandler):
@@ -238,7 +240,9 @@ def make_handler(app, auth, monitoring_token=None, diagnostics_token=None):
         def mutate(self):
             if not self.allowed_host():
                 return self.respond(403, {"error": "Invalid host"})
-            path = urlsplit(self.path).path
+            url = urlsplit(self.path)
+            path = url.path
+            passage_scope = passages.schedule_id_for(path)
             if path in monitoring.PATHS or path == diagnostics.PATH:
                 token = (
                     diagnostics_token if path == diagnostics.PATH else monitoring_token
@@ -262,7 +266,9 @@ def make_handler(app, auth, monitoring_token=None, diagnostics_token=None):
             schedule_path = path == "/api/schedules" or path.startswith(
                 "/api/schedules/"
             )
-            limit = 4096 if layout_path or schedule_path else 1024
+            limit = (
+                4096 if (layout_path or schedule_path) and not passage_scope else 1024
+            )
             length = self.headers.get("Content-Length", "0")
             if (
                 self.headers.get("Transfer-Encoding")
@@ -280,6 +286,12 @@ def make_handler(app, auth, monitoring_token=None, diagnostics_token=None):
                 self.headers.get("X-CSRF-Token", "").encode(), session["csrf"].encode()
             ):
                 return self.respond(403, {"error": "Invalid CSRF token"})
+            if passage_scope:
+                return self.search_passages(passage_scope, length, url.query)
+            if path.startswith("/api/schedules/") and path.endswith(
+                passages.REQUEST_SUFFIX
+            ):
+                return self.respond(404, {"error": "Occurrence not found"})
             if layout_path:
                 return self.mutate_template(path, length, session)
             if schedule_path:
@@ -339,6 +351,28 @@ def make_handler(app, auth, monitoring_token=None, diagnostics_token=None):
                     return self.respond(409, {"error": "Job is no longer running"})
                 return self.respond(202, job)
             return self.respond(400, {"error": "Unsupported request"})
+
+        def search_passages(self, schedule_id, length, query):
+            if self.command != "POST":
+                return self.respond(
+                    405, {"error": "Unsupported method"}, headers=[("Allow", "POST")]
+                )
+            if query:
+                return self.respond(
+                    400, {"error": "Send the search in the request body"}
+                )
+            try:
+                payload = self.read_json(length)
+                result = passages.search(
+                    app.store, schedule_id, payload, passages_ranker
+                )
+            except KeyError:
+                return self.respond(404, {"error": "Occurrence not found"})
+            except ValueError as error:
+                return self.respond(400, {"error": str(error)})
+            except sqlite3.Error:
+                return self.respond(503, {"error": "Receipt passages unavailable"})
+            return self.respond(200, result)
 
         def mutate_schedule(self, path, length, session):
             if not can_manage_templates(session):

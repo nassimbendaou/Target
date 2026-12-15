@@ -207,6 +207,18 @@ function focusInspector(target = "detail") {
     output: "#output-heading",
     timeline: "#timeline-heading",
   };
+  if (typeof target === "object") {
+    const row = [
+      ...document.querySelectorAll("#run-timeline [data-event-id]"),
+    ].find((element) => element.dataset.eventId === String(target.eventId));
+    if (row) {
+      document.querySelector("#timeline-heading").parentElement.open = true;
+      row.focus({ preventScroll: true });
+      row.scrollIntoView({ block: "nearest" });
+      return;
+    }
+    target = "timeline";
+  }
   const title = document.querySelector(anchors[target]);
   if (target === "output")
     elements.output.scrollTop = elements.output.scrollHeight;
@@ -238,6 +250,10 @@ function renderDetails() {
   document.querySelector("#run-timeline").replaceChildren(
     ...events.map((event) => {
       const item = document.createElement("li");
+      if (Number.isSafeInteger(event.id)) {
+        item.dataset.eventId = String(event.id);
+        item.tabIndex = -1;
+      }
       const label = document.createElement("span");
       label.textContent = eventLabels[event.event] || event.event;
       const time = document.createElement("time");
@@ -582,10 +598,12 @@ const schedulesView = createScheduleView({
   api,
   canManage: () => Boolean(session?.can_manage_schedules),
   getCatalog: () => catalog,
-  openRun: async (id) => {
+  openRun: async (id, eventId) => {
     if (!jobs.some((job) => job.id === id)) await loadJobs();
-    if (!jobs.some((job) => job.id === id)) return false;
-    inspectFromTriage(id, "timeline");
+    const job = jobs.find((item) => item.id === id);
+    if (!job || (eventId && !job.events?.some((event) => event.id === eventId)))
+      return false;
+    inspectFromTriage(id, eventId ? { eventId } : "timeline");
     return true;
   },
 });

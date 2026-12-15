@@ -73,6 +73,10 @@ Open **Occurrence receipt** on a recorded decision in the Planning agenda. The r
 
 Each journal entry includes `receipt: {job_status, snapshot_revision}`. Both fields are nullable. For a skipped occurrence they do not apply; for an enqueued occurrence, a null value signals unavailable or unrecognized evidence. Only a canonical linked run ID is returned, and no raw inputs, output, identities, or paths are included. The receipt uses the existing signed-in browser journal; machine credentials cannot read it. No export or job action is added.
 
+Use [Passages to verify](docs/RECEIPT-PASSAGES.md) within a receipt to find its
+recorded decision or jump to its linked run's exact timeline event. The
+search is read-only and local, with optional model ranking off by default.
+
 ### Schedule collision radar
 
 Preview flags when another eligible schedule is due at the exact same instant, even if its local time or time zone differs. It checks the requested projected occurrences (up to 10) within the first 30 elapsed UTC days. Both schedules must be eligible for that occurrence: paused schedules, templates awaiting review, and times covered by maintenance are not included. It neither predicts the winner or a skipped run nor estimates overlap based on run duration. Both schedules compete for one worker, but this read-only warning changes no scheduling or dispatch behavior.
