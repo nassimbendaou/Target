@@ -1,0 +1,20 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { describeDecision, projectedDates } from "../frontend/planning-view.js";
+
+test("deduplicates projected occurrences and orders them chronologically", () => {
+  const early = "2026-03-23T09:00:00+00:00";
+  const late = "2026-04-27T08:00:00+00:00";
+  assert.deepEqual(projectedDates([late, early, late]), [early, late]);
+});
+
+test("queued does not mean success; missed decisions have distinct explanations", () => {
+  assert.match(describeDecision("enqueued").join(" "), /not a run result/);
+  assert.match(describeDecision("worker_busy")[0], /Worker busy/);
+  assert.match(describeDecision("before_scheduler_start")[0], /Before startup/);
+  assert.match(
+    describeDecision("past_dispatch_window")[0],
+    /Dispatch window passed/,
+  );
+  assert.equal(describeDecision("new status")[0], "Decision unavailable");
+});

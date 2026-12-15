@@ -244,10 +244,18 @@ class TargetApp:
                             "Recurrence unavailable. Review the timing and time zone.",
                         )
                         continue
-                    if due < started_at or instant - due > LATE_SECONDS:
-                        self.schedules.record(db, schedule, following, "missed")
+                    if due < started_at:
+                        self.schedules.record(
+                            db, schedule, following, "before_scheduler_start", instant
+                        )
+                    elif instant - due > LATE_SECONDS:
+                        self.schedules.record(
+                            db, schedule, following, "past_dispatch_window", instant
+                        )
                     elif job_id or self._active_job(db):
-                        self.schedules.record(db, schedule, following, "busy")
+                        self.schedules.record(
+                            db, schedule, following, "worker_busy", instant
+                        )
                     else:
                         job_id = self._enqueue(
                             db,
@@ -265,7 +273,7 @@ class TargetApp:
                         # Cursor advancement and the durable queued job commit
                         # together. A restart never repeats this occurrence.
                         self.schedules.record(
-                            db, schedule, following, "launched", job_id
+                            db, schedule, following, "enqueued", instant, job_id
                         )
             if job_id:
                 self._start_job(job_id)

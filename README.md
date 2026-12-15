@@ -57,6 +57,16 @@ The local API must be running at the scheduled time; the browser can be closed. 
 
 All signed-in users can read schedules; only administrators can create, edit, pause, enable, or remove them. Removing a schedule does not remove jobs or cancel an already queued run. A template rename does not change execution. If its approved playbook bytes, inventory, configuration, or target changes, review the schedule before enabling it again. Archived templates cannot dispatch. Scheduled jobs use the same local worker and immutable input snapshots as manual launches. The run timeline records the local scheduler, schedule name, and intended occurrence as a system event.
 
+### Calendar preview and observed history
+
+A preview shows up to ten future **calendar** occurrences using the scheduler's time-zone and recurrence logic. It is not a promise that a run will be created. A paused or blocked schedule's preview is hypothetical, and previewing an unsaved draft does not create, change, or run anything.
+
+The schedule journal records actual decisions in UTC: **Run created** (`enqueued`), **Worker busy** (`worker_busy`), **Before scheduler start** (`before_scheduler_start`), or **Past the dispatch window** (`past_dispatch_window`). Each entry separates the intended `scheduled_for` timestamp from the scheduler's `recorded_at` timestamp. A run being created means a job was queued, not that it started or succeeded. A timestamp before scheduler start is not proof of an outage. If the clock or process skips several occurrences, the journal describes only the persisted due occurrence the scheduler evaluated, not every elapsed calendar date. There is no backfill of earlier history and no catch-up execution.
+
+The latest 100 observed decisions per schedule are retained. Changes to a schedule's recurrence or time zone do not rewrite previously recorded UTC timestamps. Removing a schedule removes its journal but keeps its jobs and usual run evidence.
+
+Signed-in users can read `GET /api/schedules/{id}/preview?count=5` (range 1–10) and `GET /api/schedules/{id}/journal?limit=20` (range 1–50). Administrators can use `POST /api/schedules/preview` with `{"rule": ..., "count": 5}` for a draft, using the existing local-origin and CSRF checks. These are application routes, not part of the machine integration credentials.
+
 ## Compare runs
 
 Open **Compare** or choose **Compare run** from a finished job's details to make it the candidate. All signed-in roles can compare runs. This view uses the latest 100 jobs already returned by the authenticated history API, independently of the Jobs filters. It does not launch jobs, send logs elsewhere or save selections outside the page.

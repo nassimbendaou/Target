@@ -11,6 +11,20 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 MAX_SCHEDULES = 100
 MAX_MONTHLY_SLOTS = 12
+DEFAULT_PREVIEW_COUNT = 5
+MAX_PREVIEW_COUNT = 10
+DEFAULT_JOURNAL_LIMIT = 20
+MAX_JOURNAL_LIMIT = 50
+JOURNAL_RETENTION = 100
+
+# Preserve last_status for pre-existing readers while recording exactly
+# which observation led to that result.
+DECISION_STATUS = {
+    "enqueued": "launched",
+    "worker_busy": "busy",
+    "before_scheduler_start": "missed",
+    "past_dispatch_window": "missed",
+}
 POLL_SECONDS = 3
 LATE_SECONDS = 30
 UTC = timezone.utc
@@ -175,6 +189,28 @@ def iso(epoch):
     return datetime.fromtimestamp(epoch, UTC).isoformat() if epoch is not None else None
 
 
+def preview_dates(rule, instant, count, state="draft", floor=None):
+    if not _integer(count, 1, MAX_PREVIEW_COUNT):
+        raise ValueError(f"Preview count must be between 1 and {MAX_PREVIEW_COUNT}")
+    cursor = max(instant, floor) if floor is not None else instant
+    occurrences = []
+    for _ in range(count):
+        cursor = next_after(rule, cursor)
+        occurrences.append(iso(cursor))
+    return {"as_of": iso(instant), "state": state, "occurrences": occurrences}
+
+
+def draft_preview(payload, instant):
+    if not isinstance(payload, dict) or set(payload) not in (
+        {"rule"},
+        {"rule", "count"},
+    ):
+        raise ValueError("Expected a recurrence rule and optional preview count")
+    return preview_dates(
+        payload["rule"], instant, payload.get("count", DEFAULT_PREVIEW_COUNT)
+    )
+
+
 def execution_revision(template):
     # A title/description/group rename is harmless. Changes to executable bytes
     # or the execution target need renewed approval by the schedule owner.
@@ -214,6 +250,15 @@ class ScheduleStore:
                 "CREATE INDEX IF NOT EXISTS schedules_due ON schedules(enabled, next_run_at, id)"
             )
 
+            db.execute("""CREATE TABLE IF NOT EXISTS schedule_journal (
+                schedule_id TEXT NOT NULL,
+                scheduled_for INTEGER NOT NULL,
+                recorded_at INTEGER NOT NULL,
+                decision TEXT NOT NULL,
+                job_id TEXT,
+                PRIMARY KEY (schedule_id, scheduled_for)
+            )""")
+
     @staticmethod
     def _public(row):
         return {
@@ -247,6 +292,42 @@ class ScheduleStore:
         if row is None:
             raise KeyError(schedule_id)
         return row
+
+    def preview(self, schedule_id, instant, count):
+        with self.store.connect() as db:
+            row = self._get(db, schedule_id)
+        if row["pause_reason"]:
+            state = "review_required"
+        else:
+            state = "enabled" if row["enabled"] else "paused"
+        floor = row["last_occurrence"]
+        if state == "enabled" and row["next_run_at"] is not None:
+            # Honor a future durable cursor, even when the clock rolled back.
+            floor = max(floor or 0, row["next_run_at"] - 1)
+        return preview_dates(json.loads(row["spec"]), instant, count, state, floor)
+
+    def journal(self, schedule_id, limit):
+        if not _integer(limit, 1, MAX_JOURNAL_LIMIT):
+            raise ValueError(f"Journal limit must be between 1 and {MAX_JOURNAL_LIMIT}")
+        with self.store.connect() as db:
+            db.execute("BEGIN")
+            self._get(db, schedule_id)
+            rows = db.execute(
+                """SELECT scheduled_for, recorded_at, decision, job_id FROM schedule_journal
+                   WHERE schedule_id = ? ORDER BY scheduled_for DESC LIMIT ?""",
+                (schedule_id, limit),
+            ).fetchall()
+        return {
+            "entries": [
+                {
+                    "scheduled_for": iso(row["scheduled_for"]),
+                    "recorded_at": iso(row["recorded_at"]),
+                    "decision": row["decision"],
+                    "job_id": row["job_id"],
+                }
+                for row in rows
+            ]
+        }
 
     @staticmethod
     def block_template(db, template_id, archived):
@@ -307,6 +388,10 @@ class ScheduleStore:
                         "This schedule changed. Refresh and reopen it."
                     )
                 if operation == "remove":
+                    db.execute(
+                        "DELETE FROM schedule_journal WHERE schedule_id = ?",
+                        (schedule_id,),
+                    )
                     db.execute("DELETE FROM schedules WHERE id = ?", (schedule_id,))
                     return {"id": schedule_id, "removed": True}
                 if operation == "pause":
@@ -394,8 +479,22 @@ class ScheduleStore:
         )
 
     @staticmethod
-    def record(db, row, following, status, job_id=None):
+    def record(db, row, following, decision, instant, job_id=None):
+        due = row["next_run_at"]
+        schedule_id = row["id"]
         db.execute(
             """UPDATE schedules SET next_run_at = ?, last_occurrence = ?, last_status = ?, last_job_id = ? WHERE id = ?""",
-            (following, row["next_run_at"], status, job_id, row["id"]),
+            (following, due, DECISION_STATUS[decision], job_id, schedule_id),
+        )
+        db.execute(
+            """INSERT INTO schedule_journal(schedule_id, scheduled_for, recorded_at, decision, job_id)
+               VALUES (?, ?, ?, ?, ?)""",
+            (schedule_id, due, int(instant), decision, job_id),
+        )
+        db.execute(
+            """DELETE FROM schedule_journal WHERE schedule_id = ? AND scheduled_for < (
+                   SELECT scheduled_for FROM schedule_journal WHERE schedule_id = ?
+                   ORDER BY scheduled_for DESC LIMIT 1 OFFSET ?
+               )""",
+            (schedule_id, schedule_id, JOURNAL_RETENTION - 1),
         )

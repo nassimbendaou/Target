@@ -1,3 +1,5 @@
+import { createPlanningView, renderProjection } from "./planning-view.js";
+
 const get = (id) => document.getElementById(id);
 const dialog = get("schedule-editor");
 const form = get("schedule-form");
@@ -118,6 +120,43 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
   let selected;
   let pending = false;
   let confirming = false;
+  const planning = createPlanningView({ api, openRun });
+  let draftSequence = 0;
+
+  function resetPreview() {
+    draftSequence++;
+    get("schedule-preview").disabled = pending;
+    get("schedule-preview-dates").replaceChildren();
+    get("schedule-preview-status").textContent =
+      "Preview the rule without saving.";
+  }
+
+  async function previewDraft() {
+    if (!canManage() || pending || !dialog.open || confirming) return;
+    const sequence = ++draftSequence;
+    const trigger = get("schedule-preview");
+    const status = get("schedule-preview-status");
+    const dates = get("schedule-preview-dates");
+    const { rule } = definition();
+    trigger.disabled = true;
+    dates.replaceChildren();
+    status.textContent = "Calculating projected dates…";
+    try {
+      const result = await persist("/api/schedules/preview", "POST", {
+        rule,
+        count: 5,
+      });
+      if (sequence !== draftSequence) return;
+      status.textContent = result.occurrences.length
+        ? `Draft projection · ${rule.timezone} · Not saved`
+        : "No dates found for this draft. Nothing was saved.";
+      renderProjection(dates, result.occurrences, rule.timezone);
+    } catch (error) {
+      if (sequence === draftSequence) status.textContent = error.message;
+    } finally {
+      if (sequence === draftSequence) trigger.disabled = false;
+    }
+  }
 
   function readSlots() {
     return [...slotList.children].map((row) => ({
@@ -381,6 +420,7 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
           schedules = result.schedules;
           draw();
         }
+        planning.update(schedules, !quiet);
       } catch (error) {
         if (session !== generation) return;
         if (!quiet) {
@@ -435,6 +475,7 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
   function showConfirm(show) {
     confirming = show;
     get("schedule-confirm").hidden = !show;
+    get("schedule-draft-preview").hidden = show;
     get("schedule-fields-scroll").hidden = show;
     get("schedule-remove").hidden = !selected || show;
     get("schedule-save").hidden = show;
@@ -482,6 +523,7 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
     templateInfo();
     showRules();
     showConfirm(false);
+    resetPreview();
     dialog.showModal();
     field("name").focus();
   }
@@ -625,6 +667,14 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
     }
   }
 
+  get("schedule-preview").addEventListener("click", previewDraft);
+  form.addEventListener("input", resetPreview);
+  form.addEventListener("change", resetPreview);
+  slotList.addEventListener("click", (event) => {
+    if (event.target.closest("button")) resetPreview();
+  });
+  addSlotButton.addEventListener("click", resetPreview);
+  dialog.addEventListener("close", resetPreview);
   create.addEventListener("click", () => open());
   addSlotButton.addEventListener("click", anotherSlot);
   slotList.addEventListener("input", clearResolvedDuplicate);
@@ -663,6 +713,8 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
     updateCatalog: draw,
     clear() {
       generation++;
+      resetPreview();
+      planning.clear();
       schedules = null;
       fetchTask = null;
       selected = null;
