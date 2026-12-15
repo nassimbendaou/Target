@@ -266,7 +266,15 @@ def draft_preview(payload, instant, floor=None):
         not isinstance(payload, dict)
         or "rule" not in payload
         or set(payload)
-        - {"rule", "count", "maintenance", "schedule_id", "enabled", "template_id"}
+        - {
+            "rule",
+            "count",
+            "maintenance",
+            "schedule_id",
+            "enabled",
+            "template_id",
+            "version",
+        }
     ):
         raise ValueError("Expected schedule preview fields")
     if "schedule_id" in payload and (
@@ -277,6 +285,12 @@ def draft_preview(payload, instant, floor=None):
         )
     ):
         raise ValueError("Invalid schedule ID")
+    if "version" in payload and (
+        "schedule_id" not in payload
+        or "template_id" not in payload
+        or not _integer(payload["version"], 1, 2**53 - 1)
+    ):
+        raise ValueError("Comparison needs a schedule, template and version")
     if "enabled" in payload and type(payload["enabled"]) is not bool:
         raise ValueError("Choose whether the schedule is enabled")
     if "template_id" in payload and (
@@ -291,6 +305,48 @@ def draft_preview(payload, instant, floor=None):
         floor=floor,
         maintenance=validate_maintenance(payload.get("maintenance")),
     )
+
+
+def _comparison_slots(rule, state, maintenance, instant, until, floor):
+    slots = set()
+    if state == "enabled":
+        cursor = max(instant, floor) if floor is not None else instant
+        while (cursor := next_after(rule, cursor)) <= until:
+            if not in_maintenance(maintenance, cursor):
+                slots.add(cursor)
+    return slots
+
+
+def _comparison_side(rule, state, slots):
+    ordered = sorted(slots)
+    gap = max(zip(ordered, ordered[1:]), key=lambda p: p[1] - p[0], default=None)
+    return {
+        "timezone": rule["timezone"],
+        "state": state,
+        "longest_gap": {
+            "starts_at": iso(gap[0]),
+            "ends_at": iso(gap[1]),
+            "seconds": gap[1] - gap[0],
+        }
+        if gap
+        else None,
+    }
+
+
+def _comparison_changes(slots, other, other_state, other_rule, other_maintenance):
+    zone = _zone(other_rule["timezone"])
+    changes = []
+    for due in sorted(slots - other):
+        if other_state != "enabled":
+            reason = "schedule_paused" if other_state == "paused" else "review_required"
+        elif in_maintenance(other_maintenance, due) and due in _instants_for_date(
+            datetime.fromtimestamp(due, zone).date(), other_rule, zone
+        ):
+            reason = "maintenance"
+        else:
+            reason = "schedule_changed"
+        changes.append({"scheduled_for": iso(due), "reason": reason})
+    return changes
 
 
 def execution_revision(template):
@@ -486,9 +542,63 @@ class ScheduleStore:
                 return preview
             return self._with_collisions(db, preview, instant, schedule_id)
 
+    def _compare_draft(self, db, row, payload, instant, revision, draft_floor):
+        if row["version"] != payload["version"]:
+            raise ScheduleConflict("This schedule changed. Refresh and reopen it.")
+        saved_rule = _canonical_rule(json.loads(row["spec"]))
+        draft_rule = _canonical_rule(payload["rule"])
+        saved_maintenance = self.maintenance(row)
+        draft_maintenance = validate_maintenance(
+            payload.get("maintenance", saved_maintenance)
+        )
+        enabled = payload.get("enabled", True)
+        if row["pause_reason"] or (
+            row["enabled"]
+            and (
+                row["next_run_at"] is None
+                or self._current_revision(db, row["template_id"])
+                != row["approved_revision"]
+            )
+        ):
+            saved_state = "review_required"
+        else:
+            saved_state = "enabled" if row["enabled"] else "paused"
+        draft_state = (
+            "review_required"
+            if revision is None
+            else ("enabled" if enabled else "paused")
+        )
+        saved_floor = row["last_occurrence"]
+        if saved_state == "enabled":
+            cursor_floor = row["next_run_at"] - 1
+            saved_floor = (
+                max(saved_floor, cursor_floor)
+                if saved_floor is not None
+                else cursor_floor
+            )
+        until = instant + 30 * 24 * 60 * 60
+        saved_slots = _comparison_slots(
+            saved_rule, saved_state, saved_maintenance, instant, until, saved_floor
+        )
+        draft_slots = _comparison_slots(
+            draft_rule, draft_state, draft_maintenance, instant, until, draft_floor
+        )
+        return {
+            "as_of": iso(instant),
+            "until": iso(until),
+            "saved": _comparison_side(saved_rule, saved_state, saved_slots),
+            "draft": _comparison_side(draft_rule, draft_state, draft_slots),
+            "added": _comparison_changes(
+                draft_slots, saved_slots, saved_state, saved_rule, saved_maintenance
+            ),
+            "removed": _comparison_changes(
+                saved_slots, draft_slots, draft_state, draft_rule, draft_maintenance
+            ),
+        }
+
     def preview_draft(self, payload, instant):
         preview = draft_preview(payload, instant)
-        if not payload.get("enabled", True):
+        if "version" not in payload and not payload.get("enabled", True):
             return preview
         schedule_id = payload.get("schedule_id")
         with self.store.connect() as db:
@@ -498,12 +608,18 @@ class ScheduleStore:
                 if "template_id" in payload
                 else None
             )
-            if "template_id" in payload and revision is None:
+            if (
+                "version" not in payload
+                and "template_id" in payload
+                and revision is None
+            ):
                 return preview
             if schedule_id is not None:
                 row = db.execute(
                     "SELECT * FROM schedules WHERE id = ?", (schedule_id,)
                 ).fetchone()
+                if "version" in payload and row is None:
+                    raise KeyError(schedule_id)
                 if row is not None:
                     floor = row["last_occurrence"]
                     if (
@@ -518,8 +634,19 @@ class ScheduleStore:
                         # An unchanged cadence keeps its saved cursor, as an edit does.
                         existing = row["next_run_at"] - 1
                         floor = max(floor, existing) if floor is not None else existing
-                    if floor is not None and floor > instant:
+                    if "version" in payload and "maintenance" not in payload:
+                        payload = dict(payload, maintenance=self.maintenance(row))
                         preview = draft_preview(payload, instant, floor)
+                    elif floor is not None and floor > instant:
+                        preview = draft_preview(payload, instant, floor)
+                    if "version" in payload:
+                        preview["comparison"] = self._compare_draft(
+                            db, row, payload, instant, revision, floor
+                        )
+            if not payload.get("enabled", True) or (
+                "template_id" in payload and revision is None
+            ):
+                return preview
             return self._with_collisions(db, preview, instant, schedule_id)
 
     def journal(self, schedule_id, limit):

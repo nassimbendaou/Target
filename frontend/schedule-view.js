@@ -1,4 +1,5 @@
 import { createPlanningView, renderProjection } from "./planning-view.js";
+import { renderScheduleComparison } from "./schedule-whatif.js";
 
 const get = (id) => document.getElementById(id);
 const dialog = get("schedule-editor");
@@ -124,12 +125,24 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
   const planning = createPlanningView({ api, openRun });
   let draftSequence = 0;
 
+  const comparison = get("schedule-whatif");
+
+  function clearComparison() {
+    comparison.hidden = true;
+    comparison.replaceChildren();
+  }
+
   function resetPreview() {
     draftSequence++;
+    clearComparison();
     get("schedule-preview").disabled = pending;
+    get("schedule-preview").textContent = selected
+      ? "Preview changes"
+      : "Preview dates";
     get("schedule-preview-dates").replaceChildren();
-    get("schedule-preview-status").textContent =
-      "Preview the rule without saving.";
+    get("schedule-preview-status").textContent = selected
+      ? "Compare the draft with the saved schedule without saving."
+      : "Preview the rule without saving.";
   }
 
   async function previewDraft() {
@@ -138,6 +151,9 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
     const trigger = get("schedule-preview");
     const status = get("schedule-preview-status");
     const dates = get("schedule-preview-dates");
+    const baseline = selected;
+    clearComparison();
+    dates.replaceChildren();
     let data;
     try {
       data = definition();
@@ -156,10 +172,13 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
         maintenance,
         enabled,
         ...(template_id ? { template_id } : {}),
-        ...(selected?.id ? { schedule_id: selected.id } : {}),
+        ...(baseline?.id
+          ? { schedule_id: baseline.id, version: baseline.version }
+          : {}),
         count: 5,
       });
-      if (sequence !== draftSequence) return;
+      if (sequence !== draftSequence || !dialog.open || selected !== baseline)
+        return;
       status.textContent = result.occurrences.length
         ? `Draft projection · ${rule.timezone} · Not saved`
         : "No dates found for this draft. Nothing was saved.";
@@ -170,8 +189,19 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
         result.maintenance_occurrences,
         result.collisions,
       );
+      if (baseline && result.comparison) {
+        const summary = renderScheduleComparison(comparison, result.comparison);
+        status.textContent = `${summary}. Draft not saved.`;
+      }
     } catch (error) {
-      if (sequence === draftSequence) status.textContent = error.message;
+      if (sequence !== draftSequence || !dialog.open || selected !== baseline)
+        return;
+      clearComparison();
+      dates.replaceChildren();
+      status.textContent =
+        error.status === 409 || (baseline && error.status === 404)
+          ? "Saved schedule changed or was removed. Copy any draft values you need, then reopen the schedule before comparing again."
+          : `${error.message} Your draft is unchanged. Try previewing again.`;
     } finally {
       if (sequence === draftSequence) trigger.disabled = false;
     }
@@ -603,8 +633,11 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
       body: JSON.stringify(data),
     });
     const result = await response.json();
-    if (!response.ok)
-      throw new Error(result.error || "Could not update the schedule.");
+    if (!response.ok) {
+      const error = new Error(result.error || "Could not update the schedule.");
+      error.status = response.status;
+      throw error;
+    }
     return result;
   }
 

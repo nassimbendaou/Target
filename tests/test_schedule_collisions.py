@@ -244,6 +244,85 @@ class ScheduleCollisionTests(unittest.TestCase):
             result["collisions"][0]["scheduled_for"], iso(START + 2 * 86400)
         )
 
+    def test_what_if_compares_full_utc_horizon_and_honors_maintenance_end(self):
+        main = self.save("Main")
+        day = 86400
+        start = START + 15 * day
+        comparison = self.app.schedules.preview_draft(
+            {
+                "rule": RULE,
+                "count": 1,
+                "schedule_id": main["id"],
+                "version": main["version"],
+                "template_id": "local-smoke",
+                "maintenance": {
+                    "starts_at": iso(start),
+                    "ends_at": iso(start + 3 * day),
+                },
+            },
+            START,
+        )["comparison"]
+        self.assertEqual(comparison["as_of"], iso(START))
+        self.assertEqual(comparison["until"], iso(START + 30 * day))
+        self.assertEqual(comparison["added"], [])
+        self.assertEqual(
+            comparison["removed"],
+            [
+                {"scheduled_for": iso(start + offset * day), "reason": "maintenance"}
+                for offset in range(3)
+            ],
+        )
+        self.assertEqual(comparison["saved"]["longest_gap"]["seconds"], day)
+        self.assertEqual(
+            comparison["draft"]["longest_gap"],
+            {
+                "starts_at": iso(start - day),
+                "ends_at": iso(start + 3 * day),
+                "seconds": 4 * day,
+            },
+        )
+
+    def test_what_if_uses_real_dst_seconds_and_exact_horizon_bounds(self):
+        for as_of, start, end, hours in (
+            ("2026-03-26T08:00:00", "2026-03-28T08:00:00", "2026-03-31T07:00:00", 95),
+            ("2026-10-22T07:00:00", "2026-10-24T07:00:00", "2026-10-27T08:00:00", 97),
+        ):
+            with self.subTest(as_of=as_of):
+                local_rule = RULE | {"timezone": "Europe/Paris"}
+                main = self.save(as_of, now=utc(as_of) - 60, rule=local_rule)
+                draft = {
+                    "rule": local_rule,
+                    "schedule_id": main["id"],
+                    "version": main["version"],
+                    "template_id": "local-smoke",
+                    "maintenance": {
+                        "starts_at": iso(utc(start)),
+                        "ends_at": iso(utc(end)),
+                    },
+                }
+                result = self.app.schedules.preview_draft(draft, utc(as_of))[
+                    "comparison"
+                ]
+                self.assertEqual(len(result["removed"]), 3)
+                self.assertEqual(
+                    result["draft"]["longest_gap"]["seconds"], hours * 3600
+                )
+        main = self.save("Exact bounds")
+        draft = {
+            "rule": RULE,
+            "schedule_id": main["id"],
+            "version": main["version"],
+            "template_id": "local-smoke",
+            "enabled": False,
+        }
+        result = self.app.schedules.preview_draft(draft, START)["comparison"]
+        self.assertIsNone(result["draft"]["longest_gap"])
+        removed = result["removed"]
+        self.assertEqual(len(removed), 30)
+        self.assertEqual(removed[0]["scheduled_for"], iso(START + 86400))
+        self.assertEqual(removed[-1]["scheduled_for"], result["until"])
+        self.assertTrue(all(slot["reason"] == "schedule_paused" for slot in removed))
+
     def test_real_http_route_scope_and_database_unchanged(self):
         main = self.save("Main")
         self.save("Other")
@@ -296,6 +375,26 @@ class ScheduleCollisionTests(unittest.TestCase):
 
         original = self.database.read_bytes()
         with patch("backend.api.time", SimpleNamespace(time=lambda: NOW)):
+            compare = draft | {"version": main["version"]}
+            self.assertEqual(
+                request("POST", root + "/preview", "viewer", payload=compare)[0], 403
+            )
+            self.assertEqual(
+                request(
+                    "POST", root + "/preview", "admin", csrf=False, payload=compare
+                )[0],
+                403,
+            )
+            code, result = request("POST", root + "/preview", "admin", payload=compare)
+            self.assertEqual(code, 200)
+            self.assertEqual(result["comparison"]["added"], [])
+            self.assertEqual(result["comparison"]["removed"], [])
+            self.assertEqual(
+                request(
+                    "POST", root + "/preview", "admin", payload=compare | {"version": 2}
+                )[0],
+                409,
+            )
             self.assertEqual(request("GET", saved)[0], 401)
             code, preview = request("GET", saved, "viewer")
             self.assertEqual(code, 200)

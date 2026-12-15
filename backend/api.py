@@ -382,6 +382,10 @@ def make_handler(
                     result = app.schedules.preview_draft(
                         self.read_json(length), time.time()
                     )
+                except KeyError:
+                    return self.respond(404, {"error": "Schedule not found"})
+                except ScheduleConflict as error:
+                    return self.respond(409, {"error": str(error)})
                 except ValueError as error:
                     return self.respond(400, {"error": str(error)})
                 except sqlite3.Error:
