@@ -1,0 +1,100 @@
+rule_files:
+  - target-health-alerts.yml
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'up{job="target",instance="known"}'
+        values: "1+0x3"
+      - series: 'target_scheduler_last_success_age_seconds{job="target",instance="known"}'
+        values: "60+0x3"
+      - series: 'target_scheduler_last_success_known{job="target",instance="known"}'
+        values: "1+0x3"
+      - series: 'target_queue_oldest_wait_seconds{job="target",instance="known"}'
+        values: "120+0x3"
+      - series: 'target_queue_oldest_wait_known{job="target",instance="known"}'
+        values: "1+0x3"
+      - series: 'target_queue_has_waiting_jobs{job="target",instance="known"}'
+        values: "1+0x3"
+      - series: 'up{job="target",instance="down"}'
+        values: "0+0x3"
+      - series: 'target_scheduler_last_success_age_seconds{job="target",instance="down"}'
+        values: "60+0x3"
+      - series: 'target_scheduler_last_success_known{job="target",instance="down"}'
+        values: "1+0x3"
+      - series: 'target_queue_oldest_wait_seconds{job="target",instance="down"}'
+        values: "120+0x3"
+      - series: 'target_queue_oldest_wait_known{job="target",instance="down"}'
+        values: "1+0x3"
+      - series: 'target_queue_has_waiting_jobs{job="target",instance="down"}'
+        values: "1+0x3"
+      - series: 'up{job="target",instance="idle"}'
+        values: "1+0x3"
+      - series: 'target_scheduler_last_success_age_seconds{job="target",instance="idle"}'
+        values: "3+0x3"
+      - series: 'target_scheduler_last_success_known{job="target",instance="idle"}'
+        values: "1+0x3"
+      - series: 'target_queue_oldest_wait_seconds{job="target",instance="idle"}'
+        values: "0+0x3"
+      - series: 'target_queue_oldest_wait_known{job="target",instance="idle"}'
+        values: "0+0x3"
+      - series: 'target_queue_has_waiting_jobs{job="target",instance="idle"}'
+        values: "0+0x3"
+      - series: 'up{job="target",instance="cold"}'
+        values: "1+0x3"
+      - series: 'target_scheduler_last_success_age_seconds{job="target",instance="cold"}'
+        values: "0+0x3"
+      - series: 'target_scheduler_last_success_known{job="target",instance="cold"}'
+        values: "0+0x3"
+      - series: 'target_queue_oldest_wait_seconds{job="target",instance="cold"}'
+        values: "0+0x3"
+      - series: 'target_queue_oldest_wait_known{job="target",instance="cold"}'
+        values: "0+0x3"
+      - series: 'target_queue_has_waiting_jobs{job="target",instance="cold"}'
+        values: "0+0x3"
+      - series: 'up{job="target",instance="age-unknown"}'
+        values: "1+0x3"
+      - series: 'target_scheduler_last_success_age_seconds{job="target",instance="age-unknown"}'
+        values: "0+0x3"
+      - series: 'target_scheduler_last_success_known{job="target",instance="age-unknown"}'
+        values: "0+0x3"
+      - series: 'target_queue_oldest_wait_seconds{job="target",instance="age-unknown"}'
+        values: "0+0x3"
+      - series: 'target_queue_oldest_wait_known{job="target",instance="age-unknown"}'
+        values: "0+0x3"
+      - series: 'target_queue_has_waiting_jobs{job="target",instance="age-unknown"}'
+        values: "1+0x3"
+    alert_rule_test:
+      - alertname: TargetScrapeUnavailable
+        eval_time: 1m
+        exp_alerts: []
+      - alertname: TargetScrapeUnavailable
+        eval_time: 2m
+        exp_alerts:
+          - exp_labels:
+              instance: down
+              job: target
+            exp_annotations:
+              summary: Target metrics are not reachable or readable.
+      - alertname: TargetSchedulerHeartbeatStale
+        eval_time: 1m
+        exp_alerts: []
+      - alertname: TargetSchedulerHeartbeatStale
+        eval_time: 2m
+        exp_alerts:
+          - exp_labels:
+              instance: known
+              job: target
+            exp_annotations:
+              summary: Target is reachable, but its last successful scheduler tick is stale.
+      - alertname: TargetJobWaitingTooLong
+        eval_time: 1m
+        exp_alerts: []
+      - alertname: TargetJobWaitingTooLong
+        eval_time: 2m
+        exp_alerts:
+          - exp_labels:
+              instance: known
+              job: target
+            exp_annotations:
+              summary: Target has a queued job waiting longer than expected.

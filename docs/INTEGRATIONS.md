@@ -64,6 +64,33 @@ macro. Add numeric unsigned dependent items with JSONPath
 `$.jobs_by_status.running`. Zabbix server or its proxy performs the check;
 loopback must be the one that can reach Target.
 
+## Queue and scheduler health
+
+Use `GET http://127.0.0.1:8000/api/integrations/v1/health` with the same
+monitoring bearer token and no query parameters. The existing status response
+and MCP tools do not change. Example of an idle Target after startup:
+
+```json
+{
+  "queue": { "has_waiting_jobs": false, "oldest_wait_seconds": null },
+  "scheduler": { "last_success_age_seconds": 1 }
+}
+```
+
+- Queue age covers only jobs currently in `queued`, measured from their
+  creation to the snapshot. Running and cancelling jobs do not count as
+  waiting. A null age with `has_waiting_jobs: false` means idle. A null age
+  while jobs are waiting means Target cannot establish the oldest timestamp,
+  for example after a clock rollback.
+- Scheduler age is elapsed time, using the process's monotonic clock, since
+  the last successfully completed scheduler pass. An idle pass is a success.
+  At startup the age is null until the first success. A failed pass does not
+  refresh it. The signal measures the scheduler check, not job outcome.
+- The same aggregate observations are exposed on `/metrics`. An age gauge's
+  zero is meaningful only when its matching `_known` gauge is 1. Treat a
+  failed request or scrape separately from idle and startup. See
+  [example alert rules](OPERATIONS-ALERTS.md).
+
 ## Prometheus
 
 Add this [scrape configuration](https://prometheus.io/docs/prometheus/latest/configuration/configuration/),

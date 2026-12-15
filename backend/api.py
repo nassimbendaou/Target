@@ -87,7 +87,7 @@ def make_handler(app, auth, monitoring_token=None, diagnostics_token=None):
             if path == diagnostics.PATH:
                 return self.read_diagnostics(url.query)
             if path in monitoring.PATHS:
-                return self.read_monitoring(path)
+                return self.read_monitoring(path, url.query)
             if path in {"/api/auth/login", "/api/auth/callback"}:
                 try:
                     if path == "/api/auth/login":
@@ -188,7 +188,7 @@ def make_handler(app, auth, monitoring_token=None, diagnostics_token=None):
                 return self.respond(503, {"error": "Diagnostics snapshot unavailable"})
             return self.respond(200, page)
 
-        def read_monitoring(self, path):
+        def read_monitoring(self, path, query):
             if monitoring_token is None:
                 return self.respond(404, {"error": "Not found"})
             if not monitoring.authorized(self.headers, monitoring_token):
@@ -197,17 +197,22 @@ def make_handler(app, auth, monitoring_token=None, diagnostics_token=None):
                     {"error": "Monitoring bearer token required"},
                     headers=[("WWW-Authenticate", "Bearer")],
                 )
+            if path == monitoring.HEALTH_PATH and query:
+                return self.respond(
+                    400, {"error": "Health does not accept query parameters"}
+                )
             try:
-                status = monitoring.snapshot(app.store)
+                if path == monitoring.STATUS_PATH:
+                    return self.respond(200, monitoring.snapshot(app.store))
+                if path == monitoring.HEALTH_PATH:
+                    return self.respond(
+                        200,
+                        monitoring.health(app.store, app.scheduler_last_success_age),
+                    )
+                body = monitoring.metrics(app.store, app.scheduler_last_success_age)
             except sqlite3.Error:
                 return self.respond(503, {"error": "Monitoring snapshot unavailable"})
-            if path == monitoring.STATUS_PATH:
-                return self.respond(200, status)
-            return self.respond(
-                200,
-                monitoring.exposition(status),
-                "text/plain; version=0.0.4; charset=utf-8",
-            )
+            return self.respond(200, body, "text/plain; version=0.0.4; charset=utf-8")
 
         def read_json(self, length):
             if not length or (

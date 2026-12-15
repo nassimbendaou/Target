@@ -39,7 +39,9 @@ class MonitoringTests(unittest.TestCase):
         server = ThreadingHTTPServer(
             ("127.0.0.1", 0),
             make_handler(
-                SimpleNamespace(store=self.store),
+                SimpleNamespace(
+                    store=self.store, scheduler_last_success_age=lambda: None
+                ),
                 SimpleNamespace(session=lambda _: None),
                 token,
             ),
