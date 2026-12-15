@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   collisionPeersByTime,
   describeDecision,
+  describeReceipt,
   projectedDates,
   projectionRows,
 } from "../frontend/planning-view.js";
@@ -59,4 +60,35 @@ test("collision radar keys by instant across time zones, not by clock text", () 
     ["eu", "us"],
   );
   assert.equal(collisionPeersByTime().size, 0);
+});
+
+test("receipt keeps current linked-run state and valid snapshot digest distinct", () => {
+  const digest = "d".repeat(64);
+  assert.deepEqual(
+    describeReceipt({
+      decision: "enqueued",
+      job_id: "job-id",
+      receipt: { job_status: "running", snapshot_revision: digest },
+    }),
+    { status: "Running", revision: digest },
+  );
+  assert.deepEqual(
+    describeReceipt({
+      decision: "enqueued",
+      job_id: "job-id",
+      receipt: { job_status: "bad", snapshot_revision: "secret" },
+    }),
+    { status: "State unavailable", revision: null },
+  );
+});
+
+test("receipt reports known skips separately from an unavailable linked run", () => {
+  assert.deepEqual(describeReceipt({ decision: "worker_busy" }), {
+    status: "No run linked",
+    revision: null,
+  });
+  assert.deepEqual(describeReceipt({ decision: "enqueued" }), {
+    status: "Linked run unavailable",
+    revision: null,
+  });
 });

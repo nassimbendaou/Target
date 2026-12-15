@@ -9,6 +9,8 @@ import uuid
 from datetime import datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+from .receipts import job_reference, receipt
+
 MAX_SCHEDULES = 100
 MAX_MONTHLY_SLOTS = 12
 DEFAULT_PREVIEW_COUNT = 5
@@ -527,21 +529,33 @@ class ScheduleStore:
             db.execute("BEGIN")
             self._get(db, schedule_id)
             rows = db.execute(
-                """SELECT scheduled_for, recorded_at, decision, job_id FROM schedule_journal
-                   WHERE schedule_id = ? ORDER BY scheduled_for DESC LIMIT ?""",
+                """SELECT journal.scheduled_for, journal.recorded_at,
+                          journal.decision, journal.job_id, job.status AS job_status,
+                          job.template AS job_template,
+                          inputs.job_id IS NOT NULL AS has_snapshot
+                   FROM schedule_journal AS journal
+                   LEFT JOIN jobs AS job
+                          ON journal.decision = 'enqueued' AND job.id = journal.job_id
+                   LEFT JOIN job_inputs AS inputs ON inputs.job_id = job.id
+                   WHERE journal.schedule_id = ?
+                   ORDER BY journal.scheduled_for DESC LIMIT ?""",
                 (schedule_id, limit),
             ).fetchall()
-        return {
-            "entries": [
+
+        entries = []
+        for row in rows:
+            decision = row["decision"]
+            job_id = job_reference(row["job_id"]) if decision == "enqueued" else None
+            entries.append(
                 {
                     "scheduled_for": iso(row["scheduled_for"]),
                     "recorded_at": iso(row["recorded_at"]),
-                    "decision": row["decision"],
-                    "job_id": row["job_id"],
+                    "decision": decision if decision in DECISION_STATUS else "unknown",
+                    "job_id": job_id,
+                    "receipt": receipt(job_id, row),
                 }
-                for row in rows
-            ]
-        }
+            )
+        return {"entries": entries}
 
     @staticmethod
     def block_template(db, template_id, archived):

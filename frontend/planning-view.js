@@ -31,6 +31,38 @@ export function projectedDates(values) {
   return [...new Set(values)].sort((a, b) => Date.parse(a) - Date.parse(b));
 }
 
+const runStates = {
+  queued: "Queued",
+  running: "Running",
+  cancelling: "Cancelling",
+  succeeded: "Succeeded",
+  failed: "Failed",
+  timed_out: "Timed out",
+  cancelled: "Cancelled",
+};
+
+export function describeReceipt(entry) {
+  const hasLinkedRun = Boolean(entry.job_id);
+  const receipt = entry.receipt;
+  const status = receipt?.job_status;
+  const revision = receipt?.snapshot_revision;
+  return {
+    status: !hasLinkedRun
+      ? entry.decision === "enqueued"
+        ? "Linked run unavailable"
+        : "No run linked"
+      : Object.hasOwn(runStates, status)
+        ? runStates[status]
+        : "State unavailable",
+    revision:
+      hasLinkedRun &&
+      typeof revision === "string" &&
+      /^[a-f0-9]{64}$/.test(revision)
+        ? revision
+        : null,
+  };
+}
+
 function node(tag, value) {
   const item = document.createElement(tag);
   item.textContent = value;
@@ -198,17 +230,48 @@ export function createPlanningView({ api, openRun }) {
         observed.className = "planning-note";
         observed.append(time(entry.recorded_at, "UTC"), " UTC");
         item.append(observed);
-        if (entry.job_id) {
-          const inspect = node("button", "View run");
+        const receipt = document.createElement("details");
+        receipt.className = "planning-receipt";
+        const summary = node("summary", "Occurrence receipt");
+        const facts = document.createElement("dl");
+        const row = (label, value) => facts.append(node("dt", label), value);
+        const stamp = (value) => {
+          const field = document.createElement("dd");
+          field.append(time(value, "UTC", true), " UTC");
+          return field;
+        };
+        row("Scheduled for", stamp(entry.scheduled_for));
+        row("Decision recorded", stamp(entry.recorded_at));
+        row("Scheduler decision", node("dd", title));
+        const values = describeReceipt(entry);
+        row("Linked run · current state", node("dd", values.status));
+        const digest = document.createElement("dd");
+        digest.append(
+          values.revision
+            ? node("code", values.revision)
+            : node(
+                "span",
+                entry.job_id
+                  ? "Not available for this run"
+                  : "No linked snapshot",
+              ),
+        );
+        row("Captured input revision · SHA-256", digest);
+        receipt.append(summary, facts);
+        if (
+          entry.job_id &&
+          Object.hasOwn(runStates, entry.receipt?.job_status)
+        ) {
+          const inspect = node("button", "View run timeline");
           inspect.type = "button";
           inspect.className = "text-button";
           inspect.addEventListener("click", async () => {
             if (!(await openRun(entry.job_id)) && sequence === generation)
-              message.textContent =
-                "The linked run is outside the latest 100 jobs.";
+              message.textContent = "The linked run is unavailable.";
           });
-          item.append(inspect);
+          receipt.append(inspect);
         }
+        item.append(receipt);
         journal.append(item);
       }
       content.hidden = false;

@@ -67,6 +67,12 @@ The latest 100 observed decisions per schedule are retained. Changes to a schedu
 
 Signed-in users can read `GET /api/schedules/{id}/preview?count=5` (range 1–10) and `GET /api/schedules/{id}/journal?limit=20` (range 1–50). Administrators can use `POST /api/schedules/preview` with `{"rule": ..., "count": 5}` for a draft, using the existing local-origin and CSRF checks. These are application routes, not part of the machine integration credentials.
 
+### Occurrence receipt
+
+Open **Occurrence receipt** on a recorded decision in the Planning agenda. The receipt separates the intended UTC time, the decision actually recorded, and the linked run's current status. For a scheduled run with a captured snapshot, it shows the stored SHA-256 snapshot revision. This fingerprint verifies the recorded manifest digest, not the executable bytes or today's template. Edits to the schedule or template do not rewrite it. If no run was created or the captured evidence is missing, Target reports that rather than guessing.
+
+Each journal entry includes `receipt: {job_status, snapshot_revision}`. Both fields are nullable. For a skipped occurrence they do not apply; for an enqueued occurrence, a null value signals unavailable or unrecognized evidence. Only a canonical linked run ID is returned, and no raw inputs, output, identities, or paths are included. The receipt uses the existing signed-in browser journal; machine credentials cannot read it. No export or job action is added.
+
 ### Schedule collision radar
 
 Preview flags when another eligible schedule is due at the exact same instant, even if its local time or time zone differs. It checks the requested projected occurrences (up to 10) within the first 30 elapsed UTC days. Both schedules must be eligible for that occurrence: paused schedules, templates awaiting review, and times covered by maintenance are not included. It neither predicts the winner or a skipped run nor estimates overlap based on run duration. Both schedules compete for one worker, but this read-only warning changes no scheduling or dispatch behavior.
