@@ -22,6 +22,7 @@ from .schedules import (
     POLL_SECONDS,
     ScheduleStore,
     execution_revision,
+    in_maintenance,
     iso,
     next_after,
 )
@@ -251,6 +252,10 @@ class TargetApp:
                     elif instant - due > LATE_SECONDS:
                         self.schedules.record(
                             db, schedule, following, "past_dispatch_window", instant
+                        )
+                    elif in_maintenance(self.schedules.maintenance(schedule), due):
+                        self.schedules.record(
+                            db, schedule, following, "maintenance_window", instant
                         )
                     elif job_id or self._active_job(db):
                         self.schedules.record(

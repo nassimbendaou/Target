@@ -50,7 +50,8 @@ function duplicateSlotIndex(slots) {
 const outcomes = {
   launched: "Run created",
   busy: "Skipped: worker busy",
-  missed: "Missed: Target offline or late",
+  missed: "Missed: see journal",
+  maintenance: "Skipped: maintenance window",
 };
 
 function el(tag, value = "", css = "") {
@@ -137,20 +138,34 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
     const trigger = get("schedule-preview");
     const status = get("schedule-preview-status");
     const dates = get("schedule-preview-dates");
-    const { rule } = definition();
+    let data;
+    try {
+      data = definition();
+    } catch (error) {
+      status.textContent = error.message;
+      trigger.disabled = false;
+      return;
+    }
+    const { rule, maintenance } = data;
     trigger.disabled = true;
     dates.replaceChildren();
     status.textContent = "Calculating projected dates…";
     try {
       const result = await persist("/api/schedules/preview", "POST", {
         rule,
+        maintenance,
         count: 5,
       });
       if (sequence !== draftSequence) return;
       status.textContent = result.occurrences.length
         ? `Draft projection · ${rule.timezone} · Not saved`
         : "No dates found for this draft. Nothing was saved.";
-      renderProjection(dates, result.occurrences, rule.timezone);
+      renderProjection(
+        dates,
+        result.occurrences,
+        rule.timezone,
+        result.maintenance_occurrences,
+      );
     } catch (error) {
       if (sequence === draftSequence) status.textContent = error.message;
     } finally {
@@ -508,6 +523,16 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
         item.checked =
           schedule.rule.weekdays?.includes(Number(item.value)) ?? false;
       field("enabled").checked = schedule.enabled;
+      if (schedule.maintenance) {
+        field("maintenance_start").value = new Date(
+          schedule.maintenance.starts_at,
+        )
+          .toISOString()
+          .slice(0, 19);
+        field("maintenance_end").value = new Date(schedule.maintenance.ends_at)
+          .toISOString()
+          .slice(0, 19);
+      }
     } else {
       form.querySelector('[name="weekday_choice"][value="1"]').checked = true;
     }
@@ -528,6 +553,23 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
     field("name").focus();
   }
 
+  function maintenanceWindow() {
+    const start = field("maintenance_start").value;
+    const end = field("maintenance_end").value;
+    if (!start && !end) return null;
+    if (!start || !end)
+      throw new Error("Enter both UTC maintenance times, or clear the window.");
+    const starts = new Date(`${start}Z`);
+    const ends = new Date(`${end}Z`);
+    if (
+      Number.isNaN(starts.getTime()) ||
+      Number.isNaN(ends.getTime()) ||
+      ends <= starts
+    )
+      throw new Error("Maintenance must end after it starts (UTC).");
+    return { starts_at: starts.toISOString(), ends_at: ends.toISOString() };
+  }
+
   function definition() {
     const rule = {
       frequency: field("frequency").value,
@@ -545,6 +587,7 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
       name: field("name").value,
       template_id: field("template_id").value,
       enabled: field("enabled").checked,
+      maintenance: maintenanceWindow(),
       rule,
     };
   }
@@ -586,7 +629,17 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
     if (!canManage() || pending) return;
     const session = generation;
     const id = selected?.id;
-    const data = remove ? { version: selected.version } : definition();
+    let data;
+    try {
+      data = remove ? { version: selected.version } : definition();
+    } catch (error) {
+      notice("schedule-editor-error", error.message, true);
+      (!field("maintenance_start").value
+        ? field("maintenance_start")
+        : field("maintenance_end")
+      ).focus();
+      return;
+    }
     if (id && !remove) data.version = selected.version;
     if (data.rule?.frequency === "weekly" && !data.rule.weekdays.length) {
       notice("schedule-editor-error", "Choose at least one weekday.", true);
@@ -667,6 +720,12 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
     }
   }
 
+  get("schedule-clear-maintenance").addEventListener("click", () => {
+    field("maintenance_start").value = "";
+    field("maintenance_end").value = "";
+    resetPreview();
+    field("maintenance_start").focus();
+  });
   get("schedule-preview").addEventListener("click", previewDraft);
   form.addEventListener("input", resetPreview);
   form.addEventListener("change", resetPreview);

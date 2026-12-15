@@ -446,3 +446,25 @@
     min-height: 44px;
   }
 }
+
+.schedule-maintenance {
+  margin: 0;
+  border: 1px solid var(--rule);
+  padding: 8px 10px 10px;
+}
+.schedule-maintenance legend span {
+  color: var(--muted);
+  font-weight: normal;
+}
+.schedule-maintenance label {
+  margin-top: 8px;
+  min-width: 0;
+}
+.schedule-maintenance input {
+  width: 100%;
+  min-width: 0;
+}
+.planning-maintenance {
+  color: var(--ink);
+  font-size: 12px;
+}

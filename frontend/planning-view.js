@@ -1,4 +1,8 @@
 const decisions = {
+  maintenance_window: [
+    "Skipped · Maintenance window",
+    "This occurrence fell inside the schedule’s temporary window. Not replayed.",
+  ],
   enqueued: ["Run queued", "Accepted for execution; this is not a run result."],
   worker_busy: [
     "Skipped · Worker busy",
@@ -33,7 +37,7 @@ function node(tag, value) {
   return item;
 }
 
-function time(value, zone) {
+function time(value, zone, showSeconds = false) {
   const item = document.createElement("time");
   item.dateTime = value;
   try {
@@ -45,6 +49,7 @@ function time(value, zone) {
       year: "numeric",
       hour: "numeric",
       minute: "2-digit",
+      ...(showSeconds ? { second: "2-digit" } : {}),
     }).format(new Date(value));
   } catch {
     item.textContent = value;
@@ -52,11 +57,24 @@ function time(value, zone) {
   return item;
 }
 
-export function renderProjection(list, values, zone) {
+export function projectionRows(values, blocked = []) {
+  const skips = new Set(blocked);
+  return projectedDates(values).map((value) => ({
+    value,
+    skipped: skips.has(value),
+  }));
+}
+
+export function renderProjection(list, values, zone, blocked = []) {
   list.replaceChildren(
-    ...projectedDates(values).map((value) => {
+    ...projectionRows(values, blocked).map(({ value, skipped }) => {
       const item = document.createElement("li");
       item.append(time(value, zone));
+      if (skipped) {
+        const label = node("strong", "Would skip · Maintenance");
+        label.className = "planning-maintenance";
+        item.append(label);
+      }
       return item;
     }),
   );
@@ -111,7 +129,23 @@ export function createPlanningView({ api, openRun }) {
           review_required: "Review required · hypothetical dates",
         }[preview.state] ?? "Projection only";
       message.textContent = `${state} · ${zone}`;
-      renderProjection(projection, preview.occurrences, zone);
+      renderProjection(
+        projection,
+        preview.occurrences,
+        zone,
+        preview.maintenance_occurrences,
+      );
+      const window = get("planning-maintenance-window");
+      window.hidden = !preview.maintenance;
+      window.replaceChildren();
+      if (preview.maintenance)
+        window.append(
+          "Maintenance (UTC): ",
+          time(preview.maintenance.starts_at, "UTC", true),
+          " to ",
+          time(preview.maintenance.ends_at, "UTC", true),
+          " (end excluded).",
+        );
       get("planning-no-projection").hidden = Boolean(
         preview.occurrences.length,
       );

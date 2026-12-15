@@ -42,6 +42,8 @@ class CalendarEvidenceTests(unittest.TestCase):
             {
                 "as_of": iso(at),
                 "state": "draft",
+                "maintenance": None,
+                "maintenance_occurrences": [],
                 "occurrences": [
                     "2026-03-30T00:30:00+00:00",
                     "2026-03-31T00:30:00+00:00",
