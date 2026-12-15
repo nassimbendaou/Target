@@ -856,6 +856,11 @@
                   Based on the saved rule, not a guarantee of worker
                   availability.
                 </p>
+                <p
+                  id="planning-maintenance-window"
+                  class="planning-note"
+                  hidden
+                ></p>
                 <p id="planning-no-projection" hidden>
                   No upcoming dates found.
                 </p>
@@ -1047,6 +1052,38 @@
                       id="schedule-add-slot"
                     >
                       Add monthly time
+                    </button>
+                  </fieldset>
+                  <fieldset
+                    class="schedule-wide schedule-maintenance"
+                    aria-describedby="schedule-maintenance-help"
+                  >
+                    <legend>
+                      Temporary maintenance <span>(optional)</span>
+                    </legend>
+                    <p id="schedule-maintenance-help" class="schedule-help">
+                      Times are UTC. Runs due within the window are skipped, not
+                      replayed. The end time is excluded. Manual and
+                      already-running jobs are unaffected.
+                    </p>
+                    <label
+                      >Start (UTC)<input
+                        type="datetime-local"
+                        name="maintenance_start"
+                        step="1"
+                    /></label>
+                    <label
+                      >End (UTC)<input
+                        type="datetime-local"
+                        name="maintenance_end"
+                        step="1"
+                    /></label>
+                    <button
+                      id="schedule-clear-maintenance"
+                      type="button"
+                      class="text-button"
+                    >
+                      Clear window
                     </button>
                   </fieldset>
                   <label class="schedule-wide schedule-enable"

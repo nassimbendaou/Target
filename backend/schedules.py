@@ -22,12 +22,17 @@ JOURNAL_RETENTION = 100
 DECISION_STATUS = {
     "enqueued": "launched",
     "worker_busy": "busy",
+    "maintenance_window": "maintenance",
     "before_scheduler_start": "missed",
     "past_dispatch_window": "missed",
 }
 POLL_SECONDS = 3
 LATE_SECONDS = 30
 UTC = timezone.utc
+OFFSET_DATETIME = re.compile(
+    r"[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]"
+    r"(?:\.0{1,6})?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])"
+)
 
 
 class ScheduleConflict(ValueError):
@@ -189,25 +194,79 @@ def iso(epoch):
     return datetime.fromtimestamp(epoch, UTC).isoformat() if epoch is not None else None
 
 
-def preview_dates(rule, instant, count, state="draft", floor=None):
+def _maintenance_time(value):
+    if (
+        not isinstance(value, str)
+        or not OFFSET_DATETIME.fullmatch(value)
+        or value.endswith("-00:00")
+    ):
+        raise ValueError("Maintenance times need whole seconds and a UTC offset or Z")
+    try:
+        return datetime.fromisoformat(value).astimezone(UTC)
+    except (ValueError, OverflowError):
+        raise ValueError(
+            "Maintenance times must be valid calendar timestamps"
+        ) from None
+
+
+def validate_maintenance(value):
+    if value is None:
+        return None
+    if not isinstance(value, dict) or set(value) != {"starts_at", "ends_at"}:
+        raise ValueError("Maintenance needs a start and an end")
+    starts_at = _maintenance_time(value["starts_at"])
+    ends_at = _maintenance_time(value["ends_at"])
+    if starts_at >= ends_at:
+        raise ValueError("Maintenance must end after it starts")
+    return {"starts_at": starts_at.isoformat(), "ends_at": ends_at.isoformat()}
+
+
+def in_maintenance(maintenance, occurrence):
+    if maintenance is None:
+        return False
+    due = datetime.fromtimestamp(occurrence, UTC)
+    return (
+        datetime.fromisoformat(maintenance["starts_at"])
+        <= due
+        < datetime.fromisoformat(maintenance["ends_at"])
+    )
+
+
+def preview_dates(rule, instant, count, state="draft", floor=None, maintenance=None):
     if not _integer(count, 1, MAX_PREVIEW_COUNT):
         raise ValueError(f"Preview count must be between 1 and {MAX_PREVIEW_COUNT}")
     cursor = max(instant, floor) if floor is not None else instant
     occurrences = []
+    maintenance_occurrences = []
     for _ in range(count):
         cursor = next_after(rule, cursor)
-        occurrences.append(iso(cursor))
-    return {"as_of": iso(instant), "state": state, "occurrences": occurrences}
+        date = iso(cursor)
+        occurrences.append(date)
+        if in_maintenance(maintenance, cursor):
+            maintenance_occurrences.append(date)
+    return {
+        "as_of": iso(instant),
+        "state": state,
+        "occurrences": occurrences,
+        "maintenance": maintenance,
+        "maintenance_occurrences": maintenance_occurrences,
+    }
 
 
 def draft_preview(payload, instant):
-    if not isinstance(payload, dict) or set(payload) not in (
-        {"rule"},
-        {"rule", "count"},
+    if (
+        not isinstance(payload, dict)
+        or "rule" not in payload
+        or set(payload) - {"rule", "count", "maintenance"}
     ):
-        raise ValueError("Expected a recurrence rule and optional preview count")
+        raise ValueError(
+            "Expected a recurrence rule, optional preview count and maintenance window"
+        )
     return preview_dates(
-        payload["rule"], instant, payload.get("count", DEFAULT_PREVIEW_COUNT)
+        payload["rule"],
+        instant,
+        payload.get("count", DEFAULT_PREVIEW_COUNT),
+        maintenance=validate_maintenance(payload.get("maintenance")),
     )
 
 
@@ -231,6 +290,7 @@ class ScheduleStore:
     def __init__(self, store):
         self.store = store
         with self.store.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
             db.execute("""CREATE TABLE IF NOT EXISTS schedules (
                 id TEXT PRIMARY KEY,
                 name TEXT NOT NULL,
@@ -244,8 +304,13 @@ class ScheduleStore:
                 pause_reason TEXT,
                 last_status TEXT,
                 last_occurrence INTEGER,
-                last_job_id TEXT
+                last_job_id TEXT,
+                maintenance TEXT
             )""")
+            if "maintenance" not in {
+                column["name"] for column in db.execute("PRAGMA table_info(schedules)")
+            }:
+                db.execute("ALTER TABLE schedules ADD COLUMN maintenance TEXT")
             db.execute(
                 "CREATE INDEX IF NOT EXISTS schedules_due ON schedules(enabled, next_run_at, id)"
             )
@@ -260,6 +325,12 @@ class ScheduleStore:
             )""")
 
     @staticmethod
+    def maintenance(row):
+        return (
+            json.loads(row["maintenance"]) if row["maintenance"] is not None else None
+        )
+
+    @staticmethod
     def _public(row):
         return {
             "id": row["id"],
@@ -267,6 +338,7 @@ class ScheduleStore:
             "template_id": row["template_id"],
             "template_name": row["template_name"],
             "rule": json.loads(row["spec"]),
+            "maintenance": ScheduleStore.maintenance(row),
             "enabled": bool(row["enabled"]),
             "next_run_at": iso(row["next_run_at"]),
             "version": row["version"],
@@ -304,7 +376,14 @@ class ScheduleStore:
         if state == "enabled" and row["next_run_at"] is not None:
             # Honor a future durable cursor, even when the clock rolled back.
             floor = max(floor or 0, row["next_run_at"] - 1)
-        return preview_dates(json.loads(row["spec"]), instant, count, state, floor)
+        return preview_dates(
+            json.loads(row["spec"]),
+            instant,
+            count,
+            state,
+            floor,
+            self.maintenance(row),
+        )
 
     def journal(self, schedule_id, limit):
         if not _integer(limit, 1, MAX_JOURNAL_LIMIT):
@@ -350,7 +429,12 @@ class ScheduleStore:
         )
         if operation != "create":
             fields.add("version")
-        if not isinstance(payload, dict) or set(payload) != fields:
+        optional = {"maintenance"} if operation in {"create", "update"} else set()
+        if (
+            not isinstance(payload, dict)
+            or not fields <= set(payload)
+            or set(payload) - fields - optional
+        ):
             raise ValueError(
                 "Only schedule fields and the expected version are accepted"
             )
@@ -371,6 +455,11 @@ class ScheduleStore:
             if type(payload["enabled"]) is not bool:
                 raise ValueError("Choose whether the schedule is enabled")
             rule = validate_rule(payload["rule"])
+        if "maintenance" in payload:
+            maintenance = validate_maintenance(payload["maintenance"])
+            maintenance_json = (
+                json.dumps(maintenance) if maintenance is not None else None
+            )
         with self.store.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             if operation == "create":
@@ -436,7 +525,7 @@ class ScheduleStore:
                 and _canonical_rule(rule)
                 == _canonical_rule(json.loads(current["spec"]))
             ):
-                # A title-only edit must not consume a due occurrence.
+                # Metadata and maintenance edits must not consume a due occurrence.
                 next_run = current["next_run_at"]
             values = (
                 name,
@@ -446,17 +535,20 @@ class ScheduleStore:
                 revision,
                 int(enabled),
                 next_run,
+                maintenance_json
+                if "maintenance" in payload
+                else (current["maintenance"] if current else None),
             )
             if current is None:
                 db.execute(
-                    """INSERT INTO schedules(name, template_id, template_name, spec, approved_revision, enabled, next_run_at, version, id)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?)""",
+                    """INSERT INTO schedules(name, template_id, template_name, spec, approved_revision, enabled, next_run_at, maintenance, version, id)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?)""",
                     (*values, schedule_id),
                 )
             else:
                 db.execute(
                     """UPDATE schedules SET name = ?, template_id = ?, template_name = ?, spec = ?, approved_revision = ?,
-                       enabled = ?, next_run_at = ?, pause_reason = NULL, version = version + 1 WHERE id = ?""",
+                       enabled = ?, next_run_at = ?, maintenance = ?, pause_reason = NULL, version = version + 1 WHERE id = ?""",
                     (*values, schedule_id),
                 )
             return self._public(self._get(db, schedule_id))

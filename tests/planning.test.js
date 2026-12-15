@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { describeDecision, projectedDates } from "../frontend/planning-view.js";
+import {
+  describeDecision,
+  projectedDates,
+  projectionRows,
+} from "../frontend/planning-view.js";
 
 test("deduplicates projected occurrences and orders them chronologically", () => {
   const early = "2026-03-23T09:00:00+00:00";
@@ -17,4 +21,21 @@ test("queued does not mean success; missed decisions have distinct explanations"
     /Dispatch window passed/,
   );
   assert.equal(describeDecision("new status")[0], "Decision unavailable");
+});
+
+test("maintenance annotates but never hides projected dates and cannot add dates", () => {
+  const ordinary = "2026-03-23T09:00:00+00:00";
+  const blocked = "2026-03-24T09:00:00+00:00";
+  const irrelevant = "2026-03-25T09:00:00+00:00";
+  assert.deepEqual(
+    projectionRows([blocked, ordinary, blocked], [blocked, irrelevant]),
+    [
+      { value: ordinary, skipped: false },
+      { value: blocked, skipped: true },
+    ],
+  );
+  assert.match(
+    describeDecision("maintenance_window").join(" "),
+    /Skipped.*Maintenance.*Not replayed/,
+  );
 });
