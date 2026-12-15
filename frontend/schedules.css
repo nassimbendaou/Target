@@ -572,3 +572,36 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.receipt-passages {
+  border-top: 1px solid var(--rule);
+  margin-top: 8px;
+  padding-top: 9px;
+}
+.receipt-passages h4 {
+  margin: 0;
+}
+.receipt-passages form {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+.receipt-passages label {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+.receipt-passages input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+}
+.receipt-passages button {
+  min-height: 44px;
+}
+.receipt-passages ol {
+  margin: 6px 0;
+  padding-inline-start: 18px;
+}
