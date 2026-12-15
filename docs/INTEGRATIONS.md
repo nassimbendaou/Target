@@ -1,8 +1,9 @@
-# Connect Target to monitoring tools
+# Connect Target to monitoring and diagnostics tools
 
-Target exposes a **read-only, opt-in** status snapshot. Services can query Target;
-Target does not connect to arbitrary REST or MCP servers, receive dashboards or
-alerts, or start jobs in response to monitoring.
+Target exposes a **read-only, opt-in** aggregate snapshot and an independently
+opted-in run diagnostics page. Services can query Target. Target does not
+connect to arbitrary REST or MCP servers, accept alerts, or start jobs in
+response to monitoring.
 
 Routes are disabled by default. Generate a dedicated token on the Target host
 and point the server to it before starting or restarting:
@@ -87,6 +88,67 @@ monotonic event counter. Example alert expressions:
   This checks net changes over a window; it is not an exact event count if
   records are removed or the database is replaced during that window.
 
+## Run diagnostics REST
+
+This scope does not use or extend the aggregate monitoring token. Generate a
+second independent token, even if aggregate monitoring is already enabled:
+
+```sh
+umask 077
+mkdir -p "$HOME/.config/target"
+openssl rand -hex 32 > "$HOME/.config/target/diagnostics.token"
+export TARGET_DIAGNOSTICS_TOKEN_FILE="$HOME/.config/target/diagnostics.token"
+nix develop --command python server.py
+```
+
+If both scopes are enabled, Target refuses to start with identical token values.
+Either scope can be enabled on its own. Rotate the file and restart Target and
+the authorized client together. Use the same private file handling as for
+monitoring. A diagnostics token does not read aggregate metrics, use Keycloak
+session routes, or authorize any job action.
+
+With the local API running, use
+`GET http://127.0.0.1:8000/api/integrations/v1/run-diagnostics` with
+`Authorization: Bearer <diagnostics token>`. For example, without passing the
+token in curl's arguments:
+
+```sh
+printf 'header = "Authorization: Bearer %s"\n' "$(cat "$TARGET_DIAGNOSTICS_TOKEN_FILE")" |
+  curl -fsS --noproxy '*' --config - 'http://127.0.0.1:8000/api/integrations/v1/run-diagnostics?limit=5'
+```
+
+```json
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "run_id": "62af4ab9-260a-479d-8a7a-5309f628f316",
+      "status": "timed_out",
+      "reason": "deadline"
+    }
+  ],
+  "next_cursor": null
+}
+```
+
+- **Pagination:** `limit` is optional (default 20, range 1–50). Results are in
+  reverse insertion order. Pass the previous page's `next_cursor` as `cursor`
+  to continue, or stop when it is `null`. Treat cursors as opaque. Newly
+  inserted runs do not shift an ongoing page walk; status can still change
+  between pages. Start a fresh walk after replacing the database or rotating
+  the token. Unknown, repeated or malformed parameters are rejected.
+- **Fields:** `run_id` is a canonical UUIDv4 or `null` for older IDs.
+  `status` is `queued`, `running`, `cancelling`, `succeeded`, `failed`,
+  `timed_out`, `cancelled`, or `other`. `reason` is `none` for other
+  outcomes, `deadline` for timeouts, or one of `interrupted`,
+  `no_start_recorded`, `nonzero_exit`, and `unclassified_failure` for a
+  failure. These categories report recorded evidence, not a diagnosis.
+- **Boundaries:** no logs, raw exit codes, actors, timestamps, input snapshots,
+  template data, paths, or inventory details. No POST, PUT, job actions, or
+  browser access using a session cookie. The route returns 404 when disabled,
+  401 for missing/wrong credentials or a browser-origin request, 400 for bad
+  pagination, and 503 when the local database cannot be read.
+
 ## MCP stdio
 
 Run the MCP client on the same host as Target. Add a local stdio server with
@@ -100,6 +162,11 @@ environment. The adapter does not add a package dependency. It uses the
 stdio transport, not remote Streamable HTTP. Use a client supporting this
 protocol version in legacy/compatibility mode where applicable.
 
-Call `target_job_status` with `{}`. Its text result is the same JSON
-snapshot as REST. There is no tool for execution, cancellation, secret access,
-log access, or calling other services.
+Set only `TARGET_MONITORING_TOKEN_FILE` for the default aggregate-only tool
+`target_job_status` (call with `{}`). Set only
+`TARGET_DIAGNOSTICS_TOKEN_FILE=/absolute/path/to/diagnostics.token` to advertise
+only `target_run_diagnostics` (call with `{"limit": 5}` or with the additional
+`cursor` property). If both separate files are supplied, both tools are
+advertised. The text result for each tool is the matching REST JSON. There is
+no tool for execution, cancellation, secret access, log access, or calling
+other services.

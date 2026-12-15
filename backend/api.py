@@ -11,12 +11,14 @@ from joserfc.errors import JoseError
 from requests import RequestException
 
 from .auth import FLOW_COOKIE, ORIGIN, can_manage_templates, can_operate, cookie
-from . import monitoring
+from . import diagnostics, monitoring
 from .schedules import ScheduleConflict
 from .templates import TemplateConflict
 
 
-def make_handler(app, auth, monitoring_token=None):
+def make_handler(app, auth, monitoring_token=None, diagnostics_token=None):
+    diagnostics.require_distinct(monitoring_token, diagnostics_token)
+
     class Handler(BaseHTTPRequestHandler):
         def log_request(self, code="-", size="-"):
             self.log_message(
@@ -59,7 +61,10 @@ def make_handler(app, auth, monitoring_token=None):
         def do_GET(self):
             if not self.allowed_host():
                 return self.respond(403, {"error": "Invalid host"})
-            path = urlsplit(self.path).path
+            url = urlsplit(self.path)
+            path = url.path
+            if path == diagnostics.PATH:
+                return self.read_diagnostics(url.query)
             if path in monitoring.PATHS:
                 return self.read_monitoring(path)
             if path in {"/api/auth/login", "/api/auth/callback"}:
@@ -119,6 +124,24 @@ def make_handler(app, auth, monitoring_token=None):
                 )
             return self.respond(404, {"error": "Not found"})
 
+        def read_diagnostics(self, query):
+            if diagnostics_token is None:
+                return self.respond(404, {"error": "Not found"})
+            if not diagnostics.authorized(self.headers, diagnostics_token):
+                return self.respond(
+                    401,
+                    {"error": "Diagnostics bearer token required"},
+                    headers=[("WWW-Authenticate", "Bearer")],
+                )
+            try:
+                limit, cursor = diagnostics.query_args(query)
+                page = diagnostics.snapshot(app.store, limit, cursor, diagnostics_token)
+            except ValueError:
+                return self.respond(400, {"error": "Invalid diagnostics pagination"})
+            except sqlite3.Error:
+                return self.respond(503, {"error": "Diagnostics snapshot unavailable"})
+            return self.respond(200, page)
+
         def read_monitoring(self, path):
             if monitoring_token is None:
                 return self.respond(404, {"error": "Not found"})
@@ -165,8 +188,11 @@ def make_handler(app, auth, monitoring_token=None):
             if not self.allowed_host():
                 return self.respond(403, {"error": "Invalid host"})
             path = urlsplit(self.path).path
-            if path in monitoring.PATHS:
-                if monitoring_token is None:
+            if path in monitoring.PATHS or path == diagnostics.PATH:
+                token = (
+                    diagnostics_token if path == diagnostics.PATH else monitoring_token
+                )
+                if token is None:
                     return self.respond(404, {"error": "Not found"})
                 return self.respond(
                     405, {"error": "Unsupported method"}, headers=[("Allow", "GET")]
