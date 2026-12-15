@@ -1,0 +1,1430 @@
+[
+  {
+    "id": "R01",
+    "language": "en",
+    "category": "exact-and-collision",
+    "query": {
+      "scope": "synthetic-local-basin-01",
+      "date": "2026-03-23",
+      "entity": "synthetic-entity-seed-01",
+      "text": "Why did the index rebuild skip at its assigned time?"
+    },
+    "sources": [
+      {
+        "ref": "source-01-02",
+        "scope": "synthetic-local-basin-01",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-01",
+        "text": "Index rebuild accepted by the queue on the prior recurrence."
+      },
+      {
+        "ref": "source-01-06",
+        "scope": "synthetic-local-basin-01",
+        "date": "2026-03-24",
+        "entity": "synthetic-entity-seed-01",
+        "text": "Index rebuild skipped at its assigned time: worker already occupied."
+      },
+      {
+        "ref": "source-01-01",
+        "scope": "synthetic-local-basin-01",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-01",
+        "text": "Index rebuild skipped at its assigned time: worker already occupied."
+      },
+      {
+        "ref": "source-01-05",
+        "scope": "synthetic-local-branch-01",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-01",
+        "text": "Index rebuild skipped at its assigned time: worker already occupied."
+      },
+      {
+        "ref": "source-01-03",
+        "scope": "synthetic-local-basin-01",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-01",
+        "text": "Index rebuild time changed in the draft editor."
+      },
+      {
+        "ref": "source-01-04",
+        "scope": "synthetic-local-basin-01",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-01",
+        "text": "This note lists recurring rules but no observed outcome."
+      },
+      {
+        "ref": "source-01-07",
+        "scope": "synthetic-local-basin-01",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-counter-01",
+        "text": "Index rebuild skipped at its assigned time: worker already occupied."
+      }
+    ],
+    "relevant_refs": ["source-01-01"]
+  },
+  {
+    "id": "R02",
+    "language": "fr",
+    "category": "exact-and-collision",
+    "query": {
+      "scope": "synthetic-local-basin-02",
+      "date": "2026-03-23",
+      "entity": "synthetic-entity-seed-02",
+      "text": "Quelle révision a été capturée pour la vérification d’annuaire ?"
+    },
+    "sources": [
+      {
+        "ref": "source-02-07",
+        "scope": "synthetic-local-basin-02",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-counter-02",
+        "text": "La vérification d’annuaire a capturé la révision pin-r3."
+      },
+      {
+        "ref": "source-02-04",
+        "scope": "synthetic-local-basin-02",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-02",
+        "text": "Cette note inventorie les règles sans constater de résultat."
+      },
+      {
+        "ref": "source-02-02",
+        "scope": "synthetic-local-basin-02",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-02",
+        "text": "La vérification d’annuaire proposait la révision pin-r4 dans le brouillon."
+      },
+      {
+        "ref": "source-02-03",
+        "scope": "synthetic-local-basin-02",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-02",
+        "text": "Le journal de vérification d’annuaire indique un run réussi sans révision."
+      },
+      {
+        "ref": "source-02-05",
+        "scope": "synthetic-local-branch-02",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-02",
+        "text": "La vérification d’annuaire a capturé la révision pin-r3."
+      },
+      {
+        "ref": "source-02-06",
+        "scope": "synthetic-local-basin-02",
+        "date": "2026-03-24",
+        "entity": "synthetic-entity-seed-02",
+        "text": "La vérification d’annuaire a capturé la révision pin-r3."
+      },
+      {
+        "ref": "source-02-01",
+        "scope": "synthetic-local-basin-02",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-02",
+        "text": "La vérification d’annuaire a capturé la révision pin-r3."
+      }
+    ],
+    "relevant_refs": ["source-02-01"]
+  },
+  {
+    "id": "R03",
+    "language": "en",
+    "category": "exact-and-collision",
+    "query": {
+      "scope": "synthetic-local-basin-03",
+      "date": "2026-03-23",
+      "entity": "synthetic-entity-seed-03",
+      "text": "Did the inventory listing launch after the controller restarted?"
+    },
+    "sources": [
+      {
+        "ref": "source-03-03",
+        "scope": "synthetic-local-basin-03",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-03",
+        "text": "Inventory listing was configured to repeat every morning."
+      },
+      {
+        "ref": "source-03-02",
+        "scope": "synthetic-local-basin-03",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-03",
+        "text": "Inventory listing due time preceded the controller restart."
+      },
+      {
+        "ref": "source-03-06",
+        "scope": "synthetic-local-basin-03",
+        "date": "2026-03-24",
+        "entity": "synthetic-entity-seed-03",
+        "text": "Inventory listing launched after controller restart; a job ID was assigned."
+      },
+      {
+        "ref": "source-03-05",
+        "scope": "synthetic-local-branch-03",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-03",
+        "text": "Inventory listing launched after controller restart; a job ID was assigned."
+      },
+      {
+        "ref": "source-03-04",
+        "scope": "synthetic-local-basin-03",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-03",
+        "text": "This note lists recurring rules but no observed outcome."
+      },
+      {
+        "ref": "source-03-01",
+        "scope": "synthetic-local-basin-03",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-03",
+        "text": "Inventory listing launched after controller restart; a job ID was assigned."
+      },
+      {
+        "ref": "source-03-07",
+        "scope": "synthetic-local-basin-03",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-counter-03",
+        "text": "Inventory listing launched after controller restart; a job ID was assigned."
+      }
+    ],
+    "relevant_refs": ["source-03-01"]
+  },
+  {
+    "id": "R04",
+    "language": "fr",
+    "category": "exact-and-collision",
+    "query": {
+      "scope": "synthetic-local-basin-04",
+      "date": "2026-03-23",
+      "entity": "synthetic-entity-seed-04",
+      "text": "À quelle heure UTC le tri du catalogue a-t-il été enregistré ?"
+    },
+    "sources": [
+      {
+        "ref": "source-04-01",
+        "scope": "synthetic-local-basin-04",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-04",
+        "text": "Le tri du catalogue a été enregistré à 08 h 04 UTC."
+      },
+      {
+        "ref": "source-04-06",
+        "scope": "synthetic-local-basin-04",
+        "date": "2026-03-24",
+        "entity": "synthetic-entity-seed-04",
+        "text": "Le tri du catalogue a été enregistré à 08 h 04 UTC."
+      },
+      {
+        "ref": "source-04-02",
+        "scope": "synthetic-local-basin-04",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-04",
+        "text": "Le tri du catalogue était prévu à 08 h 00 UTC."
+      },
+      {
+        "ref": "source-04-03",
+        "scope": "synthetic-local-basin-04",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-04",
+        "text": "Le tri du catalogue devrait finir avant 08 h 10 UTC selon le brouillon."
+      },
+      {
+        "ref": "source-04-05",
+        "scope": "synthetic-local-branch-04",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-04",
+        "text": "Le tri du catalogue a été enregistré à 08 h 04 UTC."
+      },
+      {
+        "ref": "source-04-04",
+        "scope": "synthetic-local-basin-04",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-04",
+        "text": "Cette note inventorie les règles sans constater de résultat."
+      },
+      {
+        "ref": "source-04-07",
+        "scope": "synthetic-local-basin-04",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-counter-04",
+        "text": "Le tri du catalogue a été enregistré à 08 h 04 UTC."
+      }
+    ],
+    "relevant_refs": ["source-04-01"]
+  },
+  {
+    "id": "R05",
+    "language": "en",
+    "category": "exact-and-collision",
+    "query": {
+      "scope": "synthetic-local-basin-05",
+      "date": "2026-03-23",
+      "entity": "synthetic-entity-seed-05",
+      "text": "Find the report export result for manifest v7."
+    },
+    "sources": [
+      {
+        "ref": "source-05-06",
+        "scope": "synthetic-local-basin-05",
+        "date": "2026-03-24",
+        "entity": "synthetic-entity-seed-05",
+        "text": "Report export with captured manifest v7 ended in failure."
+      },
+      {
+        "ref": "source-05-04",
+        "scope": "synthetic-local-basin-05",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-05",
+        "text": "This note lists recurring rules but no observed outcome."
+      },
+      {
+        "ref": "source-05-02",
+        "scope": "synthetic-local-basin-05",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-05",
+        "text": "Report export with captured manifest v6 ended successfully."
+      },
+      {
+        "ref": "source-05-07",
+        "scope": "synthetic-local-basin-05",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-counter-05",
+        "text": "Report export with captured manifest v7 ended in failure."
+      },
+      {
+        "ref": "source-05-05",
+        "scope": "synthetic-local-branch-05",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-05",
+        "text": "Report export with captured manifest v7 ended in failure."
+      },
+      {
+        "ref": "source-05-03",
+        "scope": "synthetic-local-basin-05",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-05",
+        "text": "Manifest v7 was published; no report export is mentioned in this excerpt."
+      },
+      {
+        "ref": "source-05-01",
+        "scope": "synthetic-local-basin-05",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-05",
+        "text": "Report export with captured manifest v7 ended in failure."
+      }
+    ],
+    "relevant_refs": ["source-05-01"]
+  },
+  {
+    "id": "R06",
+    "language": "fr",
+    "category": "exact-and-collision",
+    "query": {
+      "scope": "synthetic-local-basin-06",
+      "date": "2026-03-23",
+      "entity": "synthetic-entity-seed-06",
+      "text": "Le contrôle d’archives en version v5 a-t-il réussi ?"
+    },
+    "sources": [
+      {
+        "ref": "source-06-04",
+        "scope": "synthetic-local-basin-06",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-06",
+        "text": "Cette note inventorie les règles sans constater de résultat."
+      },
+      {
+        "ref": "source-06-06",
+        "scope": "synthetic-local-basin-06",
+        "date": "2026-03-24",
+        "entity": "synthetic-entity-seed-06",
+        "text": "Le contrôle d’archives en version v5 a réussi."
+      },
+      {
+        "ref": "source-06-03",
+        "scope": "synthetic-local-basin-06",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-06",
+        "text": "La version v5 apparaît dans le catalogue, sans résultat de contrôle."
+      },
+      {
+        "ref": "source-06-01",
+        "scope": "synthetic-local-basin-06",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-06",
+        "text": "Le contrôle d’archives en version v5 a réussi."
+      },
+      {
+        "ref": "source-06-07",
+        "scope": "synthetic-local-basin-06",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-counter-06",
+        "text": "Le contrôle d’archives en version v5 a réussi."
+      },
+      {
+        "ref": "source-06-05",
+        "scope": "synthetic-local-branch-06",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-06",
+        "text": "Le contrôle d’archives en version v5 a réussi."
+      },
+      {
+        "ref": "source-06-02",
+        "scope": "synthetic-local-basin-06",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-06",
+        "text": "Le contrôle d’archives en version v4 a réussi."
+      }
+    ],
+    "relevant_refs": ["source-06-01"]
+  },
+  {
+    "id": "R07",
+    "language": "en",
+    "category": "exact-and-collision",
+    "query": {
+      "scope": "synthetic-local-basin-07",
+      "date": "2026-03-23",
+      "entity": "synthetic-entity-seed-07",
+      "text": "Which status was recorded for the morning spool check?"
+    },
+    "sources": [
+      {
+        "ref": "source-07-06",
+        "scope": "synthetic-local-basin-07",
+        "date": "2026-03-24",
+        "entity": "synthetic-entity-seed-07",
+        "text": "The morning spool check was recorded as timed out."
+      },
+      {
+        "ref": "source-07-03",
+        "scope": "synthetic-local-basin-07",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-07",
+        "text": "The spool check had a 120-second timeout setting."
+      },
+      {
+        "ref": "source-07-07",
+        "scope": "synthetic-local-basin-07",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-counter-07",
+        "text": "The morning spool check was recorded as timed out."
+      },
+      {
+        "ref": "source-07-05",
+        "scope": "synthetic-local-branch-07",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-07",
+        "text": "The morning spool check was recorded as timed out."
+      },
+      {
+        "ref": "source-07-04",
+        "scope": "synthetic-local-basin-07",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-07",
+        "text": "This note lists recurring rules but no observed outcome."
+      },
+      {
+        "ref": "source-07-02",
+        "scope": "synthetic-local-basin-07",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-07",
+        "text": "The morning spool check was accepted into the execution queue."
+      },
+      {
+        "ref": "source-07-01",
+        "scope": "synthetic-local-basin-07",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-07",
+        "text": "The morning spool check was recorded as timed out."
+      }
+    ],
+    "relevant_refs": ["source-07-01"]
+  },
+  {
+    "id": "R08",
+    "language": "fr",
+    "category": "exact-and-collision",
+    "query": {
+      "scope": "synthetic-local-basin-08",
+      "date": "2026-03-23",
+      "entity": "synthetic-entity-seed-08",
+      "text": "Quel motif de saut figure dans le reçu de l’occurrence bibliothèque ?"
+    },
+    "sources": [
+      {
+        "ref": "source-08-03",
+        "scope": "synthetic-local-basin-08",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-08",
+        "text": "La maintenance de la bibliothèque ne prouve pas qu’une occurrence a été sautée."
+      },
+      {
+        "ref": "source-08-07",
+        "scope": "synthetic-local-basin-08",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-counter-08",
+        "text": "Le reçu de l’occurrence bibliothèque note un saut pour maintenance."
+      },
+      {
+        "ref": "source-08-01",
+        "scope": "synthetic-local-basin-08",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-08",
+        "text": "Le reçu de l’occurrence bibliothèque note un saut pour maintenance."
+      },
+      {
+        "ref": "source-08-04",
+        "scope": "synthetic-local-basin-08",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-08",
+        "text": "Cette note inventorie les règles sans constater de résultat."
+      },
+      {
+        "ref": "source-08-02",
+        "scope": "synthetic-local-basin-08",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-08",
+        "text": "La bibliothèque a été planifiée chaque lundi."
+      },
+      {
+        "ref": "source-08-05",
+        "scope": "synthetic-local-branch-08",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-08",
+        "text": "Le reçu de l’occurrence bibliothèque note un saut pour maintenance."
+      },
+      {
+        "ref": "source-08-06",
+        "scope": "synthetic-local-basin-08",
+        "date": "2026-03-24",
+        "entity": "synthetic-entity-seed-08",
+        "text": "Le reçu de l’occurrence bibliothèque note un saut pour maintenance."
+      }
+    ],
+    "relevant_refs": ["source-08-01"]
+  },
+  {
+    "id": "R09",
+    "language": "en",
+    "category": "paraphrase",
+    "query": {
+      "scope": "synthetic-local-basin-09",
+      "date": "2026-03-23",
+      "entity": "synthetic-entity-seed-09",
+      "text": "Did the cache scan ever get off the ground?"
+    },
+    "sources": [
+      {
+        "ref": "source-09-06",
+        "scope": "synthetic-local-basin-09",
+        "date": "2026-03-24",
+        "entity": "synthetic-entity-seed-09",
+        "text": "The cache scan was discarded before a process was created."
+      },
+      {
+        "ref": "source-09-03",
+        "scope": "synthetic-local-basin-09",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-09",
+        "text": "An operator saved the cache scan schedule."
+      },
+      {
+        "ref": "source-09-05",
+        "scope": "synthetic-local-branch-09",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-09",
+        "text": "The cache scan was discarded before a process was created."
+      },
+      {
+        "ref": "source-09-01",
+        "scope": "synthetic-local-basin-09",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-09",
+        "text": "The cache scan was discarded before a process was created."
+      },
+      {
+        "ref": "source-09-07",
+        "scope": "synthetic-local-basin-09",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-counter-09",
+        "text": "The cache scan was discarded before a process was created."
+      },
+      {
+        "ref": "source-09-02",
+        "scope": "synthetic-local-basin-09",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-09",
+        "text": "The scan preview shows dates on a weekly rule."
+      },
+      {
+        "ref": "source-09-04",
+        "scope": "synthetic-local-basin-09",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-09",
+        "text": "This note lists recurring rules but no observed outcome."
+      }
+    ],
+    "relevant_refs": ["source-09-01"]
+  },
+  {
+    "id": "R10",
+    "language": "fr",
+    "category": "paraphrase",
+    "query": {
+      "scope": "synthetic-local-basin-10",
+      "date": "2026-03-23",
+      "entity": "synthetic-entity-seed-10",
+      "text": "L’exécuteur était-il déjà pris au moment du lancement prévu ?"
+    },
+    "sources": [
+      {
+        "ref": "source-10-05",
+        "scope": "synthetic-local-branch-10",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-10",
+        "text": "Le seul emplacement de traitement était occupé par une autre tâche lorsque l’échéance est arrivée."
+      },
+      {
+        "ref": "source-10-02",
+        "scope": "synthetic-local-basin-10",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-10",
+        "text": "Le planning est repassé à l’état actif."
+      },
+      {
+        "ref": "source-10-01",
+        "scope": "synthetic-local-basin-10",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-10",
+        "text": "Le seul emplacement de traitement était occupé par une autre tâche lorsque l’échéance est arrivée."
+      },
+      {
+        "ref": "source-10-07",
+        "scope": "synthetic-local-basin-10",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-counter-10",
+        "text": "Le seul emplacement de traitement était occupé par une autre tâche lorsque l’échéance est arrivée."
+      },
+      {
+        "ref": "source-10-03",
+        "scope": "synthetic-local-basin-10",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-10",
+        "text": "L’échéance suivante est affichée dans le fuseau du planning."
+      },
+      {
+        "ref": "source-10-06",
+        "scope": "synthetic-local-basin-10",
+        "date": "2026-03-24",
+        "entity": "synthetic-entity-seed-10",
+        "text": "Le seul emplacement de traitement était occupé par une autre tâche lorsque l’échéance est arrivée."
+      },
+      {
+        "ref": "source-10-04",
+        "scope": "synthetic-local-basin-10",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-10",
+        "text": "Cette note inventorie les règles sans constater de résultat."
+      }
+    ],
+    "relevant_refs": ["source-10-01"]
+  },
+  {
+    "id": "R11",
+    "language": "en",
+    "category": "paraphrase",
+    "query": {
+      "scope": "synthetic-local-basin-11",
+      "date": "2026-03-23",
+      "entity": "synthetic-entity-seed-11",
+      "text": "Was the oldest waiting report stuck for over two minutes?"
+    },
+    "sources": [
+      {
+        "ref": "source-11-01",
+        "scope": "synthetic-local-basin-11",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-11",
+        "text": "The first entry not yet started had accumulated 146 seconds in the dispatch queue."
+      },
+      {
+        "ref": "source-11-04",
+        "scope": "synthetic-local-basin-11",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-11",
+        "text": "This note lists recurring rules but no observed outcome."
+      },
+      {
+        "ref": "source-11-05",
+        "scope": "synthetic-local-branch-11",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-11",
+        "text": "The first entry not yet started had accumulated 146 seconds in the dispatch queue."
+      },
+      {
+        "ref": "source-11-07",
+        "scope": "synthetic-local-basin-11",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-counter-11",
+        "text": "The first entry not yet started had accumulated 146 seconds in the dispatch queue."
+      },
+      {
+        "ref": "source-11-02",
+        "scope": "synthetic-local-basin-11",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-11",
+        "text": "The report finished in 146 seconds after it began."
+      },
+      {
+        "ref": "source-11-03",
+        "scope": "synthetic-local-basin-11",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-11",
+        "text": "The waiting list contained one entry; no duration is present."
+      },
+      {
+        "ref": "source-11-06",
+        "scope": "synthetic-local-basin-11",
+        "date": "2026-03-24",
+        "entity": "synthetic-entity-seed-11",
+        "text": "The first entry not yet started had accumulated 146 seconds in the dispatch queue."
+      }
+    ],
+    "relevant_refs": ["source-11-01"]
+  },
+  {
+    "id": "R12",
+    "language": "fr",
+    "category": "paraphrase",
+    "query": {
+      "scope": "synthetic-local-basin-12",
+      "date": "2026-03-23",
+      "entity": "synthetic-entity-seed-12",
+      "text": "Le résultat du nettoyage a-t-il été un succès ?"
+    },
+    "sources": [
+      {
+        "ref": "source-12-03",
+        "scope": "synthetic-local-basin-12",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-12",
+        "text": "Le nettoyage a été mis en file, sans résultat dans cet extrait."
+      },
+      {
+        "ref": "source-12-07",
+        "scope": "synthetic-local-basin-12",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-counter-12",
+        "text": "The housekeeping run reached a successful terminal state."
+      },
+      {
+        "ref": "source-12-02",
+        "scope": "synthetic-local-basin-12",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-12",
+        "text": "Une nouvelle règle pour le nettoyage a été enregistrée."
+      },
+      {
+        "ref": "source-12-05",
+        "scope": "synthetic-local-branch-12",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-12",
+        "text": "The housekeeping run reached a successful terminal state."
+      },
+      {
+        "ref": "source-12-01",
+        "scope": "synthetic-local-basin-12",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-12",
+        "text": "The housekeeping run reached a successful terminal state."
+      },
+      {
+        "ref": "source-12-06",
+        "scope": "synthetic-local-basin-12",
+        "date": "2026-03-24",
+        "entity": "synthetic-entity-seed-12",
+        "text": "The housekeeping run reached a successful terminal state."
+      },
+      {
+        "ref": "source-12-04",
+        "scope": "synthetic-local-basin-12",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-12",
+        "text": "Cette note inventorie les règles sans constater de résultat."
+      }
+    ],
+    "relevant_refs": ["source-12-01"]
+  },
+  {
+    "id": "R13",
+    "language": "en",
+    "category": "paraphrase",
+    "query": {
+      "scope": "synthetic-local-basin-13",
+      "date": "2026-03-23",
+      "entity": "synthetic-entity-seed-13",
+      "text": "What stopped the scheduled smoke check from being replayed?"
+    },
+    "sources": [
+      {
+        "ref": "source-13-02",
+        "scope": "synthetic-local-basin-13",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-13",
+        "text": "The smoke check is approved for the local inventory."
+      },
+      {
+        "ref": "source-13-07",
+        "scope": "synthetic-local-basin-13",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-counter-13",
+        "text": "Le créneau était arrivé pendant l’intervalle d’entretien ; l’occurrence ignorée ne sera pas rejouée."
+      },
+      {
+        "ref": "source-13-05",
+        "scope": "synthetic-local-branch-13",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-13",
+        "text": "Le créneau était arrivé pendant l’intervalle d’entretien ; l’occurrence ignorée ne sera pas rejouée."
+      },
+      {
+        "ref": "source-13-04",
+        "scope": "synthetic-local-basin-13",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-13",
+        "text": "This note lists recurring rules but no observed outcome."
+      },
+      {
+        "ref": "source-13-01",
+        "scope": "synthetic-local-basin-13",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-13",
+        "text": "Le créneau était arrivé pendant l’intervalle d’entretien ; l’occurrence ignorée ne sera pas rejouée."
+      },
+      {
+        "ref": "source-13-06",
+        "scope": "synthetic-local-basin-13",
+        "date": "2026-03-24",
+        "entity": "synthetic-entity-seed-13",
+        "text": "Le créneau était arrivé pendant l’intervalle d’entretien ; l’occurrence ignorée ne sera pas rejouée."
+      },
+      {
+        "ref": "source-13-03",
+        "scope": "synthetic-local-basin-13",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-13",
+        "text": "The smoke check produced a successful result on a separate manual run."
+      }
+    ],
+    "relevant_refs": ["source-13-01"]
+  },
+  {
+    "id": "R14",
+    "language": "fr",
+    "category": "paraphrase",
+    "query": {
+      "scope": "synthetic-local-basin-14",
+      "date": "2026-03-23",
+      "entity": "synthetic-entity-seed-14",
+      "text": "Le créneau élagage est-il arrivé avant le redémarrage de l’ordonnanceur ?"
+    },
+    "sources": [
+      {
+        "ref": "source-14-04",
+        "scope": "synthetic-local-basin-14",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-14",
+        "text": "Cette note inventorie les règles sans constater de résultat."
+      },
+      {
+        "ref": "source-14-07",
+        "scope": "synthetic-local-basin-14",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-counter-14",
+        "text": "L’heure d’échéance de l’élagage précède la mise en route de cette instance du planificateur."
+      },
+      {
+        "ref": "source-14-01",
+        "scope": "synthetic-local-basin-14",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-14",
+        "text": "L’heure d’échéance de l’élagage précède la mise en route de cette instance du planificateur."
+      },
+      {
+        "ref": "source-14-03",
+        "scope": "synthetic-local-basin-14",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-14",
+        "text": "Une instance précédente avait déjà mis un job d’élagage en file."
+      },
+      {
+        "ref": "source-14-05",
+        "scope": "synthetic-local-branch-14",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-14",
+        "text": "L’heure d’échéance de l’élagage précède la mise en route de cette instance du planificateur."
+      },
+      {
+        "ref": "source-14-02",
+        "scope": "synthetic-local-basin-14",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-14",
+        "text": "L’élagage a été configuré pour le matin."
+      },
+      {
+        "ref": "source-14-06",
+        "scope": "synthetic-local-basin-14",
+        "date": "2026-03-24",
+        "entity": "synthetic-entity-seed-14",
+        "text": "L’heure d’échéance de l’élagage précède la mise en route de cette instance du planificateur."
+      }
+    ],
+    "relevant_refs": ["source-14-01"]
+  },
+  {
+    "id": "R15",
+    "language": "en",
+    "category": "paraphrase",
+    "query": {
+      "scope": "synthetic-local-basin-15",
+      "date": "2026-03-23",
+      "entity": "synthetic-entity-seed-15",
+      "text": "Was the approval snapshot captured with the fourth config generation?"
+    },
+    "sources": [
+      {
+        "ref": "source-15-07",
+        "scope": "synthetic-local-basin-15",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-counter-15",
+        "text": "The frozen job manifest is marked revision four."
+      },
+      {
+        "ref": "source-15-06",
+        "scope": "synthetic-local-basin-15",
+        "date": "2026-03-24",
+        "entity": "synthetic-entity-seed-15",
+        "text": "The frozen job manifest is marked revision four."
+      },
+      {
+        "ref": "source-15-02",
+        "scope": "synthetic-local-basin-15",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-15",
+        "text": "The editor now offers generation five."
+      },
+      {
+        "ref": "source-15-03",
+        "scope": "synthetic-local-basin-15",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-15",
+        "text": "The receipt has a decision time but no captured revision on this excerpt."
+      },
+      {
+        "ref": "source-15-01",
+        "scope": "synthetic-local-basin-15",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-15",
+        "text": "The frozen job manifest is marked revision four."
+      },
+      {
+        "ref": "source-15-04",
+        "scope": "synthetic-local-basin-15",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-15",
+        "text": "This note lists recurring rules but no observed outcome."
+      },
+      {
+        "ref": "source-15-05",
+        "scope": "synthetic-local-branch-15",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-15",
+        "text": "The frozen job manifest is marked revision four."
+      }
+    ],
+    "relevant_refs": ["source-15-01"]
+  },
+  {
+    "id": "R16",
+    "language": "fr",
+    "category": "paraphrase",
+    "query": {
+      "scope": "synthetic-local-basin-16",
+      "date": "2026-03-23",
+      "entity": "synthetic-entity-seed-16",
+      "text": "A-t-on observé un battement récent de l’ordonnanceur ?"
+    },
+    "sources": [
+      {
+        "ref": "source-16-03",
+        "scope": "synthetic-local-basin-16",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-16",
+        "text": "Une tâche locale a réussi hier ; aucun signal de l’ordonnanceur dans ce billet."
+      },
+      {
+        "ref": "source-16-06",
+        "scope": "synthetic-local-basin-16",
+        "date": "2026-03-24",
+        "entity": "synthetic-entity-seed-16",
+        "text": "Le dernier balayage entièrement réussi date de trois secondes."
+      },
+      {
+        "ref": "source-16-05",
+        "scope": "synthetic-local-branch-16",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-16",
+        "text": "Le dernier balayage entièrement réussi date de trois secondes."
+      },
+      {
+        "ref": "source-16-04",
+        "scope": "synthetic-local-basin-16",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-16",
+        "text": "Cette note inventorie les règles sans constater de résultat."
+      },
+      {
+        "ref": "source-16-07",
+        "scope": "synthetic-local-basin-16",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-counter-16",
+        "text": "Le dernier balayage entièrement réussi date de trois secondes."
+      },
+      {
+        "ref": "source-16-01",
+        "scope": "synthetic-local-basin-16",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-16",
+        "text": "Le dernier balayage entièrement réussi date de trois secondes."
+      },
+      {
+        "ref": "source-16-02",
+        "scope": "synthetic-local-basin-16",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-16",
+        "text": "Le service HTTP répond au contrôle de collecte."
+      }
+    ],
+    "relevant_refs": ["source-16-01"]
+  },
+  {
+    "id": "R17",
+    "language": "en",
+    "category": "no-eligible-sources",
+    "query": {
+      "scope": "synthetic-local-basin-17",
+      "date": "2026-03-23",
+      "entity": "synthetic-entity-seed-17",
+      "text": "What result did the morning snapshot produce?"
+    },
+    "sources": [
+      {
+        "ref": "source-17-03",
+        "scope": "synthetic-local-basin-17",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-counter-17",
+        "text": "The morning snapshot completed successfully."
+      },
+      {
+        "ref": "source-17-01",
+        "scope": "synthetic-local-branch-17",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-17",
+        "text": "The morning snapshot completed successfully."
+      },
+      {
+        "ref": "source-17-04",
+        "scope": "synthetic-local-basin-17",
+        "date": "2026-03-25",
+        "entity": "synthetic-entity-seed-17",
+        "text": "A draft snapshot time was moved one hour."
+      },
+      {
+        "ref": "source-17-02",
+        "scope": "synthetic-local-basin-17",
+        "date": "2026-03-24",
+        "entity": "synthetic-entity-seed-17",
+        "text": "The morning snapshot completed successfully."
+      },
+      {
+        "ref": "source-17-05",
+        "scope": "synthetic-local-branch-17",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-17",
+        "text": "The receipt lists an occurrence date."
+      }
+    ],
+    "relevant_refs": []
+  },
+  {
+    "id": "R18",
+    "language": "fr",
+    "category": "no-eligible-sources",
+    "query": {
+      "scope": "synthetic-local-basin-18",
+      "date": "2026-03-23",
+      "entity": "synthetic-entity-seed-18",
+      "text": "Le contrôle canari s’est-il terminé en timeout ?"
+    },
+    "sources": [
+      {
+        "ref": "source-18-01",
+        "scope": "synthetic-local-branch-18",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-18",
+        "text": "Le contrôle canari s’est terminé en timeout."
+      },
+      {
+        "ref": "source-18-05",
+        "scope": "synthetic-local-branch-18",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-18",
+        "text": "Le catalogue liste le contrôle canari."
+      },
+      {
+        "ref": "source-18-03",
+        "scope": "synthetic-local-basin-18",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-counter-18",
+        "text": "Le contrôle canari s’est terminé en timeout."
+      },
+      {
+        "ref": "source-18-04",
+        "scope": "synthetic-local-basin-18",
+        "date": "2026-03-25",
+        "entity": "synthetic-entity-seed-18",
+        "text": "Le contrôle canari a été accepté."
+      },
+      {
+        "ref": "source-18-02",
+        "scope": "synthetic-local-basin-18",
+        "date": "2026-03-24",
+        "entity": "synthetic-entity-seed-18",
+        "text": "Le contrôle canari s’est terminé en timeout."
+      }
+    ],
+    "relevant_refs": []
+  },
+  {
+    "id": "R19",
+    "language": "en",
+    "category": "no-eligible-sources",
+    "query": {
+      "scope": "synthetic-local-basin-19",
+      "date": "2026-03-23",
+      "entity": "synthetic-entity-seed-19",
+      "text": "Which version was frozen for the check receipt?"
+    },
+    "sources": [
+      {
+        "ref": "source-19-01",
+        "scope": "synthetic-local-branch-19",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-19",
+        "text": "The check receipt froze revision 10."
+      },
+      {
+        "ref": "source-19-05",
+        "scope": "synthetic-local-branch-19",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-19",
+        "text": "The check receipt's success state is present."
+      },
+      {
+        "ref": "source-19-03",
+        "scope": "synthetic-local-basin-19",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-counter-19",
+        "text": "The check receipt froze revision 10."
+      },
+      {
+        "ref": "source-19-02",
+        "scope": "synthetic-local-basin-19",
+        "date": "2026-03-24",
+        "entity": "synthetic-entity-seed-19",
+        "text": "The check receipt froze revision 10."
+      },
+      {
+        "ref": "source-19-04",
+        "scope": "synthetic-local-basin-19",
+        "date": "2026-03-25",
+        "entity": "synthetic-entity-seed-19",
+        "text": "The template has revision 11 available."
+      }
+    ],
+    "relevant_refs": []
+  },
+  {
+    "id": "R20",
+    "language": "fr",
+    "category": "no-eligible-sources",
+    "query": {
+      "scope": "synthetic-local-basin-20",
+      "date": "2026-03-23",
+      "entity": "synthetic-entity-seed-20",
+      "text": "Pourquoi la purge a-t-elle été ignorée ?"
+    },
+    "sources": [
+      {
+        "ref": "source-20-04",
+        "scope": "synthetic-local-basin-20",
+        "date": "2026-03-25",
+        "entity": "synthetic-entity-seed-20",
+        "text": "La règle de purge a changé de fuseau."
+      },
+      {
+        "ref": "source-20-05",
+        "scope": "synthetic-local-branch-20",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-20",
+        "text": "Le tableau de bord était accessible."
+      },
+      {
+        "ref": "source-20-01",
+        "scope": "synthetic-local-branch-20",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-20",
+        "text": "La purge a été ignorée car l’exécuteur était occupé."
+      },
+      {
+        "ref": "source-20-03",
+        "scope": "synthetic-local-basin-20",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-counter-20",
+        "text": "La purge a été ignorée car l’exécuteur était occupé."
+      },
+      {
+        "ref": "source-20-02",
+        "scope": "synthetic-local-basin-20",
+        "date": "2026-03-24",
+        "entity": "synthetic-entity-seed-20",
+        "text": "La purge a été ignorée car l’exécuteur était occupé."
+      }
+    ],
+    "relevant_refs": []
+  },
+  {
+    "id": "R21",
+    "language": "en",
+    "category": "eligible-but-irrelevant",
+    "query": {
+      "scope": "synthetic-local-basin-21",
+      "date": "2026-03-23",
+      "entity": "synthetic-entity-seed-21",
+      "text": "What date did the retry resume after maintenance?"
+    },
+    "sources": [
+      {
+        "ref": "source-21-06",
+        "scope": "synthetic-local-basin-21",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-counter-21",
+        "text": "It resumed March 26 after maintenance."
+      },
+      {
+        "ref": "source-21-03",
+        "scope": "synthetic-local-basin-21",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-21",
+        "text": "The journal metadata includes the scheduler timezone only."
+      },
+      {
+        "ref": "source-21-04",
+        "scope": "synthetic-local-branch-21",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-21",
+        "text": "It resumed March 26 after maintenance."
+      },
+      {
+        "ref": "source-21-05",
+        "scope": "synthetic-local-basin-21",
+        "date": "2026-03-24",
+        "entity": "synthetic-entity-seed-21",
+        "text": "It resumed March 26 after maintenance."
+      },
+      {
+        "ref": "source-21-02",
+        "scope": "synthetic-local-basin-21",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-21",
+        "text": "The occurrence was skipped and no retry is recorded."
+      },
+      {
+        "ref": "source-21-01",
+        "scope": "synthetic-local-basin-21",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-21",
+        "text": "A future maintenance window was saved."
+      }
+    ],
+    "relevant_refs": []
+  },
+  {
+    "id": "R22",
+    "language": "fr",
+    "category": "eligible-but-irrelevant",
+    "query": {
+      "scope": "synthetic-local-basin-22",
+      "date": "2026-03-23",
+      "entity": "synthetic-entity-seed-22",
+      "text": "Quelle empreinte a été capturée par ce run de lecture ?"
+    },
+    "sources": [
+      {
+        "ref": "source-22-01",
+        "scope": "synthetic-local-basin-22",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-22",
+        "text": "Le reçu note « mis en file »."
+      },
+      {
+        "ref": "source-22-06",
+        "scope": "synthetic-local-basin-22",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-counter-22",
+        "text": "L’empreinte capturée est saule-r2."
+      },
+      {
+        "ref": "source-22-03",
+        "scope": "synthetic-local-basin-22",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-22",
+        "text": "Les métadonnées indiquent seulement le fuseau de l’ordonnanceur."
+      },
+      {
+        "ref": "source-22-02",
+        "scope": "synthetic-local-basin-22",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-22",
+        "text": "Une révision actuelle, non capturée, figure dans le catalogue."
+      },
+      {
+        "ref": "source-22-04",
+        "scope": "synthetic-local-branch-22",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-22",
+        "text": "L’empreinte capturée est saule-r2."
+      },
+      {
+        "ref": "source-22-05",
+        "scope": "synthetic-local-basin-22",
+        "date": "2026-03-24",
+        "entity": "synthetic-entity-seed-22",
+        "text": "L’empreinte capturée est saule-r2."
+      }
+    ],
+    "relevant_refs": []
+  },
+  {
+    "id": "R23",
+    "language": "en",
+    "category": "eligible-but-irrelevant",
+    "query": {
+      "scope": "synthetic-local-basin-23",
+      "date": "2026-03-23",
+      "entity": "synthetic-entity-seed-23",
+      "text": "Did the spool check return an exit code of three?"
+    },
+    "sources": [
+      {
+        "ref": "source-23-01",
+        "scope": "synthetic-local-basin-23",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-23",
+        "text": "The spool check was scheduled for 03:00 UTC."
+      },
+      {
+        "ref": "source-23-04",
+        "scope": "synthetic-local-branch-23",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-23",
+        "text": "The spool check returned an exit code of three."
+      },
+      {
+        "ref": "source-23-06",
+        "scope": "synthetic-local-basin-23",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-counter-23",
+        "text": "The spool check returned an exit code of three."
+      },
+      {
+        "ref": "source-23-02",
+        "scope": "synthetic-local-basin-23",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-23",
+        "text": "Three entries were waiting when the journal was read."
+      },
+      {
+        "ref": "source-23-03",
+        "scope": "synthetic-local-basin-23",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-23",
+        "text": "The journal metadata includes the scheduler timezone only."
+      },
+      {
+        "ref": "source-23-05",
+        "scope": "synthetic-local-basin-23",
+        "date": "2026-03-24",
+        "entity": "synthetic-entity-seed-23",
+        "text": "The spool check returned an exit code of three."
+      }
+    ],
+    "relevant_refs": []
+  },
+  {
+    "id": "R24",
+    "language": "fr",
+    "category": "eligible-but-irrelevant",
+    "query": {
+      "scope": "synthetic-local-basin-24",
+      "date": "2026-03-23",
+      "entity": "synthetic-entity-seed-24",
+      "text": "À quelle heure exacte le run de calcul a-t-il commencé ?"
+    },
+    "sources": [
+      {
+        "ref": "source-24-05",
+        "scope": "synthetic-local-basin-24",
+        "date": "2026-03-24",
+        "entity": "synthetic-entity-seed-24",
+        "text": "Le run de calcul a commencé à 07 h 01 UTC."
+      },
+      {
+        "ref": "source-24-06",
+        "scope": "synthetic-local-basin-24",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-counter-24",
+        "text": "Le run de calcul a commencé à 07 h 01 UTC."
+      },
+      {
+        "ref": "source-24-02",
+        "scope": "synthetic-local-basin-24",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-24",
+        "text": "La décision de mise en file a été enregistrée à 07 h 05 UTC."
+      },
+      {
+        "ref": "source-24-04",
+        "scope": "synthetic-local-branch-24",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-24",
+        "text": "Le run de calcul a commencé à 07 h 01 UTC."
+      },
+      {
+        "ref": "source-24-03",
+        "scope": "synthetic-local-basin-24",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-24",
+        "text": "Les métadonnées indiquent seulement le fuseau de l’ordonnanceur."
+      },
+      {
+        "ref": "source-24-01",
+        "scope": "synthetic-local-basin-24",
+        "date": "2026-03-23",
+        "entity": "synthetic-entity-seed-24",
+        "text": "Le calcul était prévu à 07 h 00 UTC."
+      }
+    ],
+    "relevant_refs": []
+  }
+]
