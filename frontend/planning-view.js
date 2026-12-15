@@ -1,0 +1,205 @@
+const decisions = {
+  enqueued: ["Run queued", "Accepted for execution; this is not a run result."],
+  worker_busy: [
+    "Skipped · Worker busy",
+    "Another run occupied the local worker. Not retried.",
+  ],
+  before_scheduler_start: [
+    "Missed · Before startup",
+    "The stored due time predates this scheduler startup. Not replayed.",
+  ],
+  past_dispatch_window: [
+    "Missed · Dispatch window passed",
+    "The scheduler arrived too late to dispatch this occurrence. Not retried.",
+  ],
+};
+
+export function describeDecision(decision) {
+  return (
+    decisions[decision] ?? [
+      "Decision unavailable",
+      "No explanation is available for this entry.",
+    ]
+  );
+}
+
+export function projectedDates(values) {
+  return [...new Set(values)].sort((a, b) => Date.parse(a) - Date.parse(b));
+}
+
+function node(tag, value) {
+  const item = document.createElement(tag);
+  item.textContent = value;
+  return item;
+}
+
+function time(value, zone) {
+  const item = document.createElement("time");
+  item.dateTime = value;
+  try {
+    item.textContent = new Intl.DateTimeFormat(undefined, {
+      timeZone: zone,
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+    }).format(new Date(value));
+  } catch {
+    item.textContent = value;
+  }
+  return item;
+}
+
+export function renderProjection(list, values, zone) {
+  list.replaceChildren(
+    ...projectedDates(values).map((value) => {
+      const item = document.createElement("li");
+      item.append(time(value, zone));
+      return item;
+    }),
+  );
+}
+
+export function createPlanningView({ api, openRun }) {
+  const get = (id) => document.getElementById(id);
+  const select = get("planning-schedule");
+  const refresh = get("planning-refresh");
+  const message = get("planning-status");
+  const projection = get("planning-projection");
+  const journal = get("planning-journal");
+  const content = get("planning-content");
+  let schedules = [];
+  let generation = 0;
+  let previous = "";
+  let loaded = false;
+
+  async function getJson(path) {
+    const response = await api(path);
+    if (!response.ok) throw new Error("Could not load planning");
+    return response.json();
+  }
+
+  async function load() {
+    const sequence = ++generation;
+    loaded = false;
+    const schedule = schedules.find(({ id }) => id === select.value);
+    content.hidden = true;
+    projection.replaceChildren();
+    journal.replaceChildren();
+    if (!schedule) {
+      refresh.disabled = true;
+      message.textContent =
+        "Create a schedule to see its projected dates and recorded decisions.";
+      return;
+    }
+    refresh.disabled = false;
+    message.textContent = "Loading planning…";
+    const base = `/api/schedules/${encodeURIComponent(schedule.id)}`;
+    try {
+      const [preview, history] = await Promise.all([
+        getJson(`${base}/preview?count=5`),
+        getJson(`${base}/journal?limit=10`),
+      ]);
+      if (sequence !== generation) return;
+      const zone = schedule.rule.timezone;
+      const state =
+        {
+          enabled: "Enabled · projection only",
+          paused: "Paused · hypothetical dates",
+          review_required: "Review required · hypothetical dates",
+        }[preview.state] ?? "Projection only";
+      message.textContent = `${state} · ${zone}`;
+      renderProjection(projection, preview.occurrences, zone);
+      get("planning-no-projection").hidden = Boolean(
+        preview.occurrences.length,
+      );
+      get("planning-no-journal").hidden = Boolean(history.entries.length);
+      for (const entry of history.entries) {
+        const item = document.createElement("li");
+        const [title, detail] = describeDecision(entry.decision);
+        const description = node("p", detail);
+        item.append(
+          time(entry.scheduled_for, "UTC"),
+          " UTC (due)",
+          node("strong", title),
+          description,
+        );
+        const observed = node("p", "Recorded ");
+        observed.className = "planning-note";
+        observed.append(time(entry.recorded_at, "UTC"), " UTC");
+        item.append(observed);
+        if (entry.job_id) {
+          const inspect = node("button", "View run");
+          inspect.type = "button";
+          inspect.className = "text-button";
+          inspect.addEventListener("click", async () => {
+            if (!(await openRun(entry.job_id)) && sequence === generation)
+              message.textContent =
+                "The linked run is outside the latest 100 jobs.";
+          });
+          item.append(inspect);
+        }
+        journal.append(item);
+      }
+      content.hidden = false;
+      loaded = true;
+    } catch {
+      if (sequence === generation)
+        message.textContent =
+          "Planning unavailable. Select Refresh planning to retry.";
+    }
+  }
+
+  select.addEventListener("change", load);
+  refresh.addEventListener("click", load);
+  return {
+    update(items, force = false) {
+      const value = select.value;
+      const key = JSON.stringify(
+        items.map(
+          ({
+            id,
+            name,
+            version,
+            next_run_at,
+            last_occurrence_at,
+            pause_reason,
+          }) => [
+            id,
+            name,
+            version,
+            next_run_at,
+            last_occurrence_at,
+            pause_reason,
+          ],
+        ),
+      );
+      if (key === previous && !force) return;
+      schedules = items;
+      if (key !== previous) {
+        select.replaceChildren(
+          ...items.map(({ name, id }) => new Option(name, id)),
+        );
+        if (items.some(({ id }) => id === value)) select.value = value;
+      }
+      select.disabled = !items.length;
+      previous = key;
+      if (!loaded || force || key !== "[]") load();
+    },
+    clear() {
+      generation++;
+      schedules = [];
+      previous = "";
+      loaded = false;
+      select.replaceChildren();
+      select.disabled = true;
+      refresh.disabled = true;
+      content.hidden = true;
+      projection.replaceChildren();
+      journal.replaceChildren();
+      message.textContent = "Loading planning…";
+    },
+  };
+}

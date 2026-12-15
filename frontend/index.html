@@ -827,6 +827,54 @@
             </button>
           </div>
           <section
+            class="panel planning-board"
+            aria-labelledby="planning-title"
+          >
+            <header class="planning-header">
+              <div>
+                <h2 id="planning-title">Planning agenda</h2>
+                <p>Projected dates and what the scheduler actually recorded.</p>
+              </div>
+              <button
+                type="button"
+                class="text-button"
+                id="planning-refresh"
+                disabled
+              >
+                Refresh planning
+              </button>
+            </header>
+            <div class="planning-toolbar">
+              <label for="planning-schedule">Schedule</label>
+              <select id="planning-schedule" disabled></select>
+              <p id="planning-status" role="status">Loading planning…</p>
+            </div>
+            <div class="planning-columns" id="planning-content" hidden>
+              <div>
+                <h3>Projected occurrences</h3>
+                <p class="planning-note">
+                  Based on the saved rule, not a guarantee of worker
+                  availability.
+                </p>
+                <p id="planning-no-projection" hidden>
+                  No upcoming dates found.
+                </p>
+                <ol class="planning-entries" id="planning-projection"></ol>
+              </div>
+              <div>
+                <h3>Recorded decisions</h3>
+                <p class="planning-note">
+                  Newest first. This journal does not reconstruct older
+                  decisions.
+                </p>
+                <p id="planning-no-journal" hidden>
+                  No decisions recorded for this schedule.
+                </p>
+                <ol class="planning-entries" id="planning-journal"></ol>
+              </div>
+            </div>
+          </section>
+          <section
             class="panel schedule-board"
             aria-labelledby="schedule-board-title"
           >
@@ -1006,6 +1054,22 @@
                     recurring runs</label
                   >
                 </fieldset>
+                <div
+                  id="schedule-draft-preview"
+                  class="schedule-wide planning-draft"
+                >
+                  <button
+                    type="button"
+                    class="secondary-button"
+                    id="schedule-preview"
+                  >
+                    Preview dates
+                  </button>
+                  <p id="schedule-preview-status" role="status">
+                    Preview the rule without saving.
+                  </p>
+                  <ol class="planning-entries" id="schedule-preview-dates"></ol>
+                </div>
               </div>
               <div id="schedule-confirm" class="schedule-confirm" hidden>
                 <p>

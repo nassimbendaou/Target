@@ -3,8 +3,9 @@
 import json
 import hmac
 import sqlite3
+import time
 from http.server import BaseHTTPRequestHandler
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlsplit
 
 from authlib.common.errors import AuthlibBaseError
 from joserfc.errors import JoseError
@@ -12,8 +13,29 @@ from requests import RequestException
 
 from .auth import FLOW_COOKIE, ORIGIN, can_manage_templates, can_operate, cookie
 from . import diagnostics, monitoring
-from .schedules import ScheduleConflict
+from .schedules import (
+    DEFAULT_JOURNAL_LIMIT,
+    DEFAULT_PREVIEW_COUNT,
+    ScheduleConflict,
+    draft_preview,
+)
 from .templates import TemplateConflict
+
+
+def _optional_count(query, name, default):
+    if not query:
+        return default
+    if len(query) > 40:
+        raise ValueError("Invalid schedule query")
+    pairs = parse_qsl(
+        query, strict_parsing=True, keep_blank_values=True, max_num_fields=1
+    )
+    if len(pairs) != 1 or pairs[0][0] != name:
+        raise ValueError(f"Expected only the {name} parameter")
+    count = pairs[0][1]
+    if not 1 <= len(count) <= 2 or not count.isascii() or not count.isdecimal():
+        raise ValueError(f"Invalid {name} parameter")
+    return int(count)
 
 
 def make_handler(app, auth, monitoring_token=None, diagnostics_token=None):
@@ -113,6 +135,15 @@ def make_handler(app, auth, monitoring_token=None, diagnostics_token=None):
                 return self.respond(200, app.catalog_view())
             if path == "/api/schedules":
                 return self.respond(200, {"schedules": app.schedules.list()})
+            if path.startswith("/api/schedules/"):
+                segment = path.removeprefix("/api/schedules/")
+                schedule_id, _, suffix = segment.partition("/")
+                if (
+                    schedule_id.startswith("schedule-")
+                    and len(schedule_id) == 45
+                    and suffix in {"preview", "journal"}
+                ):
+                    return self.read_schedule_evidence(schedule_id, suffix, url.query)
             if path == "/api/jobs":
                 return self.respond(200, app.jobs())
             if path.startswith("/api/jobs/"):
@@ -123,6 +154,22 @@ def make_handler(app, auth, monitoring_token=None, diagnostics_token=None):
                     else self.respond(404, {"error": "Job not found"})
                 )
             return self.respond(404, {"error": "Not found"})
+
+        def read_schedule_evidence(self, schedule_id, kind, query):
+            try:
+                if kind == "preview":
+                    count = _optional_count(query, "count", DEFAULT_PREVIEW_COUNT)
+                    evidence = app.schedules.preview(schedule_id, time.time(), count)
+                else:
+                    limit = _optional_count(query, "limit", DEFAULT_JOURNAL_LIMIT)
+                    evidence = app.schedules.journal(schedule_id, limit)
+            except KeyError:
+                return self.respond(404, {"error": "Schedule not found"})
+            except ValueError as error:
+                return self.respond(400, {"error": str(error)})
+            except sqlite3.Error:
+                return self.respond(503, {"error": "Schedule evidence unavailable"})
+            return self.respond(200, evidence)
 
         def read_diagnostics(self, query):
             if diagnostics_token is None:
@@ -292,6 +339,12 @@ def make_handler(app, auth, monitoring_token=None, diagnostics_token=None):
         def mutate_schedule(self, path, length, session):
             if not can_manage_templates(session):
                 return self.respond(403, {"error": "Administrator role required"})
+            if path == "/api/schedules/preview" and self.command == "POST":
+                try:
+                    result = draft_preview(self.read_json(length), time.time())
+                except ValueError as error:
+                    return self.respond(400, {"error": str(error)})
+                return self.respond(200, result)
             schedule_id = None
             if path == "/api/schedules" and self.command == "POST":
                 operation = "create"
