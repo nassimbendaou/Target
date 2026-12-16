@@ -131,6 +131,7 @@ Open **Compare** or choose **Compare run** from a finished job's details to make
 - The default candidate is the newest finished job. The suggested baseline is the most recent earlier success on that template, then an earlier run on it, then another run on it, then any other finished job. Select either side manually, swap them, or use **Inspect** to return to a specific log. Refresh keeps both selections while they remain in history.
 - **Hide unchanged** keeps unknowns visible. Missing exit codes or legacy snapshots never count as a match. Hashes are compared in full; **Full SHA-256** expands the values.
 - The duration change is candidate minus baseline, only for successful runs of the same captured revision and target. Interrupted or unstarted executions have no reliable duration. These are individual observations, not a performance benchmark.
+- **Recorded lifecycle** shows the first differing event type and its reference on each side. Unsupported or incomplete event sequences are unknown. Matching records do not establish identical execution or explain why a run ended.
 - The output preview locates the first differing line in the retained text, not necessarily the complete logs. It doesn't normalize temporary paths, timestamps or whitespace. Missing output is reported as unavailable.
 
 ## Monitoring integrations
