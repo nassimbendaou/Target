@@ -1,0 +1,33 @@
+{
+  "calibration_sha256": "c9f521c7e7fe149be793d4a113b8246d2725067f49676939685eae17690e1ad0",
+  "grid": [
+    {
+      "negative_offers": 0,
+      "positive_abstentions": 0,
+      "threshold": 1
+    },
+    {
+      "negative_offers": 0,
+      "positive_abstentions": 2,
+      "threshold": 2
+    },
+    {
+      "negative_offers": 0,
+      "positive_abstentions": 2,
+      "threshold": 3
+    },
+    {
+      "negative_offers": 0,
+      "positive_abstentions": 2,
+      "threshold": 4
+    },
+    {
+      "negative_offers": 0,
+      "positive_abstentions": 2,
+      "threshold": 5
+    }
+  ],
+  "source_sha256": "82befc5b04a9c283b318016b309725ca2e5b174a7ad9e2d7bd56a9a3efe7c94a",
+  "threshold": 1,
+  "version": "target-contrast-residual-v1"
+}

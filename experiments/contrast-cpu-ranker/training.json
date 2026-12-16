@@ -1,0 +1,466 @@
+[
+  {
+    "id": "train-01-a",
+    "language": "en",
+    "domain": "exchange",
+    "template_family": "dispatch-en",
+    "source_family": "parcel-notes",
+    "query": {
+      "scope": "synthetic-local-t63-1",
+      "date": "2026-07-12",
+      "entity": "synthetic-entity-t63-1",
+      "text": "Did sable send parcel to topaz?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-t63-1",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-1",
+        "text": "Sable sent parcel to topaz.",
+        "ref": "source-t63-1-l"
+      },
+      {
+        "scope": "synthetic-local-t63-1",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-1",
+        "text": "Topaz sent parcel to sable.",
+        "ref": "source-t63-1-r"
+      }
+    ]
+  },
+  {
+    "id": "train-01-b",
+    "language": "en",
+    "domain": "exchange",
+    "template_family": "dispatch-en",
+    "source_family": "parcel-notes",
+    "query": {
+      "scope": "synthetic-local-t63-1",
+      "date": "2026-07-12",
+      "entity": "synthetic-entity-t63-1",
+      "text": "Did topaz send parcel to sable?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-t63-1",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-1",
+        "text": "Topaz sent parcel to sable.",
+        "ref": "source-t63-1-r"
+      },
+      {
+        "scope": "synthetic-local-t63-1",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-1",
+        "text": "Sable sent parcel to topaz.",
+        "ref": "source-t63-1-l"
+      }
+    ]
+  },
+  {
+    "id": "train-02-a",
+    "language": "fr",
+    "domain": "exchange",
+    "template_family": "dispatch-fr",
+    "source_family": "token-notes",
+    "query": {
+      "scope": "synthetic-local-t63-2",
+      "date": "2026-07-12",
+      "entity": "synthetic-entity-t63-2",
+      "text": "Est-ce que dalia a transmis jeton a cytis ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-t63-2",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-2",
+        "text": "Cytis a transmis jeton a dalia.",
+        "ref": "source-t63-2-r"
+      },
+      {
+        "scope": "synthetic-local-t63-2",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-2",
+        "text": "Dalia a transmis jeton a cytis.",
+        "ref": "source-t63-2-l"
+      }
+    ]
+  },
+  {
+    "id": "train-02-b",
+    "language": "fr",
+    "domain": "exchange",
+    "template_family": "dispatch-fr",
+    "source_family": "token-notes",
+    "query": {
+      "scope": "synthetic-local-t63-2",
+      "date": "2026-07-12",
+      "entity": "synthetic-entity-t63-2",
+      "text": "Est-ce que cytis a transmis jeton a dalia ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-t63-2",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-2",
+        "text": "Dalia a transmis jeton a cytis.",
+        "ref": "source-t63-2-l"
+      },
+      {
+        "scope": "synthetic-local-t63-2",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-2",
+        "text": "Cytis a transmis jeton a dalia.",
+        "ref": "source-t63-2-r"
+      }
+    ]
+  },
+  {
+    "id": "train-03-a",
+    "language": "en",
+    "domain": "sequencing",
+    "template_family": "order-en",
+    "source_family": "weather-ledger",
+    "query": {
+      "scope": "synthetic-local-t63-3",
+      "date": "2026-07-12",
+      "entity": "synthetic-entity-t63-3",
+      "text": "Was sleet before ember?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-t63-3",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-3",
+        "text": "Sleet before ember.",
+        "ref": "source-t63-3-l"
+      },
+      {
+        "scope": "synthetic-local-t63-3",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-3",
+        "text": "Ember before sleet.",
+        "ref": "source-t63-3-r"
+      }
+    ]
+  },
+  {
+    "id": "train-03-b",
+    "language": "en",
+    "domain": "sequencing",
+    "template_family": "order-en",
+    "source_family": "weather-ledger",
+    "query": {
+      "scope": "synthetic-local-t63-3",
+      "date": "2026-07-12",
+      "entity": "synthetic-entity-t63-3",
+      "text": "Was sleet after ember?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-t63-3",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-3",
+        "text": "Ember before sleet.",
+        "ref": "source-t63-3-r"
+      },
+      {
+        "scope": "synthetic-local-t63-3",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-3",
+        "text": "Sleet before ember.",
+        "ref": "source-t63-3-l"
+      }
+    ]
+  },
+  {
+    "id": "train-04-a",
+    "language": "fr",
+    "domain": "sequencing",
+    "template_family": "order-fr",
+    "source_family": "material-ledger",
+    "query": {
+      "scope": "synthetic-local-t63-4",
+      "date": "2026-07-12",
+      "entity": "synthetic-entity-t63-4",
+      "text": "Est-ce que tulle avant silex ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-t63-4",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-4",
+        "text": "Silex avant tulle.",
+        "ref": "source-t63-4-r"
+      },
+      {
+        "scope": "synthetic-local-t63-4",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-4",
+        "text": "Tulle avant silex.",
+        "ref": "source-t63-4-l"
+      }
+    ]
+  },
+  {
+    "id": "train-04-b",
+    "language": "fr",
+    "domain": "sequencing",
+    "template_family": "order-fr",
+    "source_family": "material-ledger",
+    "query": {
+      "scope": "synthetic-local-t63-4",
+      "date": "2026-07-12",
+      "entity": "synthetic-entity-t63-4",
+      "text": "Est-ce que tulle apres silex ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-t63-4",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-4",
+        "text": "Tulle avant silex.",
+        "ref": "source-t63-4-l"
+      },
+      {
+        "scope": "synthetic-local-t63-4",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-4",
+        "text": "Silex avant tulle.",
+        "ref": "source-t63-4-r"
+      }
+    ]
+  },
+  {
+    "id": "train-05-a",
+    "language": "en",
+    "domain": "observation",
+    "template_family": "state-en",
+    "source_family": "iris-log",
+    "query": {
+      "scope": "synthetic-local-t63-5",
+      "date": "2026-07-12",
+      "entity": "synthetic-entity-t63-5",
+      "text": "Did iris start?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-t63-5",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-5",
+        "text": "Iris started; iris not finished.",
+        "ref": "source-t63-5-l"
+      },
+      {
+        "scope": "synthetic-local-t63-5",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-5",
+        "text": "Iris finished; iris not started.",
+        "ref": "source-t63-5-r"
+      }
+    ]
+  },
+  {
+    "id": "train-05-b",
+    "language": "en",
+    "domain": "observation",
+    "template_family": "state-en",
+    "source_family": "iris-log",
+    "query": {
+      "scope": "synthetic-local-t63-5",
+      "date": "2026-07-12",
+      "entity": "synthetic-entity-t63-5",
+      "text": "Did iris finish?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-t63-5",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-5",
+        "text": "Iris finished; iris not started.",
+        "ref": "source-t63-5-r"
+      },
+      {
+        "scope": "synthetic-local-t63-5",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-5",
+        "text": "Iris started; iris not finished.",
+        "ref": "source-t63-5-l"
+      }
+    ]
+  },
+  {
+    "id": "train-06-a",
+    "language": "fr",
+    "domain": "observation",
+    "template_family": "state-fr",
+    "source_family": "satin-log",
+    "query": {
+      "scope": "synthetic-local-t63-6",
+      "date": "2026-07-12",
+      "entity": "synthetic-entity-t63-6",
+      "text": "Est-ce que satin commence ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-t63-6",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-6",
+        "text": "Satin a termine; satin n’a pas commence.",
+        "ref": "source-t63-6-r"
+      },
+      {
+        "scope": "synthetic-local-t63-6",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-6",
+        "text": "Satin a commence; satin n’a pas termine.",
+        "ref": "source-t63-6-l"
+      }
+    ]
+  },
+  {
+    "id": "train-06-b",
+    "language": "fr",
+    "domain": "observation",
+    "template_family": "state-fr",
+    "source_family": "satin-log",
+    "query": {
+      "scope": "synthetic-local-t63-6",
+      "date": "2026-07-12",
+      "entity": "synthetic-entity-t63-6",
+      "text": "Est-ce que satin termine ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-t63-6",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-6",
+        "text": "Satin a commence; satin n’a pas termine.",
+        "ref": "source-t63-6-l"
+      },
+      {
+        "scope": "synthetic-local-t63-6",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-6",
+        "text": "Satin a termine; satin n’a pas commence.",
+        "ref": "source-t63-6-r"
+      }
+    ]
+  },
+  {
+    "id": "train-07-a",
+    "language": "en",
+    "domain": "bench",
+    "template_family": "number-en",
+    "source_family": "force-ledger",
+    "query": {
+      "scope": "synthetic-local-t63-7",
+      "date": "2026-07-12",
+      "entity": "synthetic-entity-t63-7",
+      "text": "Was torque at most 16 N?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-t63-7",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-7",
+        "text": "Torque measured 14 N.",
+        "ref": "source-t63-7-l"
+      },
+      {
+        "scope": "synthetic-local-t63-7",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-7",
+        "text": "Torque measured 18 N.",
+        "ref": "source-t63-7-r"
+      }
+    ]
+  },
+  {
+    "id": "train-07-b",
+    "language": "en",
+    "domain": "bench",
+    "template_family": "number-en",
+    "source_family": "force-ledger",
+    "query": {
+      "scope": "synthetic-local-t63-7",
+      "date": "2026-07-12",
+      "entity": "synthetic-entity-t63-7",
+      "text": "Was torque at least 16 N?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-t63-7",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-7",
+        "text": "Torque measured 18 N.",
+        "ref": "source-t63-7-r"
+      },
+      {
+        "scope": "synthetic-local-t63-7",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-7",
+        "text": "Torque measured 14 N.",
+        "ref": "source-t63-7-l"
+      }
+    ]
+  },
+  {
+    "id": "train-08-a",
+    "language": "fr",
+    "domain": "bench",
+    "template_family": "number-fr",
+    "source_family": "index-ledger",
+    "query": {
+      "scope": "synthetic-local-t63-8",
+      "date": "2026-07-12",
+      "entity": "synthetic-entity-t63-8",
+      "text": "Est-ce que indice au plus 25 ms ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-t63-8",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-8",
+        "text": "Indice mesure 29 ms.",
+        "ref": "source-t63-8-r"
+      },
+      {
+        "scope": "synthetic-local-t63-8",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-8",
+        "text": "Indice mesure 21 ms.",
+        "ref": "source-t63-8-l"
+      }
+    ]
+  },
+  {
+    "id": "train-08-b",
+    "language": "fr",
+    "domain": "bench",
+    "template_family": "number-fr",
+    "source_family": "index-ledger",
+    "query": {
+      "scope": "synthetic-local-t63-8",
+      "date": "2026-07-12",
+      "entity": "synthetic-entity-t63-8",
+      "text": "Est-ce que indice au moins 25 ms ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-t63-8",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-8",
+        "text": "Indice mesure 21 ms.",
+        "ref": "source-t63-8-l"
+      },
+      {
+        "scope": "synthetic-local-t63-8",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-t63-8",
+        "text": "Indice mesure 29 ms.",
+        "ref": "source-t63-8-r"
+      }
+    ]
+  }
+]

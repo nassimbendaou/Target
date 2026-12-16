@@ -1,0 +1,18 @@
+[
+  {
+    "id": "cal-01",
+    "expected_ref": "source-c63-1-l"
+  },
+  {
+    "id": "cal-02",
+    "expected_ref": "source-c63-2-l"
+  },
+  {
+    "id": "cal-03",
+    "expected_ref": null
+  },
+  {
+    "id": "cal-04",
+    "expected_ref": null
+  }
+]

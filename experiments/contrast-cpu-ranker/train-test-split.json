@@ -1,0 +1,11 @@
+{
+  "case_ids_disjoint": true,
+  "disjoint": true,
+  "groups": [
+    "domain",
+    "template_family",
+    "source_family",
+    "entity"
+  ],
+  "normalized_texts_disjoint": true
+}
