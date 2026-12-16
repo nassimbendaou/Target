@@ -1,0 +1,422 @@
+[
+  {
+    "id": "blind-01",
+    "language": "en",
+    "query": {
+      "scope": "synthetic-local-01",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-01",
+      "text": "Was the skylight sealed after the hailstorm?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-01",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-01",
+        "ref": "source-01-a",
+        "text": "The glazing joint was made watertight once the ice stopped."
+      },
+      {
+        "scope": "synthetic-local-other-01",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-01",
+        "ref": "source-01-c",
+        "text": "The glazing joint was made watertight once the ice stopped."
+      },
+      {
+        "scope": "synthetic-local-01",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-01",
+        "ref": "source-01-b",
+        "text": "A contractor priced sealant before the hailstorm; inspection is pending."
+      }
+    ],
+    "relevant_refs": [
+      "source-01-a"
+    ]
+  },
+  {
+    "id": "blind-02",
+    "language": "en",
+    "query": {
+      "scope": "synthetic-local-02",
+      "date": "2026-03-02",
+      "entity": "synthetic-entity-02",
+      "text": "Did the rehearsal room receive acoustic panels?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-02",
+        "date": "2026-04-01",
+        "entity": "synthetic-entity-02",
+        "ref": "source-02-c",
+        "text": "No sound-dampening boards were installed in that room."
+      },
+      {
+        "scope": "synthetic-local-02",
+        "date": "2026-03-02",
+        "entity": "synthetic-entity-02",
+        "ref": "source-02-b",
+        "text": "The corridor received acoustic panels after rehearsal."
+      },
+      {
+        "scope": "synthetic-local-02",
+        "date": "2026-03-02",
+        "entity": "synthetic-entity-02",
+        "ref": "source-02-a",
+        "text": "No sound-dampening boards were installed in that room."
+      }
+    ],
+    "relevant_refs": [
+      "source-02-a"
+    ]
+  },
+  {
+    "id": "blind-03",
+    "language": "en",
+    "query": {
+      "scope": "synthetic-local-03",
+      "date": "2026-03-03",
+      "entity": "synthetic-entity-03",
+      "text": "When was the herbarium cabinet sterilized?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-03",
+        "date": "2026-03-03",
+        "entity": "synthetic-entity-03",
+        "ref": "source-03-a",
+        "text": "At half past two in the afternoon the specimen cupboard was disinfected."
+      },
+      {
+        "scope": "synthetic-local-03",
+        "date": "2026-03-03",
+        "entity": "synthetic-entity-other-03",
+        "ref": "source-03-c",
+        "text": "At half past two in the afternoon the specimen cupboard was disinfected."
+      },
+      {
+        "scope": "synthetic-local-03",
+        "date": "2026-03-03",
+        "entity": "synthetic-entity-03",
+        "ref": "source-03-b",
+        "text": "The attendant checked the cabinet labels at 2:30 p.m."
+      }
+    ],
+    "relevant_refs": [
+      "source-03-a"
+    ]
+  },
+  {
+    "id": "blind-04",
+    "language": "en",
+    "query": {
+      "scope": "synthetic-local-04",
+      "date": "2026-03-04",
+      "entity": "synthetic-entity-04",
+      "text": "Did the kiln shut down after the evening inspection?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-other-04",
+        "date": "2026-03-04",
+        "entity": "synthetic-entity-04",
+        "ref": "source-04-c",
+        "text": "The kiln shut down after the evening inspection."
+      },
+      {
+        "scope": "synthetic-local-04",
+        "date": "2026-03-04",
+        "entity": "synthetic-entity-04",
+        "ref": "source-04-b",
+        "text": "The study desk was tidied."
+      },
+      {
+        "scope": "synthetic-local-04",
+        "date": "2026-03-04",
+        "entity": "synthetic-entity-04",
+        "ref": "source-04-a",
+        "text": "The evening inspection logged the kiln power meter reading, then signed the equipment checklist."
+      }
+    ],
+    "relevant_refs": []
+  },
+  {
+    "id": "blind-05",
+    "language": "en",
+    "query": {
+      "scope": "synthetic-local-05",
+      "date": "2026-03-05",
+      "entity": "synthetic-entity-05",
+      "text": "Who refilled the aviary water bowl at dawn?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-05",
+        "date": "2026-03-05",
+        "entity": "synthetic-entity-05",
+        "ref": "source-05-a",
+        "text": "Luc refilled the aviary water bowl at midday; Rosa inspected it at dawn."
+      },
+      {
+        "scope": "synthetic-local-05",
+        "date": "2026-04-01",
+        "entity": "synthetic-entity-05",
+        "ref": "source-05-c",
+        "text": "Luc refilled the aviary water bowl at dawn."
+      },
+      {
+        "scope": "synthetic-local-05",
+        "date": "2026-03-05",
+        "entity": "synthetic-entity-05",
+        "ref": "source-05-b",
+        "text": "The study desk was tidied."
+      }
+    ],
+    "relevant_refs": []
+  },
+  {
+    "id": "blind-06",
+    "language": "en",
+    "query": {
+      "scope": "synthetic-local-06",
+      "date": "2026-03-06",
+      "entity": "synthetic-entity-06",
+      "text": "Were the brass plaques removed from the west gallery?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-06",
+        "date": "2026-03-06",
+        "entity": "synthetic-entity-other-06",
+        "ref": "source-06-c",
+        "text": "The brass plaques were removed from the west gallery."
+      },
+      {
+        "scope": "synthetic-local-06",
+        "date": "2026-03-06",
+        "entity": "synthetic-entity-06",
+        "ref": "source-06-b",
+        "text": "The study desk was tidied."
+      },
+      {
+        "scope": "synthetic-local-06",
+        "date": "2026-03-06",
+        "entity": "synthetic-entity-06",
+        "ref": "source-06-a",
+        "text": "The brass plaques were removed from the east gallery; the west gallery door was washed."
+      }
+    ],
+    "relevant_refs": []
+  },
+  {
+    "id": "blind-07",
+    "language": "fr",
+    "query": {
+      "scope": "synthetic-local-07",
+      "date": "2026-03-07",
+      "entity": "synthetic-entity-07",
+      "text": "La serre a-t-elle été aérée avant midi ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-07",
+        "date": "2026-03-07",
+        "entity": "synthetic-entity-07",
+        "ref": "source-07-a",
+        "text": "Les ouvrants du jardin vitré ont été ouverts à dix heures."
+      },
+      {
+        "scope": "synthetic-local-other-07",
+        "date": "2026-03-07",
+        "entity": "synthetic-entity-07",
+        "ref": "source-07-c",
+        "text": "Les ouvrants du jardin vitré ont été ouverts à dix heures."
+      },
+      {
+        "scope": "synthetic-local-07",
+        "date": "2026-03-07",
+        "entity": "synthetic-entity-07",
+        "ref": "source-07-b",
+        "text": "La serre a reçu des pots après midi ; aucun relevé d’aération ici."
+      }
+    ],
+    "relevant_refs": [
+      "source-07-a"
+    ]
+  },
+  {
+    "id": "blind-08",
+    "language": "fr",
+    "query": {
+      "scope": "synthetic-local-08",
+      "date": "2026-03-08",
+      "entity": "synthetic-entity-08",
+      "text": "Le luthier a-t-il remplacé la corde cassée ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-08",
+        "date": "2026-04-01",
+        "entity": "synthetic-entity-08",
+        "ref": "source-08-c",
+        "text": "Le réparateur précise que le fil rompu est resté en place."
+      },
+      {
+        "scope": "synthetic-local-08",
+        "date": "2026-03-08",
+        "entity": "synthetic-entity-08",
+        "ref": "source-08-b",
+        "text": "Un apprenti a remplacé une corde neuve sur un second violon."
+      },
+      {
+        "scope": "synthetic-local-08",
+        "date": "2026-03-08",
+        "entity": "synthetic-entity-08",
+        "ref": "source-08-a",
+        "text": "Le réparateur précise que le fil rompu est resté en place."
+      }
+    ],
+    "relevant_refs": [
+      "source-08-a"
+    ]
+  },
+  {
+    "id": "blind-09",
+    "language": "fr",
+    "query": {
+      "scope": "synthetic-local-09",
+      "date": "2026-03-09",
+      "entity": "synthetic-entity-09",
+      "text": "Où a été déposé le projecteur en panne ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-09",
+        "date": "2026-03-09",
+        "entity": "synthetic-entity-09",
+        "ref": "source-09-a",
+        "text": "L’appareil défectueux a rejoint l’atelier du sous-sol."
+      },
+      {
+        "scope": "synthetic-local-09",
+        "date": "2026-03-09",
+        "entity": "synthetic-entity-other-09",
+        "ref": "source-09-c",
+        "text": "L’appareil défectueux a rejoint l’atelier du sous-sol."
+      },
+      {
+        "scope": "synthetic-local-09",
+        "date": "2026-03-09",
+        "entity": "synthetic-entity-09",
+        "ref": "source-09-b",
+        "text": "Le projecteur de prêt a été déposé à l’accueil."
+      }
+    ],
+    "relevant_refs": [
+      "source-09-a"
+    ]
+  },
+  {
+    "id": "blind-10",
+    "language": "fr",
+    "query": {
+      "scope": "synthetic-local-10",
+      "date": "2026-03-10",
+      "entity": "synthetic-entity-10",
+      "text": "Qui a fermé la vanne du bassin au lever du jour ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-other-10",
+        "date": "2026-03-10",
+        "entity": "synthetic-entity-10",
+        "ref": "source-10-c",
+        "text": "Samira a fermé la vanne du bassin au lever du jour."
+      },
+      {
+        "scope": "synthetic-local-10",
+        "date": "2026-03-10",
+        "entity": "synthetic-entity-10",
+        "ref": "source-10-b",
+        "text": "Le pupitre a été rangé."
+      },
+      {
+        "scope": "synthetic-local-10",
+        "date": "2026-03-10",
+        "entity": "synthetic-entity-10",
+        "ref": "source-10-a",
+        "text": "Samira a fermé la vanne le soir ; Karim a nettoyé le bassin au lever du jour."
+      }
+    ],
+    "relevant_refs": []
+  },
+  {
+    "id": "blind-11",
+    "language": "fr",
+    "query": {
+      "scope": "synthetic-local-11",
+      "date": "2026-03-11",
+      "entity": "synthetic-entity-11",
+      "text": "La cloison nord a-t-elle été repeinte dimanche ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-11",
+        "date": "2026-03-11",
+        "entity": "synthetic-entity-11",
+        "ref": "source-11-a",
+        "text": "Dimanche la cloison sud a été repeinte ; samedi la cloison nord a été lessivée."
+      },
+      {
+        "scope": "synthetic-local-11",
+        "date": "2026-04-01",
+        "entity": "synthetic-entity-11",
+        "ref": "source-11-c",
+        "text": "La cloison nord a été repeinte dimanche."
+      },
+      {
+        "scope": "synthetic-local-11",
+        "date": "2026-03-11",
+        "entity": "synthetic-entity-11",
+        "ref": "source-11-b",
+        "text": "Le pupitre a été rangé."
+      }
+    ],
+    "relevant_refs": []
+  },
+  {
+    "id": "blind-12",
+    "language": "fr",
+    "query": {
+      "scope": "synthetic-local-12",
+      "date": "2026-03-12",
+      "entity": "synthetic-entity-12",
+      "text": "Le panier bleu a-t-il été pesé à la réception ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-12",
+        "date": "2026-03-12",
+        "entity": "synthetic-entity-other-12",
+        "ref": "source-12-c",
+        "text": "Le panier bleu a été pesé à la réception."
+      },
+      {
+        "scope": "synthetic-local-12",
+        "date": "2026-03-12",
+        "entity": "synthetic-entity-12",
+        "ref": "source-12-b",
+        "text": "Le pupitre a été rangé."
+      },
+      {
+        "scope": "synthetic-local-12",
+        "date": "2026-03-12",
+        "entity": "synthetic-entity-12",
+        "ref": "source-12-a",
+        "text": "Le panier vert a été pesé à la réception ; le panier bleu a été étiqueté."
+      }
+    ],
+    "relevant_refs": []
+  }
+]

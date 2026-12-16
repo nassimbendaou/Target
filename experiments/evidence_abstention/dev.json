@@ -1,0 +1,450 @@
+[
+  {
+    "id": "dev-1",
+    "language": "en",
+    "query": {
+      "scope": "synthetic-local-dev-1",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-dev-1",
+      "text": "Was the backup archive checksum verified?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-dev-1",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-1",
+        "ref": "source-dev-1-1",
+        "text": "Backup archive checksum verified before export."
+      },
+      {
+        "scope": "synthetic-local-dev-1",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-1",
+        "ref": "source-dev-1-2",
+        "text": "Archive upload queued for later."
+      }
+    ],
+    "relevant_refs": [
+      "source-dev-1-1"
+    ]
+  },
+  {
+    "id": "dev-2",
+    "language": "en",
+    "query": {
+      "scope": "synthetic-local-dev-2",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-dev-2",
+      "text": "Did the backup restore complete?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-dev-2",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-2",
+        "ref": "source-dev-2-1",
+        "text": "The restoration finished successfully."
+      },
+      {
+        "scope": "synthetic-local-dev-2",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-2",
+        "ref": "source-dev-2-2",
+        "text": "Backup manifest written overnight."
+      }
+    ],
+    "relevant_refs": [
+      "source-dev-2-1"
+    ]
+  },
+  {
+    "id": "dev-3",
+    "language": "en",
+    "query": {
+      "scope": "synthetic-local-dev-3",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-dev-3",
+      "text": "When was the scheduler heartbeat renewed?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-dev-3",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-3",
+        "ref": "source-dev-3-1",
+        "text": "Scheduler heartbeat renewed at 09:30 UTC."
+      },
+      {
+        "scope": "synthetic-local-dev-3",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-3",
+        "ref": "source-dev-3-2",
+        "text": "Queue poll runs every minute."
+      }
+    ],
+    "relevant_refs": [
+      "source-dev-3-1"
+    ]
+  },
+  {
+    "id": "dev-4",
+    "language": "en",
+    "query": {
+      "scope": "synthetic-local-dev-4",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-dev-4",
+      "text": "Was queue capacity increased?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-dev-4",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-4",
+        "ref": "source-dev-4-1",
+        "text": "Queue capacity stayed constant; no increase."
+      },
+      {
+        "scope": "synthetic-local-dev-4",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-4",
+        "ref": "source-dev-4-2",
+        "text": "An operator renamed the queue."
+      }
+    ],
+    "relevant_refs": [
+      "source-dev-4-1"
+    ]
+  },
+  {
+    "id": "dev-5",
+    "language": "en",
+    "query": {
+      "scope": "synthetic-local-dev-5",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-dev-5",
+      "text": "Did the backup archive checksum match?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-dev-5",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-5",
+        "ref": "source-dev-5-1",
+        "text": "The backup archive was copied to the archive."
+      },
+      {
+        "scope": "synthetic-local-dev-5",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-5",
+        "ref": "source-dev-5-2",
+        "text": "Storage credentials updated."
+      }
+    ],
+    "relevant_refs": []
+  },
+  {
+    "id": "dev-6",
+    "language": "en",
+    "query": {
+      "scope": "synthetic-local-dev-6",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-dev-6",
+      "text": "Was the scheduler restarted at dawn?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-dev-6",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-6",
+        "ref": "source-dev-6-1",
+        "text": "At dawn the backup worker restarted; the scheduler was not mentioned."
+      },
+      {
+        "scope": "synthetic-local-dev-6",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-6",
+        "ref": "source-dev-6-2",
+        "text": "Quota report uploaded."
+      }
+    ],
+    "relevant_refs": []
+  },
+  {
+    "id": "dev-7",
+    "language": "en",
+    "query": {
+      "scope": "synthetic-local-dev-7",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-dev-7",
+      "text": "Did the queue run out of memory?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-dev-7",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-7",
+        "ref": "source-dev-7-1",
+        "text": "Retention period changed to 14 days."
+      },
+      {
+        "scope": "synthetic-local-dev-7",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-7",
+        "ref": "source-dev-7-2",
+        "text": "A worker connected after midnight."
+      }
+    ],
+    "relevant_refs": []
+  },
+  {
+    "id": "dev-8",
+    "language": "en",
+    "query": {
+      "scope": "synthetic-local-dev-8",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-dev-8",
+      "text": "Was the backup run encrypted?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-wrong",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-8",
+        "ref": "source-dev-8-1",
+        "text": "Backup run encrypted using the test key."
+      },
+      {
+        "scope": "synthetic-local-dev-8",
+        "date": "2026-03-02",
+        "entity": "synthetic-entity-dev-8",
+        "ref": "source-dev-8-2",
+        "text": "Backup run encrypted using the test key."
+      }
+    ],
+    "relevant_refs": []
+  },
+  {
+    "id": "dev-9",
+    "language": "fr",
+    "query": {
+      "scope": "synthetic-local-dev-9",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-dev-9",
+      "text": "La somme de contrôle de la sauvegarde correspond ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-dev-9",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-9",
+        "ref": "source-dev-9-1",
+        "text": "La somme de contrôle de la sauvegarde correspond."
+      },
+      {
+        "scope": "synthetic-local-dev-9",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-9",
+        "ref": "source-dev-9-2",
+        "text": "Le manifeste a été transféré."
+      }
+    ],
+    "relevant_refs": [
+      "source-dev-9-1"
+    ]
+  },
+  {
+    "id": "dev-10",
+    "language": "fr",
+    "query": {
+      "scope": "synthetic-local-dev-10",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-dev-10",
+      "text": "La file est-elle pleine ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-dev-10",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-10",
+        "ref": "source-dev-10-1",
+        "text": "Aucune place ne reste dans la file."
+      },
+      {
+        "scope": "synthetic-local-dev-10",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-10",
+        "ref": "source-dev-10-2",
+        "text": "Un fichier peut être archivé."
+      }
+    ],
+    "relevant_refs": [
+      "source-dev-10-1"
+    ]
+  },
+  {
+    "id": "dev-11",
+    "language": "fr",
+    "query": {
+      "scope": "synthetic-local-dev-11",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-dev-11",
+      "text": "Le planificateur a été suspendu ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-dev-11",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-11",
+        "ref": "source-dev-11-1",
+        "text": "Le planificateur a été suspendu à midi."
+      },
+      {
+        "scope": "synthetic-local-dev-11",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-11",
+        "ref": "source-dev-11-2",
+        "text": "La file traite les tâches."
+      }
+    ],
+    "relevant_refs": [
+      "source-dev-11-1"
+    ]
+  },
+  {
+    "id": "dev-12",
+    "language": "fr",
+    "query": {
+      "scope": "synthetic-local-dev-12",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-dev-12",
+      "text": "La rétention de la sauvegarde a diminué ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-dev-12",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-12",
+        "ref": "source-dev-12-1",
+        "text": "La rétention de la sauvegarde n’a pas diminué."
+      },
+      {
+        "scope": "synthetic-local-dev-12",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-12",
+        "ref": "source-dev-12-2",
+        "text": "La sauvegarde a changé de nom."
+      }
+    ],
+    "relevant_refs": [
+      "source-dev-12-1"
+    ]
+  },
+  {
+    "id": "dev-13",
+    "language": "fr",
+    "query": {
+      "scope": "synthetic-local-dev-13",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-dev-13",
+      "text": "La sauvegarde a-t-elle envoyé la notification ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-dev-13",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-13",
+        "ref": "source-dev-13-1",
+        "text": "La sauvegarde a envoyé une archive au dépôt."
+      },
+      {
+        "scope": "synthetic-local-dev-13",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-13",
+        "ref": "source-dev-13-2",
+        "text": "Un test a été exécuté à midi."
+      }
+    ],
+    "relevant_refs": []
+  },
+  {
+    "id": "dev-14",
+    "language": "fr",
+    "query": {
+      "scope": "synthetic-local-dev-14",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-dev-14",
+      "text": "Quelle capacité maximale de la file ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-dev-14",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-14",
+        "ref": "source-dev-14-1",
+        "text": "La file a été renommée dans le panneau."
+      },
+      {
+        "scope": "synthetic-local-dev-14",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-14",
+        "ref": "source-dev-14-2",
+        "text": "Le délai de lecture est de dix secondes."
+      }
+    ],
+    "relevant_refs": []
+  },
+  {
+    "id": "dev-15",
+    "language": "fr",
+    "query": {
+      "scope": "synthetic-local-dev-15",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-dev-15",
+      "text": "Le planificateur a géré une collision ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-dev-15",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-15",
+        "ref": "source-dev-15-1",
+        "text": "Le flux a été modifié."
+      },
+      {
+        "scope": "synthetic-local-dev-15",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-15",
+        "ref": "source-dev-15-2",
+        "text": "Le document est prêt."
+      }
+    ],
+    "relevant_refs": []
+  },
+  {
+    "id": "dev-16",
+    "language": "fr",
+    "query": {
+      "scope": "synthetic-local-dev-16",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-dev-16",
+      "text": "Un test de restauration est terminé ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-wrong",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-16",
+        "ref": "source-dev-16-1",
+        "text": "Un test de restauration est terminé."
+      },
+      {
+        "scope": "synthetic-local-dev-16",
+        "date": "2026-03-02",
+        "entity": "synthetic-entity-dev-16",
+        "ref": "source-dev-16-2",
+        "text": "Un test de restauration est terminé."
+      }
+    ],
+    "relevant_refs": []
+  }
+]
