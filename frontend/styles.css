@@ -1293,10 +1293,12 @@ tbody tr.selected {
   gap: 18px;
 }
 .compare-notes .panel,
+.compare-lifecycle,
 .log-diff {
   padding: 18px 20px;
 }
-.compare-notes h2 {
+.compare-notes h2,
+.compare-lifecycle h2 {
   color: #5f7b65;
   font-size: 12px;
   margin-bottom: 7px;
@@ -1307,11 +1309,17 @@ tbody tr.selected {
   letter-spacing: -0.02em;
 }
 .compare-notes p,
+.compare-lifecycle p,
 .log-diff p {
   color: #5f7b65;
   font-size: 12px;
   margin: 6px 0 0;
   line-height: 1.5;
+}
+#compare-lifecycle-status {
+  color: #325839;
+  font-size: 15px;
+  font-weight: 650;
 }
 .log-diff div {
   display: grid;

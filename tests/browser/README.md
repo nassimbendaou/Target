@@ -17,3 +17,6 @@ against intercepted responses; no model, server, or data source is contacted.
 
 Use `python tests/browser/planning_quiet.py` for the mocked two-schedule case:
 a peer update refreshes collisions without clearing the selected receipt draft.
+
+Use `python tests/browser/compare_lifecycle.py` to check Compare's recorded
+lifecycle panel in mocked Chromium on desktop and mobile.

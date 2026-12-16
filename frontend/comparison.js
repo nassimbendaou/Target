@@ -125,3 +125,67 @@ export function outputDifference(left, right) {
     right: excerpt(right),
   };
 }
+
+// These are supported sequences of typed lifecycle records, not inferred steps.
+// Unknown producer paths or missing/invalid records are deliberately not repaired.
+const recordedPaths = {
+  succeeded: ["queued,started,succeeded"],
+  timed_out: ["queued,started,timed_out"],
+  cancelled: [
+    "queued,cancelled",
+    "queued,started,cancellation_requested,cancelled",
+  ],
+  failed: [
+    "queued,failed",
+    "queued,started,failed",
+    "queued,interrupted",
+    "queued,started,interrupted",
+    "queued,started,cancellation_requested,interrupted",
+  ],
+};
+const recordedEventTypes = new Set(
+  Object.values(recordedPaths).flatMap((options) =>
+    options.flatMap((path) => path.split(",")),
+  ),
+);
+
+function recordedPath(run) {
+  if (
+    !Object.hasOwn(recordedPaths, run?.status) ||
+    !Array.isArray(run.events) ||
+    run.events.length < 2 ||
+    run.events.length > 4
+  )
+    return null;
+  let previous = 0;
+  const path = [];
+  for (const event of run.events) {
+    // IDs give recorder order; they need not be consecutive between jobs.
+    if (
+      !Number.isSafeInteger(event?.id) ||
+      event.id <= previous ||
+      !recordedEventTypes.has(event.event)
+    )
+      return null;
+    path.push({ id: event.id, type: event.event });
+    previous = event.id;
+  }
+  const signature = path.map(({ type }) => type).join(",");
+  return recordedPaths[run.status].includes(signature) ? path : null;
+}
+
+export function compareRecordedLifecycle(baseline, candidate) {
+  const left = recordedPath(baseline);
+  const right = recordedPath(candidate);
+  if (!left || !right) return { state: "unknown" };
+  for (let index = 0; index < Math.min(left.length, right.length); index++) {
+    if (left[index].type !== right[index].type)
+      return {
+        state: "different",
+        step: index + 1,
+        left: left[index],
+        right: right[index],
+      };
+  }
+  return { state: left.length === right.length ? "same" : "unknown" };
+}

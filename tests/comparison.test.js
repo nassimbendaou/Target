@@ -8,6 +8,7 @@ import {
   elapsed,
   formatTime,
   outputDifference,
+  compareRecordedLifecycle,
 } from "../frontend/comparison.js";
 
 function run(id, status = "succeeded", templateId = "smoke") {
@@ -175,4 +176,61 @@ test("very long retained logs produce bounded excerpts at the first mismatch", (
     outputDifference("\n".repeat(99999) + "a", "\n".repeat(99999) + "b").line,
     100000,
   );
+});
+
+function lifecycle(status, events, ids = events.map((_, i) => (i + 1) * 3)) {
+  return { status, events: events.map((event, i) => ({ id: ids[i], event })) };
+}
+
+test("same terminal status can have different recorded sequences", () => {
+  const early = lifecycle("cancelled", ["queued", "cancelled"], [4, 17]);
+  const late = lifecycle(
+    "cancelled",
+    ["queued", "started", "cancellation_requested", "cancelled"],
+    [10, 23, 45, 50],
+  );
+  const answer = compareRecordedLifecycle(early, late);
+  assert.deepEqual(answer, {
+    state: "different",
+    step: 2,
+    left: { id: 17, type: "cancelled" },
+    right: { id: 23, type: "started" },
+  });
+  assert.deepEqual(compareRecordedLifecycle(late, early), {
+    ...answer,
+    left: answer.right,
+    right: answer.left,
+  });
+});
+
+test("matching recorded paths ignore case-specific event IDs and log text", () => {
+  const events = ["queued", "started", "succeeded"];
+  const a = lifecycle("succeeded", events, [4, 6, 12]);
+  const b = lifecycle("succeeded", events, [17, 91, 126]);
+  assert.deepEqual(compareRecordedLifecycle(a, { ...b, output: "unrelated" }), {
+    state: "same",
+  });
+});
+
+test("unsupported, missing or unordered evidence never implies an absent event", () => {
+  const base = lifecycle("failed", ["queued", "started", "interrupted"]);
+  for (const candidate of [
+    null,
+    lifecycle("failed", []),
+    lifecycle("running", ["queued", "started"]),
+    lifecycle("timed_out", ["queued", "timed_out"]),
+    lifecycle("failed", ["queued", "started"]),
+    lifecycle("failed", ["queued", "started", "succeeded"]),
+    lifecycle("failed", ["queued", "started,interrupted"]),
+    lifecycle("failed", ["queued", "mystery", "failed"]),
+    lifecycle("failed", ["queued", "started", "interrupted"], [1, 3, 3]),
+    lifecycle("failed", ["queued", "started", "interrupted"], [0, 3, 9]),
+    lifecycle("failed", ["queued", "started", "interrupted"], [8, 3, 9]),
+    lifecycle("failed", ["queued", "started", "interrupted"], [1, "3", 9]),
+    lifecycle("failed", ["queued", "started", "interrupted"], [1, 3, 2 ** 53]),
+  ])
+    assert.deepEqual(compareRecordedLifecycle(base, candidate), {
+      state: "unknown",
+    });
+  assert.deepEqual(compareRecordedLifecycle(base, base), { state: "same" });
 });

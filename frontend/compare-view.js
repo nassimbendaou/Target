@@ -6,6 +6,7 @@ import {
   elapsed,
   formatTime,
   outputDifference,
+  compareRecordedLifecycle,
 } from "./comparison.js";
 
 const get = (id) => document.getElementById(id);
@@ -93,6 +94,45 @@ function renderFields() {
   );
 }
 
+const lifecycleLabels = {
+  queued: "Run queued",
+  started: "Execution started",
+  cancellation_requested: "Cancellation requested",
+  cancelled: "Run cancelled",
+  succeeded: "Run succeeded",
+  failed: "Run failed",
+  timed_out: "Execution timed out",
+  interrupted: "Run interrupted",
+};
+
+function showText(id, value) {
+  const el = get(id);
+  if (el.textContent !== value) el.textContent = value;
+}
+
+function renderLifecycle(baseline, candidate) {
+  const result = compareRecordedLifecycle(baseline, candidate);
+  const different = result.state === "different";
+  for (const [side, event] of [
+    ["baseline", result.left],
+    ["candidate", result.right],
+  ]) {
+    showText(
+      `${side}-lifecycle-event`,
+      different ? `${lifecycleLabels[event.type]} · Event #${event.id}` : "",
+    );
+  }
+  get("compare-lifecycle-events").hidden = !different;
+  showText(
+    "compare-lifecycle-status",
+    different
+      ? `First differing recorded event · Step ${result.step}`
+      : result.state === "same"
+        ? "Same recorded event sequence"
+        : "Unknown: recorded events are insufficient to compare.",
+  );
+}
+
 function renderPair() {
   const { baseline, candidate } = pair;
   choices(left, baseline, candidate);
@@ -100,6 +140,7 @@ function renderPair() {
   renderCard("baseline", baseline);
   renderCard("candidate", candidate);
   renderFields();
+  renderLifecycle(baseline, candidate);
   const delta = durationDelta(baseline, candidate);
   const diff = outputDifference(baseline.output, candidate.output);
   get("duration-delta").textContent = delta;
@@ -119,7 +160,14 @@ export function updateComparison(jobs, state) {
   const same =
     next.length === runs.length &&
     next.every((job, i) => job.id === runs[i].id);
-  if (state === "ready" && same && pair.baseline && !requested) return;
+  if (state === "ready" && same && pair.baseline && !requested) {
+    runs = next;
+    renderLifecycle(
+      next.find((run) => run.id === pair.baseline.id),
+      next.find((run) => run.id === pair.candidate.id),
+    );
+    return;
+  }
   runs = next;
   const available = runs.length >= 2 && state === "ready";
   get("compare-workspace").hidden = !available;
@@ -133,6 +181,7 @@ export function updateComparison(jobs, state) {
       left.replaceChildren();
       right.replaceChildren();
       get("comparison-fields").replaceChildren();
+      get("compare-lifecycle-events").hidden = true;
       for (const id of [
         "baseline-output",
         "candidate-output",
@@ -140,6 +189,9 @@ export function updateComparison(jobs, state) {
         "duration-delta",
         "field-count",
         "output-state-compare",
+        "compare-lifecycle-status",
+        "baseline-lifecycle-event",
+        "candidate-lifecycle-event",
         ...["baseline", "candidate"].flatMap((side) =>
           ["status", "time", "duration", "exit", "id"].map(
             (item) => `${side}-${item}`,
