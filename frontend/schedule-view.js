@@ -145,6 +145,20 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
       : "Preview the rule without saving.";
   }
 
+  function rejectDuplicateDraftSlot(rule) {
+    if (rule?.frequency !== "monthly_weekday") return false;
+    const duplicate = duplicateSlotIndex(rule.slots);
+    if (duplicate < 0) return false;
+    notice(
+      "schedule-editor-error",
+      `Monthly time ${duplicate + 1} duplicates an earlier row. Change it or remove it.`,
+      true,
+      "duplicate-slot",
+    );
+    slotList.children[duplicate].querySelector('[data-slot="time"]').focus();
+    return true;
+  }
+
   async function previewDraft() {
     if (!canManage() || pending || !dialog.open || confirming) return;
     const sequence = ++draftSequence;
@@ -159,6 +173,11 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
       data = definition();
     } catch (error) {
       status.textContent = error.message;
+      trigger.disabled = false;
+      return;
+    }
+    if (rejectDuplicateDraftSlot(data.rule)) {
+      status.textContent = "Resolve the duplicate before previewing.";
       trigger.disabled = false;
       return;
     }
@@ -683,21 +702,7 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
       form.querySelector('[name="weekday_choice"]').focus();
       return;
     }
-    if (data.rule?.frequency === "monthly_weekday") {
-      const duplicate = duplicateSlotIndex(data.rule.slots);
-      if (duplicate >= 0) {
-        notice(
-          "schedule-editor-error",
-          `Monthly time ${duplicate + 1} duplicates an earlier row. Change it or remove it.`,
-          true,
-          "duplicate-slot",
-        );
-        slotList.children[duplicate]
-          .querySelector('[data-slot="time"]')
-          .focus();
-        return;
-      }
-    }
+    if (rejectDuplicateDraftSlot(data.rule)) return;
     pending = true;
     updateControls();
     notice("schedule-editor-error", "");

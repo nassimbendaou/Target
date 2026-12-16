@@ -67,6 +67,8 @@ Use **Schedules → Create schedule** as an administrator. Choose an approved lo
 - **Monthly by date** on day 1–31. A month without that date is skipped.
 - **Monthly by weekday** on the first, second, third, fourth, or last selected weekday. Add up to 12 times to a single schedule, for example **First → Tuesday at 09:00** and **Second → Thursday at 16:30**, both in **Europe/Paris**. Each row has its own local time and uses the schedule's time zone. If two rows land on the same instant (for example **Fourth** and **Last** Thursday at the same time), Target creates only one run. Existing single-time schedules keep working without a migration.
 
+Preview and Save both reject identical monthly time rows and focus the later row. Different rules that land on the same instant are still allowed.
+
 The next occurrence and the most recent attempt are displayed in the schedule's time zone. If a local time does not exist when the clock jumps forward, it is skipped. When the clock goes back and a time happens twice, only its first occurrence is eligible. Schedule dates are calculated with Python's [IANA time-zone support](https://docs.python.org/3/library/zoneinfo.html).
 
 The local API must be running at the scheduled time; the browser can be closed. An occurrence during downtime, more than 30 seconds late, or blocked by the single active worker is skipped. Missed intervals are never backfilled. The job and next schedule cursor are saved in one SQLite transaction, so overlapping ticks or a restart cannot repeat a dispatched occurrence. If the API stops after creating the job, normal run recovery records the interruption instead of silently retrying it.
