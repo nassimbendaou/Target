@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Target · Human review queue</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ea;color:#222a23;font:1rem/1.5 system-ui,sans-serif;overflow-wrap:anywhere}header{background:#1b2821;color:#f5f6ea;padding:1.75rem max(1rem,calc((100vw - 54rem)/2))}main{max-width:56rem;margin:auto;padding:1rem}h1{line-height:1.1;margin:.3rem 0}h2{line-height:1.2}p{margin:.5rem 0}small,.eyebrow{font-weight:700;letter-spacing:.06em;text-transform:uppercase}.eyebrow{color:#c1e981}.rail{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;padding:12px 0;border-bottom:1px solid #939f93}.workspace{padding:1.2rem 0;max-width:44rem}.context{border-inline-start:4px solid #667a67;padding:.3rem .9rem;background:#e6eadf}.annotation{border-block-end:1px solid #909d90;padding:.7rem 0}.controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1rem}button,select,input,textarea{font:inherit;color:inherit;min-height:44px;border:1px solid #657462;background:#fff;padding:.45rem .65rem;max-width:100%}button{cursor:pointer}button.primary{background:#cbec91;border-color:#476132;font-weight:650}button:disabled{cursor:default}input,textarea{display:block;width:100%;margin-bottom:.55rem}label{font-weight:650}:focus-visible{outline:3px solid #254d73;outline-offset:3px}summary{cursor:pointer;min-height:44px;padding:10px 0}details{margin-top:1rem;border-block-start:1px solid #909d90}.note{font-size:.92rem;color:#35453a}#notice{min-height:1.5em}.scope{font-family:ui-monospace,monospace;font-size:.93rem}@media(max-width:500px){.rail{display:grid}.controls button{flex-grow:1}}
+</style>
+</head>
+<body>
+<header><p class="eyebrow">Target / Offline lab</p><h1>Human review queue</h1><p>Synthetic cases · unsigned draft · no approval or execution.</p></header>
+<main>
+<div class="rail"><div><label for="scenario">Demo case</label><br><select id="scenario"></select></div><button id="export" type="button">Export unsigned draft</button></div>
+<p id="notice" role="status"></p>
+<section class="workspace" aria-labelledby="question">
+<p id="position" class="scope"></p><h2 id="question" tabindex="-1"></h2>
+<p id="context" class="context" hidden></p>
+<div id="choices"></div>
+<form id="manual" hidden>
+<label for="value">Manual draft value</label><input id="value" maxlength="160" required>
+<label for="note">Manual draft note</label><textarea id="note" maxlength="320" required></textarea>
+<button type="submit" class="primary">Record manual draft</button>
+</form>
+<div class="controls"><button id="toggle" type="button" aria-controls="manual" aria-expanded="false">Add a manual draft</button><button id="leave" type="button">Leave unresolved and continue</button></div>
+</section>
+<details><summary>Draft log and unresolved items</summary><ul id="log"></ul></details>
+<p class="note">Nothing is persisted. An eligible annotation is a human note in the sample, not proof of truth. AI sample text cannot be selected as evidence.</p>
+<noscript>This offline demo requires JavaScript.</noscript>
+</main>
+<script>
+"use strict";
+const sample = (id, value) => ({id, value, kind:"ai_sample", source:"Sample model response"});
+const human = (id, value, source) => ({id, value, kind:"human_note", source});
+const field = (id, priority, question, context, source, annotations) =>
+  ({id, priority, question, context, source, annotations});
+const demos = [
+  {id:"cache", title:"Cache restart", fields:[
+    field("timeout", 2, "What delay is in the operator’s note?", "Cache service / staging-eu / restart 07:10 UTC", "Operator note R-41", [sample("m-41","30 seconds"),human("h-41","45 seconds","Operator note R-41")]),
+    field("replicas", 1, "How many replicas must remain ready?", "Cache service / staging-eu / plan v3, page 2", "Plan v3, page 2", [human("h-42","2 replicas","Plan v3, page 2")])
+  ]},
+  {id:"report", title:"Report worker", fields:[
+    field("port", 1, "Which port is recorded for the staging report worker?", "Report worker / staging-us / manifest 12", "Manifest 12", [sample("m-12","8080"),human("h-10","8080","Production manifest 10"),human("h-12","8181","Manifest 12")])
+  ]},
+  {id:"batch", title:"Batch replay", fields:[
+    field("limit", 1, "What batch size is recorded for the dry-run?", "Reconciliation / sandbox / dry-run note B-6", "Dry-run note B-6", [sample("m-6","250 records")]),
+    field("wait", 2, "What pause does the operator record between dry-run batches?", "Reconciliation / sandbox / note B-7", "Dry-run note B-7", [human("h-7","90 seconds","Dry-run note B-7")])
+  ]},
+  {id:"archive", title:"Archive refresh", fields:[
+    field("window", 1, "Which window is recorded for this archive refresh?", "Archive refresh / qa / entry A-15", "Entry A-15", [human("h-15a","12 minutes","Entry A-15"),human("h-15b","18 minutes","Entry A-15")])
+  ]}
+];
+function ordered(demo) {
+  return [...demo.fields].sort((a,b) => a.priority-b.priority);
+}
+function eligible(row, candidate) {
+  return candidate.kind === "human_note" && candidate.source === row.source;
+}
+function makeDraft(demo, results) {
+  return {format:"target-human-review-draft-v1", synthetic:true, signed:false, case_id:demo.id,
+    fields:ordered(demo).map(row => ({field_id:row.id, required_source:row.source, ...(results.get(row.id) ?? {status:"unresolved"})}))};
+}
+// DOM application
+const byId = id => document.getElementById(id);
+const make = (tag, text) => {const e=document.createElement(tag);e.textContent=text;return e;};
+const scenario=byId("scenario"), notice=byId("notice"), question=byId("question"), form=byId("manual"), toggle=byId("toggle"), leave=byId("leave");
+let active, queue, cursor, results;
+for(const item of demos){const option=make("option",item.title);option.value=item.id;scenario.append(option);}
+function render(focus=false){
+  const row=queue[cursor], choices=byId("choices"), context=byId("context");
+  choices.replaceChildren(); form.reset(); form.hidden=true; toggle.setAttribute("aria-expanded","false"); toggle.textContent="Add a manual draft";
+  byId("position").textContent=row ? `Question ${cursor+1} / ${queue.length} · Priority ${row.priority}` : `${queue.length} / ${queue.length} visited`;
+  question.textContent=row?.question ?? "End of this queue";
+  context.hidden=!row; toggle.hidden=!row; leave.hidden=!row;
+  const log=byId("log");log.replaceChildren(...makeDraft(active,results).fields.map(item=>make("li",`${item.field_id} · ${item.status.replaceAll("_"," ")}${item.value ? ` · ${item.value}` : ""}`)));
+  if(!row){choices.append(make("p","Export your draft, or select a case to start again. Unresolved fields stay unresolved."));}
+  else{
+    context.textContent=`${row.context} · Required source: ${row.source}`;
+    for(const annotation of row.annotations){
+      const box=make("div","");box.className="annotation";
+      const yes=eligible(row,annotation);
+      const label=annotation.kind==="ai_sample"?"AI suggestion (sample only)":yes?"Eligible human note":"Human note · wrong source";
+      box.append(make("small",label),make("p",annotation.value),make("p",annotation.source));
+      if(yes){const use=make("button","Use this human note");use.type="button";use.className="primary";use.setAttribute("aria-label",`Use this human note: ${annotation.value}`);use.onclick=()=>advance({status:"selected_human_note",annotation_id:annotation.id,source:annotation.source,value:annotation.value},"Human note selected for the draft.");box.append(use);}
+      choices.append(box);
+    }
+  }
+  if(focus)question.focus();
+}
+function advance(result, message){if(!queue[cursor])return;results.set(queue[cursor].id,result);cursor++;notice.textContent=message;render(true);}
+function start(){active=demos.find(item=>item.id===scenario.value)??demos[0];queue=ordered(active);cursor=0;results=new Map();notice.textContent="New synthetic draft. Previous selections cleared.";render();}
+scenario.onchange=start;
+toggle.onclick=()=>{form.hidden=!form.hidden;toggle.setAttribute("aria-expanded",String(!form.hidden));toggle.textContent=form.hidden?"Add a manual draft":"Hide manual draft input";if(!form.hidden)byId("value").focus();};
+leave.onclick=()=>advance({status:"unresolved"},"Left unresolved.");
+form.onsubmit=event=>{event.preventDefault();const value=byId("value").value.trim(),note=byId("note").value.trim();if(!value||!note){notice.textContent="Enter both a nonblank draft value and note.";return;}advance({status:"manual_draft",value,note},"Manual value recorded as a draft, not as evidence.");};
+byId("export").onclick=()=>{const file=new Blob([JSON.stringify(makeDraft(active,results),null,2)+"\n"],{type:"application/json"});const url=URL.createObjectURL(file);const link=make("a","");link.href=url;link.download=`target-${active.id}-unsigned-draft.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notice.textContent="Unsigned synthetic draft exported.";};
+start();
+</script>
+</body>
+</html>
