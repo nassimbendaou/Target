@@ -28,6 +28,90 @@
 <details><summary>Draft log and unresolved items</summary><ul id="log"></ul></details>
 <p class="note">Nothing is persisted. An eligible annotation is a human note in the sample, not proof of truth. AI sample text cannot be selected as evidence.</p>
 <noscript>This offline demo requires JavaScript.</noscript>
+
+<style>
+#preference-panel{margin-block:1.75rem;border-top:1px solid currentColor;padding-block:1rem}
+#preference-panel summary{cursor:pointer;min-height:44px;align-content:center;font-weight:bold}
+#preference-panel button,#preference-panel select{min-height:44px;max-width:100%;margin:.3rem 0}
+#preference-panel label,#preference-panel select{display:block}
+#preference-panel fieldset{margin-block:.65rem;min-inline-size:0}
+#preference-choice label{display:flex;align-items:center;gap:.6rem;min-height:44px;width:fit-content}
+#preference-choice input{width:1rem;min-height:auto;margin:0;padding:0}
+#preference-panes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
+#preference-panes article{border-inline-start:2px solid currentColor;padding-inline:.85rem;overflow-wrap:anywhere;min-width:0}
+#preference-panel p{max-width:68ch}
+</style>
+<details id="preference-panel">
+<summary>Compare two excerpts · optional synthetic draft</summary>
+<p>This comparison is separate from the queue. Nothing is retained or used for training.</p>
+<label for="preference-pair">Synthetic comparison</label><select id="preference-pair"></select>
+<h2 id="preference-question"></h2>
+<div id="preference-panes"></div>
+<button type="button" id="preference-swap">Swap excerpts</button>
+<fieldset id="preference-choice"><legend>Which excerpt better answers the question?</legend>
+<label><input name="preference-answer" type="radio" value="first"> Excerpt A</label>
+<label><input name="preference-answer" type="radio" value="second"> Excerpt B</label>
+<label><input name="preference-answer" type="radio" value="equivalent"> Equivalent</label>
+<label><input name="preference-answer" type="radio" value="neither"> Neither</label>
+<label><input name="preference-answer" type="radio" value="unsure"> Unsure</label></fieldset>
+<label for="preference-reason">Reason</label><select id="preference-reason"><option value="">Choose a reason</option><option value="direct_evidence">More direct evidence</option><option value="specificity">More specific</option><option value="similar_evidence">Similar evidence</option><option value="not_supported">Question not answered</option><option value="insufficient_context">Insufficient context</option></select>
+<button type="button" id="preference-export" disabled>Download preference draft</button>
+<p role="status" id="preference-notice"></p>
+</details>
+<script type="text/javascript">
+(() => {
+const corpus=[{"id":"p01","question_id":"q01","scope":"env1","revision":"rev1","question":"Which excerpt establishes the job ended?","candidates":[{"id":"v01a","scope":"env1","revision":"rev1","text":"Worker accepted the job."},{"id":"v01b","scope":"env1","revision":"rev1","text":"The job finished and the worker released the slot."}]},{"id":"p02","question_id":"q02","scope":"env1","revision":"rev1","question":"Which excerpt confirms the template revision used?","candidates":[{"id":"v02a","scope":"env1","revision":"rev1","text":"Execution receipt identifies the revision as Atlas 4."},{"id":"v02b","scope":"env1","revision":"rev1","text":"The editor shows Atlas 4 selected for the next run."}]},{"id":"p03","question_id":"q03","scope":"env1","revision":"rev1","question":"Which excerpt establishes this slot was skipped?","candidates":[{"id":"v03a","scope":"env1","revision":"rev1","text":"At the scheduled instant the worker was busy and no run was queued."},{"id":"v03b","scope":"env1","revision":"rev1","text":"Worker availability changed after the scheduled instant."}]},{"id":"p04","question_id":"q04","scope":"env1","revision":"rev1","question":"Which excerpt indicates the run was cancelled?","candidates":[{"id":"v04a","scope":"env1","revision":"rev1","text":"A cancellation was requested."},{"id":"v04b","scope":"env1","revision":"rev1","text":"The run entered its final cancelled state."}]},{"id":"p05","question_id":"q05","scope":"env1","revision":"rev1","question":"Which excerpt records a direct outcome?","candidates":[{"id":"v05a","scope":"env1","revision":"rev1","text":"The receipt says the process returned zero."},{"id":"v05b","scope":"env1","revision":"rev1","text":"The result records exit status 0."}]},{"id":"p06","question_id":"q06","scope":"env1","revision":"rev1","question":"Which excerpt shows the service passed its post-change check?","candidates":[{"id":"v06a","scope":"env1","revision":"rev1","text":"The automation process returned zero."},{"id":"v06b","scope":"env1","revision":"rev1","text":"The following run is planned for midday."}]}];
+const digest='36eaf439c0477bb33dfe53adff83887fb6907a74b196fbdb618bcf51211c085e';
+const reasons=new Set(['direct_evidence','specificity','similar_evidence','not_supported','insufficient_context']);
+const nonwinning=new Set(['equivalent','neither','unsure']);
+const id=(value)=>typeof value==='string' && /^[a-z][a-z0-9]{2,5}$/.test(value);
+function validatePreferencePair(pair){
+ if(!pair||!id(pair.id)||!id(pair.question_id)||pair.scope!=='env1'||pair.revision!=='rev1'||!Array.isArray(pair.candidates)||pair.candidates.length!==2)return false;
+ const [a,b]=pair.candidates;
+ const fixture=corpus.find(c=>c.id===pair.id && c.question_id===pair.question_id && c.question===pair.question);
+ return Boolean(fixture && a?.id!==b?.id && [a,b].every(c=>c && id(c.id) && c.scope===pair.scope && c.revision===pair.revision && typeof c.text==='string' && c.text.trim() && fixture.candidates.some(f=>f.id===c.id && f.text===c.text && f.scope===c.scope && f.revision===c.revision)));
+}
+function preferenceDraft(pair,decision,reason){
+ if(!validatePreferencePair(pair)||!reasons.has(reason))return null;
+ const candidates=pair.candidates.map(c=>c.id).sort();
+ const winner=candidates.includes(decision);
+ if(!winner&&!nonwinning.has(decision))return null;
+ return {schema:'target.preference-draft.v1',corpus_sha256:digest,synthetic_only:true,training_eligible:false,scope_id:pair.scope,revision_id:pair.revision,question_id:pair.question_id,pair_id:pair.id,candidate_ids:candidates,decision:winner?'preferred':decision,reason,preferred_ref:winner?decision:null,rejected_ref:winner?candidates.find(id=>id!==decision):null};
+}
+const $=id=>document.getElementById('preference-'+id);
+const radios=[...$('choice').querySelectorAll('input')];
+let pair,reversed=false,decision=null;
+const create=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e;};
+const ordered=()=>reversed?[...pair.candidates].reverse():pair.candidates;
+const update=()=>{$('export').disabled=!preferenceDraft(pair,decision,$('reason').value);};
+function draw(){
+ $('panes').replaceChildren();
+ $('question').textContent=pair?.question??'';
+ $('choice').disabled=$('swap').disabled=$('reason').disabled=!validatePreferencePair(pair);
+ if (!validatePreferencePair(pair)){ $('notice').textContent='Comparison unavailable.';update();return; }
+ for(const [i,c] of ordered().entries()){
+  const pane=create('article','');pane.append(create('h3',i?'Excerpt B':'Excerpt A'),create('p',c.text));$('panes').append(pane);
+ }
+ for(const radio of radios){radio.checked=(radio.value==='first'?ordered()[0].id:radio.value==='second'?ordered()[1].id:radio.value)===decision;}
+ update();
+}
+for(const [i,current] of corpus.entries()){$('pair').add(new Option('Comparison '+(i+1),current.id));}
+function reset(){pair=corpus.find(c=>c.id===$('pair').value);reversed=false;decision=null;$('reason').value='';$('notice').textContent='No preference selected.';draw();}
+$('pair').addEventListener('change',reset);
+$('swap').addEventListener('click',()=>{reversed=!reversed;draw();$('notice').textContent='Excerpts swapped. Any chosen excerpt stays selected.';});
+for(const radio of radios)radio.addEventListener('change',()=>{decision=radio.value==='first'?ordered()[0].id:radio.value==='second'?ordered()[1].id:radio.value;update();});
+$('reason').addEventListener('change',update);
+$('export').addEventListener('click',()=>{
+ const draft=preferenceDraft(pair,decision,$('reason').value);if(!draft)return;
+ const url=URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)+'\n'],{type:'application/json'}));
+ const a=create('a','');a.href=url;a.download='target-synthetic-preference-draft.json';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ $('notice').textContent='Unsigned synthetic preference downloaded. Not eligible for training.';
+});
+reset();
+})();
+</script>
+
 </main>
 <script>
 "use strict";
