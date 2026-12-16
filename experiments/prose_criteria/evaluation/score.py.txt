@@ -1,0 +1,92 @@
+import hashlib,json,sys
+from collections import Counter
+FIELDS={'service','metric','operator','value','unit','duration_value','duration_unit'}
+STATUSES={'proposed','missing','needs_review','conflicting'}
+def load(p):
+ with open(p,encoding='utf-8') as f: return json.load(f)
+def index(rows,key):
+ assert isinstance(rows,list)
+ pairs=[(key(x),x) for x in rows]
+ assert len(dict(pairs))==len(pairs)
+ return dict(pairs)
+def pair(r):return r['service'],r['metric']
+def alt(a):return a['operator'],a['value'],a['unit'],a['duration_seconds']
+def parse(a,sources):
+ k=alt(a); assert k[0] in ('<','<=','>','>=','=') and isinstance(k[1],str) and k[2] in ('ms','s','%','MiB') and type(k[3]) is int and k[3]>0
+ refs=index(a['references'],lambda r:r['source_id']);assert refs
+ out={}
+ for name,r in refs.items():
+  s=sources[name]; old=s['text'].encode(); assert s['normative'] is True and s['current'] is True and r['revision']==s['revision'] and hashlib.sha256(old).hexdigest()==r['revision']
+  spans=r['spans'];assert set(spans)==FIELDS
+  out[name]={}
+  for fld,d in spans.items():
+   quote=d['literal'].encode(); assert quote
+   if 'occurrence' in d:
+    i=d['occurrence'];assert type(i) is int and i>=1;start=-1
+    for _ in range(i):start=old.index(quote,start+1)
+    end=start+len(quote)
+   else:start,end=d['start'],d['end']
+   assert type(start) is int and type(end) is int and 0<=start<end<=len(old) and old[start:end]==quote and d.get('start',start)==start and d.get('end',end)==end
+   out[name][fld]=(start,end,d['literal'])
+ return out
+def score(I,G,P):
+ assert I.keys()==G.keys()==P.keys()
+ counters=Counter()
+ for i, t in I.items():
+  counters['tickets']+=1
+  source=index(t['sources'],lambda r:r['source_id'])
+  gold=index(G[i]['criteria'],pair)
+  for g in gold.values():
+   assert g['status'] in STATUSES
+   for a in g['alternatives']:parse(a,source)
+  counters['pairs']+=len(gold)
+  try:
+   pred=index(P[i]['criteria'],pair)
+   for key in pred.keys()-gold.keys():counters['invented_pairs']+=1
+  except (AssertionError,KeyError,ValueError,TypeError):
+   counters['malformed_tickets']+=1; continue
+  for key,g in gold.items():
+   p=pred.get(key)
+   expected=index(g['alternatives'],alt)
+   counters['expected_alternatives']+=len(expected)
+   counters['gold_fields']+=sum(7*len(x['references']) for x in expected.values())
+   if p is None:counters['missing_output_pairs']+=1;continue
+   if g['status']=='proposed': counters['explicit_pairs']+=1
+   try:
+    status=p['status'];assert status in STATUSES
+    observed=index(p['alternatives'],alt)
+    counters['covered_pairs']+=bool(observed)
+    counters['exact_status']+=status==g['status']
+    counters['invented_alternatives']+=len(observed.keys()-expected.keys())
+    if status=='proposed' and (g['status']!='proposed' or set(observed)!=set(expected)):
+     counters['false_proposals']+=1
+    good=status==g['status'] and set(observed)==set(expected)
+    for k,a in observed.items():
+     try:
+      ar=parse(a,source)
+     except (AssertionError,KeyError,ValueError,TypeError,AttributeError,UnicodeError):
+      counters['unsupported_or_malformed_references']+=1;good=False;continue
+     er=parse(expected[k],source) if k in expected else {}
+     if ar!=er:good=False
+     for name,sp in ar.items():
+      if name not in er:
+       counters['unsupported_or_malformed_references']+=1;continue
+      for fld,v in sp.items():
+       if v==er[name][fld]:counters['exact_fields']+=1
+       else:counters['wrong_field_spans']+=1
+    counters['exact_pairs']+=good
+    if g['status']=='proposed': counters['exact_explicit_pairs']+=good
+   except (AssertionError,KeyError,ValueError,TypeError,AttributeError,UnicodeError):
+    counters['malformed_pairs']+=1
+ bad=('invented_pairs','invented_alternatives','unsupported_or_malformed_references','false_proposals','wrong_field_spans','malformed_tickets','malformed_pairs','missing_output_pairs')
+ return dict(counters, zero_invention_gate=all(counters[k]==0 for k in bad))
+if __name__=='__main__':
+ try:
+  inputs,gold,preds=(index(load(p),lambda x:x['id']) for p in sys.argv[1:])
+  out={'overall':score(inputs,gold,preds)}
+  for lang in ('en','fr'):
+   out[lang]=score(*[{i:v for i,v in rows.items() if inputs[i]['language']==lang} for rows in (inputs,gold,preds)])
+  print(json.dumps(out,sort_keys=True))
+ except (AssertionError,KeyError,ValueError,TypeError,OSError) as exc:
+  print(json.dumps({'uninspectable_output':True,'zero_invention_gate':False,'error':str(exc)}))
+  raise SystemExit(2)

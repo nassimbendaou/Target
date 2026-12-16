@@ -1,0 +1,8 @@
+"""Call the unchanged #43 phase-one comparator with original records."""
+import json,sys
+sys.path.insert(0,sys.argv[1])
+from comparator import compare
+with open(sys.argv[2],encoding='utf-8') as file:
+ inputs=json.load(file)
+out=[dict(id=t['id'],criteria=compare(t)['criteria']) for t in inputs]
+print(json.dumps(out,ensure_ascii=False,indent=2))
