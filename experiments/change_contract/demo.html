@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Target · Change contract lab</title>
+<style>/* DEMO_STYLE */</style>
+</head>
+<body>
+<header><div class="wrap"><p class="eyebrow">◈ TARGET / CHANGE CONTRACT LAB</p><h1>Did the change meet its contract?</h1><p>Compare a predefined scope with the evidence available at review time.</p><p class="chip">OFFLINE · SIMULATED DATA</p></div></header>
+<main class="wrap">
+<noscript>This offline demo needs JavaScript to evaluate its synthetic fixtures.</noscript>
+<section class="toolbar" aria-label="Demo controls"><div><label for="scenario">Synthetic scenario</label><select id="scenario"></select></div><button id="export" disabled>Download reviewer dossier</button></section>
+<p id="verdict" role="status">Loading scenarios…</p>
+<div class="lanes">
+<section aria-labelledby="contract-title"><p class="eyebrow">01 / BEFORE THE CHANGE</p><h2 id="contract-title">Contract</h2><p>Scope and rule fixed for this synthetic case.</p><dl id="contract"></dl></section>
+<section aria-labelledby="result-title"><p class="eyebrow">02 / AT REVIEW</p><h2 id="result-title">Evidence by target</h2><ul class="ledger" id="results"></ul></section>
+</div>
+<section aria-labelledby="observations-title"><p class="eyebrow">03 / SOURCE RECORDS</p><h2 id="observations-title">Observations</h2><p>Times are UTC. A recorded observation is not necessarily eligible evidence.</p><ul class="ledger" id="observations"></ul></section>
+<p class="foot">Review aid only. No change was executed, no telemetry was collected, and the unsigned dossier does not prove authenticity or completeness.</p>
+</main>
+<script type="module">/* DEMO_SCRIPT */</script>
+</body></html>

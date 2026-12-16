@@ -1,0 +1,446 @@
+[
+  {
+    "id": "complete",
+    "title": "Both expected targets observed",
+    "contract": {
+      "change_id": "CHG-DEMO-01",
+      "targets": [
+        "api-a",
+        "api-b"
+      ],
+      "version": "2.4.0",
+      "frozen_at": "2026-12-16T00:00:00Z",
+      "started_at": "2026-12-16T00:01:00Z",
+      "completed_at": "2026-12-16T00:02:00Z",
+      "reviewed_at": "2026-12-16T00:12:00Z",
+      "max_age_seconds": 300
+    },
+    "observations": [
+      {
+        "id": "proof-a",
+        "change_id": "CHG-DEMO-01",
+        "target": "api-a",
+        "version": "2.4.0",
+        "measured_at": "2026-12-16T00:09:00Z",
+        "received_at": "2026-12-16T00:10:00Z",
+        "outcome": "pass"
+      },
+      {
+        "id": "proof-b",
+        "change_id": "CHG-DEMO-01",
+        "target": "api-b",
+        "version": "2.4.0",
+        "measured_at": "2026-12-16T00:09:00Z",
+        "received_at": "2026-12-16T00:10:00Z",
+        "outcome": "pass"
+      }
+    ]
+  },
+  {
+    "id": "missing",
+    "title": "One expected target has no observation",
+    "contract": {
+      "change_id": "CHG-DEMO-01",
+      "targets": [
+        "api-a",
+        "api-b"
+      ],
+      "version": "2.4.0",
+      "frozen_at": "2026-12-16T00:00:00Z",
+      "started_at": "2026-12-16T00:01:00Z",
+      "completed_at": "2026-12-16T00:02:00Z",
+      "reviewed_at": "2026-12-16T00:12:00Z",
+      "max_age_seconds": 300
+    },
+    "observations": [
+      {
+        "id": "proof-a",
+        "change_id": "CHG-DEMO-01",
+        "target": "api-a",
+        "version": "2.4.0",
+        "measured_at": "2026-12-16T00:09:00Z",
+        "received_at": "2026-12-16T00:10:00Z",
+        "outcome": "pass"
+      }
+    ]
+  },
+  {
+    "id": "out-of-scope",
+    "title": "Extra target cannot satisfy the contract",
+    "contract": {
+      "change_id": "CHG-DEMO-01",
+      "targets": [
+        "api-a",
+        "api-b"
+      ],
+      "version": "2.4.0",
+      "frozen_at": "2026-12-16T00:00:00Z",
+      "started_at": "2026-12-16T00:01:00Z",
+      "completed_at": "2026-12-16T00:02:00Z",
+      "reviewed_at": "2026-12-16T00:12:00Z",
+      "max_age_seconds": 300
+    },
+    "observations": [
+      {
+        "id": "proof-a",
+        "change_id": "CHG-DEMO-01",
+        "target": "api-a",
+        "version": "2.4.0",
+        "measured_at": "2026-12-16T00:09:00Z",
+        "received_at": "2026-12-16T00:10:00Z",
+        "outcome": "pass"
+      },
+      {
+        "id": "proof-b",
+        "change_id": "CHG-DEMO-01",
+        "target": "api-c",
+        "version": "2.4.0",
+        "measured_at": "2026-12-16T00:09:00Z",
+        "received_at": "2026-12-16T00:10:00Z",
+        "outcome": "pass"
+      }
+    ]
+  },
+  {
+    "id": "wrong-version",
+    "title": "Observation for the previous version",
+    "contract": {
+      "change_id": "CHG-DEMO-01",
+      "targets": [
+        "api-a",
+        "api-b"
+      ],
+      "version": "2.4.0",
+      "frozen_at": "2026-12-16T00:00:00Z",
+      "started_at": "2026-12-16T00:01:00Z",
+      "completed_at": "2026-12-16T00:02:00Z",
+      "reviewed_at": "2026-12-16T00:12:00Z",
+      "max_age_seconds": 300
+    },
+    "observations": [
+      {
+        "id": "proof-a",
+        "change_id": "CHG-DEMO-01",
+        "target": "api-a",
+        "version": "2.4.0",
+        "measured_at": "2026-12-16T00:09:00Z",
+        "received_at": "2026-12-16T00:10:00Z",
+        "outcome": "pass"
+      },
+      {
+        "id": "proof-b",
+        "change_id": "CHG-DEMO-01",
+        "target": "api-b",
+        "version": "2.3.9",
+        "measured_at": "2026-12-16T00:09:00Z",
+        "received_at": "2026-12-16T00:10:00Z",
+        "outcome": "pass"
+      }
+    ]
+  },
+  {
+    "id": "wrong-change",
+    "title": "Observation from another change",
+    "contract": {
+      "change_id": "CHG-DEMO-01",
+      "targets": [
+        "api-a",
+        "api-b"
+      ],
+      "version": "2.4.0",
+      "frozen_at": "2026-12-16T00:00:00Z",
+      "started_at": "2026-12-16T00:01:00Z",
+      "completed_at": "2026-12-16T00:02:00Z",
+      "reviewed_at": "2026-12-16T00:12:00Z",
+      "max_age_seconds": 300
+    },
+    "observations": [
+      {
+        "id": "proof-a",
+        "change_id": "CHG-DEMO-01",
+        "target": "api-a",
+        "version": "2.4.0",
+        "measured_at": "2026-12-16T00:09:00Z",
+        "received_at": "2026-12-16T00:10:00Z",
+        "outcome": "pass"
+      },
+      {
+        "id": "proof-b",
+        "change_id": "CHG-DEMO-02",
+        "target": "api-b",
+        "version": "2.4.0",
+        "measured_at": "2026-12-16T00:09:00Z",
+        "received_at": "2026-12-16T00:10:00Z",
+        "outcome": "pass"
+      }
+    ]
+  },
+  {
+    "id": "before-completion",
+    "title": "Observation predates completion",
+    "contract": {
+      "change_id": "CHG-DEMO-01",
+      "targets": [
+        "api-a",
+        "api-b"
+      ],
+      "version": "2.4.0",
+      "frozen_at": "2026-12-16T00:00:00Z",
+      "started_at": "2026-12-16T00:01:00Z",
+      "completed_at": "2026-12-16T00:02:00Z",
+      "reviewed_at": "2026-12-16T00:12:00Z",
+      "max_age_seconds": 300
+    },
+    "observations": [
+      {
+        "id": "proof-a",
+        "change_id": "CHG-DEMO-01",
+        "target": "api-a",
+        "version": "2.4.0",
+        "measured_at": "2026-12-16T00:09:00Z",
+        "received_at": "2026-12-16T00:10:00Z",
+        "outcome": "pass"
+      },
+      {
+        "id": "proof-b",
+        "change_id": "CHG-DEMO-01",
+        "target": "api-b",
+        "version": "2.4.0",
+        "measured_at": "2026-12-16T00:02:00Z",
+        "received_at": "2026-12-16T00:10:00Z",
+        "outcome": "pass"
+      }
+    ]
+  },
+  {
+    "id": "stale",
+    "title": "Post-change result beyond freshness limit",
+    "contract": {
+      "change_id": "CHG-DEMO-01",
+      "targets": [
+        "api-a",
+        "api-b"
+      ],
+      "version": "2.4.0",
+      "frozen_at": "2026-12-16T00:00:00Z",
+      "started_at": "2026-12-16T00:01:00Z",
+      "completed_at": "2026-12-16T00:02:00Z",
+      "reviewed_at": "2026-12-16T00:12:00Z",
+      "max_age_seconds": 300
+    },
+    "observations": [
+      {
+        "id": "proof-a",
+        "change_id": "CHG-DEMO-01",
+        "target": "api-a",
+        "version": "2.4.0",
+        "measured_at": "2026-12-16T00:09:00Z",
+        "received_at": "2026-12-16T00:10:00Z",
+        "outcome": "pass"
+      },
+      {
+        "id": "proof-b",
+        "change_id": "CHG-DEMO-01",
+        "target": "api-b",
+        "version": "2.4.0",
+        "measured_at": "2026-12-16T00:06:59Z",
+        "received_at": "2026-12-16T00:10:00Z",
+        "outcome": "pass"
+      }
+    ]
+  },
+  {
+    "id": "late",
+    "title": "Observation received after the decision",
+    "contract": {
+      "change_id": "CHG-DEMO-01",
+      "targets": [
+        "api-a",
+        "api-b"
+      ],
+      "version": "2.4.0",
+      "frozen_at": "2026-12-16T00:00:00Z",
+      "started_at": "2026-12-16T00:01:00Z",
+      "completed_at": "2026-12-16T00:02:00Z",
+      "reviewed_at": "2026-12-16T00:12:00Z",
+      "max_age_seconds": 300
+    },
+    "observations": [
+      {
+        "id": "proof-a",
+        "change_id": "CHG-DEMO-01",
+        "target": "api-a",
+        "version": "2.4.0",
+        "measured_at": "2026-12-16T00:09:00Z",
+        "received_at": "2026-12-16T00:10:00Z",
+        "outcome": "pass"
+      },
+      {
+        "id": "proof-b",
+        "change_id": "CHG-DEMO-01",
+        "target": "api-b",
+        "version": "2.4.0",
+        "measured_at": "2026-12-16T00:09:00Z",
+        "received_at": "2026-12-16T00:12:01Z",
+        "outcome": "pass"
+      }
+    ]
+  },
+  {
+    "id": "failed",
+    "title": "Expected check failed on one target",
+    "contract": {
+      "change_id": "CHG-DEMO-01",
+      "targets": [
+        "api-a",
+        "api-b"
+      ],
+      "version": "2.4.0",
+      "frozen_at": "2026-12-16T00:00:00Z",
+      "started_at": "2026-12-16T00:01:00Z",
+      "completed_at": "2026-12-16T00:02:00Z",
+      "reviewed_at": "2026-12-16T00:12:00Z",
+      "max_age_seconds": 300
+    },
+    "observations": [
+      {
+        "id": "proof-a",
+        "change_id": "CHG-DEMO-01",
+        "target": "api-a",
+        "version": "2.4.0",
+        "measured_at": "2026-12-16T00:09:00Z",
+        "received_at": "2026-12-16T00:10:00Z",
+        "outcome": "pass"
+      },
+      {
+        "id": "proof-fail",
+        "change_id": "CHG-DEMO-01",
+        "target": "api-b",
+        "version": "2.4.0",
+        "measured_at": "2026-12-16T00:09:00Z",
+        "received_at": "2026-12-16T00:10:00Z",
+        "outcome": "fail"
+      }
+    ]
+  },
+  {
+    "id": "conflict",
+    "title": "Fresh checks disagree for one target",
+    "contract": {
+      "change_id": "CHG-DEMO-01",
+      "targets": [
+        "api-a",
+        "api-b"
+      ],
+      "version": "2.4.0",
+      "frozen_at": "2026-12-16T00:00:00Z",
+      "started_at": "2026-12-16T00:01:00Z",
+      "completed_at": "2026-12-16T00:02:00Z",
+      "reviewed_at": "2026-12-16T00:12:00Z",
+      "max_age_seconds": 300
+    },
+    "observations": [
+      {
+        "id": "proof-a",
+        "change_id": "CHG-DEMO-01",
+        "target": "api-a",
+        "version": "2.4.0",
+        "measured_at": "2026-12-16T00:09:00Z",
+        "received_at": "2026-12-16T00:10:00Z",
+        "outcome": "pass"
+      },
+      {
+        "id": "proof-b",
+        "change_id": "CHG-DEMO-01",
+        "target": "api-b",
+        "version": "2.4.0",
+        "measured_at": "2026-12-16T00:09:00Z",
+        "received_at": "2026-12-16T00:10:00Z",
+        "outcome": "pass"
+      },
+      {
+        "id": "proof-fail",
+        "change_id": "CHG-DEMO-01",
+        "target": "api-b",
+        "version": "2.4.0",
+        "measured_at": "2026-12-16T00:09:00Z",
+        "received_at": "2026-12-16T00:10:00Z",
+        "outcome": "fail"
+      }
+    ]
+  },
+  {
+    "id": "freshness-boundary",
+    "title": "Exactly fresh and received at decision",
+    "contract": {
+      "change_id": "CHG-DEMO-01",
+      "targets": [
+        "api-a",
+        "api-b"
+      ],
+      "version": "2.4.0",
+      "frozen_at": "2026-12-16T00:00:00Z",
+      "started_at": "2026-12-16T00:01:00Z",
+      "completed_at": "2026-12-16T00:02:00Z",
+      "reviewed_at": "2026-12-16T00:12:00Z",
+      "max_age_seconds": 300
+    },
+    "observations": [
+      {
+        "id": "proof-a",
+        "change_id": "CHG-DEMO-01",
+        "target": "api-a",
+        "version": "2.4.0",
+        "measured_at": "2026-12-16T00:09:00Z",
+        "received_at": "2026-12-16T00:10:00Z",
+        "outcome": "pass"
+      },
+      {
+        "id": "proof-b",
+        "change_id": "CHG-DEMO-01",
+        "target": "api-b",
+        "version": "2.4.0",
+        "measured_at": "2026-12-16T00:07:00Z",
+        "received_at": "2026-12-16T00:12:00Z",
+        "outcome": "pass"
+      }
+    ]
+  },
+  {
+    "id": "invalid-freeze",
+    "title": "Declared scope frozen only after the start",
+    "contract": {
+      "change_id": "CHG-DEMO-01",
+      "targets": [
+        "api-a",
+        "api-b"
+      ],
+      "version": "2.4.0",
+      "frozen_at": "2026-12-16T00:01:01Z",
+      "started_at": "2026-12-16T00:01:00Z",
+      "completed_at": "2026-12-16T00:02:00Z",
+      "reviewed_at": "2026-12-16T00:12:00Z",
+      "max_age_seconds": 300
+    },
+    "observations": [
+      {
+        "id": "proof-a",
+        "change_id": "CHG-DEMO-01",
+        "target": "api-a",
+        "version": "2.4.0",
+        "measured_at": "2026-12-16T00:09:00Z",
+        "received_at": "2026-12-16T00:10:00Z",
+        "outcome": "pass"
+      },
+      {
+        "id": "proof-b",
+        "change_id": "CHG-DEMO-01",
+        "target": "api-b",
+        "version": "2.4.0",
+        "measured_at": "2026-12-16T00:09:00Z",
+        "received_at": "2026-12-16T00:10:00Z",
+        "outcome": "pass"
+      }
+    ]
+  }
+]
