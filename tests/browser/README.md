@@ -14,3 +14,6 @@ normal Node and backend test suites.
 The same setup can check receipt passage retrieval with
 `python tests/browser/passages_keyword.py`. The real receipt component runs
 against intercepted responses; no model, server, or data source is contacted.
+
+Use `python tests/browser/planning_quiet.py` for the mocked two-schedule case:
+a peer update refreshes collisions without clearing the selected receipt draft.
