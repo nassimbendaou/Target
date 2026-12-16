@@ -631,3 +631,40 @@
   min-block-size: 44px;
   align-content: center;
 }
+
+/* A projection is a plan; only the observed lane contains run evidence. */
+.planning-lane-planned {
+  background: var(--subtle);
+}
+.planning-columns .planning-lane-label {
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.planning-decision-row .planning-receipt summary {
+  min-height: 44px;
+  align-content: center;
+}
+.planning-decision-row .planning-receipt summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+@media (min-width: 1000px) {
+  .planning-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+  .planning-decision-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 14px;
+    align-items: start;
+  }
+  .planning-decision-row .planning-receipt {
+    margin-block-start: 0;
+    padding-inline-start: 12px;
+    border-inline-start: 1px solid var(--rule);
+  }
+}

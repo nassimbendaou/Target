@@ -325,8 +325,10 @@ export function createPlanningView({ api, openRun }) {
       for (const entry of history.entries) {
         const item = document.createElement("li");
         const [title, detail] = describeDecision(entry.decision);
+        item.className = "planning-decision-row";
+        const decisionSummary = node("div", "");
         const description = node("p", detail);
-        item.append(
+        decisionSummary.append(
           time(entry.scheduled_for, "UTC"),
           " UTC (due)",
           node("strong", title),
@@ -335,7 +337,8 @@ export function createPlanningView({ api, openRun }) {
         const observed = node("p", "Recorded ");
         observed.className = "planning-note";
         observed.append(time(entry.recorded_at, "UTC"), " UTC");
-        item.append(observed);
+        decisionSummary.append(observed);
+        item.append(decisionSummary);
         const receipt = document.createElement("details");
         receipt.className = "planning-receipt";
         const summary = node("summary", "Occurrence receipt");

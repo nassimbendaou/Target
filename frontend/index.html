@@ -850,7 +850,8 @@
               <p id="planning-status" role="status">Loading planning…</p>
             </div>
             <div class="planning-columns" id="planning-content" hidden>
-              <div>
+              <div class="planning-lane planning-lane-planned">
+                <p class="planning-lane-label">01 / Planned</p>
                 <h3>Projected occurrences</h3>
                 <p class="planning-note">
                   Based on the saved rule, not a guarantee of worker
@@ -871,7 +872,8 @@
                 </p>
                 <ol class="planning-entries" id="planning-projection"></ol>
               </div>
-              <div>
+              <div class="planning-lane planning-lane-observed">
+                <p class="planning-lane-label">02 / Observed</p>
                 <h3>Recorded decisions</h3>
                 <p class="planning-note">
                   Newest first. This journal does not reconstruct older
@@ -880,6 +882,7 @@
                 <p id="planning-no-journal" hidden>
                   No decisions recorded for this schedule.
                 </p>
+                <ol class="planning-entries" id="planning-journal"></ol>
                 <section
                   id="receipt-comparison"
                   aria-labelledby="receipt-compare-title"
@@ -913,7 +916,6 @@
                     class="receipt-compare-cards"
                   ></div>
                 </section>
-                <ol class="planning-entries" id="planning-journal"></ol>
               </div>
             </div>
           </section>
