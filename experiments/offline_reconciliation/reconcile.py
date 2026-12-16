@@ -1,4 +1,5 @@
 """Synthetic, offline reconciliation of explicit execution references."""
+
 import argparse
 import json
 from collections import Counter, defaultdict
@@ -6,7 +7,9 @@ from pathlib import Path
 
 
 def identifier(value):
-    return value if isinstance(value, str) and value and value == value.strip() else None
+    return (
+        value if isinstance(value, str) and value and value == value.strip() else None
+    )
 
 
 def key(row):
@@ -18,7 +21,9 @@ def key(row):
 def targets(values):
     if not isinstance(values, list) or not values:
         return None
-    if not all(identifier(value) for value in values) or len(set(values)) != len(values):
+    if not all(identifier(value) for value in values) or len(set(values)) != len(
+        values
+    ):
         return None
     return set(values)
 
@@ -36,9 +41,12 @@ class InvalidExport(ValueError):
 
 
 def export_rows(export, field):
-    if (not isinstance(export, dict) or type(export.get("complete")) is not bool
-            or not isinstance(export.get(field), list)
-            or not all(isinstance(row, dict) for row in export[field])):
+    if (
+        not isinstance(export, dict)
+        or type(export.get("complete")) is not bool
+        or not isinstance(export.get(field), list)
+        or not all(isinstance(row, dict) for row in export[field])
+    ):
         raise InvalidExport(f"invalid {field} export structure")
     return export[field]
 
@@ -93,12 +101,20 @@ def reconcile(changes, executions):
                 )
                 if expected != observed:
                     issues.append("scope_discrepancy")
-        result["status"] = "coverage_verified_in_supplied_exports" if not issues else "coverage_not_verified"
+        result["status"] = (
+            "coverage_verified_in_supplied_exports"
+            if not issues
+            else "coverage_not_verified"
+        )
         result["issues"] = issues
         results.append(result)
     totals = Counter(reason for result in results for reason in result["issues"])
-    return dict(reference_matches=accepted, change_rows=len(expected_rows),
-                issue_counts=dict(sorted(totals.items())), changes=results)
+    return dict(
+        reference_matches=accepted,
+        change_rows=len(expected_rows),
+        issue_counts=dict(sorted(totals.items())),
+        changes=results,
+    )
 
 
 def main():
@@ -107,8 +123,10 @@ def main():
     parser.add_argument("execution_export", type=Path)
     args = parser.parse_args()
     try:
-        changes, executions = (json.loads(path.read_text(encoding="utf-8"))
-                               for path in (args.change_export, args.execution_export))
+        changes, executions = (
+            json.loads(path.read_text(encoding="utf-8"))
+            for path in (args.change_export, args.execution_export)
+        )
         result = reconcile(changes, executions)
     except InvalidExport as error:
         parser.exit(2, f"reconciliation refused: {error}\n")
