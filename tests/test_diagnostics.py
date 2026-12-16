@@ -305,6 +305,103 @@ class DiagnosticsTests(unittest.TestCase):
         self.assertEqual(result[5]["error"]["code"], -32602)
         self.assertEqual(result[6]["error"]["code"], -32602)
 
+    def test_mcp_stale_cursor_recovers_by_calling_without_cursor(self):
+        self.insert(ID, "timed_out")
+        self.insert("old", "failed")
+        cursor = self.page(self.start_api(), limit=1)["next_cursor"]
+        rotated_token = "c" * 64
+        port = self.start_api(token=rotated_token)
+        auth = {"Authorization": f"Bearer {rotated_token}"}
+        first_path = f"{diagnostics.PATH}?limit=1"
+        self.assertEqual(
+            self.request(port, f"{first_path}&cursor={cursor}", auth)[0], 400
+        )
+        expected = self.request(port, first_path, auth)
+        self.assertEqual(expected[0], 200)
+
+        messages = [
+            {"id": 1, "method": "initialize"},
+            {"method": "notifications/initialized"},
+            {
+                "id": 2,
+                "method": "tools/call",
+                "params": {
+                    "name": "target_run_diagnostics",
+                    "arguments": {"limit": 1, "cursor": cursor},
+                },
+            },
+            {
+                "id": 3,
+                "method": "tools/call",
+                "params": {
+                    "name": "target_run_diagnostics",
+                    "arguments": {"limit": 1},
+                },
+            },
+        ]
+        connection = http.client.HTTPConnection
+        with patch(
+            "backend.monitoring_mcp.http.client.HTTPConnection",
+            side_effect=lambda host, _, timeout: connection(
+                host, port, timeout=timeout
+            ),
+        ) as requests:
+            result = mcp_exchange(messages, StringIO(), diagnostics_token=rotated_token)
+        self.assertEqual(requests.call_count, 2)
+        self.assertEqual(
+            result[2]["result"],
+            {
+                "isError": True,
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "Target rejected diagnostics pagination. For a fresh walk, call without a cursor.",
+                    }
+                ],
+            },
+        )
+        self.assertEqual(
+            json.loads(result[3]["result"]["content"][0]["text"]), expected[1]
+        )
+
+    def test_mcp_keeps_generic_errors_outside_diagnostics_cursor_400(self):
+        for status, name, arguments in (
+            (400, "target_run_diagnostics", {}),
+            (401, "target_run_diagnostics", {"cursor": "a" * 32}),
+            (503, "target_run_diagnostics", {"cursor": "a" * 32}),
+            (400, "target_job_status", {}),
+        ):
+            with self.subTest(status=status, name=name):
+                messages = [
+                    {"id": 1, "method": "initialize"},
+                    {"method": "notifications/initialized"},
+                    {
+                        "id": 2,
+                        "method": "tools/call",
+                        "params": {"name": name, "arguments": arguments},
+                    },
+                ]
+                with patch("backend.monitoring_mcp.http.client.HTTPConnection") as ctor:
+                    conn = ctor.return_value
+                    response = conn.getresponse.return_value.__enter__.return_value
+                    response.status = status
+                    result = mcp_exchange(messages, StringIO())[2]["result"]
+                conn.request.assert_called_once()
+                response.read.assert_not_called()
+                conn.close.assert_called_once()
+                self.assertEqual(
+                    result,
+                    {
+                        "isError": True,
+                        "content": [
+                            {
+                                "type": "text",
+                                "text": "Target integration unavailable. Check the local API and the corresponding token file.",
+                            }
+                        ],
+                    },
+                )
+
     def test_mcp_rejects_an_unrecognized_or_expanded_response(self):
         for run in (
             {"run_id": "unvalidated", "status": "failed", "reason": "none"},

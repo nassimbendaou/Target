@@ -194,6 +194,8 @@ Set only `TARGET_MONITORING_TOKEN_FILE` for the default aggregate-only tool
 `TARGET_DIAGNOSTICS_TOKEN_FILE=/absolute/path/to/diagnostics.token` to advertise
 only `target_run_diagnostics` (call with `{"limit": 5}` or with the additional
 `cursor` property). If both separate files are supplied, both tools are
-advertised. The text result for each tool is the matching REST JSON. There is
-no tool for execution, cancellation, secret access, log access, or calling
+advertised. On success, the text result for each tool is the matching REST
+JSON. If diagnostics rejects a cursor (for example after token rotation), MCP
+reports a pagination error. Re-call without a cursor for a fresh walk; the
+adapter does not retry automatically. There is no tool for execution, cancellation, secret access, log access, or calling
 other services.
