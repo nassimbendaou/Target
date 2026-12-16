@@ -18,3 +18,25 @@ Run fixture and export invariants from the repository root:
 ```sh
 node --test experiments/human_review_queue/queue.test.mjs
 ```
+
+## Optional preference draft
+
+Open **Compare two excerpts** to review six bundled, invented comparisons. It
+does not change the original queue or its unsigned draft. Select a comparison,
+choose an excerpt (or equivalent, neither, or unsure), choose a reason, then
+explicitly download the draft. Swapping the excerpts preserves your selected
+evidence and produces the same file for the same choice. Changing the comparison
+clears the choice and reason.
+
+The separate `target.preference-draft.v1` file is synthetic, unsigned, and
+`training_eligible: false`. It contains no question or excerpt text, operator
+metadata, presentation order, or click history. Non-winning decisions designate
+no preferred or rejected evidence. This demo neither imports preferences nor
+passes them to an experiment or model. No data leaves the page unless you
+download the file; the download stays on your device.
+
+Test both draft paths:
+
+```sh
+node --test experiments/human_review_queue/*.test.mjs
+```
