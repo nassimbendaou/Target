@@ -1,0 +1,240 @@
+[
+  {
+    "id": "case-01",
+    "category": "impact",
+    "critical": true,
+    "relevant": [
+      {
+        "contract_id": "C-9BD814B39",
+        "contract_revision": "3304e9fd9cd5c1630c08c94f2c00457f01669c073b8a9a71f730795b79a0ca28",
+        "contract_quote": "95th percentile latency ceiling: 250 milliseconds.",
+        "before_quote": "p95 budget is 250 ms.",
+        "after_quote": "p95 budget is 350 ms."
+      }
+    ]
+  },
+  {
+    "id": "case-02",
+    "category": "impact",
+    "critical": true,
+    "relevant": [
+      {
+        "contract_id": "C-88B1B700A",
+        "contract_revision": "cb9cc7f4117c9992e129dbb289d51a619775f9ef0f25751047db81f18760ae67",
+        "contract_quote": "Durée de validité du bail : quinze minutes.",
+        "before_quote": "Les baux expirent après 15 minutes.",
+        "after_quote": "Les baux expirent après 30 minutes."
+      }
+    ]
+  },
+  {
+    "id": "case-03",
+    "category": "cosmetic",
+    "critical": false,
+    "relevant": []
+  },
+  {
+    "id": "case-04",
+    "category": "impact",
+    "critical": true,
+    "relevant": [
+      {
+        "contract_id": "C-26C9A3326",
+        "contract_revision": "12dc38ece9f6d913cbf06bde629e767dae71b7f47e5b9a97bd3de579eb9db3e8",
+        "contract_quote": "Cadence de départ des envois : 10 min.",
+        "before_quote": "Les lots partent toutes les dix minutes.",
+        "after_quote": "Les lots partent toutes les cinq minutes."
+      }
+    ]
+  },
+  {
+    "id": "case-05",
+    "category": "unknown",
+    "critical": false,
+    "relevant": []
+  },
+  {
+    "id": "case-06",
+    "category": "impact",
+    "critical": true,
+    "relevant": [
+      {
+        "contract_id": "C-EBC29E256",
+        "contract_revision": "2a03f929c3b0ad219b58117f8909858b23e351e213628e375b659ff8e37f96bb",
+        "contract_quote": "Jour de vérification : mardi.",
+        "before_quote": "Les contrôles ont lieu chaque mardi.",
+        "after_quote": "Les contrôles ont lieu chaque jeudi."
+      }
+    ]
+  },
+  {
+    "id": "case-07",
+    "category": "impact",
+    "critical": true,
+    "relevant": [
+      {
+        "contract_id": "C-2EAD5681C",
+        "contract_revision": "29512ba780b9524f7fd127b7da453a1a7e1dcdac4ab000db79e2037326060027",
+        "contract_quote": "Retry limit of two attempts.",
+        "before_quote": "Retry limit is two attempts.",
+        "after_quote": "Retry limit is four attempts."
+      }
+    ]
+  },
+  {
+    "id": "case-08",
+    "category": "unknown",
+    "critical": false,
+    "relevant": []
+  },
+  {
+    "id": "case-09",
+    "category": "impact",
+    "critical": true,
+    "relevant": [
+      {
+        "contract_id": "C-CC6EE92BD",
+        "contract_revision": "2a1e6dd044a357d3405b603df63e579b36b8c98da87f26c5d7e761f5a5b1fa81",
+        "contract_quote": "Minimum redundancy: three copies.",
+        "before_quote": "Keep at least three replicas.",
+        "after_quote": "Keep at least five replicas."
+      }
+    ]
+  },
+  {
+    "id": "case-10",
+    "category": "impact",
+    "critical": true,
+    "relevant": [
+      {
+        "contract_id": "C-67C6B6B31",
+        "contract_revision": "9c8f91e31851c655f1818e0f35bfb6c16b469a0b4d29f054b69c20bc05073779",
+        "contract_quote": "Capacité nominale de la file : 80 éléments.",
+        "before_quote": "La file accepte 80 éléments avec une fenêtre de 4 min.",
+        "after_quote": "La file accepte 140 éléments avec une fenêtre de 6 min."
+      },
+      {
+        "contract_id": "C-3F65DB75C",
+        "contract_revision": "0b4f6e4c646ef66d3d47fcdeae24c83ff219f52a4ee5d49fe84b1dabde35a08d",
+        "contract_quote": "Durée de la fenêtre d’observation : 4 min.",
+        "before_quote": "La file accepte 80 éléments avec une fenêtre de 4 min.",
+        "after_quote": "La file accepte 140 éléments avec une fenêtre de 6 min."
+      }
+    ]
+  },
+  {
+    "id": "case-11",
+    "category": "cosmetic",
+    "critical": false,
+    "relevant": []
+  },
+  {
+    "id": "case-12",
+    "category": "impact",
+    "critical": true,
+    "relevant": [
+      {
+        "contract_id": "C-20A73CEDB",
+        "contract_revision": "9908b0b551294b2a313d69c9f75f745d2fad9f2f23e84b610709df93ac55685c",
+        "contract_quote": "L’horodatage des justificatifs est facultatif.",
+        "before_quote": null,
+        "after_quote": "Tout contrôle exige une trace horodatée."
+      }
+    ]
+  },
+  {
+    "id": "case-13",
+    "category": "impact",
+    "critical": true,
+    "relevant": [
+      {
+        "contract_id": "C-BB3252304",
+        "contract_revision": "d02bc8309a60fdaaa094e0b34babad9a9f18a84c37c7018a351444b3d37272c1",
+        "contract_quote": "Reviewer sign-off must accompany the review.",
+        "before_quote": "A review signature is mandatory.",
+        "after_quote": null
+      }
+    ]
+  },
+  {
+    "id": "case-14",
+    "category": "unknown",
+    "critical": true,
+    "relevant": []
+  },
+  {
+    "id": "case-15",
+    "category": "impact",
+    "critical": true,
+    "relevant": [
+      {
+        "contract_id": "C-7B95A09D2",
+        "contract_revision": "5236778f9263ed8f52d4e127ee9b758ff8cf6b3529795e4f70f8d176379ebd94",
+        "contract_quote": "Rolling aggregation: 60 seconds.",
+        "before_quote": "Use a 1-minute averaging period and retain reports for two weeks.",
+        "after_quote": "Use a 5-minute averaging period and retain reports for one week."
+      },
+      {
+        "contract_id": "C-0AA2EFB55",
+        "contract_revision": "539bda30b2a06e8f4db06554ef9dfd6f535e28b526e25a91aa0cc1304925150c",
+        "contract_quote": "Report retention: 14 days.",
+        "before_quote": "Use a 1-minute averaging period and retain reports for two weeks.",
+        "after_quote": "Use a 5-minute averaging period and retain reports for one week."
+      }
+    ]
+  },
+  {
+    "id": "case-16",
+    "category": "cosmetic",
+    "critical": false,
+    "relevant": []
+  },
+  {
+    "id": "case-17",
+    "category": "impact",
+    "critical": true,
+    "relevant": [
+      {
+        "contract_id": "C-879AD1CE7",
+        "contract_revision": "c2c082cf7eef083385dc0574badc816cb86571da10f39d334052420740106ec2",
+        "contract_quote": "Tolerance before escalation: eight minutes.",
+        "before_quote": "Allow a grace period of 8 minutes.",
+        "after_quote": "Allow a grace period of 12 minutes."
+      }
+    ]
+  },
+  {
+    "id": "case-18",
+    "category": "impact",
+    "critical": true,
+    "relevant": [
+      {
+        "contract_id": "C-61219B8AE",
+        "contract_revision": "6a9ccfd43011ca53ac8b2045b7d0015587ddc420950ea1f9e533b3733c54732a",
+        "contract_quote": "Visa préalable à la validation : seul le responsable de dossier donne son accord sur le ticket.",
+        "before_quote": "Avant validation, le responsable de dossier doit approuver le ticket.",
+        "after_quote": "Avant validation, le responsable de dossier et le relecteur indépendant doivent tous deux approuver le ticket."
+      }
+    ]
+  },
+  {
+    "id": "case-19",
+    "category": "impact",
+    "critical": true,
+    "relevant": [
+      {
+        "contract_id": "C-245352F6A",
+        "contract_revision": "4a82bafbfd358754aec7f3b37009f7fbd465ca273dd8e174a65ff8c46a21e75a",
+        "contract_quote": "Error sample cap equals three.",
+        "before_quote": "Maximum failed samples: 3.",
+        "after_quote": "Maximum failed samples: 7."
+      }
+    ]
+  },
+  {
+    "id": "case-20",
+    "category": "unknown",
+    "critical": true,
+    "relevant": []
+  }
+]
