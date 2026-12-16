@@ -1,0 +1,46 @@
+{
+  "criteria": [
+    {
+      "service": "storefront",
+      "metric": "error-rate"
+    },
+    {
+      "service": "catalog",
+      "metric": "p95"
+    },
+    {
+      "service": "checkout",
+      "metric": "p99"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "policy-a",
+      "text": "For service storefront, metric error-rate must be <= 0.75 % for 5 minutes.",
+      "revision": "9dfe0e2547fbb6fc99b3241b01b3beaa6206da9097b913316c8e84f569f47f37",
+      "normative": true,
+      "current": true
+    },
+    {
+      "source_id": "policy-b",
+      "text": "Pour le service storefront, la métrique error-rate doit être <= 0,75 % pendant 300 secondes.",
+      "revision": "31b1c57ab6187f45a3f931f3d85ce6195c77c1363575629fcda686a5b0055c3f",
+      "normative": true,
+      "current": true
+    },
+    {
+      "source_id": "policy-c",
+      "text": "For service catalog, metric p95 must be < 450 ms for 45 seconds.",
+      "revision": "aab39053bc412cafcf9cc77aefcdb498ac2b259d222d5253f2ca3616ed36e57f",
+      "normative": true,
+      "current": true
+    },
+    {
+      "source_id": "policy-d",
+      "text": "Pour le service catalog, la métrique p95 doit être < 400 ms pendant 45 secondes.",
+      "revision": "fc0c427c0812cde6824a489f49f416243fce7350268457f56c793e794cf5cf7e",
+      "normative": true,
+      "current": true
+    }
+  ]
+}
