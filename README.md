@@ -50,6 +50,21 @@ nix develop --command npm run build
 
 The Nix flake pins Python, Ansible, Node, and Prettier. `package-lock.json` pins Vite and its dependencies. Frontend source lives in `frontend/`; Vite proxies `/api` to the Python server on port 8000 and restricts file serving to that directory. The API does not serve the frontend. Job history is saved in `.data/target.sqlite3` and is ignored by Git.
 
+### Check the local frontend and API
+
+Run these from the same computer, without adding credentials or cookies:
+
+```sh
+curl --max-time 3 -sS -o /dev/null -w 'Frontend: %{http_code}\n' http://127.0.0.1:5173/
+curl --max-time 3 -isS http://127.0.0.1:5173/api/auth/session
+```
+
+The first request should return `200`. The second should return HTTP `401`
+with `{"error":"Sign in with Keycloak"}` when signed out: that is an expected
+Target API response, not a proxy error. If the frontend returns `200` but
+the session request returns a proxy error such as `502`, check that the
+API is listening on `127.0.0.1:8000`. These checks do not test sign-in.
+
 ## Custom templates and grouping
 
 From **Templates**, an administrator can use **New template** to set a name, description, workflow group, approved playbook, inventory, and inventory target group. The workflow group is a display label; the target group is a selection from the approved local inventory. Use **Group by** to browse the same templates by workflow group or inventory. Target currently has one approved inventory, **Local development**.
