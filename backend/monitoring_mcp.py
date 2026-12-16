@@ -70,6 +70,10 @@ def read_status(token):
         conn.close()
 
 
+class DiagnosticsCursorRejected(ValueError):
+    pass
+
+
 def read_diagnostics(token, limit, cursor):
     params = {"limit": limit}
     if cursor:
@@ -79,6 +83,8 @@ def read_diagnostics(token, limit, cursor):
     try:
         conn.request("GET", path, headers={"Authorization": f"Bearer {token}"})
         with conn.getresponse() as response:
+            if response.status == 400 and cursor:
+                raise DiagnosticsCursorRejected
             if response.status != 200:
                 raise ValueError("Unsuccessful diagnostics request")
             raw = response.read(8193)
@@ -168,13 +174,17 @@ def serve(reader, writer, token, diagnostics_token=None):
             try:
                 status = read()
                 result = {"content": [{"type": "text", "text": json.dumps(status)}]}
-            except (OSError, ValueError, http.client.HTTPException):
+            except (OSError, ValueError, http.client.HTTPException) as exc:
                 result = {
                     "isError": True,
                     "content": [
                         {
                             "type": "text",
-                            "text": "Target integration unavailable. Check the local API and the corresponding token file.",
+                            "text": (
+                                "Target rejected diagnostics pagination. For a fresh walk, call without a cursor."
+                                if isinstance(exc, DiagnosticsCursorRejected)
+                                else "Target integration unavailable. Check the local API and the corresponding token file."
+                            ),
                         }
                     ],
                 }
