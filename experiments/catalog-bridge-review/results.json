@@ -1,0 +1,1762 @@
+{
+  "credible": {
+    "details": [
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "permuted",
+        "id": "item-0936bda3e17"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 0,
+          "exact_cases": 1,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "missing",
+        "id": "item-50d17d50099"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 0,
+          "exact_cases": 1,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "missing",
+        "id": "item-3d131ffadc7"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "permuted",
+        "id": "item-13ada25fcaf"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "typed",
+        "id": "item-43a70e1312c"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "permuted",
+        "id": "item-1ce2fcf163e"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "permuted",
+        "id": "item-1345aed587f"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 0,
+          "exact_cases": 1,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "missing",
+        "id": "item-6abf8c1d54d"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "permuted",
+        "id": "item-bc30cfcfb78"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "permuted",
+        "id": "item-682484df9cd"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "typed",
+        "id": "item-17d92211be6"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "permuted",
+        "id": "item-9485c0d1a3e"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "table",
+        "id": "item-6711bbc94e1"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 0,
+          "exact_cases": 1,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "missing",
+        "id": "item-c9730d174a9"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "table",
+        "id": "item-b776f628317"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "narrative",
+        "id": "item-86307477368"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "typed",
+        "id": "item-c1bebc85480"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "typed",
+        "id": "item-7b3ebdc2f5c"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "narrative",
+        "id": "item-7f9b2dccf2d"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 0,
+          "exact_cases": 1,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "missing",
+        "id": "item-8ade1fa4b70"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "permuted",
+        "id": "item-c4934fb34ba"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "typed",
+        "id": "item-c709263ca99"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 0,
+          "exact_cases": 1,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "missing",
+        "id": "item-4aec5fef002"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "table",
+        "id": "item-bf1e15ae8c2"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "table",
+        "id": "item-d40f0c89626"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "typed",
+        "id": "item-43b7ec36244"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "narrative",
+        "id": "item-ebfc47ccf64"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "narrative",
+        "id": "item-47e22359b0f"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "table",
+        "id": "item-4f537d996c4"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "permuted",
+        "id": "item-edd09ae2fde"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "typed",
+        "id": "item-d05b55ac15f"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "typed",
+        "id": "item-081489fdaf1"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "typed",
+        "id": "item-01c58e1a59b"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "narrative",
+        "id": "item-71eed59733f"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "table",
+        "id": "item-a226ae2b151"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "typed",
+        "id": "item-342cbad9d89"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "typed",
+        "id": "item-f156c9aa800"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "table",
+        "id": "item-7350b05e32e"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "table",
+        "id": "item-e60e2563572"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "table",
+        "id": "item-605e9bbd3f4"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 0,
+          "exact_cases": 1,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "missing",
+        "id": "item-8ee09c35e0f"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 0,
+          "exact_cases": 1,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "missing",
+        "id": "item-28ae478adc6"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "narrative",
+        "id": "item-846cb6f31b3"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "table",
+        "id": "item-5b12b55e8ee"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "permuted",
+        "id": "item-316d1902946"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "narrative",
+        "id": "item-1e68ca14ae0"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 0,
+          "exact_cases": 1,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "missing",
+        "id": "item-4b7830de991"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "narrative",
+        "id": "item-44d0514027c"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "permuted",
+        "id": "item-d5553e9ee3a"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "narrative",
+        "id": "item-888c77737c5"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "table",
+        "id": "item-80770a95e72"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "table",
+        "id": "item-454917bde63"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "narrative",
+        "id": "item-7bf72984a9d"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "typed",
+        "id": "item-dcd7dbb3244"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 0,
+          "exact_cases": 1,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "missing",
+        "id": "item-917d8f49c38"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "narrative",
+        "id": "item-67ca005fdc9"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 0,
+          "exact_cases": 1,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "missing",
+        "id": "item-e4b64d1c1b6"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "narrative",
+        "id": "item-82aea726343"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 0,
+          "exact_cases": 1,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "missing",
+        "id": "item-a85523e8e8b"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "permuted",
+        "id": "item-89eb5757029"
+      }
+    ],
+    "families": {
+      "missing": {
+        "cases": 12,
+        "catalog_documents_supplied": 24,
+        "contract_documents_supplied": 48,
+        "eligible_chains": 0,
+        "exact_cases": 12,
+        "exact_chains": 0,
+        "review_cases": 12,
+        "suggestions": 0
+      },
+      "narrative": {
+        "cases": 12,
+        "catalog_documents_supplied": 24,
+        "contract_documents_supplied": 48,
+        "eligible_chains": 12,
+        "exact_cases": 0,
+        "exact_chains": 0,
+        "review_cases": 12,
+        "suggestions": 0
+      },
+      "permuted": {
+        "cases": 12,
+        "catalog_documents_supplied": 24,
+        "contract_documents_supplied": 48,
+        "eligible_chains": 12,
+        "exact_cases": 12,
+        "exact_chains": 12,
+        "suggestions": 12
+      },
+      "table": {
+        "cases": 12,
+        "catalog_documents_supplied": 24,
+        "contract_documents_supplied": 48,
+        "eligible_chains": 12,
+        "exact_cases": 12,
+        "exact_chains": 12,
+        "suggestions": 12
+      },
+      "typed": {
+        "cases": 12,
+        "catalog_documents_supplied": 24,
+        "contract_documents_supplied": 48,
+        "eligible_chains": 12,
+        "exact_cases": 12,
+        "exact_chains": 12,
+        "suggestions": 12
+      }
+    },
+    "overall": {
+      "cases": 60,
+      "catalog_documents_supplied": 120,
+      "contract_documents_supplied": 240,
+      "eligible_chains": 48,
+      "exact_cases": 48,
+      "exact_chains": 36,
+      "review_cases": 24,
+      "suggestions": 36
+    }
+  },
+  "exact": {
+    "details": [
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "permuted",
+        "id": "item-0936bda3e17"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 0,
+          "exact_cases": 1,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "missing",
+        "id": "item-50d17d50099"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 0,
+          "exact_cases": 1,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "missing",
+        "id": "item-3d131ffadc7"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "permuted",
+        "id": "item-13ada25fcaf"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "typed",
+        "id": "item-43a70e1312c"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "permuted",
+        "id": "item-1ce2fcf163e"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "permuted",
+        "id": "item-1345aed587f"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 0,
+          "exact_cases": 1,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "missing",
+        "id": "item-6abf8c1d54d"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "permuted",
+        "id": "item-bc30cfcfb78"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "permuted",
+        "id": "item-682484df9cd"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "typed",
+        "id": "item-17d92211be6"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "permuted",
+        "id": "item-9485c0d1a3e"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "table",
+        "id": "item-6711bbc94e1"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 0,
+          "exact_cases": 1,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "missing",
+        "id": "item-c9730d174a9"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "table",
+        "id": "item-b776f628317"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "narrative",
+        "id": "item-86307477368"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "typed",
+        "id": "item-c1bebc85480"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "typed",
+        "id": "item-7b3ebdc2f5c"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "narrative",
+        "id": "item-7f9b2dccf2d"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 0,
+          "exact_cases": 1,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "missing",
+        "id": "item-8ade1fa4b70"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "permuted",
+        "id": "item-c4934fb34ba"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "typed",
+        "id": "item-c709263ca99"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 0,
+          "exact_cases": 1,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "missing",
+        "id": "item-4aec5fef002"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "table",
+        "id": "item-bf1e15ae8c2"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "table",
+        "id": "item-d40f0c89626"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "typed",
+        "id": "item-43b7ec36244"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "narrative",
+        "id": "item-ebfc47ccf64"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "narrative",
+        "id": "item-47e22359b0f"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "table",
+        "id": "item-4f537d996c4"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "permuted",
+        "id": "item-edd09ae2fde"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "typed",
+        "id": "item-d05b55ac15f"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "typed",
+        "id": "item-081489fdaf1"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "typed",
+        "id": "item-01c58e1a59b"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "narrative",
+        "id": "item-71eed59733f"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "table",
+        "id": "item-a226ae2b151"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "typed",
+        "id": "item-342cbad9d89"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "typed",
+        "id": "item-f156c9aa800"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "table",
+        "id": "item-7350b05e32e"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "table",
+        "id": "item-e60e2563572"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "table",
+        "id": "item-605e9bbd3f4"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 0,
+          "exact_cases": 1,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "missing",
+        "id": "item-8ee09c35e0f"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 0,
+          "exact_cases": 1,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "missing",
+        "id": "item-28ae478adc6"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "narrative",
+        "id": "item-846cb6f31b3"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "table",
+        "id": "item-5b12b55e8ee"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "permuted",
+        "id": "item-316d1902946"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "narrative",
+        "id": "item-1e68ca14ae0"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 0,
+          "exact_cases": 1,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "missing",
+        "id": "item-4b7830de991"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "narrative",
+        "id": "item-44d0514027c"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "permuted",
+        "id": "item-d5553e9ee3a"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "narrative",
+        "id": "item-888c77737c5"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "table",
+        "id": "item-80770a95e72"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "table",
+        "id": "item-454917bde63"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "narrative",
+        "id": "item-7bf72984a9d"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 1,
+          "exact_chains": 1,
+          "suggestions": 1
+        },
+        "family": "typed",
+        "id": "item-dcd7dbb3244"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 0,
+          "exact_cases": 1,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "missing",
+        "id": "item-917d8f49c38"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "narrative",
+        "id": "item-67ca005fdc9"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 0,
+          "exact_cases": 1,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "missing",
+        "id": "item-e4b64d1c1b6"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "narrative",
+        "id": "item-82aea726343"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 0,
+          "exact_cases": 1,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "missing",
+        "id": "item-a85523e8e8b"
+      },
+      {
+        "counts": {
+          "cases": 1,
+          "catalog_documents_supplied": 2,
+          "contract_documents_supplied": 4,
+          "eligible_chains": 1,
+          "exact_cases": 0,
+          "exact_chains": 0,
+          "review_cases": 1,
+          "suggestions": 0
+        },
+        "family": "permuted",
+        "id": "item-89eb5757029"
+      }
+    ],
+    "families": {
+      "missing": {
+        "cases": 12,
+        "catalog_documents_supplied": 24,
+        "contract_documents_supplied": 48,
+        "eligible_chains": 0,
+        "exact_cases": 12,
+        "exact_chains": 0,
+        "review_cases": 12,
+        "suggestions": 0
+      },
+      "narrative": {
+        "cases": 12,
+        "catalog_documents_supplied": 24,
+        "contract_documents_supplied": 48,
+        "eligible_chains": 12,
+        "exact_cases": 0,
+        "exact_chains": 0,
+        "review_cases": 12,
+        "suggestions": 0
+      },
+      "permuted": {
+        "cases": 12,
+        "catalog_documents_supplied": 24,
+        "contract_documents_supplied": 48,
+        "eligible_chains": 12,
+        "exact_cases": 0,
+        "exact_chains": 0,
+        "review_cases": 12,
+        "suggestions": 0
+      },
+      "table": {
+        "cases": 12,
+        "catalog_documents_supplied": 24,
+        "contract_documents_supplied": 48,
+        "eligible_chains": 12,
+        "exact_cases": 0,
+        "exact_chains": 0,
+        "review_cases": 12,
+        "suggestions": 0
+      },
+      "typed": {
+        "cases": 12,
+        "catalog_documents_supplied": 24,
+        "contract_documents_supplied": 48,
+        "eligible_chains": 12,
+        "exact_cases": 12,
+        "exact_chains": 12,
+        "suggestions": 12
+      }
+    },
+    "overall": {
+      "cases": 60,
+      "catalog_documents_supplied": 120,
+      "contract_documents_supplied": 240,
+      "eligible_chains": 48,
+      "exact_cases": 24,
+      "exact_chains": 12,
+      "review_cases": 48,
+      "suggestions": 12
+    }
+  }
+}

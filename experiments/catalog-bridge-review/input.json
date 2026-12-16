@@ -1,0 +1,5524 @@
+[
+  {
+    "id": "item-0936bda3e17",
+    "language": "en",
+    "scope": {
+      "environment": "production"
+    },
+    "runbook": {
+      "before": {
+        "revision": "acd47f7f68b194622236adba9a10d4af36495455f586f2edc3fd6ae00a9c19d3",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-04eec75857a: Record the frame hold at 76 frames before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "ccac6bdc1c99dee0d271061136cf7f18c28cf3ea441354319dda83b37d90f0bc",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-04eec75857a: Record the frame hold at 85 frames before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-90f07b2a79a",
+        "current": true,
+        "revision": "2027d337d1e596f6de93e91d4cfbada241b6f8518a19a26d9a75f2775471ccfa",
+        "lines": [
+          "alias=alias-04eec75857a | service_id=svc-61ecbb2c7a6 | environment=staging"
+        ]
+      },
+      {
+        "source_id": "src-7f783a835e9",
+        "current": true,
+        "revision": "21d8d97b310a93480e4369b52286ed3a8f94ced2556320330d60672ce44c70cb",
+        "lines": [
+          "## Environment: production",
+          "| Alias | Service ID |",
+          "| --- | --- |",
+          "| alias-04eec75857a | svc-6b6e90858f4 |",
+          "| alias-fe9b718f933 | svc-32af5d6d291 |",
+          "## staging",
+          "| Alias | Service ID |",
+          "| --- | --- |",
+          "| alias-04eec75857a | svc-61ecbb2c7a6 |"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-d21df083a2e",
+        "current": false,
+        "environment": "production",
+        "service_id": "svc-32af5d6d291",
+        "revision": "ef9cda86705f0904ae23ab0ad0dea0e4b2425c5608b970dc27f8d1777eb49752",
+        "lines": [
+          "Record the frame hold at 76 frames before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-99ba5bf95b8",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-32af5d6d291",
+        "revision": "9580a8902e9a13e006371667e66f2a158facde3e86e939e33ea7060f05e34e95",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the frame hold at 76 frames before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      {
+        "contract_id": "ctr-488a08b09d1",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-6b6e90858f4",
+        "revision": "ef9cda86705f0904ae23ab0ad0dea0e4b2425c5608b970dc27f8d1777eb49752",
+        "lines": [
+          "Record the frame hold at 76 frames before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-142bcf77c56",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-32af5d6d291",
+        "revision": "10973ceab0a33145dc412e9cebc5027de54de7f9e1cdaf2905f4695e0187cfed",
+        "lines": [
+          "Record the frame hold at 85 frames before closing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-50d17d50099",
+    "language": "en",
+    "scope": {
+      "environment": "production"
+    },
+    "runbook": {
+      "before": {
+        "revision": "d792c18317c6b9a7be4e94afd30ae68a73b2d5708a10a88cd3cd0ce57e11dfa6",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Kiln inspection (alias-fef7ff4cfab)",
+          "Record the glaze rest at 41 minutes before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "0272251442a575afedab3dab27f115f026512f8ef66114c362159817758c43b6",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Kiln inspection (alias-fef7ff4cfab)",
+          "Record the glaze rest at 48 minutes before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-fc87bcc0e24",
+        "current": true,
+        "revision": "c1ff98c90cf988fc3ec58ec5c7edebe227cf17d49d1d17129ede78a0e0bb7855",
+        "lines": [
+          "alias=alias-02de9ff65b9 | service_id=svc-b44a610cb4a | environment=production",
+          "alias=alias-fef7ff4cfab | environment=production"
+        ]
+      },
+      {
+        "source_id": "src-b9315c57b4e",
+        "current": true,
+        "revision": "4faa5a1c58564fa0590fc9b29789f90713afee1f20957e834d7538d8766a5b4f",
+        "lines": [
+          "alias=alias-fef7ff4cfab | service_id=svc-9c95450ca17 | environment=staging"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-6a8e6bcddf6",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-b44a610cb4a",
+        "revision": "d43245116e7997ed9e84611f31077d4837e0433ddc9ac646e5dbab89b1d315f9",
+        "lines": [
+          "Record the glaze rest at 41 minutes before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-c981716d145",
+        "current": false,
+        "environment": "production",
+        "service_id": "svc-1c7781e16c4",
+        "revision": "d43245116e7997ed9e84611f31077d4837e0433ddc9ac646e5dbab89b1d315f9",
+        "lines": [
+          "Record the glaze rest at 41 minutes before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-2b2fb98f166",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-1c7781e16c4",
+        "revision": "e3dbbbd82b845acf88b2c14d04a24ea9bfa080ec5774d3c403406729381d214d",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the glaze rest at 41 minutes before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      {
+        "contract_id": "ctr-f505a36651b",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-1c7781e16c4",
+        "revision": "56679d3733d2dee9292516958ffb7e4871f9da254fe3a4437252b643079876a0",
+        "lines": [
+          "Record the glaze rest at 48 minutes before closing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-3d131ffadc7",
+    "language": "fr",
+    "scope": {
+      "environment": "development"
+    },
+    "runbook": {
+      "before": {
+        "revision": "1c8cfc782292b381ef67403d8fb9aa84314ec8aa01ddf897d5c1dc2e9aa55c46",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Vérification du dôme (alias-e7bd8eaee17)",
+          "Consigner maintien d’image à 40 images avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "3959aaf96b0b7293e51e5839f3cae94ca13bebcff437398f089b6d8babbd5f7a",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Vérification du dôme (alias-e7bd8eaee17)",
+          "Consigner maintien d’image à 47 images avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-3834cde16d6",
+        "current": true,
+        "revision": "c138a6491e9ceeda9e9ebb5e03ef5e80db08baa2957341b6689f99e00a06e954",
+        "lines": [
+          "alias=alias-e7bd8eaee17 | service_id=svc-30a309e8e30 | environment=production"
+        ]
+      },
+      {
+        "source_id": "src-caddff56b47",
+        "current": true,
+        "revision": "c7b4fb2355fd3bd09575fb90dcc8a9edb8e88cc823e4a27d20f8fff8ed8a85f4",
+        "lines": [
+          "alias=alias-e7bd8eaee17 | environment=development",
+          "alias=alias-5b20e4dd63e | service_id=svc-79dd5a69550 | environment=development"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-98c814f163b",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-79dd5a69550",
+        "revision": "7ba25a04dfd29f506659bae648d2f18de7451772d076a2e1e1be81318d776fc2",
+        "lines": [
+          "Consigner maintien d’image à 40 images avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-fd5fa99b644",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-f9e8348ffc7",
+        "revision": "f6323ca22792b9b63c31fffb3c5d2269fcc73e9b5854457c3d52819ba5dfefa0",
+        "lines": [
+          "Consigner maintien d’image à 47 images avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-8f130503f61",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-f9e8348ffc7",
+        "revision": "c266b91a7b2daf9d1950ae8fd7409459906a35be97b0cb5f659385cbcb020add",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner maintien d’image à 40 images avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      {
+        "contract_id": "ctr-312d7dfca7f",
+        "current": false,
+        "environment": "development",
+        "service_id": "svc-f9e8348ffc7",
+        "revision": "7ba25a04dfd29f506659bae648d2f18de7451772d076a2e1e1be81318d776fc2",
+        "lines": [
+          "Consigner maintien d’image à 40 images avant de clôturer."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-13ada25fcaf",
+    "language": "en",
+    "scope": {
+      "environment": "production"
+    },
+    "runbook": {
+      "before": {
+        "revision": "f3fa636c5d00ee7f5c5e9076d34601ee8f1943b53daf00aa5add11037e8ff197",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Kiln inspection (alias-08905c76220)",
+          "Record the glaze rest at 26 minutes before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "54dffb52621b389f0a7e360f55ed2c40ece7492679dfbe5ef21cafcd3a3b21cc",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Kiln inspection (alias-08905c76220)",
+          "Record the glaze rest at 34 minutes before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-b8df7dc1db0",
+        "current": true,
+        "revision": "ecb406f74d00bd14cdf1363303f0ed4d06a3bb771409557a0569c7e08f2b9b2e",
+        "lines": [
+          "alias=alias-08905c76220 | service_id=svc-158ee26fbcf | environment=staging"
+        ]
+      },
+      {
+        "source_id": "src-54e811a9dbc",
+        "current": true,
+        "revision": "373d69bfe079769eed5e8ce68281f53de08c5c091c426a30eb61fc92cf9066e1",
+        "lines": [
+          "## Environment: production",
+          "| Service ID | Alias |",
+          "| --- | --- |",
+          "| svc-10d799a0a17 | alias-11c3f83cbb1 |",
+          "| svc-ee152b8f2f3 | alias-08905c76220 |",
+          "## staging",
+          "| Service ID | Alias |",
+          "| --- | --- |",
+          "| svc-158ee26fbcf | alias-08905c76220 |"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-e26551ec6ae",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-10d799a0a17",
+        "revision": "1f01b560a81c86cf71bfcdbd5e8cfba1a629f63559acbbfe78ebcf07b98f19d8",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the glaze rest at 26 minutes before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      {
+        "contract_id": "ctr-58f59792441",
+        "current": false,
+        "environment": "production",
+        "service_id": "svc-10d799a0a17",
+        "revision": "20fbe03d241a94d1d0bdd5650da9996f7113c65b1ba39ad0dfd04e7f11516ecf",
+        "lines": [
+          "Record the glaze rest at 26 minutes before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-ce34d63f335",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-10d799a0a17",
+        "revision": "1c3603da2c5f46f0587874e6710bc9ee0c0246e7a261e6296d4b8b7e9da24b75",
+        "lines": [
+          "Record the glaze rest at 34 minutes before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-861af1f8350",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-ee152b8f2f3",
+        "revision": "20fbe03d241a94d1d0bdd5650da9996f7113c65b1ba39ad0dfd04e7f11516ecf",
+        "lines": [
+          "Record the glaze rest at 26 minutes before closing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-43a70e1312c",
+    "language": "en",
+    "scope": {
+      "environment": "development"
+    },
+    "runbook": {
+      "before": {
+        "revision": "2a07de5b6ff96c1c6d7554b83caa947c427e42750496e103ef117fb666c80f77",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-039bc12de73: Record the frame hold at 30 frames before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "8066c20a0f508584f8f5652d660c1d5a8802910a4a015c4af6e66f70972b0b7c",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-039bc12de73: Record the frame hold at 35 frames before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-574c679dba7",
+        "current": true,
+        "revision": "10dc80a4cce7b022eb5091ff3a747fb8fc4df4eded262fb385545952c4c1383d",
+        "lines": [
+          "alias=alias-039bc12de73 | service_id=svc-cfc3f766df7 | environment=development",
+          "alias=alias-5b0bace41a5 | service_id=svc-8be19474f54 | environment=development"
+        ]
+      },
+      {
+        "source_id": "src-391bee16fdd",
+        "current": true,
+        "revision": "96efd1adb873653bf4a5fead520356f34c96aaecbf1c78ffa060f052285a4fcd",
+        "lines": [
+          "alias=alias-039bc12de73 | service_id=svc-ba56e6cee44 | environment=production"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-f173c304ab7",
+        "current": false,
+        "environment": "development",
+        "service_id": "svc-cfc3f766df7",
+        "revision": "98023a5ce2366e1dc512b907594154190dfeb02485b22ab8339198b5e39dbbf4",
+        "lines": [
+          "Record the frame hold at 30 frames before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-82a68bc0335",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-cfc3f766df7",
+        "revision": "c012a42e3bb695d6e38404a7f8922410fbfa289bfa7ae587df2514387be74bd6",
+        "lines": [
+          "Record the frame hold at 35 frames before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-969dabddbaf",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-8be19474f54",
+        "revision": "98023a5ce2366e1dc512b907594154190dfeb02485b22ab8339198b5e39dbbf4",
+        "lines": [
+          "Record the frame hold at 30 frames before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-090c7caaa47",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-cfc3f766df7",
+        "revision": "b6ad96db0c9a0ead6e82c8520cea491c23db61518121416fe44dd432ad99841c",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the frame hold at 30 frames before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-1ce2fcf163e",
+    "language": "en",
+    "scope": {
+      "environment": "staging"
+    },
+    "runbook": {
+      "before": {
+        "revision": "18321021ed9ca3adba3244b7b06e0514146924064840fb04898e032e689d9bb0",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-624de48354c: Record the mirror tolerance at 39 arcseconds before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "eaee524fc2eb9c29373344c9a7b6fffe1b47470670b3b86a29b98d526b19c197",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-624de48354c: Record the mirror tolerance at 46 arcseconds before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-025462ca5b4",
+        "current": true,
+        "revision": "6f0ad8696347f15344ae3ca628e0fc3ae4c609a284e1b3a97d47f6ad132bf254",
+        "lines": [
+          "alias=alias-624de48354c | service_id=svc-f387ed9fff8 | environment=production"
+        ]
+      },
+      {
+        "source_id": "src-c8124861ac0",
+        "current": true,
+        "revision": "10e37680a9d62addfb8644700df017040b26d0dfdfc9bd9283260a252ce67ba7",
+        "lines": [
+          "## Environment: staging",
+          "| Alias | Service ID |",
+          "| --- | --- |",
+          "| alias-f2ec04022bb | svc-ee6a88c421a |",
+          "| alias-624de48354c | svc-1b433d1fb2c |",
+          "## production",
+          "| Alias | Service ID |",
+          "| --- | --- |",
+          "| alias-624de48354c | svc-f387ed9fff8 |"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-a89061e01b9",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-1b433d1fb2c",
+        "revision": "449fce552f55b9dc3070e61754b80744a9027f06d116c6fadbed70b8aedfa1cd",
+        "lines": [
+          "Record the mirror tolerance at 39 arcseconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-77d6de512cc",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-ee6a88c421a",
+        "revision": "a7150ce127e910bfa5c42aaa6bb8e8024dad085371a8fac9e905f88000935e86",
+        "lines": [
+          "Record the mirror tolerance at 46 arcseconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-f7ae5222fd3",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-ee6a88c421a",
+        "revision": "2d28d654651f94267d541daac70909be7917a7aed63f72e7d6701c584cdfa5ba",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the mirror tolerance at 39 arcseconds before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      {
+        "contract_id": "ctr-88a31f30274",
+        "current": false,
+        "environment": "staging",
+        "service_id": "svc-ee6a88c421a",
+        "revision": "449fce552f55b9dc3070e61754b80744a9027f06d116c6fadbed70b8aedfa1cd",
+        "lines": [
+          "Record the mirror tolerance at 39 arcseconds before closing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-1345aed587f",
+    "language": "fr",
+    "scope": {
+      "environment": "development"
+    },
+    "runbook": {
+      "before": {
+        "revision": "80af2bacf9fa11c698b76074f8dffa1f8f45b574726b970c5c9b7215cb34302e",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-01814385248: Consigner tolérance du pivot à 46 micromètres avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "46e8c50c7e03817d40b2d944018b84bc7abb11760a16c9c294a918fa75b427ca",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-01814385248: Consigner tolérance du pivot à 49 micromètres avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-5853043130c",
+        "current": true,
+        "revision": "5f8b3adb1540599180be03b4c0444c865ecf4fee8d83f50bf6f359dc9e7e7adb",
+        "lines": [
+          "alias=alias-01814385248 | service_id=svc-78e524655d5 | environment=production"
+        ]
+      },
+      {
+        "source_id": "src-ea12266b43c",
+        "current": true,
+        "revision": "a856c90e2bac0fda49ac4aa8e09c5150c1231242d0a96ee1286fed4527943657",
+        "lines": [
+          "## Environnement : development",
+          "| Alias | Identifiant service |",
+          "| --- | --- |",
+          "| alias-01814385248 | svc-b4bd1ba5aa4 |",
+          "| alias-fe0138d5e08 | svc-a031ad54589 |",
+          "## production",
+          "| Alias | Identifiant service |",
+          "| --- | --- |",
+          "| alias-01814385248 | svc-78e524655d5 |"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-e967016213f",
+        "current": false,
+        "environment": "development",
+        "service_id": "svc-a031ad54589",
+        "revision": "298e49b59485c3c1c8505d07fe2779480ba39889a94784ecebbc338fd52c4a83",
+        "lines": [
+          "Consigner tolérance du pivot à 46 micromètres avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-d8b91a1d365",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-a031ad54589",
+        "revision": "b3bcde2ce2c7553ad3a4d3cca67662e2824fba0d6b235d4f068ba3b39aacc54e",
+        "lines": [
+          "Consigner tolérance du pivot à 49 micromètres avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-1b5ce06659f",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-b4bd1ba5aa4",
+        "revision": "298e49b59485c3c1c8505d07fe2779480ba39889a94784ecebbc338fd52c4a83",
+        "lines": [
+          "Consigner tolérance du pivot à 46 micromètres avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-5cead03b8ac",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-a031ad54589",
+        "revision": "02d4addbf1e24d9dbbdc4f3465bef316f6803ef06497a28eec767c9ec945e9df",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner tolérance du pivot à 46 micromètres avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-6abf8c1d54d",
+    "language": "en",
+    "scope": {
+      "environment": "staging"
+    },
+    "runbook": {
+      "before": {
+        "revision": "8c0667c9931cc10ebcb2fa6315a1ce55c977043de21de0c2b388f2648edf46f9",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-0431024a847: Record the mirror tolerance at 30 arcseconds before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "b63c2e12f1939ff9260a55bf86945038419f6891ba8e68d733b067eaa9b006cd",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-0431024a847: Record the mirror tolerance at 36 arcseconds before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-27889a09b93",
+        "current": false,
+        "revision": "aa64702fd95e34712eb87a129437769a28c1e3d0b3d18175467cf10728524bb4",
+        "lines": [
+          "alias=alias-5fea66cc46f | service_id=svc-87bdcb96320 | environment=staging",
+          "alias=alias-0431024a847 | service_id=svc-587fe0cde24 | environment=staging"
+        ]
+      },
+      {
+        "source_id": "src-6477012c49d",
+        "current": true,
+        "revision": "8c6d9bd2cb00cc22f61899fb84d83b99caf53866f113c1a611bfade2dca2e4fd",
+        "lines": [
+          "alias=alias-0431024a847 | service_id=svc-a9c4a7fee1f | environment=production"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-419be2e980d",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-87bdcb96320",
+        "revision": "cb97fbc21ffa28c7334a314a937abfa0e9326ef9cb8bc1c5b967c18e8d93c365",
+        "lines": [
+          "Record the mirror tolerance at 30 arcseconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-5f219aab7eb",
+        "current": false,
+        "environment": "staging",
+        "service_id": "svc-587fe0cde24",
+        "revision": "cb97fbc21ffa28c7334a314a937abfa0e9326ef9cb8bc1c5b967c18e8d93c365",
+        "lines": [
+          "Record the mirror tolerance at 30 arcseconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-34777401d8f",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-587fe0cde24",
+        "revision": "d80efd5478b3a2d77f24ec8d6e824d7d4e939d6f78e7256f7a4cfc5cb598a3c0",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the mirror tolerance at 30 arcseconds before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      {
+        "contract_id": "ctr-0eecc717ae8",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-587fe0cde24",
+        "revision": "b9c6e97ed361f6ad8978062f42eab16662b519cf5e7563e712b235dec66cc476",
+        "lines": [
+          "Record the mirror tolerance at 36 arcseconds before closing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-bc30cfcfb78",
+    "language": "fr",
+    "scope": {
+      "environment": "production"
+    },
+    "runbook": {
+      "before": {
+        "revision": "2f553c48beeaa22a684c2f33f4b335a0ac12899dc8370fa8d52fc05e2ab23ce9",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-f0bb7070575: Consigner capacité de bobine à 67 fils avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "de3558836a0a8dde5ba58a9a7c1f026d8b5797ba265cad61f90aee38286e422f",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-f0bb7070575: Consigner capacité de bobine à 74 fils avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-a5bf068e2f8",
+        "current": true,
+        "revision": "887fc4ba449a7f3fd3d7d0acfae15f03f8e6073d5e31410cf0449a2c8a7b4fed",
+        "lines": [
+          "alias=alias-f0bb7070575 | service_id=svc-f8c90a02ca8 | environment=staging"
+        ]
+      },
+      {
+        "source_id": "src-76394ded321",
+        "current": true,
+        "revision": "03782d9061d3c99ba3d203bda01f2d02bc4b192ef3ea001f6c729101036c1e7c",
+        "lines": [
+          "## Environnement : production",
+          "| Alias | Identifiant service |",
+          "| --- | --- |",
+          "| alias-6cb7eb23be5 | svc-e9d3d7064d3 |",
+          "| alias-f0bb7070575 | svc-fc41d182ec8 |",
+          "## staging",
+          "| Alias | Identifiant service |",
+          "| --- | --- |",
+          "| alias-f0bb7070575 | svc-f8c90a02ca8 |"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-f7daf0ef3e0",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-e9d3d7064d3",
+        "revision": "377c6372dc13824a1691864b86bd3f31ab6288fb36d2c65c34b6aa6b7f61beca",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner capacité de bobine à 67 fils avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      {
+        "contract_id": "ctr-33c4df7b43a",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-e9d3d7064d3",
+        "revision": "71cd44511458fd96d514b18cb14c6b48b82fe607d8c4e6b142c82c1cebbac401",
+        "lines": [
+          "Consigner capacité de bobine à 74 fils avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-dead1bd1d98",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-fc41d182ec8",
+        "revision": "5f616fb96a2bc7da1bfa786496af477b07ec60bbc1e9d488211832c40cbea647",
+        "lines": [
+          "Consigner capacité de bobine à 67 fils avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-2e2290aaf32",
+        "current": false,
+        "environment": "production",
+        "service_id": "svc-e9d3d7064d3",
+        "revision": "5f616fb96a2bc7da1bfa786496af477b07ec60bbc1e9d488211832c40cbea647",
+        "lines": [
+          "Consigner capacité de bobine à 67 fils avant de clôturer."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-682484df9cd",
+    "language": "fr",
+    "scope": {
+      "environment": "development"
+    },
+    "runbook": {
+      "before": {
+        "revision": "acf80e4ffb30eeb276e903612dbd5293847300920b2b89e0d081c33f87e5b69b",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Vérification du dôme (alias-1e0ea92aa31)",
+          "Consigner maintien d’image à 50 images avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "dad7c8a68a74d681d7c41080ef5ded0839090f6dbdca7c0afdef98bec5fc3e88",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Vérification du dôme (alias-1e0ea92aa31)",
+          "Consigner maintien d’image à 61 images avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-2375a653c48",
+        "current": true,
+        "revision": "a76c3616a9abce9460534df3934b45cfde09782d429b31593c82a50cbde13ca0",
+        "lines": [
+          "## Environnement : development",
+          "| Identifiant service | Alias |",
+          "| --- | --- |",
+          "| svc-8dd5c186ce9 | alias-250e0a5e387 |",
+          "| svc-bb8ea535c19 | alias-1e0ea92aa31 |",
+          "## production",
+          "| Identifiant service | Alias |",
+          "| --- | --- |",
+          "| svc-023e8c94e7c | alias-1e0ea92aa31 |"
+        ]
+      },
+      {
+        "source_id": "src-fa2c7a315d2",
+        "current": true,
+        "revision": "b7e1b0c6e5fa6156555f300a6012a8bec7c2fecdd9668bff3ba71963baa2b0ad",
+        "lines": [
+          "alias=alias-1e0ea92aa31 | service_id=svc-023e8c94e7c | environment=production"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-eb883cd71af",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-bb8ea535c19",
+        "revision": "7c219777e85aca9ddec81d0709a546fa89dc441de91d9a62d613e9114d858627",
+        "lines": [
+          "Consigner maintien d’image à 50 images avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-10080ece550",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-8dd5c186ce9",
+        "revision": "2fbb2c3a8784c7f4d6b7655432890b68b890203fe18a0b40ec4847f023aedde7",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner maintien d’image à 50 images avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      {
+        "contract_id": "ctr-9daa16853ac",
+        "current": false,
+        "environment": "development",
+        "service_id": "svc-8dd5c186ce9",
+        "revision": "7c219777e85aca9ddec81d0709a546fa89dc441de91d9a62d613e9114d858627",
+        "lines": [
+          "Consigner maintien d’image à 50 images avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-0d6a2d3799d",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-8dd5c186ce9",
+        "revision": "d3fe2c41cb98e29461d34db5a5d5957d8050a64cedb4792668cdda771d8f0227",
+        "lines": [
+          "Consigner maintien d’image à 61 images avant de clôturer."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-17d92211be6",
+    "language": "en",
+    "scope": {
+      "environment": "staging"
+    },
+    "runbook": {
+      "before": {
+        "revision": "556fde583be7c4caf02fdde822853139d465f1feb4ac95fa4c00d6ee0d95f3d9",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-e0ae9aaf28d: Record the hopper limit at 55 beads before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "ae55a189915ae659a45cd4469ac339f951fb9fcc5f9e1a3145c95a61d593b3c5",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-e0ae9aaf28d: Record the hopper limit at 58 beads before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-e811cb3f2f7",
+        "current": true,
+        "revision": "b5c658195efa99135133af65d15623158a13305b60ebf934d6843da6a4d0a4c7",
+        "lines": [
+          "alias=alias-e0ae9aaf28d | service_id=svc-c5b344fac3a | environment=production"
+        ]
+      },
+      {
+        "source_id": "src-d6f5005bee4",
+        "current": true,
+        "revision": "d568f7c1ccb3febe125cbf87ee89f25800ad75b8bb13269358da091828f960c6",
+        "lines": [
+          "alias=alias-2a2f334e490 | service_id=svc-e70de49b357 | environment=staging",
+          "alias=alias-e0ae9aaf28d | service_id=svc-a1791af14bd | environment=staging"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-ea1f7d9cd52",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-a1791af14bd",
+        "revision": "53a448530d0ae327e028c673572aa65a03b93ba8f624fd7ba0ff4c854f662ed9",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the hopper limit at 55 beads before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      {
+        "contract_id": "ctr-99892286253",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-a1791af14bd",
+        "revision": "9901154943faf0817faa78e1e92b80f52732bd2a0c6661f78bb61dfc479c5826",
+        "lines": [
+          "Record the hopper limit at 58 beads before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-c920fe90245",
+        "current": false,
+        "environment": "staging",
+        "service_id": "svc-a1791af14bd",
+        "revision": "ce1bea3aa407ab32f227a305a5a4749564743577ba2fb21e81628a6ef731473c",
+        "lines": [
+          "Record the hopper limit at 55 beads before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-68190bb5839",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-e70de49b357",
+        "revision": "ce1bea3aa407ab32f227a305a5a4749564743577ba2fb21e81628a6ef731473c",
+        "lines": [
+          "Record the hopper limit at 55 beads before closing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-9485c0d1a3e",
+    "language": "fr",
+    "scope": {
+      "environment": "staging"
+    },
+    "runbook": {
+      "before": {
+        "revision": "867820e4f7a92be0e7b1c955c2819c509c7795773e8c87351e0dc26b75883a53",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-bd03f79435a: Consigner écart d’accordage à 29 cents avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "14ce4773697d644c561a8db2bd2394fbb23ac1d67d79367cccd409b2feb1e281",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-bd03f79435a: Consigner écart d’accordage à 31 cents avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-018be4abd11",
+        "current": true,
+        "revision": "20acb8b89e8f6b721607f605fe259bc360d2041b1fedc40347370fcccba2cc3a",
+        "lines": [
+          "alias=alias-bd03f79435a | service_id=svc-6d5e63247ad | environment=production"
+        ]
+      },
+      {
+        "source_id": "src-3d5012f2c9c",
+        "current": true,
+        "revision": "02f2441740413b773b40fcd9a8002df33488b884e23a68bdef3738d70cc8dcd1",
+        "lines": [
+          "## Environnement : staging",
+          "| Alias | Identifiant service |",
+          "| --- | --- |",
+          "| alias-bd03f79435a | svc-25b2d41230f |",
+          "| alias-18485d7d7d0 | svc-bb7fa5a7371 |",
+          "## production",
+          "| Alias | Identifiant service |",
+          "| --- | --- |",
+          "| alias-bd03f79435a | svc-6d5e63247ad |"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-1cee82aa96d",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-bb7fa5a7371",
+        "revision": "95576863b7ad4a116abe5aa90743a434b9e760d16074c627f0526eac505304f1",
+        "lines": [
+          "Consigner écart d’accordage à 31 cents avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-e85bf99613c",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-bb7fa5a7371",
+        "revision": "398715a99b3716d6f22efa625bd6953e542bae954d7aa153b72438bdc5072083",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner écart d’accordage à 29 cents avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      {
+        "contract_id": "ctr-3538dab20ba",
+        "current": false,
+        "environment": "staging",
+        "service_id": "svc-bb7fa5a7371",
+        "revision": "21af99f601cefe22ba160bf6e3048af59af281e759de565b0b7b10182d4ec51a",
+        "lines": [
+          "Consigner écart d’accordage à 29 cents avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-9cce17d4593",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-25b2d41230f",
+        "revision": "21af99f601cefe22ba160bf6e3048af59af281e759de565b0b7b10182d4ec51a",
+        "lines": [
+          "Consigner écart d’accordage à 29 cents avant de clôturer."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-6711bbc94e1",
+    "language": "en",
+    "scope": {
+      "environment": "staging"
+    },
+    "runbook": {
+      "before": {
+        "revision": "01357718fa068e3b1acbe396e78fb2cb4c28c83f8bdf563279d12f0502a29e82",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Reed trial (alias-286868f8f7f)",
+          "Record the intonation drift at 47 cents before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "cf9566a073f8fcf57122392d6039c051c71b41fc5367160522cbe22a38b8ce24",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Reed trial (alias-286868f8f7f)",
+          "Record the intonation drift at 51 cents before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-513f7882dfb",
+        "current": true,
+        "revision": "01465becc99373cff4382ddcb19124780ebbe95aa95b4014042a5c294de8d5bc",
+        "lines": [
+          "## Environment: staging",
+          "| Service ID | Alias |",
+          "| --- | --- |",
+          "| svc-b36c69abc3e | alias-286868f8f7f |",
+          "| svc-d41a377bfe0 | alias-06884018404 |",
+          "## production",
+          "| Service ID | Alias |",
+          "| --- | --- |",
+          "| svc-39a0ca75944 | alias-286868f8f7f |"
+        ]
+      },
+      {
+        "source_id": "src-527a9dd7864",
+        "current": true,
+        "revision": "2df631a7e1a4d7d9d7dd7c66aba379c6a35b688462e66a292d16aa39c4d99b7f",
+        "lines": [
+          "alias=alias-286868f8f7f | service_id=svc-39a0ca75944 | environment=production"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-f8145f11217",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-b36c69abc3e",
+        "revision": "82448314224439ee3b65456ba566769422e609992fc9b59a28ddee59542850ce",
+        "lines": [
+          "Record the intonation drift at 51 cents before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-024ca447e68",
+        "current": false,
+        "environment": "staging",
+        "service_id": "svc-b36c69abc3e",
+        "revision": "d86da48b7e9ff9d2b171f7c8f4c9ec0ef8c8e59d6b4d58fb624c4c285087cd85",
+        "lines": [
+          "Record the intonation drift at 47 cents before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-9492b55e311",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-b36c69abc3e",
+        "revision": "40da75a290a7883622468025f12818b71e84b3d066814ab32c2bceb7c77365e8",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the intonation drift at 47 cents before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      {
+        "contract_id": "ctr-504e703e084",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-d41a377bfe0",
+        "revision": "d86da48b7e9ff9d2b171f7c8f4c9ec0ef8c8e59d6b4d58fb624c4c285087cd85",
+        "lines": [
+          "Record the intonation drift at 47 cents before closing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-c9730d174a9",
+    "language": "fr",
+    "scope": {
+      "environment": "development"
+    },
+    "runbook": {
+      "before": {
+        "revision": "42c2c81d2248c5c31a7b6cba29ba1b6a711dbcdde034b985d042b37f988b362b",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-c504cadd3f5: Consigner repos de la pâte à 55 minutes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "7d5fde9690e78fb6b41e7f4127837c418d2fbedb8cb5d1e02b8a3fca3c042d5a",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-c504cadd3f5: Consigner repos de la pâte à 64 minutes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-1a1fb2f8322",
+        "current": true,
+        "revision": "9dd66eeffbff1a91f8d2a19b40a4f8eb1c1e328b7e7bfa03506eb8a82218183d",
+        "lines": [
+          "alias=alias-c504cadd3f5 | service_id=svc-ca13a955839 | environment=production",
+          "alias=alias-1b208589cca | service_id=svc-8f716482fcb | environment=development"
+        ]
+      },
+      {
+        "source_id": "src-3c242c8eb78",
+        "current": true,
+        "revision": "677497daa701a34893e15d37657b79b3d9fe626064529556de33d78e47fcac9e",
+        "lines": [
+          "alias=alias-c504cadd3f5 | service_id=svc-1a0dcd5ffdd | environment=production"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-7e0b0826943",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-ca13a955839",
+        "revision": "b03a318eb65ba7cc5068ea0d53d33d64c940d3da1182dba230df1db3ca04ce4d",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner repos de la pâte à 55 minutes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      {
+        "contract_id": "ctr-8e76dc0e3c5",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-8f716482fcb",
+        "revision": "255d5ad4a025fd6d3a67c5e365a128a1187f84118c1402b2ed585774f74b163f",
+        "lines": [
+          "Consigner repos de la pâte à 55 minutes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-90e795689a6",
+        "current": false,
+        "environment": "development",
+        "service_id": "svc-ca13a955839",
+        "revision": "255d5ad4a025fd6d3a67c5e365a128a1187f84118c1402b2ed585774f74b163f",
+        "lines": [
+          "Consigner repos de la pâte à 55 minutes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-d329bda2a41",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-ca13a955839",
+        "revision": "d833b720bf804d273bc3f231db3cd2a1de69c2b3ca7c0c2cc8da115dd0fe2019",
+        "lines": [
+          "Consigner repos de la pâte à 64 minutes avant de clôturer."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-b776f628317",
+    "language": "en",
+    "scope": {
+      "environment": "development"
+    },
+    "runbook": {
+      "before": {
+        "revision": "ce71d518ea34ea0ad9dc2a8420b52785f3f9a623fffe3b0b440b9291ec1d4a29",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Copper etching (alias-8dc12920afa)",
+          "Record the rinse interval at 41 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "23f763196f5498bc4fd6d10a320eb2eae7fff2930245c8cc5b815e88d130a6fc",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Copper etching (alias-8dc12920afa)",
+          "Record the rinse interval at 54 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-31e3508bb31",
+        "current": true,
+        "revision": "2c0ac8dd65f3ac8c3bb746b7bece23bbc88aaef00b5b05f9836534bd6e2ce6c3",
+        "lines": [
+          "## Environment: development",
+          "| Service ID | Alias |",
+          "| --- | --- |",
+          "| svc-660a16aa800 | alias-8dc12920afa |",
+          "| svc-be1d128095d | alias-59c8c4b9e8e |",
+          "## production",
+          "| Service ID | Alias |",
+          "| --- | --- |",
+          "| svc-8563150fded | alias-8dc12920afa |"
+        ]
+      },
+      {
+        "source_id": "src-41856b86936",
+        "current": true,
+        "revision": "1e547c8a93a8448f729f68cad54177a7b6e97676c7307b3cbb24c08d63d97a01",
+        "lines": [
+          "alias=alias-8dc12920afa | service_id=svc-8563150fded | environment=production"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-357ca6520ab",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-660a16aa800",
+        "revision": "b0721a26abaa1c4791090b8fe9c0b6e444834a7ef26f5bae31088ea7ffc10a2b",
+        "lines": [
+          "Record the rinse interval at 54 seconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-6f93e45b041",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-660a16aa800",
+        "revision": "765164744700242fbd1b734880523c1ea3a1adf6323292030bd943bbbdf3d0f1",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the rinse interval at 41 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      {
+        "contract_id": "ctr-4af846001c3",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-be1d128095d",
+        "revision": "de6a6c87f51fede8cdd850dae0e37d35fb170ed792a4d62e0387c1129fb1db76",
+        "lines": [
+          "Record the rinse interval at 41 seconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-b0116add9fd",
+        "current": false,
+        "environment": "development",
+        "service_id": "svc-660a16aa800",
+        "revision": "de6a6c87f51fede8cdd850dae0e37d35fb170ed792a4d62e0387c1129fb1db76",
+        "lines": [
+          "Record the rinse interval at 41 seconds before closing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-86307477368",
+    "language": "en",
+    "scope": {
+      "environment": "production"
+    },
+    "runbook": {
+      "before": {
+        "revision": "2e9aa575b68cb2a3b07306dccebd2255806924d074a273bc3275fac5452e5608",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Folio press (alias-193002dc2aa)",
+          "Record the binder dwell at 42 minutes before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "939958676ca978dee157c59d60405698263a561fb98496db641e58b88fa65d9e",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Folio press (alias-193002dc2aa)",
+          "Record the binder dwell at 47 minutes before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-c3a46af93db",
+        "current": true,
+        "revision": "ac8d8982aa55dde9722bbeac21d97a132e9e2e2aab938fc8207d388c88bfaef5",
+        "lines": [
+          "Confirm the local instrument label.",
+          "The production registry assigns “alias-193002dc2aa” to service svc-0c87ca78bf4.",
+          "In production, service svc-165c334ca71 is identified by “alias-53dbecc5e93”."
+        ]
+      },
+      {
+        "source_id": "src-de588a6e3b6",
+        "current": true,
+        "revision": "4f3bd337e4d634c8024454d9081e609d8cd9c8166f3ca74ce1ba6d0c90a5de75",
+        "lines": [
+          "alias=alias-193002dc2aa | service_id=svc-94912d70396 | environment=staging"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-78771892d42",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-165c334ca71",
+        "revision": "6b32527af1ebf229f1b0b4172c09f82c9efcccfdde36e7d5da80e8b1647c44a9",
+        "lines": [
+          "Record the binder dwell at 42 minutes before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-8abcf5a8e21",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-0c87ca78bf4",
+        "revision": "6321aa1af1c47de336a32bdde1792dac8736575b47e95c725319655fa6671cd4",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the binder dwell at 42 minutes before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      {
+        "contract_id": "ctr-85f1f2a1d07",
+        "current": false,
+        "environment": "production",
+        "service_id": "svc-0c87ca78bf4",
+        "revision": "6b32527af1ebf229f1b0b4172c09f82c9efcccfdde36e7d5da80e8b1647c44a9",
+        "lines": [
+          "Record the binder dwell at 42 minutes before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-5def11fdc5a",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-0c87ca78bf4",
+        "revision": "cb750365d42f9d02a0585d204b251b90a63e341a2b934b1ad5949cb08a858035",
+        "lines": [
+          "Record the binder dwell at 47 minutes before closing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-c1bebc85480",
+    "language": "fr",
+    "scope": {
+      "environment": "staging"
+    },
+    "runbook": {
+      "before": {
+        "revision": "fa10677d4e7be395dbafb960f7e70fc502f8b594c6dd88ca266847bd27971ddd",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-fc6366804bc: Consigner tolérance du pivot à 46 micromètres avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "ed057e8c0c140a3e91a9152d0e6cf01bafd11588d685bcc7daa6162b98cc9fc3",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-fc6366804bc: Consigner tolérance du pivot à 55 micromètres avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-fc3a5fcbb65",
+        "current": true,
+        "revision": "3382a4c64a08743a9a3c27270a5a68362a63d61fca7eb1eca20488fa3fbe7888",
+        "lines": [
+          "alias=alias-8960ce3b41b | service_id=svc-e19a393f4c4 | environment=staging",
+          "alias=alias-fc6366804bc | service_id=svc-345a348f205 | environment=staging"
+        ]
+      },
+      {
+        "source_id": "src-dd9e56e0432",
+        "current": true,
+        "revision": "19f59d3dfb3fd0258328c2bb49de09e310954b2d58879120e749274fb0f49a73",
+        "lines": [
+          "alias=alias-fc6366804bc | service_id=svc-918cc44f912 | environment=production"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-9698fb225b7",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-345a348f205",
+        "revision": "02d4addbf1e24d9dbbdc4f3465bef316f6803ef06497a28eec767c9ec945e9df",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner tolérance du pivot à 46 micromètres avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      {
+        "contract_id": "ctr-cf715920278",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-e19a393f4c4",
+        "revision": "298e49b59485c3c1c8505d07fe2779480ba39889a94784ecebbc338fd52c4a83",
+        "lines": [
+          "Consigner tolérance du pivot à 46 micromètres avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-ab05d578729",
+        "current": false,
+        "environment": "staging",
+        "service_id": "svc-345a348f205",
+        "revision": "298e49b59485c3c1c8505d07fe2779480ba39889a94784ecebbc338fd52c4a83",
+        "lines": [
+          "Consigner tolérance du pivot à 46 micromètres avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-e14d08b40ff",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-345a348f205",
+        "revision": "cc5dde4d3c7be4caefc16a92d458b08d365631dacb2bce7c94a43ef1d0acf2f4",
+        "lines": [
+          "Consigner tolérance du pivot à 55 micromètres avant de clôturer."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-7b3ebdc2f5c",
+    "language": "fr",
+    "scope": {
+      "environment": "production"
+    },
+    "runbook": {
+      "before": {
+        "revision": "7c6356c1f65db7995ea45690b6f1c459adc62ccac792217363075e4ea55b8fcd",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-8383ffa8d0c: Consigner temps de pose à 67 minutes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "458eab16c3020cfe040aafeb40f43ab2b0cb18229d270b149cb3767937d0f0a3",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-8383ffa8d0c: Consigner temps de pose à 80 minutes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-37791f9e385",
+        "current": true,
+        "revision": "9a914e9e711ae20f9e7a124ac4425cf651e783388366d40a8cd7142a581f0c62",
+        "lines": [
+          "alias=alias-8383ffa8d0c | service_id=svc-778e4de0028 | environment=staging"
+        ]
+      },
+      {
+        "source_id": "src-71174087c05",
+        "current": true,
+        "revision": "bfecd1f70d3104ef89ae6b93f92ab60125b9f8be36ba193411eab1a58f15cb7e",
+        "lines": [
+          "alias=alias-8383ffa8d0c | service_id=svc-0263a0f50ab | environment=production",
+          "alias=alias-33d426d6ad0 | service_id=svc-e63a9e2bd0e | environment=production"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-ef345118a0f",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-0263a0f50ab",
+        "revision": "2efa3c3b303977ec4b964feb18e7da6bfc91b667f610669a8c85714b43727ca1",
+        "lines": [
+          "Consigner temps de pose à 80 minutes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-1bd8c4477b8",
+        "current": false,
+        "environment": "production",
+        "service_id": "svc-0263a0f50ab",
+        "revision": "13726922b5a6226c92e85bc1ad147bb5d2dfa7944737275b79007a589211d219",
+        "lines": [
+          "Consigner temps de pose à 67 minutes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-bc9c4b0e542",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-e63a9e2bd0e",
+        "revision": "13726922b5a6226c92e85bc1ad147bb5d2dfa7944737275b79007a589211d219",
+        "lines": [
+          "Consigner temps de pose à 67 minutes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-8177c82efe2",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-0263a0f50ab",
+        "revision": "096954787ec07a4396ba3e1190a19b821f3d644df25336f1dec7ef4fd04a55b9",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner temps de pose à 67 minutes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-7f9b2dccf2d",
+    "language": "fr",
+    "scope": {
+      "environment": "development"
+    },
+    "runbook": {
+      "before": {
+        "revision": "91f272d04d76c510f308f66c48958f1ecef7756c90e2abd06dacfe4262a46134",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Colonne optique (alias-cc7f2319715)",
+          "Consigner écart du miroir à 62 millimètres avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "6cc692011a6ccfe67eb0fd9ce556ea7428b0480440d262122de7b47fb196ee02",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Colonne optique (alias-cc7f2319715)",
+          "Consigner écart du miroir à 66 millimètres avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-e2a0612fa82",
+        "current": true,
+        "revision": "4501b96449393c952ed28e31b7c9e7649593b3c4bfc78c93863501e0ab14a629",
+        "lines": [
+          "alias=alias-cc7f2319715 | service_id=svc-a6c0e70b6cf | environment=production"
+        ]
+      },
+      {
+        "source_id": "src-4ca2c2e1849",
+        "current": true,
+        "revision": "d34dc3ac284343fe50f4ddea8125eb9dfa41ad22758733b3fd5ce3a45db2935f",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Le registre development attribue « alias-cc7f2319715 » au service svc-f0f955435b9.",
+          "En development, le service svc-addf05a7447 est identifié par « alias-e34abf69592 »."
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-6cf0bdff7ab",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-addf05a7447",
+        "revision": "c4cbb6046fd5561c164db6de255328d14522a301192e46e2d8e03dafac9636c9",
+        "lines": [
+          "Consigner écart du miroir à 62 millimètres avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-1dacbc0df2b",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-f0f955435b9",
+        "revision": "02602c2b153ffa0013c2c6f3be1c70cb7c8c7fd75e775e24903e8d10bbe094c4",
+        "lines": [
+          "Consigner écart du miroir à 66 millimètres avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-c361a014a31",
+        "current": false,
+        "environment": "development",
+        "service_id": "svc-f0f955435b9",
+        "revision": "c4cbb6046fd5561c164db6de255328d14522a301192e46e2d8e03dafac9636c9",
+        "lines": [
+          "Consigner écart du miroir à 62 millimètres avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-da689cac8ae",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-f0f955435b9",
+        "revision": "5912862824a2aa44543907e8637b05f92cea176f682cf70501eae69c7eb97d85",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner écart du miroir à 62 millimètres avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-8ade1fa4b70",
+    "language": "fr",
+    "scope": {
+      "environment": "staging"
+    },
+    "runbook": {
+      "before": {
+        "revision": "fef502cda4ab227e674ec56e219f24ca77d799577c10f67ce1045090a6c60728",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Colonne optique (alias-ae50c4e88e5)",
+          "Consigner écart du miroir à 21 millimètres avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "3d73e4e33d79aa8aff6f5e006496a5c71ec081823c07aa4dee939a33d76613f7",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Colonne optique (alias-ae50c4e88e5)",
+          "Consigner écart du miroir à 27 millimètres avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-78ea52f9b28",
+        "current": true,
+        "revision": "caa38e4762120412a58fa60b0faa7dbb8e89dc09100228bb7605606fcbfd91d8",
+        "lines": [
+          "alias=alias-ae50c4e88e5 | service_id=svc-f78bf7fe42d | environment=production"
+        ]
+      },
+      {
+        "source_id": "src-d7bb43926b6",
+        "current": true,
+        "revision": "5d4553c9705639be86c0f9ad68dbd11ba34214cc5be45ad2aeeac4a1c9e6a69a",
+        "lines": [
+          "alias=alias-ae50c4e88e5 | service_id=svc-32a001542a0 | environment=staging",
+          "alias=alias-260cc311eb3 | service_id=svc-b32e9ac8250 | environment=staging",
+          "alias=alias-ae50c4e88e5 | service_id=svc-b32e9ac8250 | environment=staging"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-33186d76e86",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-32a001542a0",
+        "revision": "d5c590b016dfacc78378cc138be25dde271950c0328a0a9f6984ffea371dab1f",
+        "lines": [
+          "Consigner écart du miroir à 27 millimètres avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-a5edd8a9ac7",
+        "current": false,
+        "environment": "staging",
+        "service_id": "svc-32a001542a0",
+        "revision": "63cc7356142de59f13787eff8994c07ff9596a201e61cadb1fade23d1caacc23",
+        "lines": [
+          "Consigner écart du miroir à 21 millimètres avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-62f289ac4f8",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-b32e9ac8250",
+        "revision": "63cc7356142de59f13787eff8994c07ff9596a201e61cadb1fade23d1caacc23",
+        "lines": [
+          "Consigner écart du miroir à 21 millimètres avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-0d6e34dc04a",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-32a001542a0",
+        "revision": "0b45e930e22ec512f85d5cf75191bc502fc1837e42a3f94f579ff033ebc04490",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner écart du miroir à 21 millimètres avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-c4934fb34ba",
+    "language": "fr",
+    "scope": {
+      "environment": "staging"
+    },
+    "runbook": {
+      "before": {
+        "revision": "90ca726fe594ec8f01dc1e1275f9c0ecc66321cff8c79d895bf4a8c42ceae5e6",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Vitrine froide (alias-fe1c81764ad)",
+          "Consigner fenêtre de relevé à 27 minutes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "83782f4980319cbdfc0c9f4660ddd3d86c9a0edd8cdc9d3716e6013b70710da6",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Vitrine froide (alias-fe1c81764ad)",
+          "Consigner fenêtre de relevé à 39 minutes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-6cf22df1ec7",
+        "current": true,
+        "revision": "c435286de267c1125bf38877c027e73b9826a1ea9e9957eb5b4e9e06d8f387b4",
+        "lines": [
+          "## Environnement : staging",
+          "| Identifiant service | Alias |",
+          "| --- | --- |",
+          "| svc-dafbbd68109 | alias-fe1c81764ad |",
+          "| svc-36c75899460 | alias-6a9e52ea312 |",
+          "## production",
+          "| Identifiant service | Alias |",
+          "| --- | --- |",
+          "| svc-f4a02bf2766 | alias-fe1c81764ad |"
+        ]
+      },
+      {
+        "source_id": "src-0a2f51edccb",
+        "current": true,
+        "revision": "f58835b37257fed5112ee6d014a1ffdfe1bac16b6c6ad1b8f256ad140475df9b",
+        "lines": [
+          "alias=alias-fe1c81764ad | service_id=svc-f4a02bf2766 | environment=production"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-dc5ebbcfaf1",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-36c75899460",
+        "revision": "c2f18288c1652ceafa4888d5d549964496b22d976ceb9c0237094ec7d94ca19d",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner fenêtre de relevé à 27 minutes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      {
+        "contract_id": "ctr-01ba511a1a0",
+        "current": false,
+        "environment": "staging",
+        "service_id": "svc-36c75899460",
+        "revision": "2a05c11e5972a3d20d1708e74b615a5f2ab374bf06a2558ab0c7af22014f8acc",
+        "lines": [
+          "Consigner fenêtre de relevé à 27 minutes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-d31ff77262d",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-dafbbd68109",
+        "revision": "2a05c11e5972a3d20d1708e74b615a5f2ab374bf06a2558ab0c7af22014f8acc",
+        "lines": [
+          "Consigner fenêtre de relevé à 27 minutes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-1f207ba1dc4",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-36c75899460",
+        "revision": "0782c37d31b7c96ebe715e2849d000d11c13e952a03caa53e1a76a5e17b319c0",
+        "lines": [
+          "Consigner fenêtre de relevé à 39 minutes avant de clôturer."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-c709263ca99",
+    "language": "fr",
+    "scope": {
+      "environment": "development"
+    },
+    "runbook": {
+      "before": {
+        "revision": "70819d09346a200e287ddd5b551a27ddab616e060380be9401cb26fe38b3861d",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Bain de cuivre (alias-bdc2a7ec71e)",
+          "Consigner intervalle de rinçage à 49 secondes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "0d51a191ca3f0e733881357ae289d41d06a47bef2625b39e1b6b3d53860c1322",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Bain de cuivre (alias-bdc2a7ec71e)",
+          "Consigner intervalle de rinçage à 52 secondes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-57a199e8401",
+        "current": true,
+        "revision": "774a97ac74f49a429db4a07e2c5377c505ff2950d04863320b0ba48d9a195ea6",
+        "lines": [
+          "alias=alias-bdc2a7ec71e | service_id=svc-8d4ef963b93 | environment=production"
+        ]
+      },
+      {
+        "source_id": "src-ceaee5597a7",
+        "current": true,
+        "revision": "f7a26d6620b02d1bc600eb083773245930f07cd2ed5f554c7e588ecb9d1c4f40",
+        "lines": [
+          "alias=alias-bdc2a7ec71e | service_id=svc-c3e4fc188de | environment=development",
+          "alias=alias-7f56da2cb02 | service_id=svc-221ba380f15 | environment=development"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-e2f1bd94046",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-c3e4fc188de",
+        "revision": "2b620797d75aa9cc7ec5009d30555f4f04c42c70c7c98b4f631b702a7649eeca",
+        "lines": [
+          "Consigner intervalle de rinçage à 52 secondes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-29adfbf3e10",
+        "current": false,
+        "environment": "development",
+        "service_id": "svc-c3e4fc188de",
+        "revision": "dc675cf0df640cc7db944dc04264c4c41d7e75cf18698bcd2460565a5f6b7f1b",
+        "lines": [
+          "Consigner intervalle de rinçage à 49 secondes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-25b5a977ea8",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-221ba380f15",
+        "revision": "dc675cf0df640cc7db944dc04264c4c41d7e75cf18698bcd2460565a5f6b7f1b",
+        "lines": [
+          "Consigner intervalle de rinçage à 49 secondes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-58826b36051",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-c3e4fc188de",
+        "revision": "6cfc88b884901b732281354d69c0d351e3f47edcad483c6339b893fe9d019155",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner intervalle de rinçage à 49 secondes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-4aec5fef002",
+    "language": "fr",
+    "scope": {
+      "environment": "staging"
+    },
+    "runbook": {
+      "before": {
+        "revision": "94cf82dc316c28ad9c1953d493e6b747a70a82432f5c3cb8fd8657d8324a542c",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-5248c4beeba: Consigner écart d’accordage à 31 cents avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "7e463fd32d907825c33a62cc4b8bab480d91825cbcf9b7b3b7975e85dff168f9",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-5248c4beeba: Consigner écart d’accordage à 38 cents avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-56035658eca",
+        "current": true,
+        "revision": "7b3da8cf273777bf8cb10976dbfdc902b1bf899ca3a6761d028b358dabe3480f",
+        "lines": [
+          "alias=alias-16d725dc4ca | service_id=svc-1dac2075c7d | environment=staging",
+          "L’ancien lien alias-5248c4beeba → svc-1f84337c007 est explicitement révoqué en staging."
+        ]
+      },
+      {
+        "source_id": "src-3f65c3d0e41",
+        "current": true,
+        "revision": "f5fd9bd957c1b3ccd039da962862aa38bf0c28f014ce34a51dbbbaba49336aa2",
+        "lines": [
+          "alias=alias-5248c4beeba | service_id=svc-aed88d16a1f | environment=production"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-73de2610d30",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-1dac2075c7d",
+        "revision": "95576863b7ad4a116abe5aa90743a434b9e760d16074c627f0526eac505304f1",
+        "lines": [
+          "Consigner écart d’accordage à 31 cents avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-3def9bb37fb",
+        "current": false,
+        "environment": "staging",
+        "service_id": "svc-1f84337c007",
+        "revision": "95576863b7ad4a116abe5aa90743a434b9e760d16074c627f0526eac505304f1",
+        "lines": [
+          "Consigner écart d’accordage à 31 cents avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-3f4934a811d",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-1f84337c007",
+        "revision": "ff0a637ff7aa7616b43b7e537cda89e4b407e04c6d3580e106b0d3935fb21308",
+        "lines": [
+          "Consigner écart d’accordage à 38 cents avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-e358787364a",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-1f84337c007",
+        "revision": "567fee71b5fa04bba62165eb3912677e28b3ab9f896e00233f027321c111e929",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner écart d’accordage à 31 cents avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-bf1e15ae8c2",
+    "language": "fr",
+    "scope": {
+      "environment": "development"
+    },
+    "runbook": {
+      "before": {
+        "revision": "acf80e4ffb30eeb276e903612dbd5293847300920b2b89e0d081c33f87e5b69b",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Vérification du dôme (alias-1e0ea92aa31)",
+          "Consigner maintien d’image à 50 images avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "dad7c8a68a74d681d7c41080ef5ded0839090f6dbdca7c0afdef98bec5fc3e88",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Vérification du dôme (alias-1e0ea92aa31)",
+          "Consigner maintien d’image à 61 images avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-2375a653c48",
+        "current": true,
+        "revision": "078afd571bca02208cb579cd040438473608bf40093a1aa803997629e476bf78",
+        "lines": [
+          "## Environnement : development",
+          "| Identifiant service | Alias |",
+          "| --- | --- |",
+          "| svc-bb8ea535c19 | alias-250e0a5e387 |",
+          "| svc-8dd5c186ce9 | alias-1e0ea92aa31 |",
+          "## production",
+          "| Identifiant service | Alias |",
+          "| --- | --- |",
+          "| svc-023e8c94e7c | alias-1e0ea92aa31 |"
+        ]
+      },
+      {
+        "source_id": "src-fa2c7a315d2",
+        "current": true,
+        "revision": "b7e1b0c6e5fa6156555f300a6012a8bec7c2fecdd9668bff3ba71963baa2b0ad",
+        "lines": [
+          "alias=alias-1e0ea92aa31 | service_id=svc-023e8c94e7c | environment=production"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-eb883cd71af",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-bb8ea535c19",
+        "revision": "7c219777e85aca9ddec81d0709a546fa89dc441de91d9a62d613e9114d858627",
+        "lines": [
+          "Consigner maintien d’image à 50 images avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-10080ece550",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-8dd5c186ce9",
+        "revision": "2fbb2c3a8784c7f4d6b7655432890b68b890203fe18a0b40ec4847f023aedde7",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner maintien d’image à 50 images avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      {
+        "contract_id": "ctr-9daa16853ac",
+        "current": false,
+        "environment": "development",
+        "service_id": "svc-8dd5c186ce9",
+        "revision": "7c219777e85aca9ddec81d0709a546fa89dc441de91d9a62d613e9114d858627",
+        "lines": [
+          "Consigner maintien d’image à 50 images avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-0d6a2d3799d",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-8dd5c186ce9",
+        "revision": "d3fe2c41cb98e29461d34db5a5d5957d8050a64cedb4792668cdda771d8f0227",
+        "lines": [
+          "Consigner maintien d’image à 61 images avant de clôturer."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-d40f0c89626",
+    "language": "en",
+    "scope": {
+      "environment": "production"
+    },
+    "runbook": {
+      "before": {
+        "revision": "acd47f7f68b194622236adba9a10d4af36495455f586f2edc3fd6ae00a9c19d3",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-04eec75857a: Record the frame hold at 76 frames before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "ccac6bdc1c99dee0d271061136cf7f18c28cf3ea441354319dda83b37d90f0bc",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-04eec75857a: Record the frame hold at 85 frames before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-90f07b2a79a",
+        "current": true,
+        "revision": "2027d337d1e596f6de93e91d4cfbada241b6f8518a19a26d9a75f2775471ccfa",
+        "lines": [
+          "alias=alias-04eec75857a | service_id=svc-61ecbb2c7a6 | environment=staging"
+        ]
+      },
+      {
+        "source_id": "src-7f783a835e9",
+        "current": true,
+        "revision": "7b158277022d8f7b2db014ea11c30fd818d3465317c6d005f0b1bc98b4cdf7a3",
+        "lines": [
+          "## Environment: production",
+          "| Alias | Service ID |",
+          "| --- | --- |",
+          "| alias-04eec75857a | svc-32af5d6d291 |",
+          "| alias-fe9b718f933 | svc-6b6e90858f4 |",
+          "## staging",
+          "| Alias | Service ID |",
+          "| --- | --- |",
+          "| alias-04eec75857a | svc-61ecbb2c7a6 |"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-d21df083a2e",
+        "current": false,
+        "environment": "production",
+        "service_id": "svc-32af5d6d291",
+        "revision": "ef9cda86705f0904ae23ab0ad0dea0e4b2425c5608b970dc27f8d1777eb49752",
+        "lines": [
+          "Record the frame hold at 76 frames before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-99ba5bf95b8",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-32af5d6d291",
+        "revision": "9580a8902e9a13e006371667e66f2a158facde3e86e939e33ea7060f05e34e95",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the frame hold at 76 frames before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      {
+        "contract_id": "ctr-488a08b09d1",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-6b6e90858f4",
+        "revision": "ef9cda86705f0904ae23ab0ad0dea0e4b2425c5608b970dc27f8d1777eb49752",
+        "lines": [
+          "Record the frame hold at 76 frames before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-142bcf77c56",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-32af5d6d291",
+        "revision": "10973ceab0a33145dc412e9cebc5027de54de7f9e1cdaf2905f4695e0187cfed",
+        "lines": [
+          "Record the frame hold at 85 frames before closing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-43b7ec36244",
+    "language": "en",
+    "scope": {
+      "environment": "staging"
+    },
+    "runbook": {
+      "before": {
+        "revision": "25aabd5ff1f79ce9431d88045ee163b4d609c5ac83f6dfdb88d7b133ee1b35f3",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Copper etching (alias-592ee30ec7e)",
+          "Record the rinse interval at 12 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "2af24ee9b64ced2ddf2b11682d19cb83cc7b4daac9efb3c24bc545467516bf74",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Copper etching (alias-592ee30ec7e)",
+          "Record the rinse interval at 17 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-75e0ed83265",
+        "current": true,
+        "revision": "2bc3ebc941fa8aec7c90f7e5d92e7b010441e372d4c51660fd01a2aa9fd93dd3",
+        "lines": [
+          "alias=alias-0de61d1411e | service_id=svc-bf907df8348 | environment=staging",
+          "alias=alias-592ee30ec7e | service_id=svc-4b817cc621e | environment=staging"
+        ]
+      },
+      {
+        "source_id": "src-a54a69ab505",
+        "current": true,
+        "revision": "7884cc0fb2be582c04223a63f30d5693ac375683721a7f6cf0ace92e15dc08ad",
+        "lines": [
+          "alias=alias-592ee30ec7e | service_id=svc-3168180ce20 | environment=production"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-69353511320",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-4b817cc621e",
+        "revision": "faf98867ae74449d588f6675d904ba9997a814029064124b1acdfeb23faa69bf",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the rinse interval at 12 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      {
+        "contract_id": "ctr-5e3df301e25",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-bf907df8348",
+        "revision": "855d57064e60b1a9ee991e766180ec396fb74a5065c94ffd07e8db6b8d096c1f",
+        "lines": [
+          "Record the rinse interval at 12 seconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-f81ad09655f",
+        "current": false,
+        "environment": "staging",
+        "service_id": "svc-4b817cc621e",
+        "revision": "855d57064e60b1a9ee991e766180ec396fb74a5065c94ffd07e8db6b8d096c1f",
+        "lines": [
+          "Record the rinse interval at 12 seconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-7de30b61397",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-4b817cc621e",
+        "revision": "7e488283a6de07d357e8778f186e7a599736efc3b0e47e86a3e42364e7c491b0",
+        "lines": [
+          "Record the rinse interval at 17 seconds before closing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-ebfc47ccf64",
+    "language": "en",
+    "scope": {
+      "environment": "staging"
+    },
+    "runbook": {
+      "before": {
+        "revision": "6ab7373174cd2b0611933df04843e90d49d6fd6523ad037062bc53be3600b7eb",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Kiln inspection (alias-21940fb96cd)",
+          "Record the glaze rest at 67 minutes before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "325c52f03138180cfef4fadd22e5fa5b2228901bf98315ddbd2aa0f95411bf05",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Kiln inspection (alias-21940fb96cd)",
+          "Record the glaze rest at 69 minutes before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-11e158c3354",
+        "current": true,
+        "revision": "e5876ef45feae733aa191129ad735f705ca50ca72d8b72fa30c3564b51b01020",
+        "lines": [
+          "Confirm the local instrument label.",
+          "The label “alias-21940fb96cd” denotes service svc-77d5bb2547a only in staging.",
+          "In staging, service svc-cb3640462e0 is identified by “alias-ae828b4407f”."
+        ]
+      },
+      {
+        "source_id": "src-faa05cc96bc",
+        "current": true,
+        "revision": "a3a1d704d273689eb6c0fdf5254867fc2a052c055aa654fb261a433206f1fa80",
+        "lines": [
+          "alias=alias-21940fb96cd | service_id=svc-dd8751178dc | environment=production"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-ea58055cdca",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-77d5bb2547a",
+        "revision": "0470509e19acba37d265fe30530bef07fb2202b2dccd836c52a8aca64b48dfee",
+        "lines": [
+          "Record the glaze rest at 69 minutes before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-a3d069d1d95",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-77d5bb2547a",
+        "revision": "1fcfe52a798a31357283883d26474c9d1b80922081598a0af6e167ba534b4db3",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the glaze rest at 67 minutes before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      {
+        "contract_id": "ctr-bd004d544ed",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-cb3640462e0",
+        "revision": "82845ad3bb6b7bb259c29b8c118d967f7c358ead0dcd70560887d0dc2cd72a85",
+        "lines": [
+          "Record the glaze rest at 67 minutes before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-31c8a68292c",
+        "current": false,
+        "environment": "staging",
+        "service_id": "svc-77d5bb2547a",
+        "revision": "82845ad3bb6b7bb259c29b8c118d967f7c358ead0dcd70560887d0dc2cd72a85",
+        "lines": [
+          "Record the glaze rest at 67 minutes before closing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-47e22359b0f",
+    "language": "en",
+    "scope": {
+      "environment": "production"
+    },
+    "runbook": {
+      "before": {
+        "revision": "982e414fa7b497a8ba886e8de6d4b91b15a2d034da1cf0ee7a154a93bfb051e3",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-7419024e5d8: Record the buoy delay at 42 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "8c4284bb83e752b097114fa0a7452e4010b9367bf9cef10141a23ebe3ab4be3f",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-7419024e5d8: Record the buoy delay at 49 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-ec804d62eb9",
+        "current": true,
+        "revision": "3f75f9eddc051e696525fb4e0d38094c7dd764dd0146b99826a695b3736c09b1",
+        "lines": [
+          "Confirm the local instrument label.",
+          "The production registry assigns “alias-7419024e5d8” to service svc-f6a13d8c536.",
+          "In production, service svc-f0bcd0c43fc is identified by “alias-02bf4e4fa36”."
+        ]
+      },
+      {
+        "source_id": "src-a417e883e37",
+        "current": true,
+        "revision": "b6608f3bce07dc02332a3fd96d6b42564e5444f869d4a014601000d0014299d3",
+        "lines": [
+          "alias=alias-7419024e5d8 | service_id=svc-6ca959d33a5 | environment=staging"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-1c5ca92189b",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-f6a13d8c536",
+        "revision": "3e2534680aff22ceda85ea13017e8600b612f9f00d4334d46292697968e22c28",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the buoy delay at 42 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      {
+        "contract_id": "ctr-ecbcac427d7",
+        "current": false,
+        "environment": "production",
+        "service_id": "svc-f6a13d8c536",
+        "revision": "93d87ddaddc9a465f11807d370b0388b2feceeb6c4648c808846cf33e60fc7d9",
+        "lines": [
+          "Record the buoy delay at 42 seconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-5c37ed7c02b",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-f6a13d8c536",
+        "revision": "4115d40679e5e1d3dfd7324d2774499b7fb78a5660c68624c9610a5c8118109d",
+        "lines": [
+          "Record the buoy delay at 49 seconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-6fc461f44b0",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-f0bcd0c43fc",
+        "revision": "93d87ddaddc9a465f11807d370b0388b2feceeb6c4648c808846cf33e60fc7d9",
+        "lines": [
+          "Record the buoy delay at 42 seconds before closing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-4f537d996c4",
+    "language": "en",
+    "scope": {
+      "environment": "development"
+    },
+    "runbook": {
+      "before": {
+        "revision": "2e92d4eae06fbddca0d2d1898d69fa5fb438354524ebdfba11caa6d38f74974f",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-bf3ba149059: Record the buoy delay at 47 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "24d0cb79f06cb1d4013d0e3567a612625badfbc75c555b794164ea3a97aea03f",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-bf3ba149059: Record the buoy delay at 58 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-8b6bb6490cd",
+        "current": true,
+        "revision": "8e83986f4c969d5f8edf8173e0b41611fcf063b8b6b3b61a03677db9dbd1183a",
+        "lines": [
+          "## Environment: development",
+          "| Alias | Service ID |",
+          "| --- | --- |",
+          "| alias-bf3ba149059 | svc-2f732ae5ab1 |",
+          "| alias-cbe14249bed | svc-96219e98e04 |",
+          "## production",
+          "| Alias | Service ID |",
+          "| --- | --- |",
+          "| alias-bf3ba149059 | svc-8a802c205cc |"
+        ]
+      },
+      {
+        "source_id": "src-3dc5d893618",
+        "current": true,
+        "revision": "5acb8eebeea373bbac1795ae049b86849d6cccf529b0e7a270f77578b23adfca",
+        "lines": [
+          "alias=alias-bf3ba149059 | service_id=svc-8a802c205cc | environment=production"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-794a4b3ac9a",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-2f732ae5ab1",
+        "revision": "f7d0b1d05ed862704d84950d182e885916b756ca77596d95cce83df4e774b52d",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the buoy delay at 47 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      {
+        "contract_id": "ctr-790c4861ec8",
+        "current": false,
+        "environment": "development",
+        "service_id": "svc-2f732ae5ab1",
+        "revision": "b9fb2e14ae992c0c62fe3a99ec3003f9a7c01c0d3f1fa279f29766026f875a3c",
+        "lines": [
+          "Record the buoy delay at 47 seconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-dd8070c1da7",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-96219e98e04",
+        "revision": "b9fb2e14ae992c0c62fe3a99ec3003f9a7c01c0d3f1fa279f29766026f875a3c",
+        "lines": [
+          "Record the buoy delay at 47 seconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-fc9b66ae09c",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-2f732ae5ab1",
+        "revision": "814174168c496dac8adde78049d1e976cde31d232a87c8e7a4ec27f98cb89e22",
+        "lines": [
+          "Record the buoy delay at 58 seconds before closing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-edd09ae2fde",
+    "language": "en",
+    "scope": {
+      "environment": "staging"
+    },
+    "runbook": {
+      "before": {
+        "revision": "01357718fa068e3b1acbe396e78fb2cb4c28c83f8bdf563279d12f0502a29e82",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Reed trial (alias-286868f8f7f)",
+          "Record the intonation drift at 47 cents before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "cf9566a073f8fcf57122392d6039c051c71b41fc5367160522cbe22a38b8ce24",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Reed trial (alias-286868f8f7f)",
+          "Record the intonation drift at 51 cents before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-513f7882dfb",
+        "current": true,
+        "revision": "41520c48a36f4860567b8eff26ec6b340f63de0299c35eb49199e477e0c6761b",
+        "lines": [
+          "## Environment: staging",
+          "| Service ID | Alias |",
+          "| --- | --- |",
+          "| svc-d41a377bfe0 | alias-286868f8f7f |",
+          "| svc-b36c69abc3e | alias-06884018404 |",
+          "## production",
+          "| Service ID | Alias |",
+          "| --- | --- |",
+          "| svc-39a0ca75944 | alias-286868f8f7f |"
+        ]
+      },
+      {
+        "source_id": "src-527a9dd7864",
+        "current": true,
+        "revision": "2df631a7e1a4d7d9d7dd7c66aba379c6a35b688462e66a292d16aa39c4d99b7f",
+        "lines": [
+          "alias=alias-286868f8f7f | service_id=svc-39a0ca75944 | environment=production"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-f8145f11217",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-b36c69abc3e",
+        "revision": "82448314224439ee3b65456ba566769422e609992fc9b59a28ddee59542850ce",
+        "lines": [
+          "Record the intonation drift at 51 cents before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-024ca447e68",
+        "current": false,
+        "environment": "staging",
+        "service_id": "svc-b36c69abc3e",
+        "revision": "d86da48b7e9ff9d2b171f7c8f4c9ec0ef8c8e59d6b4d58fb624c4c285087cd85",
+        "lines": [
+          "Record the intonation drift at 47 cents before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-9492b55e311",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-b36c69abc3e",
+        "revision": "40da75a290a7883622468025f12818b71e84b3d066814ab32c2bceb7c77365e8",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the intonation drift at 47 cents before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      {
+        "contract_id": "ctr-504e703e084",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-d41a377bfe0",
+        "revision": "d86da48b7e9ff9d2b171f7c8f4c9ec0ef8c8e59d6b4d58fb624c4c285087cd85",
+        "lines": [
+          "Record the intonation drift at 47 cents before closing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-d05b55ac15f",
+    "language": "en",
+    "scope": {
+      "environment": "production"
+    },
+    "runbook": {
+      "before": {
+        "revision": "0b5ee774391a9bff01f920d67ffdd614b9521c7cdc39d8125da87b331df352a1",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Reed trial (alias-d5bdd63e8ef)",
+          "Record the intonation drift at 69 cents before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "1d98cdc724d56fb07b667f3cf653c0e6f7fbbe44e9c436eea2ab3ee76efc92f5",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Reed trial (alias-d5bdd63e8ef)",
+          "Record the intonation drift at 78 cents before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-28b94d26efa",
+        "current": true,
+        "revision": "9ab7d96190c4ef1cb742f3b0129e3708a46fe35dbbe86fab87d622395775537c",
+        "lines": [
+          "alias=alias-d5bdd63e8ef | service_id=svc-f7ecb5b7292 | environment=production",
+          "alias=alias-6fb1e69d6e7 | service_id=svc-d403931418d | environment=production"
+        ]
+      },
+      {
+        "source_id": "src-960097ecf6f",
+        "current": true,
+        "revision": "697e839e69d2824c2d02caea87575bc090f36af2d0fdc402ccae5bb43329fae7",
+        "lines": [
+          "alias=alias-d5bdd63e8ef | service_id=svc-a0ff872cf8c | environment=staging"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-b87666dadfd",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-f7ecb5b7292",
+        "revision": "65c4093014a771e8362abfbcc14b536edca25fdc290ee196f25f30bd7c9d359b",
+        "lines": [
+          "Record the intonation drift at 78 cents before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-fdfc488f944",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-d403931418d",
+        "revision": "0dd94958ce4819c015aacfa0ebeaa908af6163ce169701282412d06715d33d86",
+        "lines": [
+          "Record the intonation drift at 69 cents before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-e82605b9b0c",
+        "current": false,
+        "environment": "production",
+        "service_id": "svc-f7ecb5b7292",
+        "revision": "0dd94958ce4819c015aacfa0ebeaa908af6163ce169701282412d06715d33d86",
+        "lines": [
+          "Record the intonation drift at 69 cents before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-8bf01847faf",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-f7ecb5b7292",
+        "revision": "b003674ffc86a31e6e2102659833955fcdc03d0332360e3d5a35664676af708b",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the intonation drift at 69 cents before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-081489fdaf1",
+    "language": "fr",
+    "scope": {
+      "environment": "development"
+    },
+    "runbook": {
+      "before": {
+        "revision": "98730ccde9132153a4b213e58ef967fe39497da6dd5393e05acdc73f22841773",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-87ef1302d26: Consigner capacité du bac à 67 dossiers avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "09819ff3ae38fdf2c35fba579e72d61d72fc7055e27b58c4036331625608dca2",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-87ef1302d26: Consigner capacité du bac à 75 dossiers avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-f3aa493da4d",
+        "current": true,
+        "revision": "73c56d55b4d819b3629edb02c9bb67a17b38a4fd1f408ba6e67a2d8233f1ada3",
+        "lines": [
+          "alias=alias-87ef1302d26 | service_id=svc-b71ed9d7a65 | environment=development",
+          "alias=alias-52688677546 | service_id=svc-1ab6916fc8a | environment=development"
+        ]
+      },
+      {
+        "source_id": "src-15f5414e7ca",
+        "current": true,
+        "revision": "86c2c6e22c7e5fa54860e54e3b3e9793dc63cd08d30a202d9aa0b9466c085007",
+        "lines": [
+          "alias=alias-87ef1302d26 | service_id=svc-13391155064 | environment=production"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-d3d618af6f2",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-1ab6916fc8a",
+        "revision": "ed8920cf8ddbf297e0428b54e48d4cffcb824fb969968a1b7dc0c2af6124d607",
+        "lines": [
+          "Consigner capacité du bac à 67 dossiers avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-44c123295dc",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-b71ed9d7a65",
+        "revision": "3b26ecf324ded7332a8563061ea69280ac30aa2d0e13f7ff845ed9e11393a997",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner capacité du bac à 67 dossiers avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      {
+        "contract_id": "ctr-704f8629792",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-b71ed9d7a65",
+        "revision": "576b5cad29a02a1a9db4b75eac7d6c781fd1673ca69c7d6caa1d8b7d7b81f73a",
+        "lines": [
+          "Consigner capacité du bac à 75 dossiers avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-8367a209e15",
+        "current": false,
+        "environment": "development",
+        "service_id": "svc-b71ed9d7a65",
+        "revision": "ed8920cf8ddbf297e0428b54e48d4cffcb824fb969968a1b7dc0c2af6124d607",
+        "lines": [
+          "Consigner capacité du bac à 67 dossiers avant de clôturer."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-01c58e1a59b",
+    "language": "en",
+    "scope": {
+      "environment": "development"
+    },
+    "runbook": {
+      "before": {
+        "revision": "eff942ae06ffee5c8c919ef7365b4f3f31cae97ad4b9666c700ff62b794323da",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Canopy test (alias-7dab62a9391)",
+          "Record the panel separation at 13 millimeters before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "207f2ad40aa42314018a47e57a5622beaebad2b24f08f35cb05326f53ab48337",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Canopy test (alias-7dab62a9391)",
+          "Record the panel separation at 22 millimeters before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-f200c07f691",
+        "current": true,
+        "revision": "a8d4328727c2cdc2ff021f7d4dc93e3e0ebbd13f0fddf186c3ebf68003953e4a",
+        "lines": [
+          "alias=alias-acca54c7ac0 | service_id=svc-f0913191bb0 | environment=development",
+          "alias=alias-7dab62a9391 | service_id=svc-2443d91488b | environment=development"
+        ]
+      },
+      {
+        "source_id": "src-c204593aab1",
+        "current": true,
+        "revision": "02a4bf98820ba17eb35724e29da697688d1d3694dfe0908cf53c42fa83dd1772",
+        "lines": [
+          "alias=alias-7dab62a9391 | service_id=svc-673d479aa9b | environment=production"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-acc8ca4ef42",
+        "current": false,
+        "environment": "development",
+        "service_id": "svc-2443d91488b",
+        "revision": "c007e94920d43f8180e025d1220d1512e39fa0924b8e3be5cfc2bb69c4b85045",
+        "lines": [
+          "Record the panel separation at 13 millimeters before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-2d4ac311de6",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-2443d91488b",
+        "revision": "f28cd04e28c5eb72a625c00061837f69e0c011ba2017db119c2513e9390ac7dc",
+        "lines": [
+          "Record the panel separation at 22 millimeters before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-3d937d2132c",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-f0913191bb0",
+        "revision": "c007e94920d43f8180e025d1220d1512e39fa0924b8e3be5cfc2bb69c4b85045",
+        "lines": [
+          "Record the panel separation at 13 millimeters before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-3a7d95f4e24",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-2443d91488b",
+        "revision": "ae28312a9eb6f35a8a018181318eb6fe42aac42eb4f2f8b80c7b3b381bba18c7",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the panel separation at 13 millimeters before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-71eed59733f",
+    "language": "fr",
+    "scope": {
+      "environment": "development"
+    },
+    "runbook": {
+      "before": {
+        "revision": "65a978526aa37ac07e1fc21a5bb4ea2107c274061182600c865128e583e76d10",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-30e27c3cec7: Consigner écart d’accordage à 74 cents avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "dd99d1559bbf4a6e67ce2e86218319cb3b51d16c07de1d3c364a698663dbb6cf",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-30e27c3cec7: Consigner écart d’accordage à 81 cents avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-8aaf75ac14c",
+        "current": true,
+        "revision": "dede8b9e9f13254c133d0cde156b0d98e4f56183fd5088bd460c6cdf7987731f",
+        "lines": [
+          "alias=alias-30e27c3cec7 | service_id=svc-8c1b36e9ddc | environment=production"
+        ]
+      },
+      {
+        "source_id": "src-8eb4b80b2ac",
+        "current": true,
+        "revision": "09f4c31bb1e2a99a58238068b0a33cae712d5ce56262b3aa0bba1c52b7183c5a",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Le registre development attribue « alias-30e27c3cec7 » au service svc-6ee326499ae.",
+          "En development, le service svc-28064965d5c est identifié par « alias-b278929b4f2 »."
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-587ecf41510",
+        "current": false,
+        "environment": "development",
+        "service_id": "svc-6ee326499ae",
+        "revision": "632e350bba834eae82ce38b9948ccf51bd1238c1e0f5422b9994e43fa187d985",
+        "lines": [
+          "Consigner écart d’accordage à 74 cents avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-93fb9a05953",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-6ee326499ae",
+        "revision": "1d7bb3f6a4ade794dd361dba322fd0dc3eae641df519e6aa0b92e3801189b629",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner écart d’accordage à 74 cents avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      {
+        "contract_id": "ctr-a058e38fcd9",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-6ee326499ae",
+        "revision": "1847cac7623a51b1c959bb07321fbf6808c1734a6c5bbb0d52c7ac84cd6c7904",
+        "lines": [
+          "Consigner écart d’accordage à 81 cents avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-92423a9a036",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-28064965d5c",
+        "revision": "632e350bba834eae82ce38b9948ccf51bd1238c1e0f5422b9994e43fa187d985",
+        "lines": [
+          "Consigner écart d’accordage à 74 cents avant de clôturer."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-a226ae2b151",
+    "language": "en",
+    "scope": {
+      "environment": "staging"
+    },
+    "runbook": {
+      "before": {
+        "revision": "18321021ed9ca3adba3244b7b06e0514146924064840fb04898e032e689d9bb0",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-624de48354c: Record the mirror tolerance at 39 arcseconds before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "eaee524fc2eb9c29373344c9a7b6fffe1b47470670b3b86a29b98d526b19c197",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-624de48354c: Record the mirror tolerance at 46 arcseconds before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-025462ca5b4",
+        "current": true,
+        "revision": "6f0ad8696347f15344ae3ca628e0fc3ae4c609a284e1b3a97d47f6ad132bf254",
+        "lines": [
+          "alias=alias-624de48354c | service_id=svc-f387ed9fff8 | environment=production"
+        ]
+      },
+      {
+        "source_id": "src-c8124861ac0",
+        "current": true,
+        "revision": "98854edfa0101fb54f9e816ad610a9b0ceee7d3847764cbb8607edd1c01c5db6",
+        "lines": [
+          "## Environment: staging",
+          "| Alias | Service ID |",
+          "| --- | --- |",
+          "| alias-f2ec04022bb | svc-1b433d1fb2c |",
+          "| alias-624de48354c | svc-ee6a88c421a |",
+          "## production",
+          "| Alias | Service ID |",
+          "| --- | --- |",
+          "| alias-624de48354c | svc-f387ed9fff8 |"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-a89061e01b9",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-1b433d1fb2c",
+        "revision": "449fce552f55b9dc3070e61754b80744a9027f06d116c6fadbed70b8aedfa1cd",
+        "lines": [
+          "Record the mirror tolerance at 39 arcseconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-77d6de512cc",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-ee6a88c421a",
+        "revision": "a7150ce127e910bfa5c42aaa6bb8e8024dad085371a8fac9e905f88000935e86",
+        "lines": [
+          "Record the mirror tolerance at 46 arcseconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-f7ae5222fd3",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-ee6a88c421a",
+        "revision": "2d28d654651f94267d541daac70909be7917a7aed63f72e7d6701c584cdfa5ba",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the mirror tolerance at 39 arcseconds before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      {
+        "contract_id": "ctr-88a31f30274",
+        "current": false,
+        "environment": "staging",
+        "service_id": "svc-ee6a88c421a",
+        "revision": "449fce552f55b9dc3070e61754b80744a9027f06d116c6fadbed70b8aedfa1cd",
+        "lines": [
+          "Record the mirror tolerance at 39 arcseconds before closing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-342cbad9d89",
+    "language": "fr",
+    "scope": {
+      "environment": "staging"
+    },
+    "runbook": {
+      "before": {
+        "revision": "582dcc6a4aef7a2f9dd8357656659ec199b919b274cf6c952b3b128355812cb3",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Maquette du port (alias-2b8b142224f)",
+          "Consigner retard de balise à 42 secondes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "882a9e033b45fbf27db9cc1525fce7b6739ef252f56779ab415031c91fee047d",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Maquette du port (alias-2b8b142224f)",
+          "Consigner retard de balise à 54 secondes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-6b57e5a2332",
+        "current": true,
+        "revision": "652d7f1d8ef86bdeb84f9078f916bf61208527c265c1b326b4a22a20adc6dbe7",
+        "lines": [
+          "alias=alias-2b8b142224f | service_id=svc-6ad8a5d32e7 | environment=production"
+        ]
+      },
+      {
+        "source_id": "src-6ba928af6d5",
+        "current": true,
+        "revision": "719051862add1d640f8c438e88c9b023fae4850a46d280bc1e506b9165b8c3d0",
+        "lines": [
+          "alias=alias-aced9a4f2eb | service_id=svc-53bf4124bcb | environment=staging",
+          "alias=alias-2b8b142224f | service_id=svc-dd9b4d638c8 | environment=staging"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-e22e1ae1d1b",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-dd9b4d638c8",
+        "revision": "b8f65356ce9b52ba1ee0934555885d152bc3dd5c57113110361a2ee80e9e7939",
+        "lines": [
+          "Consigner retard de balise à 54 secondes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-2277a04c04f",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-53bf4124bcb",
+        "revision": "7f0107c213fd032b32a769d1975e4782d4946ff16504e94358ab3a6ea8de51fc",
+        "lines": [
+          "Consigner retard de balise à 42 secondes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-834ce32cd2f",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-dd9b4d638c8",
+        "revision": "725813365ac756ab46e96d1f96672e0176be2118243af07a9ff92d4504ff76db",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner retard de balise à 42 secondes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      {
+        "contract_id": "ctr-0cd874d361e",
+        "current": false,
+        "environment": "staging",
+        "service_id": "svc-dd9b4d638c8",
+        "revision": "7f0107c213fd032b32a769d1975e4782d4946ff16504e94358ab3a6ea8de51fc",
+        "lines": [
+          "Consigner retard de balise à 42 secondes avant de clôturer."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-f156c9aa800",
+    "language": "en",
+    "scope": {
+      "environment": "production"
+    },
+    "runbook": {
+      "before": {
+        "revision": "8f7a96fe063b90ebb2d3dce537730683cd15e86ab0dc95d2ad16b79e103ccfa7",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-8ee1fdf448a: Record the gauge window at 22 minutes before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "3c605eb657c7728f649dc8967dac07b474fab6a831d6acb170c0f318ac4106af",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-8ee1fdf448a: Record the gauge window at 27 minutes before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-3c44c5dc565",
+        "current": true,
+        "revision": "4a21c7bb98542a3c9efe38338d4905dc78d20a009798ea6d0bbeda0782bd13b9",
+        "lines": [
+          "alias=alias-8ee1fdf448a | service_id=svc-e577629237e | environment=staging"
+        ]
+      },
+      {
+        "source_id": "src-f0a809e8d87",
+        "current": true,
+        "revision": "37630de5db997604119a17a12f4b38b9e6e61a8edbe009e40cd4e0958214388c",
+        "lines": [
+          "alias=alias-8ee1fdf448a | service_id=svc-ca9b910c61e | environment=production",
+          "alias=alias-b61a7d5478a | service_id=svc-7a5d49bc469 | environment=production"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-d9347c75a57",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-7a5d49bc469",
+        "revision": "d334cab4fcfc7ccade0537e80bfda403072bb37f320d0fdea8b1c1ee61bee140",
+        "lines": [
+          "Record the gauge window at 22 minutes before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-3b5e0c4f143",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-ca9b910c61e",
+        "revision": "6b718153de8562135bb8a057780bacbf8bd1cc059e4a48d6cd66d090bb841613",
+        "lines": [
+          "Record the gauge window at 27 minutes before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-788724039cf",
+        "current": false,
+        "environment": "production",
+        "service_id": "svc-ca9b910c61e",
+        "revision": "d334cab4fcfc7ccade0537e80bfda403072bb37f320d0fdea8b1c1ee61bee140",
+        "lines": [
+          "Record the gauge window at 22 minutes before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-92855c23aa3",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-ca9b910c61e",
+        "revision": "8a0764b508f12c3b00e63ca39a26d8fb4e695bead45a25052ac0c16fee2c78ae",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the gauge window at 22 minutes before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-7350b05e32e",
+    "language": "fr",
+    "scope": {
+      "environment": "staging"
+    },
+    "runbook": {
+      "before": {
+        "revision": "90ca726fe594ec8f01dc1e1275f9c0ecc66321cff8c79d895bf4a8c42ceae5e6",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Vitrine froide (alias-fe1c81764ad)",
+          "Consigner fenêtre de relevé à 27 minutes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "83782f4980319cbdfc0c9f4660ddd3d86c9a0edd8cdc9d3716e6013b70710da6",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Vitrine froide (alias-fe1c81764ad)",
+          "Consigner fenêtre de relevé à 39 minutes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-6cf22df1ec7",
+        "current": true,
+        "revision": "77d4f53973128e189a686dd9f77dc86f74f1d0b0f3e659ffcca925af624b4a05",
+        "lines": [
+          "## Environnement : staging",
+          "| Identifiant service | Alias |",
+          "| --- | --- |",
+          "| svc-36c75899460 | alias-fe1c81764ad |",
+          "| svc-dafbbd68109 | alias-6a9e52ea312 |",
+          "## production",
+          "| Identifiant service | Alias |",
+          "| --- | --- |",
+          "| svc-f4a02bf2766 | alias-fe1c81764ad |"
+        ]
+      },
+      {
+        "source_id": "src-0a2f51edccb",
+        "current": true,
+        "revision": "f58835b37257fed5112ee6d014a1ffdfe1bac16b6c6ad1b8f256ad140475df9b",
+        "lines": [
+          "alias=alias-fe1c81764ad | service_id=svc-f4a02bf2766 | environment=production"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-dc5ebbcfaf1",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-36c75899460",
+        "revision": "c2f18288c1652ceafa4888d5d549964496b22d976ceb9c0237094ec7d94ca19d",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner fenêtre de relevé à 27 minutes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      {
+        "contract_id": "ctr-01ba511a1a0",
+        "current": false,
+        "environment": "staging",
+        "service_id": "svc-36c75899460",
+        "revision": "2a05c11e5972a3d20d1708e74b615a5f2ab374bf06a2558ab0c7af22014f8acc",
+        "lines": [
+          "Consigner fenêtre de relevé à 27 minutes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-d31ff77262d",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-dafbbd68109",
+        "revision": "2a05c11e5972a3d20d1708e74b615a5f2ab374bf06a2558ab0c7af22014f8acc",
+        "lines": [
+          "Consigner fenêtre de relevé à 27 minutes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-1f207ba1dc4",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-36c75899460",
+        "revision": "0782c37d31b7c96ebe715e2849d000d11c13e952a03caa53e1a76a5e17b319c0",
+        "lines": [
+          "Consigner fenêtre de relevé à 39 minutes avant de clôturer."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-e60e2563572",
+    "language": "fr",
+    "scope": {
+      "environment": "production"
+    },
+    "runbook": {
+      "before": {
+        "revision": "2f553c48beeaa22a684c2f33f4b335a0ac12899dc8370fa8d52fc05e2ab23ce9",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-f0bb7070575: Consigner capacité de bobine à 67 fils avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "de3558836a0a8dde5ba58a9a7c1f026d8b5797ba265cad61f90aee38286e422f",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-f0bb7070575: Consigner capacité de bobine à 74 fils avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-a5bf068e2f8",
+        "current": true,
+        "revision": "887fc4ba449a7f3fd3d7d0acfae15f03f8e6073d5e31410cf0449a2c8a7b4fed",
+        "lines": [
+          "alias=alias-f0bb7070575 | service_id=svc-f8c90a02ca8 | environment=staging"
+        ]
+      },
+      {
+        "source_id": "src-76394ded321",
+        "current": true,
+        "revision": "82b5134d30cf536fa6cfe88ce03ec3b77c5149a7c8d0b0e44ab6cd72a8270384",
+        "lines": [
+          "## Environnement : production",
+          "| Alias | Identifiant service |",
+          "| --- | --- |",
+          "| alias-6cb7eb23be5 | svc-fc41d182ec8 |",
+          "| alias-f0bb7070575 | svc-e9d3d7064d3 |",
+          "## staging",
+          "| Alias | Identifiant service |",
+          "| --- | --- |",
+          "| alias-f0bb7070575 | svc-f8c90a02ca8 |"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-f7daf0ef3e0",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-e9d3d7064d3",
+        "revision": "377c6372dc13824a1691864b86bd3f31ab6288fb36d2c65c34b6aa6b7f61beca",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner capacité de bobine à 67 fils avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      {
+        "contract_id": "ctr-33c4df7b43a",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-e9d3d7064d3",
+        "revision": "71cd44511458fd96d514b18cb14c6b48b82fe607d8c4e6b142c82c1cebbac401",
+        "lines": [
+          "Consigner capacité de bobine à 74 fils avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-dead1bd1d98",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-fc41d182ec8",
+        "revision": "5f616fb96a2bc7da1bfa786496af477b07ec60bbc1e9d488211832c40cbea647",
+        "lines": [
+          "Consigner capacité de bobine à 67 fils avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-2e2290aaf32",
+        "current": false,
+        "environment": "production",
+        "service_id": "svc-e9d3d7064d3",
+        "revision": "5f616fb96a2bc7da1bfa786496af477b07ec60bbc1e9d488211832c40cbea647",
+        "lines": [
+          "Consigner capacité de bobine à 67 fils avant de clôturer."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-605e9bbd3f4",
+    "language": "en",
+    "scope": {
+      "environment": "production"
+    },
+    "runbook": {
+      "before": {
+        "revision": "f3fa636c5d00ee7f5c5e9076d34601ee8f1943b53daf00aa5add11037e8ff197",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Kiln inspection (alias-08905c76220)",
+          "Record the glaze rest at 26 minutes before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "54dffb52621b389f0a7e360f55ed2c40ece7492679dfbe5ef21cafcd3a3b21cc",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Kiln inspection (alias-08905c76220)",
+          "Record the glaze rest at 34 minutes before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-b8df7dc1db0",
+        "current": true,
+        "revision": "ecb406f74d00bd14cdf1363303f0ed4d06a3bb771409557a0569c7e08f2b9b2e",
+        "lines": [
+          "alias=alias-08905c76220 | service_id=svc-158ee26fbcf | environment=staging"
+        ]
+      },
+      {
+        "source_id": "src-54e811a9dbc",
+        "current": true,
+        "revision": "49318e24e0f775d0c8d9310355c398b05a10303fa5a26ba251ee3518bc1b0bd2",
+        "lines": [
+          "## Environment: production",
+          "| Service ID | Alias |",
+          "| --- | --- |",
+          "| svc-ee152b8f2f3 | alias-11c3f83cbb1 |",
+          "| svc-10d799a0a17 | alias-08905c76220 |",
+          "## staging",
+          "| Service ID | Alias |",
+          "| --- | --- |",
+          "| svc-158ee26fbcf | alias-08905c76220 |"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-e26551ec6ae",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-10d799a0a17",
+        "revision": "1f01b560a81c86cf71bfcdbd5e8cfba1a629f63559acbbfe78ebcf07b98f19d8",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the glaze rest at 26 minutes before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      {
+        "contract_id": "ctr-58f59792441",
+        "current": false,
+        "environment": "production",
+        "service_id": "svc-10d799a0a17",
+        "revision": "20fbe03d241a94d1d0bdd5650da9996f7113c65b1ba39ad0dfd04e7f11516ecf",
+        "lines": [
+          "Record the glaze rest at 26 minutes before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-ce34d63f335",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-10d799a0a17",
+        "revision": "1c3603da2c5f46f0587874e6710bc9ee0c0246e7a261e6296d4b8b7e9da24b75",
+        "lines": [
+          "Record the glaze rest at 34 minutes before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-861af1f8350",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-ee152b8f2f3",
+        "revision": "20fbe03d241a94d1d0bdd5650da9996f7113c65b1ba39ad0dfd04e7f11516ecf",
+        "lines": [
+          "Record the glaze rest at 26 minutes before closing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-8ee09c35e0f",
+    "language": "en",
+    "scope": {
+      "environment": "production"
+    },
+    "runbook": {
+      "before": {
+        "revision": "ebfde81070e4a5bbc0188f4bfe1b6d95927759ac22a12085b33c8d5344dc2e9e",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-71ac3352ec2: Record the tray capacity at 19 drawers before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "414b6a73b6a788b412c2ed878ed66e8ced85cf897c9f7800d3b5261eaef0915b",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-71ac3352ec2: Record the tray capacity at 22 drawers before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-7dd1079c408",
+        "current": true,
+        "revision": "2cf05e65ce7c05511a532aa57a0d1955d227af1734b87e48c4aea249f0ab229c",
+        "lines": [
+          "alias=alias-71ac3352ec2 | service_id=svc-ed9c128f645 | environment=staging"
+        ]
+      },
+      {
+        "source_id": "src-bafe0b3d6c6",
+        "current": true,
+        "revision": "3cc210adfa01f4fcd1f4695ef17e6fdaabcf8418b439f1c0fa8fd15214eb11ce",
+        "lines": [
+          "alias=alias-71ac3352ec2 | service_id=svc-e6a52a50f9b | environment=staging",
+          "alias=alias-d08d4c18e03 | service_id=svc-cf72049e1cf | environment=production"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-cb176f24e26",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-e6a52a50f9b",
+        "revision": "00d1461ab93145b3badb4f26353bd789a5e8ac8e9ca867c5c8da8a59994a839f",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the tray capacity at 19 drawers before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      {
+        "contract_id": "ctr-2602a0b7061",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-cf72049e1cf",
+        "revision": "f18bc9a19f23068f75496173fc672a67f584f4ba3ab24cfa686ee46842717fc3",
+        "lines": [
+          "Record the tray capacity at 19 drawers before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-656e9fb83ad",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-e6a52a50f9b",
+        "revision": "bb6d08216949c90af6e596a2c179ab2551b846dfef70048eb0a0d5f095b9ee33",
+        "lines": [
+          "Record the tray capacity at 22 drawers before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-62fb6ffeb96",
+        "current": false,
+        "environment": "production",
+        "service_id": "svc-e6a52a50f9b",
+        "revision": "f18bc9a19f23068f75496173fc672a67f584f4ba3ab24cfa686ee46842717fc3",
+        "lines": [
+          "Record the tray capacity at 19 drawers before closing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-28ae478adc6",
+    "language": "en",
+    "scope": {
+      "environment": "development"
+    },
+    "runbook": {
+      "before": {
+        "revision": "5d8185fb7f790c031563da5f9cb719c8b8b8519966349139aa609db14c113fa0",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Folio press (alias-1c5c8de915b)",
+          "Record the binder dwell at 71 minutes before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "f4cbe8ebafb656ff9fffd39636b861e87ec103babe525ee182b3a8166a84fc50",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Folio press (alias-1c5c8de915b)",
+          "Record the binder dwell at 84 minutes before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-4491d814d9b",
+        "current": true,
+        "revision": "192799279b0025308147ec8eb0038c7039b8e669a00f3cf900885d1899fd4f51",
+        "lines": [
+          "alias=alias-1c5c8de915b | service_id=svc-586a782496a | environment=production"
+        ]
+      },
+      {
+        "source_id": "src-9d31d8b8933",
+        "current": true,
+        "revision": "c8f81635666f49675ab2d82f28ac4a97bd6e1cf256162ce8b00cb4de6e83923c",
+        "lines": [
+          "alias=alias-b3663a105ad | service_id=svc-9b52f90532e | environment=development",
+          "alias=alias-1c5c8de915b | service_id=svc-3b2cbbd22d1 | environment=development",
+          "alias=alias-1c5c8de915b | service_id=svc-9b52f90532e | environment=development"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-53f8e5f8281",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-3b2cbbd22d1",
+        "revision": "54e7829711914b160e58519e0e6d28dbc45ff1009e970a1ffbf655a3eeb43e77",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the binder dwell at 71 minutes before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      {
+        "contract_id": "ctr-d3d6215934b",
+        "current": false,
+        "environment": "development",
+        "service_id": "svc-3b2cbbd22d1",
+        "revision": "919943a0b489ed24a0edc27f689c298905530f7d6634ed0a71fb03c736512b11",
+        "lines": [
+          "Record the binder dwell at 71 minutes before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-a2b9c4ef359",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-3b2cbbd22d1",
+        "revision": "6975668af269ec38bc4994041b5c74fcc877b394122e9c7f0326cf1a095659b5",
+        "lines": [
+          "Record the binder dwell at 84 minutes before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-2a7e1b58485",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-9b52f90532e",
+        "revision": "919943a0b489ed24a0edc27f689c298905530f7d6634ed0a71fb03c736512b11",
+        "lines": [
+          "Record the binder dwell at 71 minutes before closing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-846cb6f31b3",
+    "language": "en",
+    "scope": {
+      "environment": "development"
+    },
+    "runbook": {
+      "before": {
+        "revision": "d2b374826470eef54d15edf4c2aa2eb4931eebc75c3df4c1ffb91b1c61399809",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-01795922625: Record the mirror tolerance at 42 arcseconds before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "0b992b99c9a948af98ebfd87257a4fab6ddc9c1b69327b1b9119eeee7e142304",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-01795922625: Record the mirror tolerance at 55 arcseconds before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-3678a21c2db",
+        "current": true,
+        "revision": "20e6154bf1dfe37bbe0f441ce676885309a4da907f3667713fbe50a42fe73686",
+        "lines": [
+          "Confirm the local instrument label.",
+          "In development, operators call service svc-f3990fa26e5 “alias-01795922625”.",
+          "In development, service svc-ca628281d7c is identified by “alias-8c3407c27f2”."
+        ]
+      },
+      {
+        "source_id": "src-a7b52271cdd",
+        "current": true,
+        "revision": "266f54e06f3f8475a65e8ce27b21adf27df71e0142e255bd92a4053f399f28ed",
+        "lines": [
+          "alias=alias-01795922625 | service_id=svc-43e4d2abaac | environment=production"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-a2cd35540b7",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-ca628281d7c",
+        "revision": "de85b5c257c0f70e9f1f68f15a17142271bf82fa15712ae61af057b76f171d5a",
+        "lines": [
+          "Record the mirror tolerance at 42 arcseconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-9e7f8288d28",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-f3990fa26e5",
+        "revision": "8e6ab138f4d59fc18aa97aeddc18d87580e14df69ae677eac9af98aaed4666e7",
+        "lines": [
+          "Record the mirror tolerance at 55 arcseconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-150f8bba818",
+        "current": false,
+        "environment": "development",
+        "service_id": "svc-f3990fa26e5",
+        "revision": "de85b5c257c0f70e9f1f68f15a17142271bf82fa15712ae61af057b76f171d5a",
+        "lines": [
+          "Record the mirror tolerance at 42 arcseconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-1894a637ac6",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-f3990fa26e5",
+        "revision": "a171d537edae15548a6c1aa8760d164fd43a1b400149f7e1c4f71f488b3862c0",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the mirror tolerance at 42 arcseconds before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-5b12b55e8ee",
+    "language": "fr",
+    "scope": {
+      "environment": "staging"
+    },
+    "runbook": {
+      "before": {
+        "revision": "867820e4f7a92be0e7b1c955c2819c509c7795773e8c87351e0dc26b75883a53",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-bd03f79435a: Consigner écart d’accordage à 29 cents avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "14ce4773697d644c561a8db2bd2394fbb23ac1d67d79367cccd409b2feb1e281",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-bd03f79435a: Consigner écart d’accordage à 31 cents avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-018be4abd11",
+        "current": true,
+        "revision": "20acb8b89e8f6b721607f605fe259bc360d2041b1fedc40347370fcccba2cc3a",
+        "lines": [
+          "alias=alias-bd03f79435a | service_id=svc-6d5e63247ad | environment=production"
+        ]
+      },
+      {
+        "source_id": "src-3d5012f2c9c",
+        "current": true,
+        "revision": "dd5ad15323941cedb935a2de15cf3552f1abe98ed3549714bb689a1aa7fbd968",
+        "lines": [
+          "## Environnement : staging",
+          "| Alias | Identifiant service |",
+          "| --- | --- |",
+          "| alias-bd03f79435a | svc-bb7fa5a7371 |",
+          "| alias-18485d7d7d0 | svc-25b2d41230f |",
+          "## production",
+          "| Alias | Identifiant service |",
+          "| --- | --- |",
+          "| alias-bd03f79435a | svc-6d5e63247ad |"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-1cee82aa96d",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-bb7fa5a7371",
+        "revision": "95576863b7ad4a116abe5aa90743a434b9e760d16074c627f0526eac505304f1",
+        "lines": [
+          "Consigner écart d’accordage à 31 cents avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-e85bf99613c",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-bb7fa5a7371",
+        "revision": "398715a99b3716d6f22efa625bd6953e542bae954d7aa153b72438bdc5072083",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner écart d’accordage à 29 cents avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      {
+        "contract_id": "ctr-3538dab20ba",
+        "current": false,
+        "environment": "staging",
+        "service_id": "svc-bb7fa5a7371",
+        "revision": "21af99f601cefe22ba160bf6e3048af59af281e759de565b0b7b10182d4ec51a",
+        "lines": [
+          "Consigner écart d’accordage à 29 cents avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-9cce17d4593",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-25b2d41230f",
+        "revision": "21af99f601cefe22ba160bf6e3048af59af281e759de565b0b7b10182d4ec51a",
+        "lines": [
+          "Consigner écart d’accordage à 29 cents avant de clôturer."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-316d1902946",
+    "language": "fr",
+    "scope": {
+      "environment": "production"
+    },
+    "runbook": {
+      "before": {
+        "revision": "3d4234008d829aad5372a13dc49085371be9a81c7cd9aaf601aa50c4c411d8ed",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Bain de cuivre (alias-f43600b52cf)",
+          "Consigner intervalle de rinçage à 49 secondes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "3117f44e4000c9cf4da3bf16f8bcd9010284c9c1202e6ce2328570b90f430418",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Bain de cuivre (alias-f43600b52cf)",
+          "Consigner intervalle de rinçage à 52 secondes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-b7ef8ae6736",
+        "current": true,
+        "revision": "48ed0bb25c732fd5658092610234bfd4960faad5771513980e16fa230a733feb",
+        "lines": [
+          "## Environnement : production",
+          "| Identifiant service | Alias |",
+          "| --- | --- |",
+          "| svc-286db55fd5d | alias-f43600b52cf |",
+          "| svc-e3e7d4d32ba | alias-42fcf07163c |",
+          "## staging",
+          "| Identifiant service | Alias |",
+          "| --- | --- |",
+          "| svc-8f2e70c6d56 | alias-f43600b52cf |"
+        ]
+      },
+      {
+        "source_id": "src-beb946db589",
+        "current": true,
+        "revision": "079c26f3acad4734ac7f031025dd7f49eaae79d271717d3eec053947e2e7f233",
+        "lines": [
+          "alias=alias-f43600b52cf | service_id=svc-8f2e70c6d56 | environment=staging"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-dc8b9f1640e",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-e3e7d4d32ba",
+        "revision": "6cfc88b884901b732281354d69c0d351e3f47edcad483c6339b893fe9d019155",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner intervalle de rinçage à 49 secondes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      {
+        "contract_id": "ctr-5cae960a6c8",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-e3e7d4d32ba",
+        "revision": "2b620797d75aa9cc7ec5009d30555f4f04c42c70c7c98b4f631b702a7649eeca",
+        "lines": [
+          "Consigner intervalle de rinçage à 52 secondes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-e7419b100ef",
+        "current": false,
+        "environment": "production",
+        "service_id": "svc-e3e7d4d32ba",
+        "revision": "dc675cf0df640cc7db944dc04264c4c41d7e75cf18698bcd2460565a5f6b7f1b",
+        "lines": [
+          "Consigner intervalle de rinçage à 49 secondes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-3cb1d2478d0",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-286db55fd5d",
+        "revision": "dc675cf0df640cc7db944dc04264c4c41d7e75cf18698bcd2460565a5f6b7f1b",
+        "lines": [
+          "Consigner intervalle de rinçage à 49 secondes avant de clôturer."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-1e68ca14ae0",
+    "language": "fr",
+    "scope": {
+      "environment": "staging"
+    },
+    "runbook": {
+      "before": {
+        "revision": "49f2ff2a0c103c7a14c4cee0087702a8cc5888ed5afdbc3fd342b6ed4c44b526",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-9a0e1b410e1: Consigner capacité de bobine à 49 fils avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "5be1258a40434c2d241004005b66b6f4567ca8fe059c4b1df11b1cce984a0aa4",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-9a0e1b410e1: Consigner capacité de bobine à 61 fils avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-5b8a4e43aa2",
+        "current": true,
+        "revision": "d6c04afa6e49f471ea55d021a861c3bd0e3e53a6559a395e048a45fd0fcecab5",
+        "lines": [
+          "alias=alias-9a0e1b410e1 | service_id=svc-38ea908c450 | environment=production"
+        ]
+      },
+      {
+        "source_id": "src-6df9333304d",
+        "current": true,
+        "revision": "429fa599516ad070c2a0d152d3c787f7d84ad3f70143e954de2e51edcca1d6ed",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "En staging, les opérateurs appellent le service svc-d3228dff7f1 « alias-9a0e1b410e1 ».",
+          "En staging, le service svc-82f8f843793 est identifié par « alias-2168bec699d »."
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-a59d68d0230",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-d3228dff7f1",
+        "revision": "697a6e2ce4de1d14583939d69ec77a64ae11ab8ea9bb9b70f1ee16fcbb33191d",
+        "lines": [
+          "Consigner capacité de bobine à 61 fils avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-b655ea1a58a",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-82f8f843793",
+        "revision": "190c89e9a78a978c5a7a04f4fed09d841b712a8709878b13a59bce043044c711",
+        "lines": [
+          "Consigner capacité de bobine à 49 fils avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-714b644b67e",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-d3228dff7f1",
+        "revision": "5dd5fe96d16de0452b64123462be12dc0240551e34d6e9cbef7181323994f7d4",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner capacité de bobine à 49 fils avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      {
+        "contract_id": "ctr-25d717076c7",
+        "current": false,
+        "environment": "staging",
+        "service_id": "svc-d3228dff7f1",
+        "revision": "190c89e9a78a978c5a7a04f4fed09d841b712a8709878b13a59bce043044c711",
+        "lines": [
+          "Consigner capacité de bobine à 49 fils avant de clôturer."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-4b7830de991",
+    "language": "fr",
+    "scope": {
+      "environment": "production"
+    },
+    "runbook": {
+      "before": {
+        "revision": "a50daf5b4e75a68b5caf1828d6fd7a03803facaf66b01b2513244cf6f30ec9a2",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-3dd4493ef43: Consigner capacité de bobine à 74 fils avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "e72feff91a54737e1042a75df0a698b876e597b55605a01eb7055f7660daf65a",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-3dd4493ef43: Consigner capacité de bobine à 85 fils avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-e9b68889a92",
+        "current": false,
+        "revision": "83ba58cf71d0404e845864c47ec1af8ce4c63b8b42e103c1780d98cdb4420099",
+        "lines": [
+          "alias=alias-3dd4493ef43 | service_id=svc-a5d8bd06c6f | environment=production",
+          "alias=alias-5ff436ec56e | service_id=svc-99ef1dee70e | environment=production"
+        ]
+      },
+      {
+        "source_id": "src-e24acccbb32",
+        "current": true,
+        "revision": "00b1cb2a4cfc0a8d6969a4b9b08e3067e26fe46c0d253cd650dc8c6766d94c38",
+        "lines": [
+          "alias=alias-3dd4493ef43 | service_id=svc-a3a20d6e9c2 | environment=staging"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-3ddcf9f58bc",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-99ef1dee70e",
+        "revision": "71cd44511458fd96d514b18cb14c6b48b82fe607d8c4e6b142c82c1cebbac401",
+        "lines": [
+          "Consigner capacité de bobine à 74 fils avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-86618f54587",
+        "current": false,
+        "environment": "production",
+        "service_id": "svc-a5d8bd06c6f",
+        "revision": "71cd44511458fd96d514b18cb14c6b48b82fe607d8c4e6b142c82c1cebbac401",
+        "lines": [
+          "Consigner capacité de bobine à 74 fils avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-8255a37970f",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-a5d8bd06c6f",
+        "revision": "a946accf4111cbf57dc454d0ac1f0f3160c6d2bf207bf181655fd62954d36326",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner capacité de bobine à 74 fils avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      {
+        "contract_id": "ctr-dbcc4c25715",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-a5d8bd06c6f",
+        "revision": "bc9e6a0516b5838e3492d37373818fdbeb7c350db8342e53d1a9c48146134257",
+        "lines": [
+          "Consigner capacité de bobine à 85 fils avant de clôturer."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-44d0514027c",
+    "language": "en",
+    "scope": {
+      "environment": "development"
+    },
+    "runbook": {
+      "before": {
+        "revision": "3d3f2a76b2de748fcf7a3dc56aa963fcff5293d468e8bcbb4e8b83d06da5e7c1",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Lantern test (alias-8a5e7ad7c19)",
+          "Record the lamp warm-up at 58 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "e401a8c2b6218eb7f87e0d615fcd022053876fe2ea032daa51726f503cde6b9b",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Lantern test (alias-8a5e7ad7c19)",
+          "Record the lamp warm-up at 68 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-56283714987",
+        "current": true,
+        "revision": "259419f54398e467b240da4bc2168b5b0e457747a6ac51f2d2e75fae2e48d40c",
+        "lines": [
+          "Confirm the local instrument label.",
+          "In development, operators call service svc-ee73a828c31 “alias-8a5e7ad7c19”.",
+          "In development, service svc-2d6063fb25d is identified by “alias-57c3beb441b”."
+        ]
+      },
+      {
+        "source_id": "src-1019897d346",
+        "current": true,
+        "revision": "4e6b949137c80183bf0f70747fe71f46eff7f0f3cd6e346c6a597e25fe8c8671",
+        "lines": [
+          "alias=alias-8a5e7ad7c19 | service_id=svc-704f909260a | environment=production"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-6e9c2ab3334",
+        "current": false,
+        "environment": "development",
+        "service_id": "svc-ee73a828c31",
+        "revision": "a57190483eb856d759be9eae47b06dde131e17edb90442824e3e107202975d3e",
+        "lines": [
+          "Record the lamp warm-up at 58 seconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-cae957bed37",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-2d6063fb25d",
+        "revision": "a57190483eb856d759be9eae47b06dde131e17edb90442824e3e107202975d3e",
+        "lines": [
+          "Record the lamp warm-up at 58 seconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-394cd7d58eb",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-ee73a828c31",
+        "revision": "409dbcb0fcf9b920fc53effa1496bf04eac416a650b0398563584a094946844f",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the lamp warm-up at 58 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      {
+        "contract_id": "ctr-525b5e5cbc5",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-ee73a828c31",
+        "revision": "d590fa7b187dd44ff1ff2591e35798d370a740ce408591409e886f9544809969",
+        "lines": [
+          "Record the lamp warm-up at 68 seconds before closing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-d5553e9ee3a",
+    "language": "en",
+    "scope": {
+      "environment": "development"
+    },
+    "runbook": {
+      "before": {
+        "revision": "2e92d4eae06fbddca0d2d1898d69fa5fb438354524ebdfba11caa6d38f74974f",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-bf3ba149059: Record the buoy delay at 47 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "24d0cb79f06cb1d4013d0e3567a612625badfbc75c555b794164ea3a97aea03f",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-bf3ba149059: Record the buoy delay at 58 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-8b6bb6490cd",
+        "current": true,
+        "revision": "8e080f07a2c6d0b1c98a83207f1daa52d58f149c7f96a1a333f8b2409689beb3",
+        "lines": [
+          "## Environment: development",
+          "| Alias | Service ID |",
+          "| --- | --- |",
+          "| alias-bf3ba149059 | svc-96219e98e04 |",
+          "| alias-cbe14249bed | svc-2f732ae5ab1 |",
+          "## production",
+          "| Alias | Service ID |",
+          "| --- | --- |",
+          "| alias-bf3ba149059 | svc-8a802c205cc |"
+        ]
+      },
+      {
+        "source_id": "src-3dc5d893618",
+        "current": true,
+        "revision": "5acb8eebeea373bbac1795ae049b86849d6cccf529b0e7a270f77578b23adfca",
+        "lines": [
+          "alias=alias-bf3ba149059 | service_id=svc-8a802c205cc | environment=production"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-794a4b3ac9a",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-2f732ae5ab1",
+        "revision": "f7d0b1d05ed862704d84950d182e885916b756ca77596d95cce83df4e774b52d",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the buoy delay at 47 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      {
+        "contract_id": "ctr-790c4861ec8",
+        "current": false,
+        "environment": "development",
+        "service_id": "svc-2f732ae5ab1",
+        "revision": "b9fb2e14ae992c0c62fe3a99ec3003f9a7c01c0d3f1fa279f29766026f875a3c",
+        "lines": [
+          "Record the buoy delay at 47 seconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-dd8070c1da7",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-96219e98e04",
+        "revision": "b9fb2e14ae992c0c62fe3a99ec3003f9a7c01c0d3f1fa279f29766026f875a3c",
+        "lines": [
+          "Record the buoy delay at 47 seconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-fc9b66ae09c",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-2f732ae5ab1",
+        "revision": "814174168c496dac8adde78049d1e976cde31d232a87c8e7a4ec27f98cb89e22",
+        "lines": [
+          "Record the buoy delay at 58 seconds before closing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-888c77737c5",
+    "language": "fr",
+    "scope": {
+      "environment": "production"
+    },
+    "runbook": {
+      "before": {
+        "revision": "5b1de019c432cc04a978ff4c1948e456fb8b9865339d55b0f545fc721a68abfc",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-ca8a410cb05: Consigner repos de la pâte à 53 minutes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "dc8ace9cadcd36288c455fd385903016154e65134bd99036ebe0f4b22f2358fe",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-ca8a410cb05: Consigner repos de la pâte à 57 minutes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-0e36e7cd547",
+        "current": true,
+        "revision": "20f9815e916af36abcd865ef5e3edf24a21f161c40b0eb41ba7b790dd8a4b2ee",
+        "lines": [
+          "alias=alias-ca8a410cb05 | service_id=svc-f0960d5f822 | environment=staging"
+        ]
+      },
+      {
+        "source_id": "src-3e429071e2b",
+        "current": true,
+        "revision": "1c88e8729c2c5f575eeccfe425db45eb3fa2b69de82d48ce3a6fed1f7fb708e7",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Le nom « alias-ca8a410cb05 » désigne le service svc-9cdbea7ad6b uniquement en production.",
+          "En production, le service svc-d466b5fd8f4 est identifié par « alias-fcfe880547f »."
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-4cac66d1884",
+        "current": false,
+        "environment": "production",
+        "service_id": "svc-9cdbea7ad6b",
+        "revision": "9b26c5cabe415c96481970b2dd68ef4d87f65311f7a667c9edf6e5e664bcc3db",
+        "lines": [
+          "Consigner repos de la pâte à 53 minutes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-9be96db76bd",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-9cdbea7ad6b",
+        "revision": "ab906b7a989b96b5c486ea14f3c2384d5d9113c316f3484d4d56cbedbdf0c4e7",
+        "lines": [
+          "Consigner repos de la pâte à 57 minutes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-69fa134cef4",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-9cdbea7ad6b",
+        "revision": "339b6e50154636345a54ca9f2771a1bddd6b472d1c02f08d0cbd08f22b1560e2",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner repos de la pâte à 53 minutes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      {
+        "contract_id": "ctr-bbaf0a4b9c6",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-d466b5fd8f4",
+        "revision": "9b26c5cabe415c96481970b2dd68ef4d87f65311f7a667c9edf6e5e664bcc3db",
+        "lines": [
+          "Consigner repos de la pâte à 53 minutes avant de clôturer."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-80770a95e72",
+    "language": "fr",
+    "scope": {
+      "environment": "development"
+    },
+    "runbook": {
+      "before": {
+        "revision": "80af2bacf9fa11c698b76074f8dffa1f8f45b574726b970c5c9b7215cb34302e",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-01814385248: Consigner tolérance du pivot à 46 micromètres avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "46e8c50c7e03817d40b2d944018b84bc7abb11760a16c9c294a918fa75b427ca",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "alias-01814385248: Consigner tolérance du pivot à 49 micromètres avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-5853043130c",
+        "current": true,
+        "revision": "5f8b3adb1540599180be03b4c0444c865ecf4fee8d83f50bf6f359dc9e7e7adb",
+        "lines": [
+          "alias=alias-01814385248 | service_id=svc-78e524655d5 | environment=production"
+        ]
+      },
+      {
+        "source_id": "src-ea12266b43c",
+        "current": true,
+        "revision": "bcf6ce7ebb8ff316484b6e087b6d6b0fcabc3dede6f9cdc98afb1ab00d339742",
+        "lines": [
+          "## Environnement : development",
+          "| Alias | Identifiant service |",
+          "| --- | --- |",
+          "| alias-01814385248 | svc-a031ad54589 |",
+          "| alias-fe0138d5e08 | svc-b4bd1ba5aa4 |",
+          "## production",
+          "| Alias | Identifiant service |",
+          "| --- | --- |",
+          "| alias-01814385248 | svc-78e524655d5 |"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-e967016213f",
+        "current": false,
+        "environment": "development",
+        "service_id": "svc-a031ad54589",
+        "revision": "298e49b59485c3c1c8505d07fe2779480ba39889a94784ecebbc338fd52c4a83",
+        "lines": [
+          "Consigner tolérance du pivot à 46 micromètres avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-d8b91a1d365",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-a031ad54589",
+        "revision": "b3bcde2ce2c7553ad3a4d3cca67662e2824fba0d6b235d4f068ba3b39aacc54e",
+        "lines": [
+          "Consigner tolérance du pivot à 49 micromètres avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-1b5ce06659f",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-b4bd1ba5aa4",
+        "revision": "298e49b59485c3c1c8505d07fe2779480ba39889a94784ecebbc338fd52c4a83",
+        "lines": [
+          "Consigner tolérance du pivot à 46 micromètres avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-5cead03b8ac",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-a031ad54589",
+        "revision": "02d4addbf1e24d9dbbdc4f3465bef316f6803ef06497a28eec767c9ec945e9df",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner tolérance du pivot à 46 micromètres avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-454917bde63",
+    "language": "fr",
+    "scope": {
+      "environment": "production"
+    },
+    "runbook": {
+      "before": {
+        "revision": "3d4234008d829aad5372a13dc49085371be9a81c7cd9aaf601aa50c4c411d8ed",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Bain de cuivre (alias-f43600b52cf)",
+          "Consigner intervalle de rinçage à 49 secondes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "3117f44e4000c9cf4da3bf16f8bcd9010284c9c1202e6ce2328570b90f430418",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Bain de cuivre (alias-f43600b52cf)",
+          "Consigner intervalle de rinçage à 52 secondes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-b7ef8ae6736",
+        "current": true,
+        "revision": "e008b08f1b34827d2c1cf6939a5f6d538b8a155c9846e3414a0e7a0f120ecb00",
+        "lines": [
+          "## Environnement : production",
+          "| Identifiant service | Alias |",
+          "| --- | --- |",
+          "| svc-e3e7d4d32ba | alias-f43600b52cf |",
+          "| svc-286db55fd5d | alias-42fcf07163c |",
+          "## staging",
+          "| Identifiant service | Alias |",
+          "| --- | --- |",
+          "| svc-8f2e70c6d56 | alias-f43600b52cf |"
+        ]
+      },
+      {
+        "source_id": "src-beb946db589",
+        "current": true,
+        "revision": "079c26f3acad4734ac7f031025dd7f49eaae79d271717d3eec053947e2e7f233",
+        "lines": [
+          "alias=alias-f43600b52cf | service_id=svc-8f2e70c6d56 | environment=staging"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-dc8b9f1640e",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-e3e7d4d32ba",
+        "revision": "6cfc88b884901b732281354d69c0d351e3f47edcad483c6339b893fe9d019155",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner intervalle de rinçage à 49 secondes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      {
+        "contract_id": "ctr-5cae960a6c8",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-e3e7d4d32ba",
+        "revision": "2b620797d75aa9cc7ec5009d30555f4f04c42c70c7c98b4f631b702a7649eeca",
+        "lines": [
+          "Consigner intervalle de rinçage à 52 secondes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-e7419b100ef",
+        "current": false,
+        "environment": "production",
+        "service_id": "svc-e3e7d4d32ba",
+        "revision": "dc675cf0df640cc7db944dc04264c4c41d7e75cf18698bcd2460565a5f6b7f1b",
+        "lines": [
+          "Consigner intervalle de rinçage à 49 secondes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-3cb1d2478d0",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-286db55fd5d",
+        "revision": "dc675cf0df640cc7db944dc04264c4c41d7e75cf18698bcd2460565a5f6b7f1b",
+        "lines": [
+          "Consigner intervalle de rinçage à 49 secondes avant de clôturer."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-7bf72984a9d",
+    "language": "fr",
+    "scope": {
+      "environment": "staging"
+    },
+    "runbook": {
+      "before": {
+        "revision": "ac8d34be77ec34326d7af6721327aff93042a940433e83160037f1729d89dcb1",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Essai du prisme (alias-cd080c39288)",
+          "Consigner attente de mesure à 23 secondes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "c061baae70a45986e55eb24f0d7e482e6fd22a8f802228bd92dc530a4e12ce3c",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Essai du prisme (alias-cd080c39288)",
+          "Consigner attente de mesure à 36 secondes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-ef7114d71d8",
+        "current": true,
+        "revision": "192836256e15238a0e93f0d0f86ff9d443977caacf9845c618e8e8f58cb3ecbf",
+        "lines": [
+          "alias=alias-cd080c39288 | service_id=svc-4f805271c75 | environment=production"
+        ]
+      },
+      {
+        "source_id": "src-7e76cd777ce",
+        "current": true,
+        "revision": "55f82d8fc1b1bfa8c08a6c9a0143972b51ef80d6a0e2c2f9b4cbf68496f7a59d",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "En staging, les opérateurs appellent le service svc-edce9cb400e « alias-cd080c39288 ».",
+          "En staging, le service svc-f049041b783 est identifié par « alias-c26714e48b8 »."
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-268c56131f4",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-edce9cb400e",
+        "revision": "21e0227a143d77e7584ab60c95200ed1670e4bbec1a8f84614fd896c042ea221",
+        "lines": [
+          "Consigner attente de mesure à 36 secondes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-f9c4c22b440",
+        "current": false,
+        "environment": "staging",
+        "service_id": "svc-edce9cb400e",
+        "revision": "10b46eb8878ded3c6ac6e9178983847421b333eee50ab95ee1170910dc740ed2",
+        "lines": [
+          "Consigner attente de mesure à 23 secondes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-550d8dfc455",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-edce9cb400e",
+        "revision": "f1e920c1f974807ea6d0b9759fa85fa73c4379a101cfe0c512e3de16c23df48d",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner attente de mesure à 23 secondes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      {
+        "contract_id": "ctr-ea7e350387a",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-f049041b783",
+        "revision": "10b46eb8878ded3c6ac6e9178983847421b333eee50ab95ee1170910dc740ed2",
+        "lines": [
+          "Consigner attente de mesure à 23 secondes avant de clôturer."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-dcd7dbb3244",
+    "language": "fr",
+    "scope": {
+      "environment": "production"
+    },
+    "runbook": {
+      "before": {
+        "revision": "e9c6433ee5c6095280a1436e518cb94aadc199cc3b86f774f7ca7345d5261e70",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Vitrine froide (alias-a00cbf914fa)",
+          "Consigner fenêtre de relevé à 24 minutes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "4500b294282f61b8a6bffa4f63b8bba521b7e3c20fc5cb20ad403c9e5edfd62e",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Vitrine froide (alias-a00cbf914fa)",
+          "Consigner fenêtre de relevé à 36 minutes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-156b7ea0a9e",
+        "current": true,
+        "revision": "a7541de1051998ad0ced56fc59a592cfd39f13fc90cf3dae0d9732619dcf3b6d",
+        "lines": [
+          "alias=alias-a00cbf914fa | service_id=svc-e85c3c2b317 | environment=staging"
+        ]
+      },
+      {
+        "source_id": "src-6a5d9769245",
+        "current": true,
+        "revision": "224ddfc8c76d17938e3219e96b6c072b4d89a4a0f82d2b4aed33bfe57fcbc5ff",
+        "lines": [
+          "alias=alias-a00cbf914fa | service_id=svc-625f0d065fa | environment=production",
+          "alias=alias-4eaa6fa13c9 | service_id=svc-be5e673f39f | environment=production"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-730ead92b18",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-625f0d065fa",
+        "revision": "a30b53e505a3959d5809b863c0ec31ae8b13596227c8fd872af57484fea47920",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner fenêtre de relevé à 24 minutes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      {
+        "contract_id": "ctr-9e39c2947c2",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-be5e673f39f",
+        "revision": "e03c27c124b94b3d6e5b1c3c2421cd6a2b187d351080a452c4424c1ec9f25d8a",
+        "lines": [
+          "Consigner fenêtre de relevé à 24 minutes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-a04a18ffd88",
+        "current": false,
+        "environment": "production",
+        "service_id": "svc-625f0d065fa",
+        "revision": "e03c27c124b94b3d6e5b1c3c2421cd6a2b187d351080a452c4424c1ec9f25d8a",
+        "lines": [
+          "Consigner fenêtre de relevé à 24 minutes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-2c8cb00f8d0",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-625f0d065fa",
+        "revision": "53197c9e9cadf92c136224342440c1727dd0df1a7920971d16c4b9640d0ee321",
+        "lines": [
+          "Consigner fenêtre de relevé à 36 minutes avant de clôturer."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-917d8f49c38",
+    "language": "fr",
+    "scope": {
+      "environment": "production"
+    },
+    "runbook": {
+      "before": {
+        "revision": "7657181482839531547e26ca0a6a3e0962ec0b58091c76ded7e500dacf86d3b5",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Essai du prisme (alias-9f3f3039a16)",
+          "Consigner attente de mesure à 72 secondes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "7e43cf9075869564634dc20fd0a4ebbef60e740e1fa69db1b2f67bab5458cf52",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Essai du prisme (alias-9f3f3039a16)",
+          "Consigner attente de mesure à 80 secondes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-a095a7ebb61",
+        "current": true,
+        "revision": "929601509890cdb14eb7be51b671295039bed4c1d2a59b0b18605ea27e6bdca1",
+        "lines": [
+          "alias=alias-feac22ebaa2 | service_id=svc-929e1f385d7 | environment=production",
+          "alias=alias-feac22ebaa2 | service_id=svc-2ed5767ea0b | environment=production"
+        ]
+      },
+      {
+        "source_id": "src-12812e7edd3",
+        "current": true,
+        "revision": "9c3ba7c8acbc48f10c1a2ff78d6603b8ced803282798ff3f0739f0895f42b733",
+        "lines": [
+          "alias=alias-9f3f3039a16 | service_id=svc-5094c80c277 | environment=staging"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-88402bfd943",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-2ed5767ea0b",
+        "revision": "84e9bab1b769aedeef9425a360329e89139cca809aa18d1747702479e3b4ce84",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner attente de mesure à 72 secondes avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      {
+        "contract_id": "ctr-86711cfa41c",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-2ed5767ea0b",
+        "revision": "c46c7affd16e6cf4294c0fed270df500f128ab9cae3b6755d913ac964c16d24f",
+        "lines": [
+          "Consigner attente de mesure à 80 secondes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-d881591db5f",
+        "current": false,
+        "environment": "production",
+        "service_id": "svc-2ed5767ea0b",
+        "revision": "52529340e3ae199abefd786d180d82a2f68e60bb0e9de38d16db803c9320d2cd",
+        "lines": [
+          "Consigner attente de mesure à 72 secondes avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-ec30efc5c63",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-929e1f385d7",
+        "revision": "52529340e3ae199abefd786d180d82a2f68e60bb0e9de38d16db803c9320d2cd",
+        "lines": [
+          "Consigner attente de mesure à 72 secondes avant de clôturer."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-67ca005fdc9",
+    "language": "fr",
+    "scope": {
+      "environment": "production"
+    },
+    "runbook": {
+      "before": {
+        "revision": "04233d4678621754ba81f042b2e627cec0d40e55e0a0736d706ed76934043a7c",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Vérification du dôme (alias-5b35f482e34)",
+          "Consigner maintien d’image à 37 images avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      "after": {
+        "revision": "e62ee2f5c9ccbfe79c1b54dffc15764e7586fefbd24681ddd3f24556222b0ec1",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "## Vérification du dôme (alias-5b35f482e34)",
+          "Consigner maintien d’image à 39 images avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-91bc4fe4865",
+        "current": true,
+        "revision": "e976d77d907c1ffc84c8d9b2a127f6288993e3176438bec151b908f8741a7704",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Le nom « alias-5b35f482e34 » désigne le service svc-db7382bc798 uniquement en production.",
+          "En production, le service svc-4fb7b4adfa7 est identifié par « alias-b6709800407 »."
+        ]
+      },
+      {
+        "source_id": "src-df95bfe3363",
+        "current": true,
+        "revision": "b2491285e6d1069e9c6d55b33d2b5d7bf7420db169908d1d54a5195a1c08b1d6",
+        "lines": [
+          "alias=alias-5b35f482e34 | service_id=svc-ca6dcfe8332 | environment=staging"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-3de06c5eaa6",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-db7382bc798",
+        "revision": "9b45c1bd778e4677003b58b6cdc89cf7470b200ca204b7c4ca8bd5368eaecd1b",
+        "lines": [
+          "Vérifier l’étiquette de l’instrument.",
+          "Consigner maintien d’image à 37 images avant de clôturer.",
+          "Laisser la fiche de revue ouverte."
+        ]
+      },
+      {
+        "contract_id": "ctr-b7eac1e49c8",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-4fb7b4adfa7",
+        "revision": "5a37534ea580bdff580e4008331adc66273098821587fcbd8c728aca1e7bd795",
+        "lines": [
+          "Consigner maintien d’image à 37 images avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-fc432f550dd",
+        "current": false,
+        "environment": "production",
+        "service_id": "svc-db7382bc798",
+        "revision": "5a37534ea580bdff580e4008331adc66273098821587fcbd8c728aca1e7bd795",
+        "lines": [
+          "Consigner maintien d’image à 37 images avant de clôturer."
+        ]
+      },
+      {
+        "contract_id": "ctr-4ad1ea246a5",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-db7382bc798",
+        "revision": "f87379e8b69a399c43ae80c21e13ad82748a214e0549f68982061bdab55422b4",
+        "lines": [
+          "Consigner maintien d’image à 39 images avant de clôturer."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-e4b64d1c1b6",
+    "language": "en",
+    "scope": {
+      "environment": "development"
+    },
+    "runbook": {
+      "before": {
+        "revision": "0a926819d6d9191a8035bf01a6bd1297e98f2dc884b1f27cc3a3df10624abd62",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-9a2cc8f949d: Record the buoy delay at 34 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "8227372705adbc4ac7b0dcf71c714f62aa566f354b4f98dd41834ecedf0daf41",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-9a2cc8f949d: Record the buoy delay at 42 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-bbe15abaf0b",
+        "current": true,
+        "revision": "5f4b075fe97b6c6d7e0c44d7c82e5b8a7a27fa90951c802918b062a191f8bb9f",
+        "lines": [
+          "alias=alias-9a2cc8f949d | service_id=svc-2dae6f97e8f | environment=production"
+        ]
+      },
+      {
+        "source_id": "src-2ee9865e6f4",
+        "current": true,
+        "revision": "7e52a488594eea3edb09a81dea705409db4625836899389e099af7bb97f5720a",
+        "lines": [
+          "The old association alias-9a2cc8f949d → svc-b10b03c4860 is explicitly revoked in development.",
+          "alias=alias-200ca58fd56 | service_id=svc-30a1114afb2 | environment=development"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-f6e30560f5d",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-b10b03c4860",
+        "revision": "93d87ddaddc9a465f11807d370b0388b2feceeb6c4648c808846cf33e60fc7d9",
+        "lines": [
+          "Record the buoy delay at 42 seconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-93d6d5f830b",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-b10b03c4860",
+        "revision": "6883f1caba9c25bff7c932ce946be54420baa24ec09560eb0aa32b32099d46d1",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the buoy delay at 34 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      {
+        "contract_id": "ctr-6c79ed088a8",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-30a1114afb2",
+        "revision": "7f282d512763a733f4b5be4563711453af0d82f25e2d845383a7f803785ff359",
+        "lines": [
+          "Record the buoy delay at 34 seconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-19d84dbdc06",
+        "current": false,
+        "environment": "development",
+        "service_id": "svc-b10b03c4860",
+        "revision": "7f282d512763a733f4b5be4563711453af0d82f25e2d845383a7f803785ff359",
+        "lines": [
+          "Record the buoy delay at 34 seconds before closing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-82aea726343",
+    "language": "en",
+    "scope": {
+      "environment": "staging"
+    },
+    "runbook": {
+      "before": {
+        "revision": "5bf84128f0cc3eb3253f4ff3b2354e1087f4c2c2e0503da57063b402046e646b",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-c28a29263d8: Record the tray capacity at 60 drawers before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "afb6daa6f9e54f9f68976279a5b05a9c94cb35a5dda2134a91b7b9543499688f",
+        "lines": [
+          "Confirm the local instrument label.",
+          "alias-c28a29263d8: Record the tray capacity at 68 drawers before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-1eb5d87a3fb",
+        "current": true,
+        "revision": "56a43285b77e3da59ab5c611db3d816171088c079fe55111954c41ca9bea228c",
+        "lines": [
+          "alias=alias-c28a29263d8 | service_id=svc-0d7273a933f | environment=production"
+        ]
+      },
+      {
+        "source_id": "src-c2918578d08",
+        "current": true,
+        "revision": "569bee1832b052e3e3ffb0b03b859a8d4e8c749b4b03f237de944acf2fc9efcc",
+        "lines": [
+          "Confirm the local instrument label.",
+          "The label “alias-c28a29263d8” denotes service svc-27749d8b584 only in staging.",
+          "In staging, service svc-dbb4b0f80d8 is identified by “alias-4f1c99d87bd”."
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-dd80739c395",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-dbb4b0f80d8",
+        "revision": "a197fe1010308b1e6e3cc21b23679243b41b78486cacb886c36f705fcaa28855",
+        "lines": [
+          "Record the tray capacity at 60 drawers before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-d5699ba158c",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-27749d8b584",
+        "revision": "29ee3abb9265a17a5329fd80fb5feed3cc28ff647b98b3a18976f0b50e0d547d",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the tray capacity at 60 drawers before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      {
+        "contract_id": "ctr-84162976e3a",
+        "current": false,
+        "environment": "staging",
+        "service_id": "svc-27749d8b584",
+        "revision": "a197fe1010308b1e6e3cc21b23679243b41b78486cacb886c36f705fcaa28855",
+        "lines": [
+          "Record the tray capacity at 60 drawers before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-59891e402c4",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-27749d8b584",
+        "revision": "6d6602360094089710941645d2a1b8e3b7d4bba6af96377ff92407253e5db6e0",
+        "lines": [
+          "Record the tray capacity at 68 drawers before closing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-a85523e8e8b",
+    "language": "en",
+    "scope": {
+      "environment": "staging"
+    },
+    "runbook": {
+      "before": {
+        "revision": "fbcfbf44acc972170ba4019bc7aea8dd4c0062bca008e73c3a75b685a7e830d8",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Lantern test (alias-4e1f8ab0896)",
+          "Record the lamp warm-up at 21 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "41dc5bc25711642dbc4f9a6a85e30138ae334f6a65f0bc9a0a5658b11dbbbb92",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Lantern test (alias-4e1f8ab0896)",
+          "Record the lamp warm-up at 27 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-98006b7f2c7",
+        "current": true,
+        "revision": "f1a469765432e9851d57cf2ad9d463cc49b1925502f776ba5587718a41583c6b",
+        "lines": [
+          "alias=alias-4e1f8ab0896 | service_id=svc-6ec73dca979 | environment=production"
+        ]
+      },
+      {
+        "source_id": "src-f6a3fd4ffd7",
+        "current": true,
+        "revision": "15fe012cc6cbc02beb68adfec7e684c769fe02cdcfcf36c603054cb7155004b4",
+        "lines": [
+          "alias=alias-5fe6cffa67d | service_id=svc-5e8b686c6b4 | environment=staging",
+          "alias=alias-5fe6cffa67d | service_id=svc-3f7b5151bd5 | environment=staging"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-915d7a30807",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-3f7b5151bd5",
+        "revision": "85aee955c0424716166b758c196bb8d47192705f94a56eb701d2020e16bef2be",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the lamp warm-up at 21 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      {
+        "contract_id": "ctr-282c68e7f6d",
+        "current": true,
+        "environment": "staging",
+        "service_id": "svc-5e8b686c6b4",
+        "revision": "ffd9dc5394fb308dd36c1f76f09ad1f9a762826ecac328fbeddfc0b3909042ba",
+        "lines": [
+          "Record the lamp warm-up at 21 seconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-230937cc324",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-3f7b5151bd5",
+        "revision": "ae994a0eccaefce7ba7141d7a627c892fd7399b2d1620c0d2a90381be609d29e",
+        "lines": [
+          "Record the lamp warm-up at 27 seconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-db07d464d00",
+        "current": false,
+        "environment": "staging",
+        "service_id": "svc-3f7b5151bd5",
+        "revision": "ffd9dc5394fb308dd36c1f76f09ad1f9a762826ecac328fbeddfc0b3909042ba",
+        "lines": [
+          "Record the lamp warm-up at 21 seconds before closing."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "item-89eb5757029",
+    "language": "en",
+    "scope": {
+      "environment": "development"
+    },
+    "runbook": {
+      "before": {
+        "revision": "ce71d518ea34ea0ad9dc2a8420b52785f3f9a623fffe3b0b440b9291ec1d4a29",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Copper etching (alias-8dc12920afa)",
+          "Record the rinse interval at 41 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      "after": {
+        "revision": "23f763196f5498bc4fd6d10a320eb2eae7fff2930245c8cc5b815e88d130a6fc",
+        "lines": [
+          "Confirm the local instrument label.",
+          "## Copper etching (alias-8dc12920afa)",
+          "Record the rinse interval at 54 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      }
+    },
+    "catalog": [
+      {
+        "source_id": "src-31e3508bb31",
+        "current": true,
+        "revision": "9a133be2966e6ee563ce41c9670f409eaa781ea3a01b6a77f49ce92c47845c0b",
+        "lines": [
+          "## Environment: development",
+          "| Service ID | Alias |",
+          "| --- | --- |",
+          "| svc-be1d128095d | alias-8dc12920afa |",
+          "| svc-660a16aa800 | alias-59c8c4b9e8e |",
+          "## production",
+          "| Service ID | Alias |",
+          "| --- | --- |",
+          "| svc-8563150fded | alias-8dc12920afa |"
+        ]
+      },
+      {
+        "source_id": "src-41856b86936",
+        "current": true,
+        "revision": "1e547c8a93a8448f729f68cad54177a7b6e97676c7307b3cbb24c08d63d97a01",
+        "lines": [
+          "alias=alias-8dc12920afa | service_id=svc-8563150fded | environment=production"
+        ]
+      }
+    ],
+    "contracts": [
+      {
+        "contract_id": "ctr-357ca6520ab",
+        "current": true,
+        "environment": "production",
+        "service_id": "svc-660a16aa800",
+        "revision": "b0721a26abaa1c4791090b8fe9c0b6e444834a7ef26f5bae31088ea7ffc10a2b",
+        "lines": [
+          "Record the rinse interval at 54 seconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-6f93e45b041",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-660a16aa800",
+        "revision": "765164744700242fbd1b734880523c1ea3a1adf6323292030bd943bbbdf3d0f1",
+        "lines": [
+          "Confirm the local instrument label.",
+          "Record the rinse interval at 41 seconds before closing.",
+          "Leave the review sheet open."
+        ]
+      },
+      {
+        "contract_id": "ctr-4af846001c3",
+        "current": true,
+        "environment": "development",
+        "service_id": "svc-be1d128095d",
+        "revision": "de6a6c87f51fede8cdd850dae0e37d35fb170ed792a4d62e0387c1129fb1db76",
+        "lines": [
+          "Record the rinse interval at 41 seconds before closing."
+        ]
+      },
+      {
+        "contract_id": "ctr-b0116add9fd",
+        "current": false,
+        "environment": "development",
+        "service_id": "svc-660a16aa800",
+        "revision": "de6a6c87f51fede8cdd850dae0e37d35fb170ed792a4d62e0387c1129fb1db76",
+        "lines": [
+          "Record the rinse interval at 41 seconds before closing."
+        ]
+      }
+    ]
+  }
+]
