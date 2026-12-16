@@ -1,0 +1,40 @@
+{
+  "criteria": [
+    "latency",
+    "availability"
+  ],
+  "sources": [
+    {
+      "source_id": "contract",
+      "revision": "e92b3585b49be8d2875922bc89dca53f2140642009d67d213c551ef02755fa69",
+      "text": "requirement latency: <= 10 ms\n",
+      "normative": true,
+      "eligible_current": true
+    },
+    {
+      "source_id": "standard",
+      "revision": "9c2ee789804e8e05af1b0df81b465d657cafc5099c43c64e60eab45d49302c93",
+      "text": "requirement latency: <= 20 ms\n",
+      "normative": true,
+      "eligible_current": true
+    }
+  ],
+  "candidates": [
+    {
+      "criterion_id": "latency",
+      "source_id": "contract",
+      "revision": "e92b3585b49be8d2875922bc89dca53f2140642009d67d213c551ef02755fa69",
+      "start": 0,
+      "end": 29,
+      "literal": "requirement latency: <= 10 ms"
+    },
+    {
+      "criterion_id": "latency",
+      "source_id": "standard",
+      "revision": "9c2ee789804e8e05af1b0df81b465d657cafc5099c43c64e60eab45d49302c93",
+      "start": 0,
+      "end": 29,
+      "literal": "requirement latency: <= 20 ms"
+    }
+  ]
+}
