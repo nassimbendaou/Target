@@ -10,3 +10,7 @@ Set `TARGET_TEST_CHROMIUM` to use an existing compatible Chromium executable.
 This check intercepts all requests. It does not start the API, connect to
 Keycloak, or launch a job. It is an optional browser check, separate from the
 normal Node and backend test suites.
+
+The same setup can check receipt passage retrieval with
+`python tests/browser/passages_keyword.py`. The real receipt component runs
+against intercepted responses; no model, server, or data source is contacted.

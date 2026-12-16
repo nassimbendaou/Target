@@ -29,3 +29,13 @@ test("no hits, available suggestions, and fallback are distinct", () => {
     /Ranking unavailable.*Keyword matches only/,
   );
 });
+
+test("ranking attribution is explicit and unknown modes never claim a model", () => {
+  assert.match(
+    passageStatus("reranked", 2),
+    /^Model reordered keyword matches\./,
+  );
+  assert.match(passageStatus("lexical", 1), /^Keyword search\./);
+  assert.match(passageStatus("lexical_fallback", 1), /^Ranking unavailable\./);
+  assert.match(passageStatus("unexpected", 1), /^Ranking mode unavailable\./);
+});

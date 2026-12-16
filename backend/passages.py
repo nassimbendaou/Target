@@ -108,8 +108,13 @@ def normalize_query(value):
 
 
 def parse_request(payload):
-    if not isinstance(payload, dict) or set(payload) != {"scheduled_for", "query"}:
+    if not isinstance(payload, dict) or set(payload) not in (
+        {"scheduled_for", "query"},
+        {"scheduled_for", "query", "keyword_only"},
+    ):
         raise ValueError("Expected the selected occurrence time and a search query")
+    if "keyword_only" in payload and payload["keyword_only"] is not True:
+        raise ValueError("keyword_only must be true when provided")
     due = payload["scheduled_for"]
     if not isinstance(due, str) or len(due) != 25:
         raise ValueError("Use the recorded UTC occurrence time")
@@ -119,7 +124,11 @@ def parse_request(payload):
             raise ValueError
     except (ValueError, OverflowError, OSError):
         raise ValueError("Use the recorded UTC occurrence time") from None
-    return instant, normalize_query(payload["query"])
+    return (
+        instant,
+        normalize_query(payload["query"]),
+        payload.get("keyword_only", False),
+    )
 
 
 def _source(kind, item, job_id=None, event_id=None):
@@ -207,10 +216,10 @@ def _lexical_candidates(query, sources):
 
 
 def search(store, schedule_id, payload, ranker=None):
-    instant, query = parse_request(payload)
+    instant, query, keyword_only = parse_request(payload)
     candidates = _lexical_candidates(query, _read_sources(store, schedule_id, instant))
     mode = "lexical"
-    if ranker is not None and len(candidates) > 1:
+    if not keyword_only and ranker is not None and len(candidates) > 1:
         scores = ranker.score(
             query, [f"{item['title']}. {item['text']}" for item in candidates]
         )
