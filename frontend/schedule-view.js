@@ -719,7 +719,7 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
       dialog.close();
       await afterChange(
         remove
-          ? "Schedule removed. Run history was kept."
+          ? "Schedule removed. Occurrence history removed; queued jobs and past runs were kept."
           : id
             ? "Schedule updated."
             : "Schedule created.",

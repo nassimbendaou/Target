@@ -1187,13 +1187,16 @@
                 </div>
               </div>
               <div id="schedule-confirm" class="schedule-confirm" hidden>
-                <p>
-                  Remove this schedule? Already queued jobs and past runs are
-                  kept.
+                <p id="schedule-removal-consequences">
+                  Removing this schedule deletes its occurrence history,
+                  including skipped occurrences. Already queued jobs and past
+                  runs are kept. To stop future scheduling without losing the
+                  history, keep and pause this schedule instead.
                 </p>
                 <button
                   type="button"
                   id="schedule-confirm-remove"
+                  aria-describedby="schedule-removal-consequences"
                   class="cancel-button"
                 >
                   Remove schedule
@@ -1201,6 +1204,7 @@
                 <button
                   type="button"
                   id="schedule-keep"
+                  aria-describedby="schedule-removal-consequences"
                   class="secondary-button"
                 >
                   Keep schedule
