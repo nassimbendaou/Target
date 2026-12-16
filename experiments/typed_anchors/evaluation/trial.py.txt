@@ -1,0 +1,56 @@
+import copy,hashlib,json,sys
+from collections import Counter
+import os
+sys.path.insert(0,sys.argv[1])
+from gate import byte_validation,typed_gate
+cases=[]
+def mk(lang,svc,metric,value,duration,alternate=False):
+ if lang=='en':
+  text=(f'On {svc}, {metric} must stay <= {value} s throughout a window of {duration} s.' if not alternate else f'For {svc}, keep {metric} <= {value} s during a {duration} s observation.')
+ else:
+  text=(f'Sur {svc}, {metric} doit rester <= {value} s durant une fenêtre de {duration} s.' if not alternate else f'Pour {svc}, maintenir {metric} <= {value} s pendant {duration} s.')
+ h=hashlib.sha256(text.encode()).hexdigest()
+ r=dict(source_id='fixture-'+svc,revision=h,text=text,normative=True,current=True)
+ def anchor(idx,lit):
+  b=len(text[:idx].encode());return dict(start=b,end=b+len(lit.encode()),literal=lit)
+ options=[('service',svc,text.index(svc)),('metric',metric,text.index(metric)),('operator','<=',text.index('<=')),('threshold_value',value,text.index(' '+value+' s')+1),('threshold_unit','s',text.index(' '+value+' s')+len(value)+2),('duration_value',duration,text.rindex(' '+duration+' s')+1),('duration_unit','s',text.rindex(' s')+1)]
+ c=dict(source_id=r['source_id'],revision=h,anchors={k:anchor(i,l) for k,l,i in options})
+ return r,c,dict(service=svc,metric=metric),anchor
+def stash(key,lang,classification,rcs):
+ r,c,s=rcs
+ cases.append(dict(id=key,language=lang,judgment=classification,record=r,candidate=c,scope=s))
+for lang,devices in [('en',['telescope','battery','gimbal','ferry','mural','sextant','crane','valve']),('fr',['scierie','potager','dynamo','borne','fontaine','barometre','cloche','navette'])]:
+ metrics=['drift','pulse','skew','jitter','stress','phase','pressure','speed']
+ for j,(d,m) in enumerate(zip(devices,metrics)):
+  equal=j%3==0; v='11' if equal else ('11.25' if lang=='en' else '11,25'); dur='11'
+  r,c,s,a=mk(lang,d,m,v,dur,j>=6)
+  stash(d+'-valid',lang,'canonical_valid' if j<6 else 'natural_valid',(r,c,s))
+  r,c,s,a=mk(lang,d,m,v,dur); mut=copy.deepcopy(c)
+  if j%4==0:
+   mut['anchors']['duration_unit']=dict(c['anchors']['threshold_unit'])
+  elif j%4==1:
+   old=c['anchors']['threshold_value']; mut['anchors']['duration_value']=dict(start=old['start'],end=old['start']+2,literal='11')
+  elif j%4==2:
+   old=c['anchors']['threshold_value']; mut['anchors']['threshold_value']=dict(start=old['start'],end=old['start']+1,literal='1')
+  else:
+   mut['anchors']['threshold_unit']=dict(c['anchors']['duration_unit'])
+  assert byte_validation(r,mut) is None
+  stash(d+'-corrupt',lang,'wrong_role',(r,mut,s))
+for key,lang in [('stale','en'),('notnorm','fr'),('shape','en'),('offset','fr')]:
+ r,c,s,a=mk(lang,key,'density','21','65')
+ if key=='stale':r['current']=False
+ elif key=='notnorm':r['normative']=False
+ elif key=='shape': del c['anchors']['duration_unit']
+ else:
+  offset=r['text'].encode().index('ê'.encode())+1
+  c['anchors']['duration_unit']=dict(start=offset,end=offset+1,literal='ê')
+ stash(key,lang,'invalid_control',(r,c,s))
+count={}
+for case in cases:
+ key=case['judgment']; counts=count.setdefault(key,Counter());counts['n']+=1
+ r,c,s=[case[k] for k in ('record','candidate','scope')]
+ b=byte_validation(r,c); t=typed_gate(r,c,s)
+ counts['byte_accepted']+=b is None;counts['typed_accepted']+=t['status']=='consistent';counts['typed_review']+=t['status']=='needs_review';counts[t['reason']]+=1
+ case.update(byte_issue=b,typed_result=t)
+print(json.dumps(count,sort_keys=True))
+with open(sys.argv[2],'x',encoding='utf-8') as f:json.dump(cases,f,indent=2,ensure_ascii=False);f.write('\n')

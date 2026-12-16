@@ -1,0 +1,2277 @@
+[
+  {
+    "id": "telescope-valid",
+    "language": "en",
+    "judgment": "canonical_valid",
+    "record": {
+      "source_id": "fixture-telescope",
+      "revision": "34d04a79912b215d5eb20622d1fdd31a931b463bfb7d1b75a3d9949202749137",
+      "text": "On telescope, drift must stay <= 11 s throughout a window of 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-telescope",
+      "revision": "34d04a79912b215d5eb20622d1fdd31a931b463bfb7d1b75a3d9949202749137",
+      "anchors": {
+        "service": {
+          "start": 3,
+          "end": 12,
+          "literal": "telescope"
+        },
+        "metric": {
+          "start": 14,
+          "end": 19,
+          "literal": "drift"
+        },
+        "operator": {
+          "start": 30,
+          "end": 32,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 33,
+          "end": 35,
+          "literal": "11"
+        },
+        "threshold_unit": {
+          "start": 36,
+          "end": 37,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 61,
+          "end": 63,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 64,
+          "end": 65,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "telescope",
+      "metric": "drift"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "consistent",
+      "reason": "all_typed_anchors_exact"
+    }
+  },
+  {
+    "id": "telescope-corrupt",
+    "language": "en",
+    "judgment": "wrong_role",
+    "record": {
+      "source_id": "fixture-telescope",
+      "revision": "34d04a79912b215d5eb20622d1fdd31a931b463bfb7d1b75a3d9949202749137",
+      "text": "On telescope, drift must stay <= 11 s throughout a window of 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-telescope",
+      "revision": "34d04a79912b215d5eb20622d1fdd31a931b463bfb7d1b75a3d9949202749137",
+      "anchors": {
+        "service": {
+          "start": 3,
+          "end": 12,
+          "literal": "telescope"
+        },
+        "metric": {
+          "start": 14,
+          "end": 19,
+          "literal": "drift"
+        },
+        "operator": {
+          "start": 30,
+          "end": 32,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 33,
+          "end": 35,
+          "literal": "11"
+        },
+        "threshold_unit": {
+          "start": 36,
+          "end": 37,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 61,
+          "end": 63,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 36,
+          "end": 37,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "telescope",
+      "metric": "drift"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "needs_review",
+      "reason": "typed_anchor_mismatch",
+      "fields": [
+        "duration_unit"
+      ]
+    }
+  },
+  {
+    "id": "battery-valid",
+    "language": "en",
+    "judgment": "canonical_valid",
+    "record": {
+      "source_id": "fixture-battery",
+      "revision": "87a4e6aa05e1cef06654cfdb632dfd67779fda29ca89b21bb72ebd70599b18d1",
+      "text": "On battery, pulse must stay <= 11.25 s throughout a window of 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-battery",
+      "revision": "87a4e6aa05e1cef06654cfdb632dfd67779fda29ca89b21bb72ebd70599b18d1",
+      "anchors": {
+        "service": {
+          "start": 3,
+          "end": 10,
+          "literal": "battery"
+        },
+        "metric": {
+          "start": 12,
+          "end": 17,
+          "literal": "pulse"
+        },
+        "operator": {
+          "start": 28,
+          "end": 30,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 31,
+          "end": 36,
+          "literal": "11.25"
+        },
+        "threshold_unit": {
+          "start": 37,
+          "end": 38,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 62,
+          "end": 64,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 65,
+          "end": 66,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "battery",
+      "metric": "pulse"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "consistent",
+      "reason": "all_typed_anchors_exact"
+    }
+  },
+  {
+    "id": "battery-corrupt",
+    "language": "en",
+    "judgment": "wrong_role",
+    "record": {
+      "source_id": "fixture-battery",
+      "revision": "87a4e6aa05e1cef06654cfdb632dfd67779fda29ca89b21bb72ebd70599b18d1",
+      "text": "On battery, pulse must stay <= 11.25 s throughout a window of 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-battery",
+      "revision": "87a4e6aa05e1cef06654cfdb632dfd67779fda29ca89b21bb72ebd70599b18d1",
+      "anchors": {
+        "service": {
+          "start": 3,
+          "end": 10,
+          "literal": "battery"
+        },
+        "metric": {
+          "start": 12,
+          "end": 17,
+          "literal": "pulse"
+        },
+        "operator": {
+          "start": 28,
+          "end": 30,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 31,
+          "end": 36,
+          "literal": "11.25"
+        },
+        "threshold_unit": {
+          "start": 37,
+          "end": 38,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 31,
+          "end": 33,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 65,
+          "end": 66,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "battery",
+      "metric": "pulse"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "needs_review",
+      "reason": "typed_anchor_mismatch",
+      "fields": [
+        "duration_value"
+      ]
+    }
+  },
+  {
+    "id": "gimbal-valid",
+    "language": "en",
+    "judgment": "canonical_valid",
+    "record": {
+      "source_id": "fixture-gimbal",
+      "revision": "f8eecac69313a15fee0110d69e4c01d8778c0694d9803a94ae9fe09a319c5a61",
+      "text": "On gimbal, skew must stay <= 11.25 s throughout a window of 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-gimbal",
+      "revision": "f8eecac69313a15fee0110d69e4c01d8778c0694d9803a94ae9fe09a319c5a61",
+      "anchors": {
+        "service": {
+          "start": 3,
+          "end": 9,
+          "literal": "gimbal"
+        },
+        "metric": {
+          "start": 11,
+          "end": 15,
+          "literal": "skew"
+        },
+        "operator": {
+          "start": 26,
+          "end": 28,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 29,
+          "end": 34,
+          "literal": "11.25"
+        },
+        "threshold_unit": {
+          "start": 35,
+          "end": 36,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 60,
+          "end": 62,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 63,
+          "end": 64,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "gimbal",
+      "metric": "skew"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "consistent",
+      "reason": "all_typed_anchors_exact"
+    }
+  },
+  {
+    "id": "gimbal-corrupt",
+    "language": "en",
+    "judgment": "wrong_role",
+    "record": {
+      "source_id": "fixture-gimbal",
+      "revision": "f8eecac69313a15fee0110d69e4c01d8778c0694d9803a94ae9fe09a319c5a61",
+      "text": "On gimbal, skew must stay <= 11.25 s throughout a window of 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-gimbal",
+      "revision": "f8eecac69313a15fee0110d69e4c01d8778c0694d9803a94ae9fe09a319c5a61",
+      "anchors": {
+        "service": {
+          "start": 3,
+          "end": 9,
+          "literal": "gimbal"
+        },
+        "metric": {
+          "start": 11,
+          "end": 15,
+          "literal": "skew"
+        },
+        "operator": {
+          "start": 26,
+          "end": 28,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 29,
+          "end": 30,
+          "literal": "1"
+        },
+        "threshold_unit": {
+          "start": 35,
+          "end": 36,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 60,
+          "end": 62,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 63,
+          "end": 64,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "gimbal",
+      "metric": "skew"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "needs_review",
+      "reason": "typed_anchor_mismatch",
+      "fields": [
+        "threshold_value"
+      ]
+    }
+  },
+  {
+    "id": "ferry-valid",
+    "language": "en",
+    "judgment": "canonical_valid",
+    "record": {
+      "source_id": "fixture-ferry",
+      "revision": "7a42c748c1dfa2905dfc47a42ba0cafec7bce4da1b9e486e9dfd3b917cc450f0",
+      "text": "On ferry, jitter must stay <= 11 s throughout a window of 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-ferry",
+      "revision": "7a42c748c1dfa2905dfc47a42ba0cafec7bce4da1b9e486e9dfd3b917cc450f0",
+      "anchors": {
+        "service": {
+          "start": 3,
+          "end": 8,
+          "literal": "ferry"
+        },
+        "metric": {
+          "start": 10,
+          "end": 16,
+          "literal": "jitter"
+        },
+        "operator": {
+          "start": 27,
+          "end": 29,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 30,
+          "end": 32,
+          "literal": "11"
+        },
+        "threshold_unit": {
+          "start": 33,
+          "end": 34,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 58,
+          "end": 60,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 61,
+          "end": 62,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "ferry",
+      "metric": "jitter"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "consistent",
+      "reason": "all_typed_anchors_exact"
+    }
+  },
+  {
+    "id": "ferry-corrupt",
+    "language": "en",
+    "judgment": "wrong_role",
+    "record": {
+      "source_id": "fixture-ferry",
+      "revision": "7a42c748c1dfa2905dfc47a42ba0cafec7bce4da1b9e486e9dfd3b917cc450f0",
+      "text": "On ferry, jitter must stay <= 11 s throughout a window of 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-ferry",
+      "revision": "7a42c748c1dfa2905dfc47a42ba0cafec7bce4da1b9e486e9dfd3b917cc450f0",
+      "anchors": {
+        "service": {
+          "start": 3,
+          "end": 8,
+          "literal": "ferry"
+        },
+        "metric": {
+          "start": 10,
+          "end": 16,
+          "literal": "jitter"
+        },
+        "operator": {
+          "start": 27,
+          "end": 29,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 30,
+          "end": 32,
+          "literal": "11"
+        },
+        "threshold_unit": {
+          "start": 61,
+          "end": 62,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 58,
+          "end": 60,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 61,
+          "end": 62,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "ferry",
+      "metric": "jitter"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "needs_review",
+      "reason": "typed_anchor_mismatch",
+      "fields": [
+        "threshold_unit"
+      ]
+    }
+  },
+  {
+    "id": "mural-valid",
+    "language": "en",
+    "judgment": "canonical_valid",
+    "record": {
+      "source_id": "fixture-mural",
+      "revision": "aa92a1e5c869a564a4a08333cb23de3858ea987d227d8dc2d5d5d47b8908a810",
+      "text": "On mural, stress must stay <= 11.25 s throughout a window of 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-mural",
+      "revision": "aa92a1e5c869a564a4a08333cb23de3858ea987d227d8dc2d5d5d47b8908a810",
+      "anchors": {
+        "service": {
+          "start": 3,
+          "end": 8,
+          "literal": "mural"
+        },
+        "metric": {
+          "start": 10,
+          "end": 16,
+          "literal": "stress"
+        },
+        "operator": {
+          "start": 27,
+          "end": 29,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 30,
+          "end": 35,
+          "literal": "11.25"
+        },
+        "threshold_unit": {
+          "start": 36,
+          "end": 37,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 61,
+          "end": 63,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 64,
+          "end": 65,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "mural",
+      "metric": "stress"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "consistent",
+      "reason": "all_typed_anchors_exact"
+    }
+  },
+  {
+    "id": "mural-corrupt",
+    "language": "en",
+    "judgment": "wrong_role",
+    "record": {
+      "source_id": "fixture-mural",
+      "revision": "aa92a1e5c869a564a4a08333cb23de3858ea987d227d8dc2d5d5d47b8908a810",
+      "text": "On mural, stress must stay <= 11.25 s throughout a window of 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-mural",
+      "revision": "aa92a1e5c869a564a4a08333cb23de3858ea987d227d8dc2d5d5d47b8908a810",
+      "anchors": {
+        "service": {
+          "start": 3,
+          "end": 8,
+          "literal": "mural"
+        },
+        "metric": {
+          "start": 10,
+          "end": 16,
+          "literal": "stress"
+        },
+        "operator": {
+          "start": 27,
+          "end": 29,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 30,
+          "end": 35,
+          "literal": "11.25"
+        },
+        "threshold_unit": {
+          "start": 36,
+          "end": 37,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 61,
+          "end": 63,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 36,
+          "end": 37,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "mural",
+      "metric": "stress"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "needs_review",
+      "reason": "typed_anchor_mismatch",
+      "fields": [
+        "duration_unit"
+      ]
+    }
+  },
+  {
+    "id": "sextant-valid",
+    "language": "en",
+    "judgment": "canonical_valid",
+    "record": {
+      "source_id": "fixture-sextant",
+      "revision": "8f642202fa36c3fb30b279ee4effc2670b9ac3dd630cced6210b7a0fd17ab6a3",
+      "text": "On sextant, phase must stay <= 11.25 s throughout a window of 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-sextant",
+      "revision": "8f642202fa36c3fb30b279ee4effc2670b9ac3dd630cced6210b7a0fd17ab6a3",
+      "anchors": {
+        "service": {
+          "start": 3,
+          "end": 10,
+          "literal": "sextant"
+        },
+        "metric": {
+          "start": 12,
+          "end": 17,
+          "literal": "phase"
+        },
+        "operator": {
+          "start": 28,
+          "end": 30,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 31,
+          "end": 36,
+          "literal": "11.25"
+        },
+        "threshold_unit": {
+          "start": 37,
+          "end": 38,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 62,
+          "end": 64,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 65,
+          "end": 66,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "sextant",
+      "metric": "phase"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "consistent",
+      "reason": "all_typed_anchors_exact"
+    }
+  },
+  {
+    "id": "sextant-corrupt",
+    "language": "en",
+    "judgment": "wrong_role",
+    "record": {
+      "source_id": "fixture-sextant",
+      "revision": "8f642202fa36c3fb30b279ee4effc2670b9ac3dd630cced6210b7a0fd17ab6a3",
+      "text": "On sextant, phase must stay <= 11.25 s throughout a window of 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-sextant",
+      "revision": "8f642202fa36c3fb30b279ee4effc2670b9ac3dd630cced6210b7a0fd17ab6a3",
+      "anchors": {
+        "service": {
+          "start": 3,
+          "end": 10,
+          "literal": "sextant"
+        },
+        "metric": {
+          "start": 12,
+          "end": 17,
+          "literal": "phase"
+        },
+        "operator": {
+          "start": 28,
+          "end": 30,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 31,
+          "end": 36,
+          "literal": "11.25"
+        },
+        "threshold_unit": {
+          "start": 37,
+          "end": 38,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 31,
+          "end": 33,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 65,
+          "end": 66,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "sextant",
+      "metric": "phase"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "needs_review",
+      "reason": "typed_anchor_mismatch",
+      "fields": [
+        "duration_value"
+      ]
+    }
+  },
+  {
+    "id": "crane-valid",
+    "language": "en",
+    "judgment": "natural_valid",
+    "record": {
+      "source_id": "fixture-crane",
+      "revision": "3f8f7e551ac7d16ca933029fbe5c9b179f679ac58ef2454697e1f04f08c78ab0",
+      "text": "For crane, keep pressure <= 11 s during a 11 s observation.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-crane",
+      "revision": "3f8f7e551ac7d16ca933029fbe5c9b179f679ac58ef2454697e1f04f08c78ab0",
+      "anchors": {
+        "service": {
+          "start": 4,
+          "end": 9,
+          "literal": "crane"
+        },
+        "metric": {
+          "start": 16,
+          "end": 24,
+          "literal": "pressure"
+        },
+        "operator": {
+          "start": 25,
+          "end": 27,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 28,
+          "end": 30,
+          "literal": "11"
+        },
+        "threshold_unit": {
+          "start": 31,
+          "end": 32,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 42,
+          "end": 44,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 45,
+          "end": 46,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "crane",
+      "metric": "pressure"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "needs_review",
+      "reason": "unsupported_or_ambiguous_context"
+    }
+  },
+  {
+    "id": "crane-corrupt",
+    "language": "en",
+    "judgment": "wrong_role",
+    "record": {
+      "source_id": "fixture-crane",
+      "revision": "fbffce6c9cd08ccf616830b93eb764099cf186bf7315caf445977e335f709651",
+      "text": "On crane, pressure must stay <= 11 s throughout a window of 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-crane",
+      "revision": "fbffce6c9cd08ccf616830b93eb764099cf186bf7315caf445977e335f709651",
+      "anchors": {
+        "service": {
+          "start": 3,
+          "end": 8,
+          "literal": "crane"
+        },
+        "metric": {
+          "start": 10,
+          "end": 18,
+          "literal": "pressure"
+        },
+        "operator": {
+          "start": 29,
+          "end": 31,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 32,
+          "end": 33,
+          "literal": "1"
+        },
+        "threshold_unit": {
+          "start": 35,
+          "end": 36,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 60,
+          "end": 62,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 63,
+          "end": 64,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "crane",
+      "metric": "pressure"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "needs_review",
+      "reason": "typed_anchor_mismatch",
+      "fields": [
+        "threshold_value"
+      ]
+    }
+  },
+  {
+    "id": "valve-valid",
+    "language": "en",
+    "judgment": "natural_valid",
+    "record": {
+      "source_id": "fixture-valve",
+      "revision": "7978fc726dce27b644cd812421f0ddd8322bee3b017a46f36658345dadf4bd44",
+      "text": "For valve, keep speed <= 11.25 s during a 11 s observation.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-valve",
+      "revision": "7978fc726dce27b644cd812421f0ddd8322bee3b017a46f36658345dadf4bd44",
+      "anchors": {
+        "service": {
+          "start": 4,
+          "end": 9,
+          "literal": "valve"
+        },
+        "metric": {
+          "start": 16,
+          "end": 21,
+          "literal": "speed"
+        },
+        "operator": {
+          "start": 22,
+          "end": 24,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 25,
+          "end": 30,
+          "literal": "11.25"
+        },
+        "threshold_unit": {
+          "start": 31,
+          "end": 32,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 42,
+          "end": 44,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 45,
+          "end": 46,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "valve",
+      "metric": "speed"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "needs_review",
+      "reason": "unsupported_or_ambiguous_context"
+    }
+  },
+  {
+    "id": "valve-corrupt",
+    "language": "en",
+    "judgment": "wrong_role",
+    "record": {
+      "source_id": "fixture-valve",
+      "revision": "6b5e3dc4df74d2cf3742f7842604036ac9c2ef88a8135222cb87bb1a4f9dc7d2",
+      "text": "On valve, speed must stay <= 11.25 s throughout a window of 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-valve",
+      "revision": "6b5e3dc4df74d2cf3742f7842604036ac9c2ef88a8135222cb87bb1a4f9dc7d2",
+      "anchors": {
+        "service": {
+          "start": 3,
+          "end": 8,
+          "literal": "valve"
+        },
+        "metric": {
+          "start": 10,
+          "end": 15,
+          "literal": "speed"
+        },
+        "operator": {
+          "start": 26,
+          "end": 28,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 29,
+          "end": 34,
+          "literal": "11.25"
+        },
+        "threshold_unit": {
+          "start": 63,
+          "end": 64,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 60,
+          "end": 62,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 63,
+          "end": 64,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "valve",
+      "metric": "speed"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "needs_review",
+      "reason": "typed_anchor_mismatch",
+      "fields": [
+        "threshold_unit"
+      ]
+    }
+  },
+  {
+    "id": "scierie-valid",
+    "language": "fr",
+    "judgment": "canonical_valid",
+    "record": {
+      "source_id": "fixture-scierie",
+      "revision": "e758995508c913ee1813bce996821be48564ee45f4619bc52fe0b18716183f32",
+      "text": "Sur scierie, drift doit rester <= 11 s durant une fenêtre de 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-scierie",
+      "revision": "e758995508c913ee1813bce996821be48564ee45f4619bc52fe0b18716183f32",
+      "anchors": {
+        "service": {
+          "start": 4,
+          "end": 11,
+          "literal": "scierie"
+        },
+        "metric": {
+          "start": 13,
+          "end": 18,
+          "literal": "drift"
+        },
+        "operator": {
+          "start": 31,
+          "end": 33,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 34,
+          "end": 36,
+          "literal": "11"
+        },
+        "threshold_unit": {
+          "start": 37,
+          "end": 38,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 62,
+          "end": 64,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 65,
+          "end": 66,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "scierie",
+      "metric": "drift"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "consistent",
+      "reason": "all_typed_anchors_exact"
+    }
+  },
+  {
+    "id": "scierie-corrupt",
+    "language": "fr",
+    "judgment": "wrong_role",
+    "record": {
+      "source_id": "fixture-scierie",
+      "revision": "e758995508c913ee1813bce996821be48564ee45f4619bc52fe0b18716183f32",
+      "text": "Sur scierie, drift doit rester <= 11 s durant une fenêtre de 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-scierie",
+      "revision": "e758995508c913ee1813bce996821be48564ee45f4619bc52fe0b18716183f32",
+      "anchors": {
+        "service": {
+          "start": 4,
+          "end": 11,
+          "literal": "scierie"
+        },
+        "metric": {
+          "start": 13,
+          "end": 18,
+          "literal": "drift"
+        },
+        "operator": {
+          "start": 31,
+          "end": 33,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 34,
+          "end": 36,
+          "literal": "11"
+        },
+        "threshold_unit": {
+          "start": 37,
+          "end": 38,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 62,
+          "end": 64,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 37,
+          "end": 38,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "scierie",
+      "metric": "drift"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "needs_review",
+      "reason": "typed_anchor_mismatch",
+      "fields": [
+        "duration_unit"
+      ]
+    }
+  },
+  {
+    "id": "potager-valid",
+    "language": "fr",
+    "judgment": "canonical_valid",
+    "record": {
+      "source_id": "fixture-potager",
+      "revision": "236e26190f8c13361eedbf26a2145fff7d2c57aca6d5f3244a89f4283e8b776c",
+      "text": "Sur potager, pulse doit rester <= 11,25 s durant une fenêtre de 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-potager",
+      "revision": "236e26190f8c13361eedbf26a2145fff7d2c57aca6d5f3244a89f4283e8b776c",
+      "anchors": {
+        "service": {
+          "start": 4,
+          "end": 11,
+          "literal": "potager"
+        },
+        "metric": {
+          "start": 13,
+          "end": 18,
+          "literal": "pulse"
+        },
+        "operator": {
+          "start": 31,
+          "end": 33,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 34,
+          "end": 39,
+          "literal": "11,25"
+        },
+        "threshold_unit": {
+          "start": 40,
+          "end": 41,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 65,
+          "end": 67,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 68,
+          "end": 69,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "potager",
+      "metric": "pulse"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "consistent",
+      "reason": "all_typed_anchors_exact"
+    }
+  },
+  {
+    "id": "potager-corrupt",
+    "language": "fr",
+    "judgment": "wrong_role",
+    "record": {
+      "source_id": "fixture-potager",
+      "revision": "236e26190f8c13361eedbf26a2145fff7d2c57aca6d5f3244a89f4283e8b776c",
+      "text": "Sur potager, pulse doit rester <= 11,25 s durant une fenêtre de 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-potager",
+      "revision": "236e26190f8c13361eedbf26a2145fff7d2c57aca6d5f3244a89f4283e8b776c",
+      "anchors": {
+        "service": {
+          "start": 4,
+          "end": 11,
+          "literal": "potager"
+        },
+        "metric": {
+          "start": 13,
+          "end": 18,
+          "literal": "pulse"
+        },
+        "operator": {
+          "start": 31,
+          "end": 33,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 34,
+          "end": 39,
+          "literal": "11,25"
+        },
+        "threshold_unit": {
+          "start": 40,
+          "end": 41,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 34,
+          "end": 36,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 68,
+          "end": 69,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "potager",
+      "metric": "pulse"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "needs_review",
+      "reason": "typed_anchor_mismatch",
+      "fields": [
+        "duration_value"
+      ]
+    }
+  },
+  {
+    "id": "dynamo-valid",
+    "language": "fr",
+    "judgment": "canonical_valid",
+    "record": {
+      "source_id": "fixture-dynamo",
+      "revision": "56039b4a65cf491d2a7a3fc5494a2e4b959e6e7423384db9679f1117986bf33a",
+      "text": "Sur dynamo, skew doit rester <= 11,25 s durant une fenêtre de 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-dynamo",
+      "revision": "56039b4a65cf491d2a7a3fc5494a2e4b959e6e7423384db9679f1117986bf33a",
+      "anchors": {
+        "service": {
+          "start": 4,
+          "end": 10,
+          "literal": "dynamo"
+        },
+        "metric": {
+          "start": 12,
+          "end": 16,
+          "literal": "skew"
+        },
+        "operator": {
+          "start": 29,
+          "end": 31,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 32,
+          "end": 37,
+          "literal": "11,25"
+        },
+        "threshold_unit": {
+          "start": 38,
+          "end": 39,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 63,
+          "end": 65,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 66,
+          "end": 67,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "dynamo",
+      "metric": "skew"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "consistent",
+      "reason": "all_typed_anchors_exact"
+    }
+  },
+  {
+    "id": "dynamo-corrupt",
+    "language": "fr",
+    "judgment": "wrong_role",
+    "record": {
+      "source_id": "fixture-dynamo",
+      "revision": "56039b4a65cf491d2a7a3fc5494a2e4b959e6e7423384db9679f1117986bf33a",
+      "text": "Sur dynamo, skew doit rester <= 11,25 s durant une fenêtre de 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-dynamo",
+      "revision": "56039b4a65cf491d2a7a3fc5494a2e4b959e6e7423384db9679f1117986bf33a",
+      "anchors": {
+        "service": {
+          "start": 4,
+          "end": 10,
+          "literal": "dynamo"
+        },
+        "metric": {
+          "start": 12,
+          "end": 16,
+          "literal": "skew"
+        },
+        "operator": {
+          "start": 29,
+          "end": 31,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 32,
+          "end": 33,
+          "literal": "1"
+        },
+        "threshold_unit": {
+          "start": 38,
+          "end": 39,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 63,
+          "end": 65,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 66,
+          "end": 67,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "dynamo",
+      "metric": "skew"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "needs_review",
+      "reason": "typed_anchor_mismatch",
+      "fields": [
+        "threshold_value"
+      ]
+    }
+  },
+  {
+    "id": "borne-valid",
+    "language": "fr",
+    "judgment": "canonical_valid",
+    "record": {
+      "source_id": "fixture-borne",
+      "revision": "821952ea2619b346a5b9493a5afef34216b32ab57c399955b22d209c0b70be6c",
+      "text": "Sur borne, jitter doit rester <= 11 s durant une fenêtre de 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-borne",
+      "revision": "821952ea2619b346a5b9493a5afef34216b32ab57c399955b22d209c0b70be6c",
+      "anchors": {
+        "service": {
+          "start": 4,
+          "end": 9,
+          "literal": "borne"
+        },
+        "metric": {
+          "start": 11,
+          "end": 17,
+          "literal": "jitter"
+        },
+        "operator": {
+          "start": 30,
+          "end": 32,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 33,
+          "end": 35,
+          "literal": "11"
+        },
+        "threshold_unit": {
+          "start": 36,
+          "end": 37,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 61,
+          "end": 63,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 64,
+          "end": 65,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "borne",
+      "metric": "jitter"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "consistent",
+      "reason": "all_typed_anchors_exact"
+    }
+  },
+  {
+    "id": "borne-corrupt",
+    "language": "fr",
+    "judgment": "wrong_role",
+    "record": {
+      "source_id": "fixture-borne",
+      "revision": "821952ea2619b346a5b9493a5afef34216b32ab57c399955b22d209c0b70be6c",
+      "text": "Sur borne, jitter doit rester <= 11 s durant une fenêtre de 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-borne",
+      "revision": "821952ea2619b346a5b9493a5afef34216b32ab57c399955b22d209c0b70be6c",
+      "anchors": {
+        "service": {
+          "start": 4,
+          "end": 9,
+          "literal": "borne"
+        },
+        "metric": {
+          "start": 11,
+          "end": 17,
+          "literal": "jitter"
+        },
+        "operator": {
+          "start": 30,
+          "end": 32,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 33,
+          "end": 35,
+          "literal": "11"
+        },
+        "threshold_unit": {
+          "start": 64,
+          "end": 65,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 61,
+          "end": 63,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 64,
+          "end": 65,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "borne",
+      "metric": "jitter"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "needs_review",
+      "reason": "typed_anchor_mismatch",
+      "fields": [
+        "threshold_unit"
+      ]
+    }
+  },
+  {
+    "id": "fontaine-valid",
+    "language": "fr",
+    "judgment": "canonical_valid",
+    "record": {
+      "source_id": "fixture-fontaine",
+      "revision": "1e2e97594afa4997eae526fdb86615b17b1704e713befb0da4c558bf477189f8",
+      "text": "Sur fontaine, stress doit rester <= 11,25 s durant une fenêtre de 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-fontaine",
+      "revision": "1e2e97594afa4997eae526fdb86615b17b1704e713befb0da4c558bf477189f8",
+      "anchors": {
+        "service": {
+          "start": 4,
+          "end": 12,
+          "literal": "fontaine"
+        },
+        "metric": {
+          "start": 14,
+          "end": 20,
+          "literal": "stress"
+        },
+        "operator": {
+          "start": 33,
+          "end": 35,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 36,
+          "end": 41,
+          "literal": "11,25"
+        },
+        "threshold_unit": {
+          "start": 42,
+          "end": 43,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 67,
+          "end": 69,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 70,
+          "end": 71,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "fontaine",
+      "metric": "stress"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "consistent",
+      "reason": "all_typed_anchors_exact"
+    }
+  },
+  {
+    "id": "fontaine-corrupt",
+    "language": "fr",
+    "judgment": "wrong_role",
+    "record": {
+      "source_id": "fixture-fontaine",
+      "revision": "1e2e97594afa4997eae526fdb86615b17b1704e713befb0da4c558bf477189f8",
+      "text": "Sur fontaine, stress doit rester <= 11,25 s durant une fenêtre de 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-fontaine",
+      "revision": "1e2e97594afa4997eae526fdb86615b17b1704e713befb0da4c558bf477189f8",
+      "anchors": {
+        "service": {
+          "start": 4,
+          "end": 12,
+          "literal": "fontaine"
+        },
+        "metric": {
+          "start": 14,
+          "end": 20,
+          "literal": "stress"
+        },
+        "operator": {
+          "start": 33,
+          "end": 35,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 36,
+          "end": 41,
+          "literal": "11,25"
+        },
+        "threshold_unit": {
+          "start": 42,
+          "end": 43,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 67,
+          "end": 69,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 42,
+          "end": 43,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "fontaine",
+      "metric": "stress"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "needs_review",
+      "reason": "typed_anchor_mismatch",
+      "fields": [
+        "duration_unit"
+      ]
+    }
+  },
+  {
+    "id": "barometre-valid",
+    "language": "fr",
+    "judgment": "canonical_valid",
+    "record": {
+      "source_id": "fixture-barometre",
+      "revision": "9d873b08111a88e3fdbaf9b3adeb5c87e3061dd6bf554d7cf7dcd6405f6ba914",
+      "text": "Sur barometre, phase doit rester <= 11,25 s durant une fenêtre de 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-barometre",
+      "revision": "9d873b08111a88e3fdbaf9b3adeb5c87e3061dd6bf554d7cf7dcd6405f6ba914",
+      "anchors": {
+        "service": {
+          "start": 4,
+          "end": 13,
+          "literal": "barometre"
+        },
+        "metric": {
+          "start": 15,
+          "end": 20,
+          "literal": "phase"
+        },
+        "operator": {
+          "start": 33,
+          "end": 35,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 36,
+          "end": 41,
+          "literal": "11,25"
+        },
+        "threshold_unit": {
+          "start": 42,
+          "end": 43,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 67,
+          "end": 69,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 70,
+          "end": 71,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "barometre",
+      "metric": "phase"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "consistent",
+      "reason": "all_typed_anchors_exact"
+    }
+  },
+  {
+    "id": "barometre-corrupt",
+    "language": "fr",
+    "judgment": "wrong_role",
+    "record": {
+      "source_id": "fixture-barometre",
+      "revision": "9d873b08111a88e3fdbaf9b3adeb5c87e3061dd6bf554d7cf7dcd6405f6ba914",
+      "text": "Sur barometre, phase doit rester <= 11,25 s durant une fenêtre de 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-barometre",
+      "revision": "9d873b08111a88e3fdbaf9b3adeb5c87e3061dd6bf554d7cf7dcd6405f6ba914",
+      "anchors": {
+        "service": {
+          "start": 4,
+          "end": 13,
+          "literal": "barometre"
+        },
+        "metric": {
+          "start": 15,
+          "end": 20,
+          "literal": "phase"
+        },
+        "operator": {
+          "start": 33,
+          "end": 35,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 36,
+          "end": 41,
+          "literal": "11,25"
+        },
+        "threshold_unit": {
+          "start": 42,
+          "end": 43,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 36,
+          "end": 38,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 70,
+          "end": 71,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "barometre",
+      "metric": "phase"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "needs_review",
+      "reason": "typed_anchor_mismatch",
+      "fields": [
+        "duration_value"
+      ]
+    }
+  },
+  {
+    "id": "cloche-valid",
+    "language": "fr",
+    "judgment": "natural_valid",
+    "record": {
+      "source_id": "fixture-cloche",
+      "revision": "3a4052decbaad22b4694ef4cc2ec8ddd8560b0f619e31d36d183f1d2e2780429",
+      "text": "Pour cloche, maintenir pressure <= 11 s pendant 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-cloche",
+      "revision": "3a4052decbaad22b4694ef4cc2ec8ddd8560b0f619e31d36d183f1d2e2780429",
+      "anchors": {
+        "service": {
+          "start": 5,
+          "end": 11,
+          "literal": "cloche"
+        },
+        "metric": {
+          "start": 23,
+          "end": 31,
+          "literal": "pressure"
+        },
+        "operator": {
+          "start": 32,
+          "end": 34,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 35,
+          "end": 37,
+          "literal": "11"
+        },
+        "threshold_unit": {
+          "start": 38,
+          "end": 39,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 48,
+          "end": 50,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 51,
+          "end": 52,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "cloche",
+      "metric": "pressure"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "needs_review",
+      "reason": "unsupported_or_ambiguous_context"
+    }
+  },
+  {
+    "id": "cloche-corrupt",
+    "language": "fr",
+    "judgment": "wrong_role",
+    "record": {
+      "source_id": "fixture-cloche",
+      "revision": "11f85094aa03888a176ba40b12bbd8240f40c1c960cba3da8f45a8253e808ac7",
+      "text": "Sur cloche, pressure doit rester <= 11 s durant une fenêtre de 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-cloche",
+      "revision": "11f85094aa03888a176ba40b12bbd8240f40c1c960cba3da8f45a8253e808ac7",
+      "anchors": {
+        "service": {
+          "start": 4,
+          "end": 10,
+          "literal": "cloche"
+        },
+        "metric": {
+          "start": 12,
+          "end": 20,
+          "literal": "pressure"
+        },
+        "operator": {
+          "start": 33,
+          "end": 35,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 36,
+          "end": 37,
+          "literal": "1"
+        },
+        "threshold_unit": {
+          "start": 39,
+          "end": 40,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 64,
+          "end": 66,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 67,
+          "end": 68,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "cloche",
+      "metric": "pressure"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "needs_review",
+      "reason": "typed_anchor_mismatch",
+      "fields": [
+        "threshold_value"
+      ]
+    }
+  },
+  {
+    "id": "navette-valid",
+    "language": "fr",
+    "judgment": "natural_valid",
+    "record": {
+      "source_id": "fixture-navette",
+      "revision": "cbf4ea0211e710270507c8d900191f0f54f6374e24d66e2d3cfbc155972a9496",
+      "text": "Pour navette, maintenir speed <= 11,25 s pendant 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-navette",
+      "revision": "cbf4ea0211e710270507c8d900191f0f54f6374e24d66e2d3cfbc155972a9496",
+      "anchors": {
+        "service": {
+          "start": 5,
+          "end": 12,
+          "literal": "navette"
+        },
+        "metric": {
+          "start": 24,
+          "end": 29,
+          "literal": "speed"
+        },
+        "operator": {
+          "start": 30,
+          "end": 32,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 33,
+          "end": 38,
+          "literal": "11,25"
+        },
+        "threshold_unit": {
+          "start": 39,
+          "end": 40,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 49,
+          "end": 51,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 52,
+          "end": 53,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "navette",
+      "metric": "speed"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "needs_review",
+      "reason": "unsupported_or_ambiguous_context"
+    }
+  },
+  {
+    "id": "navette-corrupt",
+    "language": "fr",
+    "judgment": "wrong_role",
+    "record": {
+      "source_id": "fixture-navette",
+      "revision": "19c084d71dfb4ff0f42838ed916360186a385a21d257a44bca654617257daced",
+      "text": "Sur navette, speed doit rester <= 11,25 s durant une fenêtre de 11 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-navette",
+      "revision": "19c084d71dfb4ff0f42838ed916360186a385a21d257a44bca654617257daced",
+      "anchors": {
+        "service": {
+          "start": 4,
+          "end": 11,
+          "literal": "navette"
+        },
+        "metric": {
+          "start": 13,
+          "end": 18,
+          "literal": "speed"
+        },
+        "operator": {
+          "start": 31,
+          "end": 33,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 34,
+          "end": 39,
+          "literal": "11,25"
+        },
+        "threshold_unit": {
+          "start": 68,
+          "end": 69,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 65,
+          "end": 67,
+          "literal": "11"
+        },
+        "duration_unit": {
+          "start": 68,
+          "end": 69,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "navette",
+      "metric": "speed"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "needs_review",
+      "reason": "typed_anchor_mismatch",
+      "fields": [
+        "threshold_unit"
+      ]
+    }
+  },
+  {
+    "id": "stale",
+    "language": "en",
+    "judgment": "invalid_control",
+    "record": {
+      "source_id": "fixture-stale",
+      "revision": "58b534b28c3efa8bcc9f66bbbb2b387b85330e2c5b742fa8eafd1143494c7e0f",
+      "text": "On stale, density must stay <= 21 s throughout a window of 65 s.",
+      "normative": true,
+      "current": false
+    },
+    "candidate": {
+      "source_id": "fixture-stale",
+      "revision": "58b534b28c3efa8bcc9f66bbbb2b387b85330e2c5b742fa8eafd1143494c7e0f",
+      "anchors": {
+        "service": {
+          "start": 3,
+          "end": 8,
+          "literal": "stale"
+        },
+        "metric": {
+          "start": 10,
+          "end": 17,
+          "literal": "density"
+        },
+        "operator": {
+          "start": 28,
+          "end": 30,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 31,
+          "end": 33,
+          "literal": "21"
+        },
+        "threshold_unit": {
+          "start": 34,
+          "end": 35,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 59,
+          "end": 61,
+          "literal": "65"
+        },
+        "duration_unit": {
+          "start": 62,
+          "end": 63,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "stale",
+      "metric": "density"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "needs_review",
+      "reason": "ineligible_source"
+    }
+  },
+  {
+    "id": "notnorm",
+    "language": "fr",
+    "judgment": "invalid_control",
+    "record": {
+      "source_id": "fixture-notnorm",
+      "revision": "4b735c0ac926e8dc43f157127d91bbd76ffddbb7b20acd5106046ba8df1e2567",
+      "text": "Sur notnorm, density doit rester <= 21 s durant une fenêtre de 65 s.",
+      "normative": false,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-notnorm",
+      "revision": "4b735c0ac926e8dc43f157127d91bbd76ffddbb7b20acd5106046ba8df1e2567",
+      "anchors": {
+        "service": {
+          "start": 4,
+          "end": 11,
+          "literal": "notnorm"
+        },
+        "metric": {
+          "start": 13,
+          "end": 20,
+          "literal": "density"
+        },
+        "operator": {
+          "start": 33,
+          "end": 35,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 36,
+          "end": 38,
+          "literal": "21"
+        },
+        "threshold_unit": {
+          "start": 39,
+          "end": 40,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 64,
+          "end": 66,
+          "literal": "65"
+        },
+        "duration_unit": {
+          "start": 67,
+          "end": 68,
+          "literal": "s"
+        }
+      }
+    },
+    "scope": {
+      "service": "notnorm",
+      "metric": "density"
+    },
+    "byte_issue": null,
+    "typed_result": {
+      "status": "needs_review",
+      "reason": "ineligible_source"
+    }
+  },
+  {
+    "id": "shape",
+    "language": "en",
+    "judgment": "invalid_control",
+    "record": {
+      "source_id": "fixture-shape",
+      "revision": "7d84ce23275536a4ac1e0a52ae838617167c8289f4565f0b9d36c7bf8d051538",
+      "text": "On shape, density must stay <= 21 s throughout a window of 65 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-shape",
+      "revision": "7d84ce23275536a4ac1e0a52ae838617167c8289f4565f0b9d36c7bf8d051538",
+      "anchors": {
+        "service": {
+          "start": 3,
+          "end": 8,
+          "literal": "shape"
+        },
+        "metric": {
+          "start": 10,
+          "end": 17,
+          "literal": "density"
+        },
+        "operator": {
+          "start": 28,
+          "end": 30,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 31,
+          "end": 33,
+          "literal": "21"
+        },
+        "threshold_unit": {
+          "start": 34,
+          "end": 35,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 59,
+          "end": 61,
+          "literal": "65"
+        }
+      }
+    },
+    "scope": {
+      "service": "shape",
+      "metric": "density"
+    },
+    "byte_issue": "invalid_anchor_fields",
+    "typed_result": {
+      "status": "needs_review",
+      "reason": "invalid_anchor_fields"
+    }
+  },
+  {
+    "id": "offset",
+    "language": "fr",
+    "judgment": "invalid_control",
+    "record": {
+      "source_id": "fixture-offset",
+      "revision": "43580a526f4f048046168938a1830cac4ac9287268ca9c019179aa4cbb4bc0cd",
+      "text": "Sur offset, density doit rester <= 21 s durant une fenêtre de 65 s.",
+      "normative": true,
+      "current": true
+    },
+    "candidate": {
+      "source_id": "fixture-offset",
+      "revision": "43580a526f4f048046168938a1830cac4ac9287268ca9c019179aa4cbb4bc0cd",
+      "anchors": {
+        "service": {
+          "start": 4,
+          "end": 10,
+          "literal": "offset"
+        },
+        "metric": {
+          "start": 12,
+          "end": 19,
+          "literal": "density"
+        },
+        "operator": {
+          "start": 32,
+          "end": 34,
+          "literal": "<="
+        },
+        "threshold_value": {
+          "start": 35,
+          "end": 37,
+          "literal": "21"
+        },
+        "threshold_unit": {
+          "start": 38,
+          "end": 39,
+          "literal": "s"
+        },
+        "duration_value": {
+          "start": 63,
+          "end": 65,
+          "literal": "65"
+        },
+        "duration_unit": {
+          "start": 55,
+          "end": 56,
+          "literal": "ê"
+        }
+      }
+    },
+    "scope": {
+      "service": "offset",
+      "metric": "density"
+    },
+    "byte_issue": "invalid_utf8_boundary",
+    "typed_result": {
+      "status": "needs_review",
+      "reason": "invalid_utf8_boundary"
+    }
+  }
+]
