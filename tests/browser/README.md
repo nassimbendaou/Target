@@ -1,0 +1,12 @@
+# Mocked browser regression
+
+From the repository root, with Python Playwright and its Chromium browser available:
+
+```sh
+python tests/browser/jobs_notice.py
+```
+
+Set `TARGET_TEST_CHROMIUM` to use an existing compatible Chromium executable.
+This check intercepts all requests. It does not start the API, connect to
+Keycloak, or launch a job. It is an optional browser check, separate from the
+normal Node and backend test suites.
