@@ -1,0 +1,26 @@
+[
+  {
+    "id": "dev-01",
+    "preferred_ref": "source-dev-01-b",
+    "rejected_ref": "source-dev-01-a",
+    "decision": "reviewed"
+  },
+  {
+    "id": "dev-02",
+    "preferred_ref": "source-dev-02-a",
+    "rejected_ref": "source-dev-02-b",
+    "decision": "reviewed"
+  },
+  {
+    "id": "dev-03",
+    "preferred_ref": "source-dev-03-b",
+    "rejected_ref": "source-dev-03-a",
+    "decision": "reviewed"
+  },
+  {
+    "id": "dev-04",
+    "preferred_ref": "source-dev-04-a",
+    "rejected_ref": "source-dev-04-b",
+    "decision": "reviewed"
+  }
+]

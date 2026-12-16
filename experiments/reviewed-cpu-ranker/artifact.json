@@ -1,0 +1,38 @@
+{
+  "dataset_sha256": "13401f444f191befe72acbe40ce333fcba161a98758db30ea46f81400da7b3f9",
+  "domains": 4,
+  "epochs": 240,
+  "features": [
+    "bm25",
+    "coverage",
+    "trigrams",
+    "phrase",
+    "numbers",
+    "conciseness",
+    "concepts"
+  ],
+  "fixed_weights": [
+    0.54,
+    0.18,
+    0.04,
+    0.06,
+    0.04,
+    0.04,
+    0.1
+  ],
+  "l2": 0.035,
+  "model_version": "target-reviewed-ranknet-v1",
+  "pairs": 16,
+  "step": 0.35,
+  "trainer_sha256": "64bfb4b269054cb8982e2a6fe86f2c10434d740758ac782bd35a7887742559a6",
+  "weights": [
+    -1.794463872454,
+    -1.014169702844,
+    -1.439410441499,
+    -0.583046169757,
+    0.0,
+    0.461191286084,
+    -0.233541563557
+  ],
+  "weights_sha256": "3a5f3be27633cf4501ccb047b47567e42d8daa402453d59809945d03bfa7cba2"
+}

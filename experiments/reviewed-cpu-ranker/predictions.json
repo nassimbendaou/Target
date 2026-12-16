@@ -1,0 +1,1410 @@
+{
+  "audit": {
+    "q61-06eb8e26ca1db8": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-08a387ff8a7bce": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-0b8fac3fdd8177": {
+      "exact_scope_candidates": 0,
+      "input_sources": 5,
+      "offering_candidates": 0
+    },
+    "q61-21e153ecfcf1e7": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-2532bb416d7ce6": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-262d69a81c771a": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-34415964f8022c": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-34d4f3a43cddfe": {
+      "exact_scope_candidates": 0,
+      "input_sources": 5,
+      "offering_candidates": 0
+    },
+    "q61-367ef65a5827bb": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-3b4466e6d0c3ee": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-3de44ed729713b": {
+      "exact_scope_candidates": 0,
+      "input_sources": 5,
+      "offering_candidates": 0
+    },
+    "q61-49537e4bb4c8fe": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-4a01ea2aa0646c": {
+      "exact_scope_candidates": 0,
+      "input_sources": 5,
+      "offering_candidates": 0
+    },
+    "q61-4a5ebb9c857eea": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-4b900fb91c1b82": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-5145937ba49200": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-53975b3cc4b09b": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-57938fc802963f": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-599a6dacc3cbb8": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-5e3c76273aaf05": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-61378214fb97d7": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-62228612870a33": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-6fa5891e12c184": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-7b460050891ce6": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-7c6cc909be095d": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-83be80c13888ba": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-8d77d7b5108a93": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-9547e9997bb3f5": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-a2adffe000b722": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-a2b6f2fb021f74": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-a7fcd62982163e": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-a96708063f0972": {
+      "exact_scope_candidates": 0,
+      "input_sources": 5,
+      "offering_candidates": 0
+    },
+    "q61-aec186090a9137": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-b0d11f154a7827": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-b87540571d0c32": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-bc6dd463c0a3b3": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-c007ce0fcc732b": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-c36360ea9e2bec": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-cecd491625b259": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-d49732cde8b5e6": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-d9ac9171230762": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-ddfe46445924bf": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-e30c74986df950": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-e690680f72ca16": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-e71c3bc5ad85a0": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-ea6e60a65f0efd": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-ef91bdb9185655": {
+      "exact_scope_candidates": 2,
+      "input_sources": 5,
+      "offering_candidates": 2
+    },
+    "q61-fdfb77eaa92dfb": {
+      "exact_scope_candidates": 0,
+      "input_sources": 5,
+      "offering_candidates": 0
+    }
+  },
+  "predictions": {
+    "blend": [
+      {
+        "id": "q61-9547e9997bb3f5",
+        "offered_ref": "source-blind61-a28eaaa50bf5e4"
+      },
+      {
+        "id": "q61-4a5ebb9c857eea",
+        "offered_ref": "source-blind61-d887d989a6cb1a"
+      },
+      {
+        "id": "q61-e30c74986df950",
+        "offered_ref": "source-blind61-62ebb72b94bfa2"
+      },
+      {
+        "id": "q61-a7fcd62982163e",
+        "offered_ref": "source-blind61-c791935fa76f70"
+      },
+      {
+        "id": "q61-e71c3bc5ad85a0",
+        "offered_ref": "source-blind61-fb70c541677c2e"
+      },
+      {
+        "id": "q61-bc6dd463c0a3b3",
+        "offered_ref": "source-blind61-35457d6ac0b712"
+      },
+      {
+        "id": "q61-62228612870a33",
+        "offered_ref": "source-blind61-95b54bb75ed30c"
+      },
+      {
+        "id": "q61-aec186090a9137",
+        "offered_ref": "source-blind61-7f9e657f540457"
+      },
+      {
+        "id": "q61-cecd491625b259",
+        "offered_ref": "source-blind61-8b2cbd3952a232"
+      },
+      {
+        "id": "q61-34d4f3a43cddfe",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-ea6e60a65f0efd",
+        "offered_ref": "source-blind61-6ec19334780d50"
+      },
+      {
+        "id": "q61-7b460050891ce6",
+        "offered_ref": "source-blind61-5bbe66c8ce95f0"
+      },
+      {
+        "id": "q61-599a6dacc3cbb8",
+        "offered_ref": "source-blind61-255e26e9830a9a"
+      },
+      {
+        "id": "q61-367ef65a5827bb",
+        "offered_ref": "source-blind61-164d58bb08ae77"
+      },
+      {
+        "id": "q61-49537e4bb4c8fe",
+        "offered_ref": "source-blind61-bea908f7ff0748"
+      },
+      {
+        "id": "q61-3b4466e6d0c3ee",
+        "offered_ref": "source-blind61-edaf12c29c1903"
+      },
+      {
+        "id": "q61-08a387ff8a7bce",
+        "offered_ref": "source-blind61-3d70d8c519b9bf"
+      },
+      {
+        "id": "q61-a2adffe000b722",
+        "offered_ref": "source-blind61-8987cdd23f46c7"
+      },
+      {
+        "id": "q61-ef91bdb9185655",
+        "offered_ref": "source-blind61-ad88120d9e98dd"
+      },
+      {
+        "id": "q61-61378214fb97d7",
+        "offered_ref": "source-blind61-d46d285e176fe8"
+      },
+      {
+        "id": "q61-0b8fac3fdd8177",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-d9ac9171230762",
+        "offered_ref": "source-blind61-169f4f8ad1d6a2"
+      },
+      {
+        "id": "q61-b87540571d0c32",
+        "offered_ref": "source-blind61-bcce87c78ce16c"
+      },
+      {
+        "id": "q61-06eb8e26ca1db8",
+        "offered_ref": "source-blind61-f9e4844a97a251"
+      },
+      {
+        "id": "q61-4a01ea2aa0646c",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-c36360ea9e2bec",
+        "offered_ref": "source-blind61-cdbf7d350015cb"
+      },
+      {
+        "id": "q61-ddfe46445924bf",
+        "offered_ref": "source-blind61-c107aef75bbe75"
+      },
+      {
+        "id": "q61-34415964f8022c",
+        "offered_ref": "source-blind61-65e867fe099708"
+      },
+      {
+        "id": "q61-6fa5891e12c184",
+        "offered_ref": "source-blind61-922273add63e5b"
+      },
+      {
+        "id": "q61-5e3c76273aaf05",
+        "offered_ref": "source-blind61-5aaef3fe538de2"
+      },
+      {
+        "id": "q61-5145937ba49200",
+        "offered_ref": "source-blind61-4ad6f1869df202"
+      },
+      {
+        "id": "q61-57938fc802963f",
+        "offered_ref": "source-blind61-7ecdbf5c9fcf03"
+      },
+      {
+        "id": "q61-262d69a81c771a",
+        "offered_ref": "source-blind61-2ed7d6e2ae991c"
+      },
+      {
+        "id": "q61-d49732cde8b5e6",
+        "offered_ref": "source-blind61-4747c5d80b29f9"
+      },
+      {
+        "id": "q61-3de44ed729713b",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-e690680f72ca16",
+        "offered_ref": "source-blind61-796806573b8949"
+      },
+      {
+        "id": "q61-7c6cc909be095d",
+        "offered_ref": "source-blind61-911a1d9969de0e"
+      },
+      {
+        "id": "q61-8d77d7b5108a93",
+        "offered_ref": "source-blind61-364c96d9e7965a"
+      },
+      {
+        "id": "q61-b0d11f154a7827",
+        "offered_ref": "source-blind61-2a7a9ae0a70f92"
+      },
+      {
+        "id": "q61-a2b6f2fb021f74",
+        "offered_ref": "source-blind61-8a4ee135dbcfc4"
+      },
+      {
+        "id": "q61-53975b3cc4b09b",
+        "offered_ref": "source-blind61-0c91b4d626d0c7"
+      },
+      {
+        "id": "q61-83be80c13888ba",
+        "offered_ref": "source-blind61-a11d22715079b4"
+      },
+      {
+        "id": "q61-21e153ecfcf1e7",
+        "offered_ref": "source-blind61-33b2779cc24ad8"
+      },
+      {
+        "id": "q61-c007ce0fcc732b",
+        "offered_ref": "source-blind61-37df6d602ceef3"
+      },
+      {
+        "id": "q61-2532bb416d7ce6",
+        "offered_ref": "source-blind61-d0158002b5c6e9"
+      },
+      {
+        "id": "q61-fdfb77eaa92dfb",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-a96708063f0972",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-4b900fb91c1b82",
+        "offered_ref": "source-blind61-22874bf0b2b011"
+      }
+    ],
+    "bm25": [
+      {
+        "id": "q61-9547e9997bb3f5",
+        "offered_ref": "source-blind61-a28eaaa50bf5e4"
+      },
+      {
+        "id": "q61-4a5ebb9c857eea",
+        "offered_ref": "source-blind61-d887d989a6cb1a"
+      },
+      {
+        "id": "q61-e30c74986df950",
+        "offered_ref": "source-blind61-62ebb72b94bfa2"
+      },
+      {
+        "id": "q61-a7fcd62982163e",
+        "offered_ref": "source-blind61-c791935fa76f70"
+      },
+      {
+        "id": "q61-e71c3bc5ad85a0",
+        "offered_ref": "source-blind61-fb70c541677c2e"
+      },
+      {
+        "id": "q61-bc6dd463c0a3b3",
+        "offered_ref": "source-blind61-35457d6ac0b712"
+      },
+      {
+        "id": "q61-62228612870a33",
+        "offered_ref": "source-blind61-95b54bb75ed30c"
+      },
+      {
+        "id": "q61-aec186090a9137",
+        "offered_ref": "source-blind61-7f9e657f540457"
+      },
+      {
+        "id": "q61-cecd491625b259",
+        "offered_ref": "source-blind61-8b2cbd3952a232"
+      },
+      {
+        "id": "q61-34d4f3a43cddfe",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-ea6e60a65f0efd",
+        "offered_ref": "source-blind61-6ec19334780d50"
+      },
+      {
+        "id": "q61-7b460050891ce6",
+        "offered_ref": "source-blind61-5bbe66c8ce95f0"
+      },
+      {
+        "id": "q61-599a6dacc3cbb8",
+        "offered_ref": "source-blind61-255e26e9830a9a"
+      },
+      {
+        "id": "q61-367ef65a5827bb",
+        "offered_ref": "source-blind61-164d58bb08ae77"
+      },
+      {
+        "id": "q61-49537e4bb4c8fe",
+        "offered_ref": "source-blind61-bea908f7ff0748"
+      },
+      {
+        "id": "q61-3b4466e6d0c3ee",
+        "offered_ref": "source-blind61-edaf12c29c1903"
+      },
+      {
+        "id": "q61-08a387ff8a7bce",
+        "offered_ref": "source-blind61-3d70d8c519b9bf"
+      },
+      {
+        "id": "q61-a2adffe000b722",
+        "offered_ref": "source-blind61-8987cdd23f46c7"
+      },
+      {
+        "id": "q61-ef91bdb9185655",
+        "offered_ref": "source-blind61-ad88120d9e98dd"
+      },
+      {
+        "id": "q61-61378214fb97d7",
+        "offered_ref": "source-blind61-d46d285e176fe8"
+      },
+      {
+        "id": "q61-0b8fac3fdd8177",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-d9ac9171230762",
+        "offered_ref": "source-blind61-169f4f8ad1d6a2"
+      },
+      {
+        "id": "q61-b87540571d0c32",
+        "offered_ref": "source-blind61-bcce87c78ce16c"
+      },
+      {
+        "id": "q61-06eb8e26ca1db8",
+        "offered_ref": "source-blind61-f9e4844a97a251"
+      },
+      {
+        "id": "q61-4a01ea2aa0646c",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-c36360ea9e2bec",
+        "offered_ref": "source-blind61-cdbf7d350015cb"
+      },
+      {
+        "id": "q61-ddfe46445924bf",
+        "offered_ref": "source-blind61-c107aef75bbe75"
+      },
+      {
+        "id": "q61-34415964f8022c",
+        "offered_ref": "source-blind61-65e867fe099708"
+      },
+      {
+        "id": "q61-6fa5891e12c184",
+        "offered_ref": "source-blind61-922273add63e5b"
+      },
+      {
+        "id": "q61-5e3c76273aaf05",
+        "offered_ref": "source-blind61-5aaef3fe538de2"
+      },
+      {
+        "id": "q61-5145937ba49200",
+        "offered_ref": "source-blind61-4ad6f1869df202"
+      },
+      {
+        "id": "q61-57938fc802963f",
+        "offered_ref": "source-blind61-7ecdbf5c9fcf03"
+      },
+      {
+        "id": "q61-262d69a81c771a",
+        "offered_ref": "source-blind61-2ed7d6e2ae991c"
+      },
+      {
+        "id": "q61-d49732cde8b5e6",
+        "offered_ref": "source-blind61-4747c5d80b29f9"
+      },
+      {
+        "id": "q61-3de44ed729713b",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-e690680f72ca16",
+        "offered_ref": "source-blind61-796806573b8949"
+      },
+      {
+        "id": "q61-7c6cc909be095d",
+        "offered_ref": "source-blind61-911a1d9969de0e"
+      },
+      {
+        "id": "q61-8d77d7b5108a93",
+        "offered_ref": "source-blind61-364c96d9e7965a"
+      },
+      {
+        "id": "q61-b0d11f154a7827",
+        "offered_ref": "source-blind61-2a7a9ae0a70f92"
+      },
+      {
+        "id": "q61-a2b6f2fb021f74",
+        "offered_ref": "source-blind61-8a4ee135dbcfc4"
+      },
+      {
+        "id": "q61-53975b3cc4b09b",
+        "offered_ref": "source-blind61-0c91b4d626d0c7"
+      },
+      {
+        "id": "q61-83be80c13888ba",
+        "offered_ref": "source-blind61-a11d22715079b4"
+      },
+      {
+        "id": "q61-21e153ecfcf1e7",
+        "offered_ref": "source-blind61-33b2779cc24ad8"
+      },
+      {
+        "id": "q61-c007ce0fcc732b",
+        "offered_ref": "source-blind61-37df6d602ceef3"
+      },
+      {
+        "id": "q61-2532bb416d7ce6",
+        "offered_ref": "source-blind61-d0158002b5c6e9"
+      },
+      {
+        "id": "q61-fdfb77eaa92dfb",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-a96708063f0972",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-4b900fb91c1b82",
+        "offered_ref": "source-blind61-22874bf0b2b011"
+      }
+    ],
+    "heuristic": [
+      {
+        "id": "q61-9547e9997bb3f5",
+        "offered_ref": "source-blind61-a28eaaa50bf5e4"
+      },
+      {
+        "id": "q61-4a5ebb9c857eea",
+        "offered_ref": "source-blind61-d887d989a6cb1a"
+      },
+      {
+        "id": "q61-e30c74986df950",
+        "offered_ref": "source-blind61-62ebb72b94bfa2"
+      },
+      {
+        "id": "q61-a7fcd62982163e",
+        "offered_ref": "source-blind61-c791935fa76f70"
+      },
+      {
+        "id": "q61-e71c3bc5ad85a0",
+        "offered_ref": "source-blind61-fb70c541677c2e"
+      },
+      {
+        "id": "q61-bc6dd463c0a3b3",
+        "offered_ref": "source-blind61-35457d6ac0b712"
+      },
+      {
+        "id": "q61-62228612870a33",
+        "offered_ref": "source-blind61-95b54bb75ed30c"
+      },
+      {
+        "id": "q61-aec186090a9137",
+        "offered_ref": "source-blind61-7f9e657f540457"
+      },
+      {
+        "id": "q61-cecd491625b259",
+        "offered_ref": "source-blind61-8b2cbd3952a232"
+      },
+      {
+        "id": "q61-34d4f3a43cddfe",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-ea6e60a65f0efd",
+        "offered_ref": "source-blind61-6ec19334780d50"
+      },
+      {
+        "id": "q61-7b460050891ce6",
+        "offered_ref": "source-blind61-5bbe66c8ce95f0"
+      },
+      {
+        "id": "q61-599a6dacc3cbb8",
+        "offered_ref": "source-blind61-255e26e9830a9a"
+      },
+      {
+        "id": "q61-367ef65a5827bb",
+        "offered_ref": "source-blind61-164d58bb08ae77"
+      },
+      {
+        "id": "q61-49537e4bb4c8fe",
+        "offered_ref": "source-blind61-bea908f7ff0748"
+      },
+      {
+        "id": "q61-3b4466e6d0c3ee",
+        "offered_ref": "source-blind61-edaf12c29c1903"
+      },
+      {
+        "id": "q61-08a387ff8a7bce",
+        "offered_ref": "source-blind61-3d70d8c519b9bf"
+      },
+      {
+        "id": "q61-a2adffe000b722",
+        "offered_ref": "source-blind61-8987cdd23f46c7"
+      },
+      {
+        "id": "q61-ef91bdb9185655",
+        "offered_ref": "source-blind61-ad88120d9e98dd"
+      },
+      {
+        "id": "q61-61378214fb97d7",
+        "offered_ref": "source-blind61-d46d285e176fe8"
+      },
+      {
+        "id": "q61-0b8fac3fdd8177",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-d9ac9171230762",
+        "offered_ref": "source-blind61-169f4f8ad1d6a2"
+      },
+      {
+        "id": "q61-b87540571d0c32",
+        "offered_ref": "source-blind61-bcce87c78ce16c"
+      },
+      {
+        "id": "q61-06eb8e26ca1db8",
+        "offered_ref": "source-blind61-f9e4844a97a251"
+      },
+      {
+        "id": "q61-4a01ea2aa0646c",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-c36360ea9e2bec",
+        "offered_ref": "source-blind61-cdbf7d350015cb"
+      },
+      {
+        "id": "q61-ddfe46445924bf",
+        "offered_ref": "source-blind61-c107aef75bbe75"
+      },
+      {
+        "id": "q61-34415964f8022c",
+        "offered_ref": "source-blind61-65e867fe099708"
+      },
+      {
+        "id": "q61-6fa5891e12c184",
+        "offered_ref": "source-blind61-922273add63e5b"
+      },
+      {
+        "id": "q61-5e3c76273aaf05",
+        "offered_ref": "source-blind61-5aaef3fe538de2"
+      },
+      {
+        "id": "q61-5145937ba49200",
+        "offered_ref": "source-blind61-4ad6f1869df202"
+      },
+      {
+        "id": "q61-57938fc802963f",
+        "offered_ref": "source-blind61-7ecdbf5c9fcf03"
+      },
+      {
+        "id": "q61-262d69a81c771a",
+        "offered_ref": "source-blind61-2ed7d6e2ae991c"
+      },
+      {
+        "id": "q61-d49732cde8b5e6",
+        "offered_ref": "source-blind61-4747c5d80b29f9"
+      },
+      {
+        "id": "q61-3de44ed729713b",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-e690680f72ca16",
+        "offered_ref": "source-blind61-796806573b8949"
+      },
+      {
+        "id": "q61-7c6cc909be095d",
+        "offered_ref": "source-blind61-911a1d9969de0e"
+      },
+      {
+        "id": "q61-8d77d7b5108a93",
+        "offered_ref": "source-blind61-364c96d9e7965a"
+      },
+      {
+        "id": "q61-b0d11f154a7827",
+        "offered_ref": "source-blind61-2a7a9ae0a70f92"
+      },
+      {
+        "id": "q61-a2b6f2fb021f74",
+        "offered_ref": "source-blind61-8a4ee135dbcfc4"
+      },
+      {
+        "id": "q61-53975b3cc4b09b",
+        "offered_ref": "source-blind61-0c91b4d626d0c7"
+      },
+      {
+        "id": "q61-83be80c13888ba",
+        "offered_ref": "source-blind61-a11d22715079b4"
+      },
+      {
+        "id": "q61-21e153ecfcf1e7",
+        "offered_ref": "source-blind61-33b2779cc24ad8"
+      },
+      {
+        "id": "q61-c007ce0fcc732b",
+        "offered_ref": "source-blind61-37df6d602ceef3"
+      },
+      {
+        "id": "q61-2532bb416d7ce6",
+        "offered_ref": "source-blind61-d0158002b5c6e9"
+      },
+      {
+        "id": "q61-fdfb77eaa92dfb",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-a96708063f0972",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-4b900fb91c1b82",
+        "offered_ref": "source-blind61-22874bf0b2b011"
+      }
+    ],
+    "mmarco": [
+      {
+        "id": "q61-9547e9997bb3f5",
+        "offered_ref": "source-blind61-a28eaaa50bf5e4"
+      },
+      {
+        "id": "q61-4a5ebb9c857eea",
+        "offered_ref": "source-blind61-d887d989a6cb1a"
+      },
+      {
+        "id": "q61-e30c74986df950",
+        "offered_ref": "source-blind61-62ebb72b94bfa2"
+      },
+      {
+        "id": "q61-a7fcd62982163e",
+        "offered_ref": "source-blind61-c791935fa76f70"
+      },
+      {
+        "id": "q61-e71c3bc5ad85a0",
+        "offered_ref": "source-blind61-fb70c541677c2e"
+      },
+      {
+        "id": "q61-bc6dd463c0a3b3",
+        "offered_ref": "source-blind61-35457d6ac0b712"
+      },
+      {
+        "id": "q61-62228612870a33",
+        "offered_ref": "source-blind61-95b54bb75ed30c"
+      },
+      {
+        "id": "q61-aec186090a9137",
+        "offered_ref": "source-blind61-7f9e657f540457"
+      },
+      {
+        "id": "q61-cecd491625b259",
+        "offered_ref": "source-blind61-8b2cbd3952a232"
+      },
+      {
+        "id": "q61-34d4f3a43cddfe",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-ea6e60a65f0efd",
+        "offered_ref": "source-blind61-6ec19334780d50"
+      },
+      {
+        "id": "q61-7b460050891ce6",
+        "offered_ref": "source-blind61-5bbe66c8ce95f0"
+      },
+      {
+        "id": "q61-599a6dacc3cbb8",
+        "offered_ref": "source-blind61-255e26e9830a9a"
+      },
+      {
+        "id": "q61-367ef65a5827bb",
+        "offered_ref": "source-blind61-164d58bb08ae77"
+      },
+      {
+        "id": "q61-49537e4bb4c8fe",
+        "offered_ref": "source-blind61-bea908f7ff0748"
+      },
+      {
+        "id": "q61-3b4466e6d0c3ee",
+        "offered_ref": "source-blind61-edaf12c29c1903"
+      },
+      {
+        "id": "q61-08a387ff8a7bce",
+        "offered_ref": "source-blind61-3d70d8c519b9bf"
+      },
+      {
+        "id": "q61-a2adffe000b722",
+        "offered_ref": "source-blind61-8987cdd23f46c7"
+      },
+      {
+        "id": "q61-ef91bdb9185655",
+        "offered_ref": "source-blind61-ad88120d9e98dd"
+      },
+      {
+        "id": "q61-61378214fb97d7",
+        "offered_ref": "source-blind61-d46d285e176fe8"
+      },
+      {
+        "id": "q61-0b8fac3fdd8177",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-d9ac9171230762",
+        "offered_ref": "source-blind61-169f4f8ad1d6a2"
+      },
+      {
+        "id": "q61-b87540571d0c32",
+        "offered_ref": "source-blind61-bcce87c78ce16c"
+      },
+      {
+        "id": "q61-06eb8e26ca1db8",
+        "offered_ref": "source-blind61-f9e4844a97a251"
+      },
+      {
+        "id": "q61-4a01ea2aa0646c",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-c36360ea9e2bec",
+        "offered_ref": "source-blind61-cdbf7d350015cb"
+      },
+      {
+        "id": "q61-ddfe46445924bf",
+        "offered_ref": "source-blind61-c107aef75bbe75"
+      },
+      {
+        "id": "q61-34415964f8022c",
+        "offered_ref": "source-blind61-65e867fe099708"
+      },
+      {
+        "id": "q61-6fa5891e12c184",
+        "offered_ref": "source-blind61-922273add63e5b"
+      },
+      {
+        "id": "q61-5e3c76273aaf05",
+        "offered_ref": "source-blind61-5aaef3fe538de2"
+      },
+      {
+        "id": "q61-5145937ba49200",
+        "offered_ref": "source-blind61-4ad6f1869df202"
+      },
+      {
+        "id": "q61-57938fc802963f",
+        "offered_ref": "source-blind61-7ecdbf5c9fcf03"
+      },
+      {
+        "id": "q61-262d69a81c771a",
+        "offered_ref": "source-blind61-2ed7d6e2ae991c"
+      },
+      {
+        "id": "q61-d49732cde8b5e6",
+        "offered_ref": "source-blind61-4747c5d80b29f9"
+      },
+      {
+        "id": "q61-3de44ed729713b",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-e690680f72ca16",
+        "offered_ref": "source-blind61-796806573b8949"
+      },
+      {
+        "id": "q61-7c6cc909be095d",
+        "offered_ref": "source-blind61-911a1d9969de0e"
+      },
+      {
+        "id": "q61-8d77d7b5108a93",
+        "offered_ref": "source-blind61-364c96d9e7965a"
+      },
+      {
+        "id": "q61-b0d11f154a7827",
+        "offered_ref": "source-blind61-2a7a9ae0a70f92"
+      },
+      {
+        "id": "q61-a2b6f2fb021f74",
+        "offered_ref": "source-blind61-8a4ee135dbcfc4"
+      },
+      {
+        "id": "q61-53975b3cc4b09b",
+        "offered_ref": "source-blind61-0c91b4d626d0c7"
+      },
+      {
+        "id": "q61-83be80c13888ba",
+        "offered_ref": "source-blind61-a11d22715079b4"
+      },
+      {
+        "id": "q61-21e153ecfcf1e7",
+        "offered_ref": "source-blind61-33b2779cc24ad8"
+      },
+      {
+        "id": "q61-c007ce0fcc732b",
+        "offered_ref": "source-blind61-37df6d602ceef3"
+      },
+      {
+        "id": "q61-2532bb416d7ce6",
+        "offered_ref": "source-blind61-d0158002b5c6e9"
+      },
+      {
+        "id": "q61-fdfb77eaa92dfb",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-a96708063f0972",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-4b900fb91c1b82",
+        "offered_ref": "source-blind61-22874bf0b2b011"
+      }
+    ],
+    "trained": [
+      {
+        "id": "q61-9547e9997bb3f5",
+        "offered_ref": "source-blind61-e54fe154d0d7a8"
+      },
+      {
+        "id": "q61-4a5ebb9c857eea",
+        "offered_ref": "source-blind61-0729dee4d8fff8"
+      },
+      {
+        "id": "q61-e30c74986df950",
+        "offered_ref": "source-blind61-05c0c2b0004905"
+      },
+      {
+        "id": "q61-a7fcd62982163e",
+        "offered_ref": "source-blind61-11a13351434428"
+      },
+      {
+        "id": "q61-e71c3bc5ad85a0",
+        "offered_ref": "source-blind61-66edaa8ddc146b"
+      },
+      {
+        "id": "q61-bc6dd463c0a3b3",
+        "offered_ref": "source-blind61-a0747ddb885e9c"
+      },
+      {
+        "id": "q61-62228612870a33",
+        "offered_ref": "source-blind61-af5261f2384371"
+      },
+      {
+        "id": "q61-aec186090a9137",
+        "offered_ref": "source-blind61-1daf81ae9fa688"
+      },
+      {
+        "id": "q61-cecd491625b259",
+        "offered_ref": "source-blind61-8e5ebe6f513b27"
+      },
+      {
+        "id": "q61-34d4f3a43cddfe",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-ea6e60a65f0efd",
+        "offered_ref": "source-blind61-12e55fcd70771a"
+      },
+      {
+        "id": "q61-7b460050891ce6",
+        "offered_ref": "source-blind61-27e696113595f1"
+      },
+      {
+        "id": "q61-599a6dacc3cbb8",
+        "offered_ref": "source-blind61-78046d89f31dd4"
+      },
+      {
+        "id": "q61-367ef65a5827bb",
+        "offered_ref": "source-blind61-2ff170c1b265ca"
+      },
+      {
+        "id": "q61-49537e4bb4c8fe",
+        "offered_ref": "source-blind61-afd65efb8149fb"
+      },
+      {
+        "id": "q61-3b4466e6d0c3ee",
+        "offered_ref": "source-blind61-41d8ca3d3b6191"
+      },
+      {
+        "id": "q61-08a387ff8a7bce",
+        "offered_ref": "source-blind61-0324ffa4c8dc66"
+      },
+      {
+        "id": "q61-a2adffe000b722",
+        "offered_ref": "source-blind61-31d6e06e2d0b57"
+      },
+      {
+        "id": "q61-ef91bdb9185655",
+        "offered_ref": "source-blind61-e44a021b7cf515"
+      },
+      {
+        "id": "q61-61378214fb97d7",
+        "offered_ref": "source-blind61-c3305d9e47c179"
+      },
+      {
+        "id": "q61-0b8fac3fdd8177",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-d9ac9171230762",
+        "offered_ref": "source-blind61-f13d6a3cdfcbfd"
+      },
+      {
+        "id": "q61-b87540571d0c32",
+        "offered_ref": "source-blind61-97681778bbacef"
+      },
+      {
+        "id": "q61-06eb8e26ca1db8",
+        "offered_ref": "source-blind61-e80c04a79ce828"
+      },
+      {
+        "id": "q61-4a01ea2aa0646c",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-c36360ea9e2bec",
+        "offered_ref": "source-blind61-2a1d64be8dd8ec"
+      },
+      {
+        "id": "q61-ddfe46445924bf",
+        "offered_ref": "source-blind61-b91aa9d07167bd"
+      },
+      {
+        "id": "q61-34415964f8022c",
+        "offered_ref": "source-blind61-d099934cc12821"
+      },
+      {
+        "id": "q61-6fa5891e12c184",
+        "offered_ref": "source-blind61-c91f8dd5eb49f2"
+      },
+      {
+        "id": "q61-5e3c76273aaf05",
+        "offered_ref": "source-blind61-0bccf5329e782e"
+      },
+      {
+        "id": "q61-5145937ba49200",
+        "offered_ref": "source-blind61-cff88b40efda7c"
+      },
+      {
+        "id": "q61-57938fc802963f",
+        "offered_ref": "source-blind61-d7f2be3f94c24d"
+      },
+      {
+        "id": "q61-262d69a81c771a",
+        "offered_ref": "source-blind61-9611e38ec23d7d"
+      },
+      {
+        "id": "q61-d49732cde8b5e6",
+        "offered_ref": "source-blind61-25b44e7d84aa54"
+      },
+      {
+        "id": "q61-3de44ed729713b",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-e690680f72ca16",
+        "offered_ref": "source-blind61-3e77973e934417"
+      },
+      {
+        "id": "q61-7c6cc909be095d",
+        "offered_ref": "source-blind61-a19a87240721ff"
+      },
+      {
+        "id": "q61-8d77d7b5108a93",
+        "offered_ref": "source-blind61-e6665c6b4f5ecb"
+      },
+      {
+        "id": "q61-b0d11f154a7827",
+        "offered_ref": "source-blind61-6b54c86785ddc8"
+      },
+      {
+        "id": "q61-a2b6f2fb021f74",
+        "offered_ref": "source-blind61-9eefb32f803f86"
+      },
+      {
+        "id": "q61-53975b3cc4b09b",
+        "offered_ref": "source-blind61-327887d8bcd8d5"
+      },
+      {
+        "id": "q61-83be80c13888ba",
+        "offered_ref": "source-blind61-8c7ad690eb6f23"
+      },
+      {
+        "id": "q61-21e153ecfcf1e7",
+        "offered_ref": "source-blind61-53d86c0a661761"
+      },
+      {
+        "id": "q61-c007ce0fcc732b",
+        "offered_ref": "source-blind61-dd1f03ba1c7311"
+      },
+      {
+        "id": "q61-2532bb416d7ce6",
+        "offered_ref": "source-blind61-eeaee31972b9f0"
+      },
+      {
+        "id": "q61-fdfb77eaa92dfb",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-a96708063f0972",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-4b900fb91c1b82",
+        "offered_ref": "source-blind61-a3784f98be74c7"
+      }
+    ],
+    "untrained": [
+      {
+        "id": "q61-9547e9997bb3f5",
+        "offered_ref": "source-blind61-a28eaaa50bf5e4"
+      },
+      {
+        "id": "q61-4a5ebb9c857eea",
+        "offered_ref": "source-blind61-d887d989a6cb1a"
+      },
+      {
+        "id": "q61-e30c74986df950",
+        "offered_ref": "source-blind61-62ebb72b94bfa2"
+      },
+      {
+        "id": "q61-a7fcd62982163e",
+        "offered_ref": "source-blind61-c791935fa76f70"
+      },
+      {
+        "id": "q61-e71c3bc5ad85a0",
+        "offered_ref": "source-blind61-fb70c541677c2e"
+      },
+      {
+        "id": "q61-bc6dd463c0a3b3",
+        "offered_ref": "source-blind61-35457d6ac0b712"
+      },
+      {
+        "id": "q61-62228612870a33",
+        "offered_ref": "source-blind61-95b54bb75ed30c"
+      },
+      {
+        "id": "q61-aec186090a9137",
+        "offered_ref": "source-blind61-7f9e657f540457"
+      },
+      {
+        "id": "q61-cecd491625b259",
+        "offered_ref": "source-blind61-8b2cbd3952a232"
+      },
+      {
+        "id": "q61-34d4f3a43cddfe",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-ea6e60a65f0efd",
+        "offered_ref": "source-blind61-6ec19334780d50"
+      },
+      {
+        "id": "q61-7b460050891ce6",
+        "offered_ref": "source-blind61-5bbe66c8ce95f0"
+      },
+      {
+        "id": "q61-599a6dacc3cbb8",
+        "offered_ref": "source-blind61-255e26e9830a9a"
+      },
+      {
+        "id": "q61-367ef65a5827bb",
+        "offered_ref": "source-blind61-164d58bb08ae77"
+      },
+      {
+        "id": "q61-49537e4bb4c8fe",
+        "offered_ref": "source-blind61-bea908f7ff0748"
+      },
+      {
+        "id": "q61-3b4466e6d0c3ee",
+        "offered_ref": "source-blind61-edaf12c29c1903"
+      },
+      {
+        "id": "q61-08a387ff8a7bce",
+        "offered_ref": "source-blind61-3d70d8c519b9bf"
+      },
+      {
+        "id": "q61-a2adffe000b722",
+        "offered_ref": "source-blind61-8987cdd23f46c7"
+      },
+      {
+        "id": "q61-ef91bdb9185655",
+        "offered_ref": "source-blind61-ad88120d9e98dd"
+      },
+      {
+        "id": "q61-61378214fb97d7",
+        "offered_ref": "source-blind61-d46d285e176fe8"
+      },
+      {
+        "id": "q61-0b8fac3fdd8177",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-d9ac9171230762",
+        "offered_ref": "source-blind61-169f4f8ad1d6a2"
+      },
+      {
+        "id": "q61-b87540571d0c32",
+        "offered_ref": "source-blind61-bcce87c78ce16c"
+      },
+      {
+        "id": "q61-06eb8e26ca1db8",
+        "offered_ref": "source-blind61-f9e4844a97a251"
+      },
+      {
+        "id": "q61-4a01ea2aa0646c",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-c36360ea9e2bec",
+        "offered_ref": "source-blind61-cdbf7d350015cb"
+      },
+      {
+        "id": "q61-ddfe46445924bf",
+        "offered_ref": "source-blind61-c107aef75bbe75"
+      },
+      {
+        "id": "q61-34415964f8022c",
+        "offered_ref": "source-blind61-65e867fe099708"
+      },
+      {
+        "id": "q61-6fa5891e12c184",
+        "offered_ref": "source-blind61-922273add63e5b"
+      },
+      {
+        "id": "q61-5e3c76273aaf05",
+        "offered_ref": "source-blind61-5aaef3fe538de2"
+      },
+      {
+        "id": "q61-5145937ba49200",
+        "offered_ref": "source-blind61-4ad6f1869df202"
+      },
+      {
+        "id": "q61-57938fc802963f",
+        "offered_ref": "source-blind61-7ecdbf5c9fcf03"
+      },
+      {
+        "id": "q61-262d69a81c771a",
+        "offered_ref": "source-blind61-2ed7d6e2ae991c"
+      },
+      {
+        "id": "q61-d49732cde8b5e6",
+        "offered_ref": "source-blind61-4747c5d80b29f9"
+      },
+      {
+        "id": "q61-3de44ed729713b",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-e690680f72ca16",
+        "offered_ref": "source-blind61-796806573b8949"
+      },
+      {
+        "id": "q61-7c6cc909be095d",
+        "offered_ref": "source-blind61-911a1d9969de0e"
+      },
+      {
+        "id": "q61-8d77d7b5108a93",
+        "offered_ref": "source-blind61-364c96d9e7965a"
+      },
+      {
+        "id": "q61-b0d11f154a7827",
+        "offered_ref": "source-blind61-2a7a9ae0a70f92"
+      },
+      {
+        "id": "q61-a2b6f2fb021f74",
+        "offered_ref": "source-blind61-8a4ee135dbcfc4"
+      },
+      {
+        "id": "q61-53975b3cc4b09b",
+        "offered_ref": "source-blind61-0c91b4d626d0c7"
+      },
+      {
+        "id": "q61-83be80c13888ba",
+        "offered_ref": "source-blind61-a11d22715079b4"
+      },
+      {
+        "id": "q61-21e153ecfcf1e7",
+        "offered_ref": "source-blind61-33b2779cc24ad8"
+      },
+      {
+        "id": "q61-c007ce0fcc732b",
+        "offered_ref": "source-blind61-37df6d602ceef3"
+      },
+      {
+        "id": "q61-2532bb416d7ce6",
+        "offered_ref": "source-blind61-d0158002b5c6e9"
+      },
+      {
+        "id": "q61-fdfb77eaa92dfb",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-a96708063f0972",
+        "offered_ref": null
+      },
+      {
+        "id": "q61-4b900fb91c1b82",
+        "offered_ref": "source-blind61-22874bf0b2b011"
+      }
+    ]
+  }
+}

@@ -1,0 +1,578 @@
+[
+  {
+    "id": "training-01",
+    "language": "en",
+    "domain": "backup",
+    "template_family": "snapshot",
+    "source_family": "worker-log",
+    "query": {
+      "scope": "synthetic-local-training-01",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-training-01",
+      "text": "When did the copy begin?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-training-01",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-01",
+        "ref": "source-training-01-a",
+        "text": "Check the copy begin field in the dashboard."
+      },
+      {
+        "scope": "synthetic-local-training-01",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-01",
+        "ref": "source-training-01-b",
+        "text": "The copy started at 07:10 UTC."
+      },
+      {
+        "scope": "synthetic-local-training-01",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-wrong",
+        "ref": "source-training-01-wrong",
+        "text": "The copy started at 07:10 UTC."
+      }
+    ]
+  },
+  {
+    "id": "training-02",
+    "language": "fr",
+    "domain": "backup",
+    "template_family": "snapshot",
+    "source_family": "worker-log",
+    "query": {
+      "scope": "synthetic-local-training-02",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-training-02",
+      "text": "Quand la copie a-t-elle commencé ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-training-02",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-02",
+        "ref": "source-training-02-a",
+        "text": "La copie a démarré à 07 h 10."
+      },
+      {
+        "scope": "synthetic-local-training-02",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-02",
+        "ref": "source-training-02-b",
+        "text": "Le panneau affiche le champ copie commencé."
+      },
+      {
+        "scope": "synthetic-local-training-02",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-wrong",
+        "ref": "source-training-02-wrong",
+        "text": "La copie a démarré à 07 h 10."
+      }
+    ]
+  },
+  {
+    "id": "training-03",
+    "language": "en",
+    "domain": "backup",
+    "template_family": "restore",
+    "source_family": "operator-note",
+    "query": {
+      "scope": "synthetic-local-training-03",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-training-03",
+      "text": "Was the restore finished?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-training-03",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-wrong",
+        "ref": "source-training-03-wrong",
+        "text": "Restore completed at 09:00 UTC."
+      },
+      {
+        "scope": "synthetic-local-training-03",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-03",
+        "ref": "source-training-03-b",
+        "text": "Restore completed at 09:00 UTC."
+      },
+      {
+        "scope": "synthetic-local-training-03",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-03",
+        "ref": "source-training-03-a",
+        "text": "Restore finished is a column in the monthly report."
+      }
+    ]
+  },
+  {
+    "id": "training-04",
+    "language": "fr",
+    "domain": "backup",
+    "template_family": "restore",
+    "source_family": "operator-note",
+    "query": {
+      "scope": "synthetic-local-training-04",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-training-04",
+      "text": "La restauration est-elle terminée ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-training-04",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-04",
+        "ref": "source-training-04-a",
+        "text": "La restauration est achevée depuis midi."
+      },
+      {
+        "scope": "synthetic-local-training-04",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-04",
+        "ref": "source-training-04-b",
+        "text": "Consulter le champ restauration terminée."
+      },
+      {
+        "scope": "synthetic-local-training-04",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-wrong",
+        "ref": "source-training-04-wrong",
+        "text": "La restauration est achevée depuis midi."
+      }
+    ]
+  },
+  {
+    "id": "training-05",
+    "language": "en",
+    "domain": "scheduler",
+    "template_family": "queue",
+    "source_family": "schedule-log",
+    "query": {
+      "scope": "synthetic-local-training-05",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-training-05",
+      "text": "Was the job pending?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-training-05",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-05",
+        "ref": "source-training-05-a",
+        "text": "Pending job label changed to amber."
+      },
+      {
+        "scope": "synthetic-local-training-05",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-05",
+        "ref": "source-training-05-b",
+        "text": "Job 81 was queued until midday."
+      },
+      {
+        "scope": "synthetic-local-training-05",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-wrong",
+        "ref": "source-training-05-wrong",
+        "text": "Job 81 was queued until midday."
+      }
+    ]
+  },
+  {
+    "id": "training-06",
+    "language": "fr",
+    "domain": "scheduler",
+    "template_family": "queue",
+    "source_family": "schedule-log",
+    "query": {
+      "scope": "synthetic-local-training-06",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-training-06",
+      "text": "Le travail est-il resté en attente ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-training-06",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-wrong",
+        "ref": "source-training-06-wrong",
+        "text": "Le travail 81 est resté dans la file jusqu’à midi."
+      },
+      {
+        "scope": "synthetic-local-training-06",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-06",
+        "ref": "source-training-06-b",
+        "text": "Le texte en attente du travail s’affiche en jaune."
+      },
+      {
+        "scope": "synthetic-local-training-06",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-06",
+        "ref": "source-training-06-a",
+        "text": "Le travail 81 est resté dans la file jusqu’à midi."
+      }
+    ]
+  },
+  {
+    "id": "training-07",
+    "language": "en",
+    "domain": "scheduler",
+    "template_family": "cancel",
+    "source_family": "control-registry",
+    "query": {
+      "scope": "synthetic-local-training-07",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-training-07",
+      "text": "Which scheduled operation was skipped?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-training-07",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-07",
+        "ref": "source-training-07-a",
+        "text": "The skipped scheduled operation column is hidden."
+      },
+      {
+        "scope": "synthetic-local-training-07",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-07",
+        "ref": "source-training-07-b",
+        "text": "The scheduled rotation was omitted."
+      },
+      {
+        "scope": "synthetic-local-training-07",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-wrong",
+        "ref": "source-training-07-wrong",
+        "text": "The scheduled rotation was omitted."
+      }
+    ]
+  },
+  {
+    "id": "training-08",
+    "language": "fr",
+    "domain": "scheduler",
+    "template_family": "cancel",
+    "source_family": "control-registry",
+    "query": {
+      "scope": "synthetic-local-training-08",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-training-08",
+      "text": "Quel contrôle a été ignoré ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-training-08",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-08",
+        "ref": "source-training-08-a",
+        "text": "Le contrôle de rotation a été sauté."
+      },
+      {
+        "scope": "synthetic-local-training-08",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-08",
+        "ref": "source-training-08-b",
+        "text": "Le rapport nomme la colonne contrôle ignoré."
+      },
+      {
+        "scope": "synthetic-local-training-08",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-wrong",
+        "ref": "source-training-08-wrong",
+        "text": "Le contrôle de rotation a été sauté."
+      }
+    ]
+  },
+  {
+    "id": "training-09",
+    "language": "en",
+    "domain": "laboratory",
+    "template_family": "bench",
+    "source_family": "lab-receipt",
+    "query": {
+      "scope": "synthetic-local-training-09",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-training-09",
+      "text": "Did the sample calibration fail?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-training-09",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-wrong",
+        "ref": "source-training-09-wrong",
+        "text": "Sample calibration returned an error."
+      },
+      {
+        "scope": "synthetic-local-training-09",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-09",
+        "ref": "source-training-09-b",
+        "text": "Sample calibration returned an error."
+      },
+      {
+        "scope": "synthetic-local-training-09",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-09",
+        "ref": "source-training-09-a",
+        "text": "The sample calibration fail chart was created."
+      }
+    ]
+  },
+  {
+    "id": "training-10",
+    "language": "fr",
+    "domain": "laboratory",
+    "template_family": "bench",
+    "source_family": "lab-receipt",
+    "query": {
+      "scope": "synthetic-local-training-10",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-training-10",
+      "text": "Le calibrage est-il en échec ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-training-10",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-10",
+        "ref": "source-training-10-a",
+        "text": "Le calibrage a donné une erreur."
+      },
+      {
+        "scope": "synthetic-local-training-10",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-10",
+        "ref": "source-training-10-b",
+        "text": "Le champ calibrage en échec existe dans la grille."
+      },
+      {
+        "scope": "synthetic-local-training-10",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-wrong",
+        "ref": "source-training-10-wrong",
+        "text": "Le calibrage a donné une erreur."
+      }
+    ]
+  },
+  {
+    "id": "training-11",
+    "language": "en",
+    "domain": "laboratory",
+    "template_family": "approval",
+    "source_family": "lab-journal",
+    "query": {
+      "scope": "synthetic-local-training-11",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-training-11",
+      "text": "Was the sample authorized?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-training-11",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-11",
+        "ref": "source-training-11-a",
+        "text": "The authorized sample column now sorts by name."
+      },
+      {
+        "scope": "synthetic-local-training-11",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-11",
+        "ref": "source-training-11-b",
+        "text": "The sample was approved before the review."
+      },
+      {
+        "scope": "synthetic-local-training-11",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-wrong",
+        "ref": "source-training-11-wrong",
+        "text": "The sample was approved before the review."
+      }
+    ]
+  },
+  {
+    "id": "training-12",
+    "language": "fr",
+    "domain": "laboratory",
+    "template_family": "approval",
+    "source_family": "lab-journal",
+    "query": {
+      "scope": "synthetic-local-training-12",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-training-12",
+      "text": "Le prélèvement a-t-il été autorisé ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-training-12",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-wrong",
+        "ref": "source-training-12-wrong",
+        "text": "Le prélèvement a été approuvé."
+      },
+      {
+        "scope": "synthetic-local-training-12",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-12",
+        "ref": "source-training-12-b",
+        "text": "Le champ prélèvement autorisé porte un astérisque."
+      },
+      {
+        "scope": "synthetic-local-training-12",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-12",
+        "ref": "source-training-12-a",
+        "text": "Le prélèvement a été approuvé."
+      }
+    ]
+  },
+  {
+    "id": "training-13",
+    "language": "en",
+    "domain": "archives",
+    "template_family": "deadline",
+    "source_family": "clerk-diary",
+    "query": {
+      "scope": "synthetic-local-training-13",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-training-13",
+      "text": "Did the file time out?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-training-13",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-13",
+        "ref": "source-training-13-a",
+        "text": "The file time out field was made prominent."
+      },
+      {
+        "scope": "synthetic-local-training-13",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-13",
+        "ref": "source-training-13-b",
+        "text": "The file reached its deadline without completion."
+      },
+      {
+        "scope": "synthetic-local-training-13",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-wrong",
+        "ref": "source-training-13-wrong",
+        "text": "The file reached its deadline without completion."
+      }
+    ]
+  },
+  {
+    "id": "training-14",
+    "language": "fr",
+    "domain": "archives",
+    "template_family": "deadline",
+    "source_family": "clerk-diary",
+    "query": {
+      "scope": "synthetic-local-training-14",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-training-14",
+      "text": "Le délai du dossier est-il expiré ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-training-14",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-14",
+        "ref": "source-training-14-a",
+        "text": "Le dossier a atteint son expiration."
+      },
+      {
+        "scope": "synthetic-local-training-14",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-14",
+        "ref": "source-training-14-b",
+        "text": "La colonne délai expiré a changé de couleur."
+      },
+      {
+        "scope": "synthetic-local-training-14",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-wrong",
+        "ref": "source-training-14-wrong",
+        "text": "Le dossier a atteint son expiration."
+      }
+    ]
+  },
+  {
+    "id": "training-15",
+    "language": "en",
+    "domain": "archives",
+    "template_family": "retry",
+    "source_family": "archive-receipt",
+    "query": {
+      "scope": "synthetic-local-training-15",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-training-15",
+      "text": "Was the record retried?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-training-15",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-wrong",
+        "ref": "source-training-15-wrong",
+        "text": "The record was sent on a second retry."
+      },
+      {
+        "scope": "synthetic-local-training-15",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-15",
+        "ref": "source-training-15-b",
+        "text": "The record was sent on a second retry."
+      },
+      {
+        "scope": "synthetic-local-training-15",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-15",
+        "ref": "source-training-15-a",
+        "text": "A retried record sample appears in the help tab."
+      }
+    ]
+  },
+  {
+    "id": "training-16",
+    "language": "fr",
+    "domain": "archives",
+    "template_family": "retry",
+    "source_family": "archive-receipt",
+    "query": {
+      "scope": "synthetic-local-training-16",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-training-16",
+      "text": "Y a-t-il eu une relance du registre ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-training-16",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-16",
+        "ref": "source-training-16-a",
+        "text": "Un réessai du registre a été effectué."
+      },
+      {
+        "scope": "synthetic-local-training-16",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-training-16",
+        "ref": "source-training-16-b",
+        "text": "Relance du registre est un exemple de titre."
+      },
+      {
+        "scope": "synthetic-local-training-16",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-wrong",
+        "ref": "source-training-16-wrong",
+        "text": "Un réessai du registre a été effectué."
+      }
+    ]
+  }
+]

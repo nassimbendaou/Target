@@ -1,0 +1,116 @@
+[
+  {
+    "id": "training-01",
+    "preferred_ref": "source-training-01-b",
+    "rejected_ref": "source-training-01-a",
+    "decision": "reviewed"
+  },
+  {
+    "id": "training-02",
+    "preferred_ref": "source-training-02-a",
+    "rejected_ref": "source-training-02-b",
+    "decision": "reviewed"
+  },
+  {
+    "id": "training-03",
+    "preferred_ref": "source-training-03-b",
+    "rejected_ref": "source-training-03-a",
+    "decision": "reviewed"
+  },
+  {
+    "id": "training-04",
+    "preferred_ref": "source-training-04-a",
+    "rejected_ref": "source-training-04-b",
+    "decision": "reviewed"
+  },
+  {
+    "id": "training-05",
+    "preferred_ref": "source-training-05-b",
+    "rejected_ref": "source-training-05-a",
+    "decision": "reviewed"
+  },
+  {
+    "id": "training-06",
+    "preferred_ref": "source-training-06-a",
+    "rejected_ref": "source-training-06-b",
+    "decision": "reviewed"
+  },
+  {
+    "id": "training-07",
+    "preferred_ref": "source-training-07-b",
+    "rejected_ref": "source-training-07-a",
+    "decision": "reviewed"
+  },
+  {
+    "id": "training-08",
+    "preferred_ref": "source-training-08-a",
+    "rejected_ref": "source-training-08-b",
+    "decision": "reviewed"
+  },
+  {
+    "id": "training-09",
+    "preferred_ref": "source-training-09-b",
+    "rejected_ref": "source-training-09-a",
+    "decision": "reviewed"
+  },
+  {
+    "id": "training-10",
+    "preferred_ref": "source-training-10-a",
+    "rejected_ref": "source-training-10-b",
+    "decision": "reviewed"
+  },
+  {
+    "id": "training-11",
+    "preferred_ref": "source-training-11-b",
+    "rejected_ref": "source-training-11-a",
+    "decision": "reviewed"
+  },
+  {
+    "id": "training-12",
+    "preferred_ref": "source-training-12-a",
+    "rejected_ref": "source-training-12-b",
+    "decision": "reviewed"
+  },
+  {
+    "id": "training-13",
+    "preferred_ref": "source-training-13-b",
+    "rejected_ref": "source-training-13-a",
+    "decision": "reviewed"
+  },
+  {
+    "id": "training-14",
+    "preferred_ref": "source-training-14-a",
+    "rejected_ref": "source-training-14-b",
+    "decision": "reviewed"
+  },
+  {
+    "id": "training-15",
+    "preferred_ref": "source-training-15-b",
+    "rejected_ref": "source-training-15-a",
+    "decision": "reviewed"
+  },
+  {
+    "id": "training-16",
+    "preferred_ref": "source-training-16-a",
+    "rejected_ref": "source-training-16-b",
+    "decision": "reviewed"
+  },
+  {
+    "id": "training-01",
+    "preferred_ref": "source-training-01-b",
+    "rejected_ref": "source-training-01-a",
+    "decision": "click"
+  },
+  {
+    "id": "training-02",
+    "preferred_ref": "source-training-02-wrong",
+    "rejected_ref": "source-training-02-b",
+    "decision": "reviewed"
+  },
+  {
+    "id": "training-03",
+    "preferred_ref": "source-training-03-b",
+    "rejected_ref": "source-training-03-a",
+    "decision": "reviewed"
+  }
+]

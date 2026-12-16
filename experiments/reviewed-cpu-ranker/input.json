@@ -1,0 +1,2402 @@
+[
+  {
+    "id": "q61-9547e9997bb3f5",
+    "language": "fr",
+    "domain": "blind61-domain-6183b5d1c9038f",
+    "template_family": "blind61-template-5567fa8ece8f9a",
+    "source_family": "blind61-source-bc9ebe96d1f88a",
+    "query": {
+      "scope": "synthetic-local-blind61-74d62db2985e12",
+      "date": "2027-01-04",
+      "entity": "synthetic-entity-blind61-43024bd709bb6e",
+      "text": "Quel opérateur a fermé le volet gauche à midi ?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-028b2788f014e2",
+        "scope": "synthetic-local-blind61-74d62db2985e12",
+        "date": "2027-01-04",
+        "entity": "synthetic-entity-blind61-479cb23f85f932",
+        "text": "Quel opérateur a fermé le volet gauche à midi ?"
+      },
+      {
+        "ref": "source-blind61-e54fe154d0d7a8",
+        "scope": "synthetic-local-blind61-74d62db2985e12",
+        "date": "2027-01-04",
+        "entity": "synthetic-entity-blind61-43024bd709bb6e",
+        "text": "Nora a ouvert le volet droit à midi."
+      },
+      {
+        "ref": "source-blind61-a28eaaa50bf5e4",
+        "scope": "synthetic-local-blind61-74d62db2985e12",
+        "date": "2027-01-04",
+        "entity": "synthetic-entity-blind61-43024bd709bb6e",
+        "text": "Nora a fermé le volet gauche à midi."
+      },
+      {
+        "ref": "source-blind61-1783976b604ff1",
+        "scope": "synthetic-local-blind61-fa931f8246eaec",
+        "date": "2027-01-04",
+        "entity": "synthetic-entity-blind61-43024bd709bb6e",
+        "text": "Quel opérateur a fermé le volet gauche à midi ?"
+      },
+      {
+        "ref": "source-blind61-8c425189e0614b",
+        "scope": "synthetic-local-blind61-74d62db2985e12",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-43024bd709bb6e",
+        "text": "Nora a fermé le volet gauche à midi."
+      }
+    ]
+  },
+  {
+    "id": "q61-4a5ebb9c857eea",
+    "language": "en",
+    "domain": "blind61-domain-782f3a9ee48698",
+    "template_family": "blind61-template-51c18125317554",
+    "source_family": "blind61-source-a6399dc60b30c9",
+    "query": {
+      "scope": "synthetic-local-blind61-3c77dc268116ee",
+      "date": "2027-01-11",
+      "entity": "synthetic-entity-blind61-0f3a815b032e82",
+      "text": "Where did the damaged yoke end up?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-38c9a2a3d3836f",
+        "scope": "synthetic-local-blind61-3c77dc268116ee",
+        "date": "2027-01-11",
+        "entity": "synthetic-entity-blind61-d62186ac867d98",
+        "text": "Where did the damaged yoke end up?"
+      },
+      {
+        "ref": "source-blind61-43dc0d92854935",
+        "scope": "synthetic-local-blind61-60b6478db9fe3d",
+        "date": "2027-01-11",
+        "entity": "synthetic-entity-blind61-0f3a815b032e82",
+        "text": "Where did the damaged yoke end up?"
+      },
+      {
+        "ref": "source-blind61-0729dee4d8fff8",
+        "scope": "synthetic-local-blind61-3c77dc268116ee",
+        "date": "2027-01-11",
+        "entity": "synthetic-entity-blind61-0f3a815b032e82",
+        "text": "The bent fork-shaped coupling was taken to the mezzanine repair bench."
+      },
+      {
+        "ref": "source-blind61-ca5227087de04f",
+        "scope": "synthetic-local-blind61-3c77dc268116ee",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-0f3a815b032e82",
+        "text": "The bent fork-shaped coupling was taken to the mezzanine repair bench."
+      },
+      {
+        "ref": "source-blind61-d887d989a6cb1a",
+        "scope": "synthetic-local-blind61-3c77dc268116ee",
+        "date": "2027-01-11",
+        "entity": "synthetic-entity-blind61-0f3a815b032e82",
+        "text": "The damaged yoke was tagged at the loading door before it was moved."
+      }
+    ]
+  },
+  {
+    "id": "q61-e30c74986df950",
+    "language": "en",
+    "domain": "blind61-domain-9f07bfbe88f506",
+    "template_family": "blind61-template-6dd9615a58ad70",
+    "source_family": "blind61-source-0431ff875017fb",
+    "query": {
+      "scope": "synthetic-local-blind61-416c050500394b",
+      "date": "2027-01-05",
+      "entity": "synthetic-entity-blind61-2ab680c077e79e",
+      "text": "Who applied the blue witness mark to the axle collar?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-62ebb72b94bfa2",
+        "scope": "synthetic-local-blind61-416c050500394b",
+        "date": "2027-01-05",
+        "entity": "synthetic-entity-blind61-2ab680c077e79e",
+        "text": "Rina inspected the axle collar after the blue witness mark was applied."
+      },
+      {
+        "ref": "source-blind61-05c0c2b0004905",
+        "scope": "synthetic-local-blind61-416c050500394b",
+        "date": "2027-01-05",
+        "entity": "synthetic-entity-blind61-2ab680c077e79e",
+        "text": "Rina painted the cobalt stripe across the shaft ring."
+      },
+      {
+        "ref": "source-blind61-04d7368baa6359",
+        "scope": "synthetic-local-blind61-416c050500394b",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-2ab680c077e79e",
+        "text": "Rina painted the cobalt stripe across the shaft ring."
+      },
+      {
+        "ref": "source-blind61-c56a06dce23342",
+        "scope": "synthetic-local-blind61-416c050500394b",
+        "date": "2027-01-05",
+        "entity": "synthetic-entity-blind61-1bbd2ff750a0c1",
+        "text": "Who applied the blue witness mark to the axle collar?"
+      },
+      {
+        "ref": "source-blind61-2e24e0a67d2686",
+        "scope": "synthetic-local-blind61-28c7b18b0bef58",
+        "date": "2027-01-05",
+        "entity": "synthetic-entity-blind61-2ab680c077e79e",
+        "text": "Who applied the blue witness mark to the axle collar?"
+      }
+    ]
+  },
+  {
+    "id": "q61-a7fcd62982163e",
+    "language": "fr",
+    "domain": "blind61-domain-5c0d006d9f4ee2",
+    "template_family": "blind61-template-ecf8bbe2733c4b",
+    "source_family": "blind61-source-96fac405d092f3",
+    "query": {
+      "scope": "synthetic-local-blind61-e6a8eecb32d67a",
+      "date": "2027-01-03",
+      "entity": "synthetic-entity-blind61-746b0409aa3f61",
+      "text": "Quelle éprouvette a été pesée après la purge ?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-6073f13348172e",
+        "scope": "synthetic-local-blind61-ee9beb1bbce98c",
+        "date": "2027-01-03",
+        "entity": "synthetic-entity-blind61-746b0409aa3f61",
+        "text": "Quelle éprouvette a été pesée après la purge ?"
+      },
+      {
+        "ref": "source-blind61-faa3bb6b6d050f",
+        "scope": "synthetic-local-blind61-e6a8eecb32d67a",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-746b0409aa3f61",
+        "text": "L’éprouvette 17 a été pesée après la purge."
+      },
+      {
+        "ref": "source-blind61-c791935fa76f70",
+        "scope": "synthetic-local-blind61-e6a8eecb32d67a",
+        "date": "2027-01-03",
+        "entity": "synthetic-entity-blind61-746b0409aa3f61",
+        "text": "L’éprouvette 17 a été pesée après la purge."
+      },
+      {
+        "ref": "source-blind61-11a13351434428",
+        "scope": "synthetic-local-blind61-e6a8eecb32d67a",
+        "date": "2027-01-03",
+        "entity": "synthetic-entity-blind61-746b0409aa3f61",
+        "text": "L’éprouvette 71 a été pesée avant la purge."
+      },
+      {
+        "ref": "source-blind61-8095ee9c834ddf",
+        "scope": "synthetic-local-blind61-e6a8eecb32d67a",
+        "date": "2027-01-03",
+        "entity": "synthetic-entity-blind61-ddd389d8bb1910",
+        "text": "Quelle éprouvette a été pesée après la purge ?"
+      }
+    ]
+  },
+  {
+    "id": "q61-e71c3bc5ad85a0",
+    "language": "fr",
+    "domain": "blind61-domain-b1d598b4f9ddbf",
+    "template_family": "blind61-template-abc01006b1ca1d",
+    "source_family": "blind61-source-22e0a5334a24b9",
+    "query": {
+      "scope": "synthetic-local-blind61-9f5da4c1303f16",
+      "date": "2027-01-05",
+      "entity": "synthetic-entity-blind61-0624f52e9ba169",
+      "text": "La lumière rouge est-elle apparue pendant le test sec ?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-66edaa8ddc146b",
+        "scope": "synthetic-local-blind61-9f5da4c1303f16",
+        "date": "2027-01-05",
+        "entity": "synthetic-entity-blind61-0624f52e9ba169",
+        "text": "La lumière verte est apparue pendant le test humide."
+      },
+      {
+        "ref": "source-blind61-dbda99910b3e0d",
+        "scope": "synthetic-local-blind61-9f5da4c1303f16",
+        "date": "2027-01-05",
+        "entity": "synthetic-entity-blind61-8abd4f0d412f59",
+        "text": "La lumière rouge est-elle apparue pendant le test sec ?"
+      },
+      {
+        "ref": "source-blind61-19cf88daecec81",
+        "scope": "synthetic-local-blind61-9f5da4c1303f16",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-0624f52e9ba169",
+        "text": "La lumière rouge est apparue pendant le test sec."
+      },
+      {
+        "ref": "source-blind61-d3fafa56834fbb",
+        "scope": "synthetic-local-blind61-bb81652b36cafa",
+        "date": "2027-01-05",
+        "entity": "synthetic-entity-blind61-0624f52e9ba169",
+        "text": "La lumière rouge est-elle apparue pendant le test sec ?"
+      },
+      {
+        "ref": "source-blind61-fb70c541677c2e",
+        "scope": "synthetic-local-blind61-9f5da4c1303f16",
+        "date": "2027-01-05",
+        "entity": "synthetic-entity-blind61-0624f52e9ba169",
+        "text": "La lumière rouge est apparue pendant le test sec."
+      }
+    ]
+  },
+  {
+    "id": "q61-bc6dd463c0a3b3",
+    "language": "en",
+    "domain": "blind61-domain-dea3a2beaa284f",
+    "template_family": "blind61-template-c8e652f589613a",
+    "source_family": "blind61-source-7c49b934b63720",
+    "query": {
+      "scope": "synthetic-local-blind61-8bd769eceeac4f",
+      "date": "2027-01-03",
+      "entity": "synthetic-entity-blind61-b0b210657e09b3",
+      "text": "Is the hinge pin present on the left assembly?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-5ffbe0bd89a440",
+        "scope": "synthetic-local-blind61-8bd769eceeac4f",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-b0b210657e09b3",
+        "text": "The hinge pin is present on the left assembly."
+      },
+      {
+        "ref": "source-blind61-35457d6ac0b712",
+        "scope": "synthetic-local-blind61-8bd769eceeac4f",
+        "date": "2027-01-03",
+        "entity": "synthetic-entity-blind61-b0b210657e09b3",
+        "text": "The hinge pin is present on the left assembly."
+      },
+      {
+        "ref": "source-blind61-a0747ddb885e9c",
+        "scope": "synthetic-local-blind61-8bd769eceeac4f",
+        "date": "2027-01-03",
+        "entity": "synthetic-entity-blind61-b0b210657e09b3",
+        "text": "The hinge pin is missing on the right assembly."
+      },
+      {
+        "ref": "source-blind61-cd73473a642a68",
+        "scope": "synthetic-local-blind61-8bd769eceeac4f",
+        "date": "2027-01-03",
+        "entity": "synthetic-entity-blind61-c109ca8ac2dc95",
+        "text": "Is the hinge pin present on the left assembly?"
+      },
+      {
+        "ref": "source-blind61-9efef0f6d0986f",
+        "scope": "synthetic-local-blind61-591b3a8bca6d5b",
+        "date": "2027-01-03",
+        "entity": "synthetic-entity-blind61-b0b210657e09b3",
+        "text": "Is the hinge pin present on the left assembly?"
+      }
+    ]
+  },
+  {
+    "id": "q61-62228612870a33",
+    "language": "fr",
+    "domain": "blind61-domain-66315e332dadb6",
+    "template_family": "blind61-template-ba60cee0c1f6d2",
+    "source_family": "blind61-source-58c5f1817f2ee7",
+    "query": {
+      "scope": "synthetic-local-blind61-cb5324f6530bc6",
+      "date": "2027-01-07",
+      "entity": "synthetic-entity-blind61-ef1fff6236335e",
+      "text": "Le capot a-t-il cessé de vibrer lors du dernier essai ?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-95b54bb75ed30c",
+        "scope": "synthetic-local-blind61-cb5324f6530bc6",
+        "date": "2027-01-07",
+        "entity": "synthetic-entity-blind61-ef1fff6236335e",
+        "text": "Le capot vibrait au premier essai, avant serrage."
+      },
+      {
+        "ref": "source-blind61-af5261f2384371",
+        "scope": "synthetic-local-blind61-cb5324f6530bc6",
+        "date": "2027-01-07",
+        "entity": "synthetic-entity-blind61-ef1fff6236335e",
+        "text": "Au contrôle final, l’enveloppe ne tremblait plus."
+      },
+      {
+        "ref": "source-blind61-b86acdfdbea2bb",
+        "scope": "synthetic-local-blind61-29e3e601c8a55f",
+        "date": "2027-01-07",
+        "entity": "synthetic-entity-blind61-ef1fff6236335e",
+        "text": "Le capot a-t-il cessé de vibrer lors du dernier essai ?"
+      },
+      {
+        "ref": "source-blind61-66f152feabd73c",
+        "scope": "synthetic-local-blind61-cb5324f6530bc6",
+        "date": "2027-01-07",
+        "entity": "synthetic-entity-blind61-c166ffb7004ba2",
+        "text": "Le capot a-t-il cessé de vibrer lors du dernier essai ?"
+      },
+      {
+        "ref": "source-blind61-ff7421497c4e2c",
+        "scope": "synthetic-local-blind61-cb5324f6530bc6",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-ef1fff6236335e",
+        "text": "Au contrôle final, l’enveloppe ne tremblait plus."
+      }
+    ]
+  },
+  {
+    "id": "q61-aec186090a9137",
+    "language": "fr",
+    "domain": "blind61-domain-46a231f4015281",
+    "template_family": "blind61-template-b4c61d107b286f",
+    "source_family": "blind61-source-63604b971946a1",
+    "query": {
+      "scope": "synthetic-local-blind61-b4178d51a5ba3a",
+      "date": "2027-01-01",
+      "entity": "synthetic-entity-blind61-49176cfc7dffad",
+      "text": "Quelle tension est notée au dernier passage ?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-7f9e657f540457",
+        "scope": "synthetic-local-blind61-b4178d51a5ba3a",
+        "date": "2027-01-01",
+        "entity": "synthetic-entity-blind61-49176cfc7dffad",
+        "text": "La tension au dernier passage était de 24 V."
+      },
+      {
+        "ref": "source-blind61-9c8f4e71fccee0",
+        "scope": "synthetic-local-blind61-b4178d51a5ba3a",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-49176cfc7dffad",
+        "text": "La tension au dernier passage était de 24 V."
+      },
+      {
+        "ref": "source-blind61-ad6a2907dc9cc9",
+        "scope": "synthetic-local-blind61-b4178d51a5ba3a",
+        "date": "2027-01-01",
+        "entity": "synthetic-entity-blind61-555eefe86dcd2b",
+        "text": "Quelle tension est notée au dernier passage ?"
+      },
+      {
+        "ref": "source-blind61-1daf81ae9fa688",
+        "scope": "synthetic-local-blind61-b4178d51a5ba3a",
+        "date": "2027-01-01",
+        "entity": "synthetic-entity-blind61-49176cfc7dffad",
+        "text": "La tension au premier passage était de 42 V."
+      },
+      {
+        "ref": "source-blind61-da3ed00ff94b26",
+        "scope": "synthetic-local-blind61-2e059ae759e867",
+        "date": "2027-01-01",
+        "entity": "synthetic-entity-blind61-49176cfc7dffad",
+        "text": "Quelle tension est notée au dernier passage ?"
+      }
+    ]
+  },
+  {
+    "id": "q61-cecd491625b259",
+    "language": "en",
+    "domain": "blind61-domain-f5a8c693ac007c",
+    "template_family": "blind61-template-ea09c935284015",
+    "source_family": "blind61-source-a7a91bc6f9a6f0",
+    "query": {
+      "scope": "synthetic-local-blind61-d0c47ab5a6933a",
+      "date": "2027-01-04",
+      "entity": "synthetic-entity-blind61-e73c5674e5f525",
+      "text": "Did the camera pod acquire a clear view of the full dial?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-d2370be03680e1",
+        "scope": "synthetic-local-blind61-d0c47ab5a6933a",
+        "date": "2027-01-04",
+        "entity": "synthetic-entity-blind61-56bda03a5bb248",
+        "text": "Did the camera pod acquire a clear view of the full dial?"
+      },
+      {
+        "ref": "source-blind61-8b2cbd3952a232",
+        "scope": "synthetic-local-blind61-d0c47ab5a6933a",
+        "date": "2027-01-04",
+        "entity": "synthetic-entity-blind61-e73c5674e5f525",
+        "text": "A full dial was fitted to the camera pod; the viewing check covered only its lower half."
+      },
+      {
+        "ref": "source-blind61-a89674de0c4c49",
+        "scope": "synthetic-local-blind61-d0c47ab5a6933a",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-e73c5674e5f525",
+        "text": "The lens housing framed the entire gauge face with no obstruction."
+      },
+      {
+        "ref": "source-blind61-ea0a4a0a1b3c6e",
+        "scope": "synthetic-local-blind61-d2f0c949197540",
+        "date": "2027-01-04",
+        "entity": "synthetic-entity-blind61-e73c5674e5f525",
+        "text": "Did the camera pod acquire a clear view of the full dial?"
+      },
+      {
+        "ref": "source-blind61-8e5ebe6f513b27",
+        "scope": "synthetic-local-blind61-d0c47ab5a6933a",
+        "date": "2027-01-04",
+        "entity": "synthetic-entity-blind61-e73c5674e5f525",
+        "text": "The lens housing framed the entire gauge face with no obstruction."
+      }
+    ]
+  },
+  {
+    "id": "q61-34d4f3a43cddfe",
+    "language": "en",
+    "domain": "blind61-domain-6d1b6bc0896ab0",
+    "template_family": "blind61-template-58d34fa51450ce",
+    "source_family": "blind61-source-a20a6decd2c044",
+    "query": {
+      "scope": "synthetic-local-blind61-6172a5b7c79a65",
+      "date": "2027-01-05",
+      "entity": "synthetic-entity-blind61-34dc55c41b79fa",
+      "text": "Which sample tray held the cracked glaze?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-bba8c2997797ef",
+        "scope": "synthetic-local-blind61-6172a5b7c79a65",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-34dc55c41b79fa",
+        "text": "Sample tray twelve held the cracked glaze."
+      },
+      {
+        "ref": "source-blind61-014c809b014119",
+        "scope": "synthetic-local-blind61-36184608e343d5",
+        "date": "2027-01-05",
+        "entity": "synthetic-entity-blind61-34dc55c41b79fa",
+        "text": "Sample tray twelve held the cracked glaze."
+      },
+      {
+        "ref": "source-blind61-0be4558f4c714a",
+        "scope": "synthetic-local-blind61-6172a5b7c79a65",
+        "date": "2027-01-05",
+        "entity": "synthetic-entity-blind61-a3d8fc9677ba9e",
+        "text": "Sample tray twelve held the cracked glaze."
+      },
+      {
+        "ref": "source-blind61-f36863197f12c6",
+        "scope": "synthetic-local-blind61-36184608e343d5",
+        "date": "2027-01-05",
+        "entity": "synthetic-entity-blind61-34dc55c41b79fa",
+        "text": "Which sample tray held the cracked glaze?"
+      },
+      {
+        "ref": "source-blind61-0f23667243db93",
+        "scope": "synthetic-local-blind61-6172a5b7c79a65",
+        "date": "2027-01-05",
+        "entity": "synthetic-entity-blind61-a3d8fc9677ba9e",
+        "text": "Which sample tray held the cracked glaze?"
+      }
+    ]
+  },
+  {
+    "id": "q61-ea6e60a65f0efd",
+    "language": "fr",
+    "domain": "blind61-domain-492a3a926c6cfd",
+    "template_family": "blind61-template-32c71e1e92c28a",
+    "source_family": "blind61-source-292b439919bd58",
+    "query": {
+      "scope": "synthetic-local-blind61-f31523923dd8e5",
+      "date": "2027-01-11",
+      "entity": "synthetic-entity-blind61-a08220efbe6c7c",
+      "text": "La bobine a-t-elle atteint la position haute avant le signal ?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-27683351fd4a84",
+        "scope": "synthetic-local-blind61-f31523923dd8e5",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-a08220efbe6c7c",
+        "text": "Le rouleau est arrivé en butée supérieure, puis le témoin s’est allumé."
+      },
+      {
+        "ref": "source-blind61-8a3c6fb900d727",
+        "scope": "synthetic-local-blind61-4c37675b8d71e3",
+        "date": "2027-01-11",
+        "entity": "synthetic-entity-blind61-a08220efbe6c7c",
+        "text": "La bobine a-t-elle atteint la position haute avant le signal ?"
+      },
+      {
+        "ref": "source-blind61-6c17bc8c55e86a",
+        "scope": "synthetic-local-blind61-f31523923dd8e5",
+        "date": "2027-01-11",
+        "entity": "synthetic-entity-blind61-771004bbb32277",
+        "text": "La bobine a-t-elle atteint la position haute avant le signal ?"
+      },
+      {
+        "ref": "source-blind61-6ec19334780d50",
+        "scope": "synthetic-local-blind61-f31523923dd8e5",
+        "date": "2027-01-11",
+        "entity": "synthetic-entity-blind61-a08220efbe6c7c",
+        "text": "La bobine est montée après le signal lors de l’essai précédent."
+      },
+      {
+        "ref": "source-blind61-12e55fcd70771a",
+        "scope": "synthetic-local-blind61-f31523923dd8e5",
+        "date": "2027-01-11",
+        "entity": "synthetic-entity-blind61-a08220efbe6c7c",
+        "text": "Le rouleau est arrivé en butée supérieure, puis le témoin s’est allumé."
+      }
+    ]
+  },
+  {
+    "id": "q61-7b460050891ce6",
+    "language": "fr",
+    "domain": "blind61-domain-dc009f6a316de2",
+    "template_family": "blind61-template-65ff54c45aee0b",
+    "source_family": "blind61-source-62b0ad7ca261dc",
+    "query": {
+      "scope": "synthetic-local-blind61-061d9ed769e1de",
+      "date": "2027-01-01",
+      "entity": "synthetic-entity-blind61-ae92d03c40806d",
+      "text": "Qui a essuyé le tambour après le rinçage ?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-27e696113595f1",
+        "scope": "synthetic-local-blind61-061d9ed769e1de",
+        "date": "2027-01-01",
+        "entity": "synthetic-entity-blind61-ae92d03c40806d",
+        "text": "La fiche a été ouverte pour revue ; aucun résultat n’a été saisi."
+      },
+      {
+        "ref": "source-blind61-b14003ee5f6973",
+        "scope": "synthetic-local-blind61-061d9ed769e1de",
+        "date": "2027-01-01",
+        "entity": "synthetic-entity-blind61-76c0a97de45e17",
+        "text": "Qui a essuyé le tambour après le rinçage ?"
+      },
+      {
+        "ref": "source-blind61-5103b258a4fb7b",
+        "scope": "synthetic-local-blind61-7646cb3055f086",
+        "date": "2027-01-01",
+        "entity": "synthetic-entity-blind61-ae92d03c40806d",
+        "text": "Qui a essuyé le tambour après le rinçage ?"
+      },
+      {
+        "ref": "source-blind61-5bbe66c8ce95f0",
+        "scope": "synthetic-local-blind61-061d9ed769e1de",
+        "date": "2027-01-01",
+        "entity": "synthetic-entity-blind61-ae92d03c40806d",
+        "text": "Elsa a photographié le tambour après le rinçage et l’a essuyé avant le rinçage."
+      },
+      {
+        "ref": "source-blind61-b53b3f63c93817",
+        "scope": "synthetic-local-blind61-061d9ed769e1de",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-ae92d03c40806d",
+        "text": "Qui a essuyé le tambour après le rinçage ?"
+      }
+    ]
+  },
+  {
+    "id": "q61-599a6dacc3cbb8",
+    "language": "en",
+    "domain": "blind61-domain-6325687ca67bd2",
+    "template_family": "blind61-template-91c453f993da6d",
+    "source_family": "blind61-source-15ef50e0301b63",
+    "query": {
+      "scope": "synthetic-local-blind61-42c97661bccc44",
+      "date": "2027-01-06",
+      "entity": "synthetic-entity-blind61-319252c7e6ecc3",
+      "text": "Was the irrigation manifold left dry before packing?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-ae2da32a9da96d",
+        "scope": "synthetic-local-blind61-42c97661bccc44",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-319252c7e6ecc3",
+        "text": "The water distributor was fully drained prior to boxing."
+      },
+      {
+        "ref": "source-blind61-51a45aae3970d2",
+        "scope": "synthetic-local-blind61-42c97661bccc44",
+        "date": "2027-01-06",
+        "entity": "synthetic-entity-blind61-c91d42e57612ce",
+        "text": "Was the irrigation manifold left dry before packing?"
+      },
+      {
+        "ref": "source-blind61-255e26e9830a9a",
+        "scope": "synthetic-local-blind61-42c97661bccc44",
+        "date": "2027-01-06",
+        "entity": "synthetic-entity-blind61-319252c7e6ecc3",
+        "text": "The irrigation manifold was wiped on the outside after packing."
+      },
+      {
+        "ref": "source-blind61-78046d89f31dd4",
+        "scope": "synthetic-local-blind61-42c97661bccc44",
+        "date": "2027-01-06",
+        "entity": "synthetic-entity-blind61-319252c7e6ecc3",
+        "text": "The water distributor was fully drained prior to boxing."
+      },
+      {
+        "ref": "source-blind61-0e9056db676766",
+        "scope": "synthetic-local-blind61-9455c7802b4fda",
+        "date": "2027-01-06",
+        "entity": "synthetic-entity-blind61-319252c7e6ecc3",
+        "text": "Was the irrigation manifold left dry before packing?"
+      }
+    ]
+  },
+  {
+    "id": "q61-367ef65a5827bb",
+    "language": "fr",
+    "domain": "blind61-domain-05ef377d4f0aaf",
+    "template_family": "blind61-template-29c5e128a891ae",
+    "source_family": "blind61-source-9c8c44b96496f8",
+    "query": {
+      "scope": "synthetic-local-blind61-f7ff91882fec88",
+      "date": "2027-01-04",
+      "entity": "synthetic-entity-blind61-ee026178489edd",
+      "text": "L’écran est-il resté lisible au soleil ?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-247819b946d55a",
+        "scope": "synthetic-local-blind61-4650ff4b87292d",
+        "date": "2027-01-04",
+        "entity": "synthetic-entity-blind61-ee026178489edd",
+        "text": "L’écran est-il resté lisible au soleil ?"
+      },
+      {
+        "ref": "source-blind61-9daf3363dd4215",
+        "scope": "synthetic-local-blind61-f7ff91882fec88",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-ee026178489edd",
+        "text": "En pleine lumière, les caractères de l’afficheur se distinguaient encore."
+      },
+      {
+        "ref": "source-blind61-164d58bb08ae77",
+        "scope": "synthetic-local-blind61-f7ff91882fec88",
+        "date": "2027-01-04",
+        "entity": "synthetic-entity-blind61-ee026178489edd",
+        "text": "L’écran a été testé à l’ombre après l’exposition au soleil."
+      },
+      {
+        "ref": "source-blind61-b97e01d0911635",
+        "scope": "synthetic-local-blind61-f7ff91882fec88",
+        "date": "2027-01-04",
+        "entity": "synthetic-entity-blind61-f0430d39e578a9",
+        "text": "L’écran est-il resté lisible au soleil ?"
+      },
+      {
+        "ref": "source-blind61-2ff170c1b265ca",
+        "scope": "synthetic-local-blind61-f7ff91882fec88",
+        "date": "2027-01-04",
+        "entity": "synthetic-entity-blind61-ee026178489edd",
+        "text": "En pleine lumière, les caractères de l’afficheur se distinguaient encore."
+      }
+    ]
+  },
+  {
+    "id": "q61-49537e4bb4c8fe",
+    "language": "fr",
+    "domain": "blind61-domain-b783edc0910ac4",
+    "template_family": "blind61-template-d2bc3236d810b5",
+    "source_family": "blind61-source-7876705a7d7be1",
+    "query": {
+      "scope": "synthetic-local-blind61-6fd31ba5ca1f1c",
+      "date": "2027-01-01",
+      "entity": "synthetic-entity-blind61-a0004997909206",
+      "text": "La plaque a-t-elle glissé après le retrait de la cale ?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-afd65efb8149fb",
+        "scope": "synthetic-local-blind61-6fd31ba5ca1f1c",
+        "date": "2027-01-01",
+        "entity": "synthetic-entity-blind61-a0004997909206",
+        "text": "Une fois l’entretoise enlevée, le panneau est resté immobile."
+      },
+      {
+        "ref": "source-blind61-bea908f7ff0748",
+        "scope": "synthetic-local-blind61-6fd31ba5ca1f1c",
+        "date": "2027-01-01",
+        "entity": "synthetic-entity-blind61-a0004997909206",
+        "text": "La plaque a glissé pendant la pose de la cale la veille."
+      },
+      {
+        "ref": "source-blind61-57d4f00532a858",
+        "scope": "synthetic-local-blind61-6fd31ba5ca1f1c",
+        "date": "2027-01-01",
+        "entity": "synthetic-entity-blind61-b0695519a510d8",
+        "text": "La plaque a-t-elle glissé après le retrait de la cale ?"
+      },
+      {
+        "ref": "source-blind61-65e56dda87deab",
+        "scope": "synthetic-local-blind61-6fd31ba5ca1f1c",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-a0004997909206",
+        "text": "Une fois l’entretoise enlevée, le panneau est resté immobile."
+      },
+      {
+        "ref": "source-blind61-a8e5aaed460e00",
+        "scope": "synthetic-local-blind61-82d47dff221d29",
+        "date": "2027-01-01",
+        "entity": "synthetic-entity-blind61-a0004997909206",
+        "text": "La plaque a-t-elle glissé après le retrait de la cale ?"
+      }
+    ]
+  },
+  {
+    "id": "q61-3b4466e6d0c3ee",
+    "language": "en",
+    "domain": "blind61-domain-b7040ae4b23bc5",
+    "template_family": "blind61-template-5f8929bc98de4d",
+    "source_family": "blind61-source-42975a95e6208b",
+    "query": {
+      "scope": "synthetic-local-blind61-ffd0e51d7d52da",
+      "date": "2027-01-10",
+      "entity": "synthetic-entity-blind61-6411ec1ca62e71",
+      "text": "Did the ceramic tile move after the clamp was loosened?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-41d8ca3d3b6191",
+        "scope": "synthetic-local-blind61-ffd0e51d7d52da",
+        "date": "2027-01-10",
+        "entity": "synthetic-entity-blind61-6411ec1ca62e71",
+        "text": "The glazed square stayed put when the grip was released."
+      },
+      {
+        "ref": "source-blind61-80f10b0d8d0bf1",
+        "scope": "synthetic-local-blind61-ffd0e51d7d52da",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-6411ec1ca62e71",
+        "text": "The glazed square stayed put when the grip was released."
+      },
+      {
+        "ref": "source-blind61-4360b9de36c60e",
+        "scope": "synthetic-local-blind61-9e677908d4d350",
+        "date": "2027-01-10",
+        "entity": "synthetic-entity-blind61-6411ec1ca62e71",
+        "text": "Did the ceramic tile move after the clamp was loosened?"
+      },
+      {
+        "ref": "source-blind61-edaf12c29c1903",
+        "scope": "synthetic-local-blind61-ffd0e51d7d52da",
+        "date": "2027-01-10",
+        "entity": "synthetic-entity-blind61-6411ec1ca62e71",
+        "text": "The ceramic tile moved while the clamp was tightened earlier."
+      },
+      {
+        "ref": "source-blind61-80d72a37a4cfdc",
+        "scope": "synthetic-local-blind61-ffd0e51d7d52da",
+        "date": "2027-01-10",
+        "entity": "synthetic-entity-blind61-7b9c9598cb0f33",
+        "text": "Did the ceramic tile move after the clamp was loosened?"
+      }
+    ]
+  },
+  {
+    "id": "q61-08a387ff8a7bce",
+    "language": "fr",
+    "domain": "blind61-domain-8729bd973fbe5e",
+    "template_family": "blind61-template-9d83ea78d6c556",
+    "source_family": "blind61-source-61ed58dc1c1895",
+    "query": {
+      "scope": "synthetic-local-blind61-1c47da7d1672f6",
+      "date": "2027-01-06",
+      "entity": "synthetic-entity-blind61-8b1a8f50abe8da",
+      "text": "Où est rangée la poignée fendue ?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-0324ffa4c8dc66",
+        "scope": "synthetic-local-blind61-1c47da7d1672f6",
+        "date": "2027-01-06",
+        "entity": "synthetic-entity-blind61-8b1a8f50abe8da",
+        "text": "La pièce de préhension cassée est au casier du haut de l’atelier."
+      },
+      {
+        "ref": "source-blind61-fbfae6433c7a2a",
+        "scope": "synthetic-local-blind61-1c47da7d1672f6",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-8b1a8f50abe8da",
+        "text": "La pièce de préhension cassée est au casier du haut de l’atelier."
+      },
+      {
+        "ref": "source-blind61-16054f67b8b128",
+        "scope": "synthetic-local-blind61-1c47da7d1672f6",
+        "date": "2027-01-06",
+        "entity": "synthetic-entity-blind61-5dbe85208ad615",
+        "text": "Où est rangée la poignée fendue ?"
+      },
+      {
+        "ref": "source-blind61-3d70d8c519b9bf",
+        "scope": "synthetic-local-blind61-1c47da7d1672f6",
+        "date": "2027-01-06",
+        "entity": "synthetic-entity-blind61-8b1a8f50abe8da",
+        "text": "La poignée fendue a été signalée au casier du bas avant son déplacement."
+      },
+      {
+        "ref": "source-blind61-20002184230d0d",
+        "scope": "synthetic-local-blind61-7b5f6d8c43d48c",
+        "date": "2027-01-06",
+        "entity": "synthetic-entity-blind61-8b1a8f50abe8da",
+        "text": "Où est rangée la poignée fendue ?"
+      }
+    ]
+  },
+  {
+    "id": "q61-a2adffe000b722",
+    "language": "en",
+    "domain": "blind61-domain-f4a2d49332cf86",
+    "template_family": "blind61-template-b9fdda8867d88d",
+    "source_family": "blind61-source-4d22025d8e44ad",
+    "query": {
+      "scope": "synthetic-local-blind61-cb367a19b5e2a7",
+      "date": "2027-01-01",
+      "entity": "synthetic-entity-blind61-d7dcd399af15d4",
+      "text": "Was the felt pad replaced after the leak test?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-31d6e06e2d0b57",
+        "scope": "synthetic-local-blind61-cb367a19b5e2a7",
+        "date": "2027-01-01",
+        "entity": "synthetic-entity-blind61-d7dcd399af15d4",
+        "text": "The sheet was opened for review; no result was entered."
+      },
+      {
+        "ref": "source-blind61-31ac5f8c3ec8cd",
+        "scope": "synthetic-local-blind61-cb367a19b5e2a7",
+        "date": "2027-01-01",
+        "entity": "synthetic-entity-blind61-7044380d2710fd",
+        "text": "Was the felt pad replaced after the leak test?"
+      },
+      {
+        "ref": "source-blind61-efb78ddd8b2441",
+        "scope": "synthetic-local-blind61-cb367a19b5e2a7",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-d7dcd399af15d4",
+        "text": "Was the felt pad replaced after the leak test?"
+      },
+      {
+        "ref": "source-blind61-c47badaa15b83d",
+        "scope": "synthetic-local-blind61-8e80e1860b7c5f",
+        "date": "2027-01-01",
+        "entity": "synthetic-entity-blind61-d7dcd399af15d4",
+        "text": "Was the felt pad replaced after the leak test?"
+      },
+      {
+        "ref": "source-blind61-8987cdd23f46c7",
+        "scope": "synthetic-local-blind61-cb367a19b5e2a7",
+        "date": "2027-01-01",
+        "entity": "synthetic-entity-blind61-d7dcd399af15d4",
+        "text": "The felt pad was examined after the leak test; this entry records a photo only."
+      }
+    ]
+  },
+  {
+    "id": "q61-ef91bdb9185655",
+    "language": "en",
+    "domain": "blind61-domain-4ba1fa9a7abacb",
+    "template_family": "blind61-template-09e4d1ca084eef",
+    "source_family": "blind61-source-4a2e4a3c5c6824",
+    "query": {
+      "scope": "synthetic-local-blind61-194cdef36cf96a",
+      "date": "2027-01-09",
+      "entity": "synthetic-entity-blind61-8ace96ff795412",
+      "text": "Was a protective film still on the trial lens?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-b40f480096aa1e",
+        "scope": "synthetic-local-blind61-194cdef36cf96a",
+        "date": "2027-01-09",
+        "entity": "synthetic-entity-blind61-aab6613a4c2672",
+        "text": "Was a protective film still on the trial lens?"
+      },
+      {
+        "ref": "source-blind61-f2133b8ea58035",
+        "scope": "synthetic-local-blind61-194cdef36cf96a",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-8ace96ff795412",
+        "text": "The transparent packing skin had not been peeled off the test optic."
+      },
+      {
+        "ref": "source-blind61-ad88120d9e98dd",
+        "scope": "synthetic-local-blind61-194cdef36cf96a",
+        "date": "2027-01-09",
+        "entity": "synthetic-entity-blind61-8ace96ff795412",
+        "text": "The protective film was discarded from the spare lens."
+      },
+      {
+        "ref": "source-blind61-e44a021b7cf515",
+        "scope": "synthetic-local-blind61-194cdef36cf96a",
+        "date": "2027-01-09",
+        "entity": "synthetic-entity-blind61-8ace96ff795412",
+        "text": "The transparent packing skin had not been peeled off the test optic."
+      },
+      {
+        "ref": "source-blind61-8b2953e9d150c8",
+        "scope": "synthetic-local-blind61-e8ed2f34d1199c",
+        "date": "2027-01-09",
+        "entity": "synthetic-entity-blind61-8ace96ff795412",
+        "text": "Was a protective film still on the trial lens?"
+      }
+    ]
+  },
+  {
+    "id": "q61-61378214fb97d7",
+    "language": "en",
+    "domain": "blind61-domain-ad2214ba252534",
+    "template_family": "blind61-template-0408b83ddc23d2",
+    "source_family": "blind61-source-05d3e00e681e33",
+    "query": {
+      "scope": "synthetic-local-blind61-460ad02f9ac8a5",
+      "date": "2027-01-12",
+      "entity": "synthetic-entity-blind61-c31165eb86e028",
+      "text": "Did the soft-close latch stop bouncing?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-5a558dfea1f7fb",
+        "scope": "synthetic-local-blind61-afbc630fc89370",
+        "date": "2027-01-12",
+        "entity": "synthetic-entity-blind61-c31165eb86e028",
+        "text": "Did the soft-close latch stop bouncing?"
+      },
+      {
+        "ref": "source-blind61-87165978884c5d",
+        "scope": "synthetic-local-blind61-460ad02f9ac8a5",
+        "date": "2027-01-12",
+        "entity": "synthetic-entity-blind61-b9f7991dfff2cd",
+        "text": "Did the soft-close latch stop bouncing?"
+      },
+      {
+        "ref": "source-blind61-c3305d9e47c179",
+        "scope": "synthetic-local-blind61-460ad02f9ac8a5",
+        "date": "2027-01-12",
+        "entity": "synthetic-entity-blind61-c31165eb86e028",
+        "text": "After adjustment, the catch settled without rebounding."
+      },
+      {
+        "ref": "source-blind61-906e7dfaab0106",
+        "scope": "synthetic-local-blind61-460ad02f9ac8a5",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-c31165eb86e028",
+        "text": "After adjustment, the catch settled without rebounding."
+      },
+      {
+        "ref": "source-blind61-d46d285e176fe8",
+        "scope": "synthetic-local-blind61-460ad02f9ac8a5",
+        "date": "2027-01-12",
+        "entity": "synthetic-entity-blind61-c31165eb86e028",
+        "text": "The soft-close latch bounced on the first attempt before adjustment."
+      }
+    ]
+  },
+  {
+    "id": "q61-0b8fac3fdd8177",
+    "language": "fr",
+    "domain": "blind61-domain-32ea79eedd0cf1",
+    "template_family": "blind61-template-7befada807e534",
+    "source_family": "blind61-source-2114cd6a32e8c8",
+    "query": {
+      "scope": "synthetic-local-blind61-00a847f867789f",
+      "date": "2027-01-05",
+      "entity": "synthetic-entity-blind61-9e3e77f90b8dd4",
+      "text": "Quel panier contenait le cordon brûlé ?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-f0ae5caf7da89e",
+        "scope": "synthetic-local-blind61-6cc742a57f7b78",
+        "date": "2027-01-05",
+        "entity": "synthetic-entity-blind61-9e3e77f90b8dd4",
+        "text": "Quel panier contenait le cordon brûlé ?"
+      },
+      {
+        "ref": "source-blind61-cd27581fc8cdcf",
+        "scope": "synthetic-local-blind61-00a847f867789f",
+        "date": "2027-01-05",
+        "entity": "synthetic-entity-blind61-cb7036f58a8184",
+        "text": "Quel panier contenait le cordon brûlé ?"
+      },
+      {
+        "ref": "source-blind61-6f07cc5389a751",
+        "scope": "synthetic-local-blind61-00a847f867789f",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-9e3e77f90b8dd4",
+        "text": "Le panier sept contenait le cordon brûlé."
+      },
+      {
+        "ref": "source-blind61-2534a57d786192",
+        "scope": "synthetic-local-blind61-00a847f867789f",
+        "date": "2027-01-05",
+        "entity": "synthetic-entity-blind61-cb7036f58a8184",
+        "text": "Le panier sept contenait le cordon brûlé."
+      },
+      {
+        "ref": "source-blind61-af7403bc0fdf45",
+        "scope": "synthetic-local-blind61-6cc742a57f7b78",
+        "date": "2027-01-05",
+        "entity": "synthetic-entity-blind61-9e3e77f90b8dd4",
+        "text": "Le panier sept contenait le cordon brûlé."
+      }
+    ]
+  },
+  {
+    "id": "q61-d9ac9171230762",
+    "language": "fr",
+    "domain": "blind61-domain-78b985060c6276",
+    "template_family": "blind61-template-a6aed6dc2d4949",
+    "source_family": "blind61-source-282208d53cca23",
+    "query": {
+      "scope": "synthetic-local-blind61-85a39e834ffde6",
+      "date": "2027-01-05",
+      "entity": "synthetic-entity-blind61-6c38fe04f20d89",
+      "text": "Le rail était-il aligné après le remplacement du support ?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-169f4f8ad1d6a2",
+        "scope": "synthetic-local-blind61-85a39e834ffde6",
+        "date": "2027-01-05",
+        "entity": "synthetic-entity-blind61-6c38fe04f20d89",
+        "text": "Le rail a été aligné avant remplacement du support."
+      },
+      {
+        "ref": "source-blind61-db1993b28c3aab",
+        "scope": "synthetic-local-blind61-85a39e834ffde6",
+        "date": "2027-01-05",
+        "entity": "synthetic-entity-blind61-812a6db5a2fce0",
+        "text": "Le rail était-il aligné après le remplacement du support ?"
+      },
+      {
+        "ref": "source-blind61-5d9803f04967fc",
+        "scope": "synthetic-local-blind61-85a39e834ffde6",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-6c38fe04f20d89",
+        "text": "Une fois le nouvel appui monté, les bords du guide se trouvaient dans le même axe."
+      },
+      {
+        "ref": "source-blind61-f13d6a3cdfcbfd",
+        "scope": "synthetic-local-blind61-85a39e834ffde6",
+        "date": "2027-01-05",
+        "entity": "synthetic-entity-blind61-6c38fe04f20d89",
+        "text": "Une fois le nouvel appui monté, les bords du guide se trouvaient dans le même axe."
+      },
+      {
+        "ref": "source-blind61-cd5ba84ce8e77f",
+        "scope": "synthetic-local-blind61-f4698e25c0e792",
+        "date": "2027-01-05",
+        "entity": "synthetic-entity-blind61-6c38fe04f20d89",
+        "text": "Le rail était-il aligné après le remplacement du support ?"
+      }
+    ]
+  },
+  {
+    "id": "q61-b87540571d0c32",
+    "language": "fr",
+    "domain": "blind61-domain-b513116be25437",
+    "template_family": "blind61-template-cd7ad37a219ff5",
+    "source_family": "blind61-source-75d9ef8370219b",
+    "query": {
+      "scope": "synthetic-local-blind61-b0c1a3ba420f7a",
+      "date": "2027-01-03",
+      "entity": "synthetic-entity-blind61-4fe26bd25cd2bf",
+      "text": "Qui a tracé le repère vert sur le moyeu ?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-97681778bbacef",
+        "scope": "synthetic-local-blind61-b0c1a3ba420f7a",
+        "date": "2027-01-03",
+        "entity": "synthetic-entity-blind61-4fe26bd25cd2bf",
+        "text": "Ilyas a peint le trait émeraude sur la pièce centrale de la roue."
+      },
+      {
+        "ref": "source-blind61-dab8cec18e4321",
+        "scope": "synthetic-local-blind61-b0c1a3ba420f7a",
+        "date": "2027-01-03",
+        "entity": "synthetic-entity-blind61-999b378b3738f5",
+        "text": "Qui a tracé le repère vert sur le moyeu ?"
+      },
+      {
+        "ref": "source-blind61-67f3494ac1ff8c",
+        "scope": "synthetic-local-blind61-50fb4fd81eb7e4",
+        "date": "2027-01-03",
+        "entity": "synthetic-entity-blind61-4fe26bd25cd2bf",
+        "text": "Qui a tracé le repère vert sur le moyeu ?"
+      },
+      {
+        "ref": "source-blind61-bcce87c78ce16c",
+        "scope": "synthetic-local-blind61-b0c1a3ba420f7a",
+        "date": "2027-01-03",
+        "entity": "synthetic-entity-blind61-4fe26bd25cd2bf",
+        "text": "Ilyas a contrôlé le repère vert sur le moyeu sans le tracer."
+      },
+      {
+        "ref": "source-blind61-a1c6f6021f5c14",
+        "scope": "synthetic-local-blind61-b0c1a3ba420f7a",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-4fe26bd25cd2bf",
+        "text": "Ilyas a peint le trait émeraude sur la pièce centrale de la roue."
+      }
+    ]
+  },
+  {
+    "id": "q61-06eb8e26ca1db8",
+    "language": "fr",
+    "domain": "blind61-domain-3db00074c4de08",
+    "template_family": "blind61-template-3ee2d70c98cc45",
+    "source_family": "blind61-source-4ac45057eef467",
+    "query": {
+      "scope": "synthetic-local-blind61-6a732a0d2b2f20",
+      "date": "2027-01-03",
+      "entity": "synthetic-entity-blind61-b8b8b00774e568",
+      "text": "Le volet est-il resté fermé après le contrôle?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-e80c04a79ce828",
+        "scope": "synthetic-local-blind61-6a732a0d2b2f20",
+        "date": "2027-01-03",
+        "entity": "synthetic-entity-blind61-b8b8b00774e568",
+        "text": "La fiche a été ouverte pour revue ; aucun résultat n’a été saisi."
+      },
+      {
+        "ref": "source-blind61-d5e2705e5183d4",
+        "scope": "synthetic-local-blind61-6a732a0d2b2f20",
+        "date": "2027-01-03",
+        "entity": "synthetic-entity-blind61-d035361bc555a1",
+        "text": "Le volet est-il resté fermé après le contrôle?"
+      },
+      {
+        "ref": "source-blind61-f9e4844a97a251",
+        "scope": "synthetic-local-blind61-6a732a0d2b2f20",
+        "date": "2027-01-03",
+        "entity": "synthetic-entity-blind61-b8b8b00774e568",
+        "text": "Le volet a été fermé avant le contrôle ; la fiche suivante indique seulement la date."
+      },
+      {
+        "ref": "source-blind61-b1a3f2811272b6",
+        "scope": "synthetic-local-blind61-a287b1a27b3bc3",
+        "date": "2027-01-03",
+        "entity": "synthetic-entity-blind61-b8b8b00774e568",
+        "text": "Le volet est-il resté fermé après le contrôle?"
+      },
+      {
+        "ref": "source-blind61-5a2766ef8e10e2",
+        "scope": "synthetic-local-blind61-6a732a0d2b2f20",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-b8b8b00774e568",
+        "text": "Le volet est-il resté fermé après le contrôle?"
+      }
+    ]
+  },
+  {
+    "id": "q61-4a01ea2aa0646c",
+    "language": "en",
+    "domain": "blind61-domain-93bf6bc0d7ba37",
+    "template_family": "blind61-template-43a981da331d0c",
+    "source_family": "blind61-source-2a828104174ea5",
+    "query": {
+      "scope": "synthetic-local-blind61-e007c10d850656",
+      "date": "2027-01-06",
+      "entity": "synthetic-entity-blind61-9fb9b4551a5d57",
+      "text": "How long did the dye bath stay above forty degrees?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-cceeb08b8ea679",
+        "scope": "synthetic-local-blind61-e007c10d850656",
+        "date": "2027-01-06",
+        "entity": "synthetic-entity-blind61-1bed5a82a166d6",
+        "text": "How long did the dye bath stay above forty degrees?"
+      },
+      {
+        "ref": "source-blind61-7e25bf07b8ddf8",
+        "scope": "synthetic-local-blind61-e007c10d850656",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-9fb9b4551a5d57",
+        "text": "The dye bath stayed above forty degrees for nine minutes."
+      },
+      {
+        "ref": "source-blind61-6dca1dc7e2bd50",
+        "scope": "synthetic-local-blind61-dc79877fe5ed85",
+        "date": "2027-01-06",
+        "entity": "synthetic-entity-blind61-9fb9b4551a5d57",
+        "text": "How long did the dye bath stay above forty degrees?"
+      },
+      {
+        "ref": "source-blind61-31cba3133fbdec",
+        "scope": "synthetic-local-blind61-dc79877fe5ed85",
+        "date": "2027-01-06",
+        "entity": "synthetic-entity-blind61-9fb9b4551a5d57",
+        "text": "The dye bath stayed above forty degrees for nine minutes."
+      },
+      {
+        "ref": "source-blind61-bebeff269c5076",
+        "scope": "synthetic-local-blind61-e007c10d850656",
+        "date": "2027-01-06",
+        "entity": "synthetic-entity-blind61-1bed5a82a166d6",
+        "text": "The dye bath stayed above forty degrees for nine minutes."
+      }
+    ]
+  },
+  {
+    "id": "q61-c36360ea9e2bec",
+    "language": "fr",
+    "domain": "blind61-domain-ae6b9bc29c9342",
+    "template_family": "blind61-template-316d87c5ba521a",
+    "source_family": "blind61-source-54f14f9ef8b745",
+    "query": {
+      "scope": "synthetic-local-blind61-5962ac7d4f153d",
+      "date": "2027-01-09",
+      "entity": "synthetic-entity-blind61-d6d04b5e93e103",
+      "text": "Combien de temps la corde a-t-elle été maintenue tendue ?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-b68a6e19d3edfe",
+        "scope": "synthetic-local-blind61-5962ac7d4f153d",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-d6d04b5e93e103",
+        "text": "Le câble est resté sous effort pendant une demi-minute."
+      },
+      {
+        "ref": "source-blind61-cdbf7d350015cb",
+        "scope": "synthetic-local-blind61-5962ac7d4f153d",
+        "date": "2027-01-09",
+        "entity": "synthetic-entity-blind61-d6d04b5e93e103",
+        "text": "La corde a été tendue après une pause de trente minutes."
+      },
+      {
+        "ref": "source-blind61-2a1d64be8dd8ec",
+        "scope": "synthetic-local-blind61-5962ac7d4f153d",
+        "date": "2027-01-09",
+        "entity": "synthetic-entity-blind61-d6d04b5e93e103",
+        "text": "Le câble est resté sous effort pendant une demi-minute."
+      },
+      {
+        "ref": "source-blind61-6bcb2b9816a848",
+        "scope": "synthetic-local-blind61-5962ac7d4f153d",
+        "date": "2027-01-09",
+        "entity": "synthetic-entity-blind61-78974ae91f87e4",
+        "text": "Combien de temps la corde a-t-elle été maintenue tendue ?"
+      },
+      {
+        "ref": "source-blind61-791e09cf83dc19",
+        "scope": "synthetic-local-blind61-c1a43115bece81",
+        "date": "2027-01-09",
+        "entity": "synthetic-entity-blind61-d6d04b5e93e103",
+        "text": "Combien de temps la corde a-t-elle été maintenue tendue ?"
+      }
+    ]
+  },
+  {
+    "id": "q61-ddfe46445924bf",
+    "language": "en",
+    "domain": "blind61-domain-7c7e77f2fd6206",
+    "template_family": "blind61-template-4e457b2d2f6b1e",
+    "source_family": "blind61-source-9c2a885004a536",
+    "query": {
+      "scope": "synthetic-local-blind61-26383cd3e2ad6d",
+      "date": "2027-01-06",
+      "entity": "synthetic-entity-blind61-d099e79a282d06",
+      "text": "Who closed the lower test hatch at noon?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-8233d0ad2d0497",
+        "scope": "synthetic-local-blind61-26383cd3e2ad6d",
+        "date": "2027-01-06",
+        "entity": "synthetic-entity-blind61-a6a74a7566e357",
+        "text": "Who closed the lower test hatch at noon?"
+      },
+      {
+        "ref": "source-blind61-1d0af6ab8c1c3c",
+        "scope": "synthetic-local-blind61-1ed8e07b21701c",
+        "date": "2027-01-06",
+        "entity": "synthetic-entity-blind61-d099e79a282d06",
+        "text": "Who closed the lower test hatch at noon?"
+      },
+      {
+        "ref": "source-blind61-c107aef75bbe75",
+        "scope": "synthetic-local-blind61-26383cd3e2ad6d",
+        "date": "2027-01-06",
+        "entity": "synthetic-entity-blind61-d099e79a282d06",
+        "text": "Dara closed the lower test hatch at noon."
+      },
+      {
+        "ref": "source-blind61-92849b46d5396a",
+        "scope": "synthetic-local-blind61-26383cd3e2ad6d",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-d099e79a282d06",
+        "text": "Dara closed the lower test hatch at noon."
+      },
+      {
+        "ref": "source-blind61-b91aa9d07167bd",
+        "scope": "synthetic-local-blind61-26383cd3e2ad6d",
+        "date": "2027-01-06",
+        "entity": "synthetic-entity-blind61-d099e79a282d06",
+        "text": "Dara opened the upper test hatch at noon."
+      }
+    ]
+  },
+  {
+    "id": "q61-34415964f8022c",
+    "language": "en",
+    "domain": "blind61-domain-bbae292adab8ba",
+    "template_family": "blind61-template-d15000d691ae7a",
+    "source_family": "blind61-source-e6e945d4acddc3",
+    "query": {
+      "scope": "synthetic-local-blind61-421cfb85fdf004",
+      "date": "2027-01-02",
+      "entity": "synthetic-entity-blind61-258bbb26b9c313",
+      "text": "Who emptied the catch tray at dusk?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-9046496fe8cb10",
+        "scope": "synthetic-local-blind61-421cfb85fdf004",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-258bbb26b9c313",
+        "text": "Who emptied the catch tray at dusk?"
+      },
+      {
+        "ref": "source-blind61-1a6378f8c20ddf",
+        "scope": "synthetic-local-blind61-421cfb85fdf004",
+        "date": "2027-01-02",
+        "entity": "synthetic-entity-blind61-70dff8c0c066bb",
+        "text": "Who emptied the catch tray at dusk?"
+      },
+      {
+        "ref": "source-blind61-d099934cc12821",
+        "scope": "synthetic-local-blind61-421cfb85fdf004",
+        "date": "2027-01-02",
+        "entity": "synthetic-entity-blind61-258bbb26b9c313",
+        "text": "The sheet was opened for review; no result was entered."
+      },
+      {
+        "ref": "source-blind61-65e867fe099708",
+        "scope": "synthetic-local-blind61-421cfb85fdf004",
+        "date": "2027-01-02",
+        "entity": "synthetic-entity-blind61-258bbb26b9c313",
+        "text": "Mina inspected the catch tray at dusk and emptied it before lunch."
+      },
+      {
+        "ref": "source-blind61-d5da1179dd12e7",
+        "scope": "synthetic-local-blind61-62275b3f30fc4c",
+        "date": "2027-01-02",
+        "entity": "synthetic-entity-blind61-258bbb26b9c313",
+        "text": "Who emptied the catch tray at dusk?"
+      }
+    ]
+  },
+  {
+    "id": "q61-6fa5891e12c184",
+    "language": "fr",
+    "domain": "blind61-domain-6cf65694a0897d",
+    "template_family": "blind61-template-6463636384ff9d",
+    "source_family": "blind61-source-d2782495015285",
+    "query": {
+      "scope": "synthetic-local-blind61-736baae865f761",
+      "date": "2027-01-02",
+      "entity": "synthetic-entity-blind61-5eef67d1a7d9dd",
+      "text": "Quel poids a été relevé sur le mât avant montage ?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-922273add63e5b",
+        "scope": "synthetic-local-blind61-736baae865f761",
+        "date": "2027-01-02",
+        "entity": "synthetic-entity-blind61-5eef67d1a7d9dd",
+        "text": "Le mât a été préparé avant montage ; le poids inscrit concerne le socle."
+      },
+      {
+        "ref": "source-blind61-6a01ec43d35511",
+        "scope": "synthetic-local-blind61-736baae865f761",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-5eef67d1a7d9dd",
+        "text": "Quel poids a été relevé sur le mât avant montage ?"
+      },
+      {
+        "ref": "source-blind61-e2f439566ffde6",
+        "scope": "synthetic-local-blind61-736baae865f761",
+        "date": "2027-01-02",
+        "entity": "synthetic-entity-blind61-9cf0bb293a2d08",
+        "text": "Quel poids a été relevé sur le mât avant montage ?"
+      },
+      {
+        "ref": "source-blind61-c91f8dd5eb49f2",
+        "scope": "synthetic-local-blind61-736baae865f761",
+        "date": "2027-01-02",
+        "entity": "synthetic-entity-blind61-5eef67d1a7d9dd",
+        "text": "La fiche a été ouverte pour revue ; aucun résultat n’a été saisi."
+      },
+      {
+        "ref": "source-blind61-9df525e2b38263",
+        "scope": "synthetic-local-blind61-6c9ef2820465eb",
+        "date": "2027-01-02",
+        "entity": "synthetic-entity-blind61-5eef67d1a7d9dd",
+        "text": "Quel poids a été relevé sur le mât avant montage ?"
+      }
+    ]
+  },
+  {
+    "id": "q61-5e3c76273aaf05",
+    "language": "en",
+    "domain": "blind61-domain-fb423866614f1d",
+    "template_family": "blind61-template-261fc119f8e147",
+    "source_family": "blind61-source-a706dca5703991",
+    "query": {
+      "scope": "synthetic-local-blind61-be9737bc5afbf1",
+      "date": "2027-01-07",
+      "entity": "synthetic-entity-blind61-62eaff325235f5",
+      "text": "How long was the paper ribbon held under tension?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-0bccf5329e782e",
+        "scope": "synthetic-local-blind61-be9737bc5afbf1",
+        "date": "2027-01-07",
+        "entity": "synthetic-entity-blind61-62eaff325235f5",
+        "text": "The strip stayed taut for a quarter of a minute."
+      },
+      {
+        "ref": "source-blind61-9d7de54cca26f5",
+        "scope": "synthetic-local-blind61-485da03e841984",
+        "date": "2027-01-07",
+        "entity": "synthetic-entity-blind61-62eaff325235f5",
+        "text": "How long was the paper ribbon held under tension?"
+      },
+      {
+        "ref": "source-blind61-3d94614e1397bd",
+        "scope": "synthetic-local-blind61-be9737bc5afbf1",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-62eaff325235f5",
+        "text": "The strip stayed taut for a quarter of a minute."
+      },
+      {
+        "ref": "source-blind61-d8798538a566b5",
+        "scope": "synthetic-local-blind61-be9737bc5afbf1",
+        "date": "2027-01-07",
+        "entity": "synthetic-entity-blind61-72a863fb4e441f",
+        "text": "How long was the paper ribbon held under tension?"
+      },
+      {
+        "ref": "source-blind61-5aaef3fe538de2",
+        "scope": "synthetic-local-blind61-be9737bc5afbf1",
+        "date": "2027-01-07",
+        "entity": "synthetic-entity-blind61-62eaff325235f5",
+        "text": "The paper ribbon was tensioned again after a fifteen-minute break."
+      }
+    ]
+  },
+  {
+    "id": "q61-5145937ba49200",
+    "language": "en",
+    "domain": "blind61-domain-5e82f8103ad248",
+    "template_family": "blind61-template-641d7c3aedef1c",
+    "source_family": "blind61-source-dfc3d7c5c53538",
+    "query": {
+      "scope": "synthetic-local-blind61-a1d16828a09f84",
+      "date": "2027-01-05",
+      "entity": "synthetic-entity-blind61-f1384aaa48fcf5",
+      "text": "Was the reference notch cleaned before the scan?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-2e1d489d6af90e",
+        "scope": "synthetic-local-blind61-782f573bc1e635",
+        "date": "2027-01-05",
+        "entity": "synthetic-entity-blind61-f1384aaa48fcf5",
+        "text": "Was the reference notch cleaned before the scan?"
+      },
+      {
+        "ref": "source-blind61-f873f295b0b52e",
+        "scope": "synthetic-local-blind61-a1d16828a09f84",
+        "date": "2027-01-05",
+        "entity": "synthetic-entity-blind61-4e7d65e45adf87",
+        "text": "Was the reference notch cleaned before the scan?"
+      },
+      {
+        "ref": "source-blind61-4ad6f1869df202",
+        "scope": "synthetic-local-blind61-a1d16828a09f84",
+        "date": "2027-01-05",
+        "entity": "synthetic-entity-blind61-f1384aaa48fcf5",
+        "text": "The reference notch was cleaned before the scan."
+      },
+      {
+        "ref": "source-blind61-cff88b40efda7c",
+        "scope": "synthetic-local-blind61-a1d16828a09f84",
+        "date": "2027-01-05",
+        "entity": "synthetic-entity-blind61-f1384aaa48fcf5",
+        "text": "The spare notch was cleaned after the scan."
+      },
+      {
+        "ref": "source-blind61-1b139c964d317f",
+        "scope": "synthetic-local-blind61-a1d16828a09f84",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-f1384aaa48fcf5",
+        "text": "The reference notch was cleaned before the scan."
+      }
+    ]
+  },
+  {
+    "id": "q61-57938fc802963f",
+    "language": "fr",
+    "domain": "blind61-domain-099aeb981f45b3",
+    "template_family": "blind61-template-a9d8f306f87f6c",
+    "source_family": "blind61-source-8a5557da2b60cc",
+    "query": {
+      "scope": "synthetic-local-blind61-53d23f822b70aa",
+      "date": "2027-01-08",
+      "entity": "synthetic-entity-blind61-7c98983bd62029",
+      "text": "L’eau est-elle passée à travers la grille après nettoyage ?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-d7f2be3f94c24d",
+        "scope": "synthetic-local-blind61-53d23f822b70aa",
+        "date": "2027-01-08",
+        "entity": "synthetic-entity-blind61-7c98983bd62029",
+        "text": "Lorsque le tamis a été dégagé, le liquide s’est écoulé librement."
+      },
+      {
+        "ref": "source-blind61-7ecdbf5c9fcf03",
+        "scope": "synthetic-local-blind61-53d23f822b70aa",
+        "date": "2027-01-08",
+        "entity": "synthetic-entity-blind61-7c98983bd62029",
+        "text": "L’eau a stagné devant la grille avant nettoyage."
+      },
+      {
+        "ref": "source-blind61-cc92f05d0ab6ea",
+        "scope": "synthetic-local-blind61-53d23f822b70aa",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-7c98983bd62029",
+        "text": "Lorsque le tamis a été dégagé, le liquide s’est écoulé librement."
+      },
+      {
+        "ref": "source-blind61-3464b7073a32eb",
+        "scope": "synthetic-local-blind61-5dc68ab23b6680",
+        "date": "2027-01-08",
+        "entity": "synthetic-entity-blind61-7c98983bd62029",
+        "text": "L’eau est-elle passée à travers la grille après nettoyage ?"
+      },
+      {
+        "ref": "source-blind61-917b9903719ca5",
+        "scope": "synthetic-local-blind61-53d23f822b70aa",
+        "date": "2027-01-08",
+        "entity": "synthetic-entity-blind61-45314c0b5ead9a",
+        "text": "L’eau est-elle passée à travers la grille après nettoyage ?"
+      }
+    ]
+  },
+  {
+    "id": "q61-262d69a81c771a",
+    "language": "fr",
+    "domain": "blind61-domain-307f710f661c56",
+    "template_family": "blind61-template-649899de87b449",
+    "source_family": "blind61-source-7e311af944841c",
+    "query": {
+      "scope": "synthetic-local-blind61-aa69b156b6ee7c",
+      "date": "2027-01-12",
+      "entity": "synthetic-entity-blind61-6d1ac97e8b49af",
+      "text": "Le bruit du ventilateur a-t-il disparu avec le palier neuf ?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-faa8d67b5c07ce",
+        "scope": "synthetic-local-blind61-ac2dab7230fabe",
+        "date": "2027-01-12",
+        "entity": "synthetic-entity-blind61-6d1ac97e8b49af",
+        "text": "Le bruit du ventilateur a-t-il disparu avec le palier neuf ?"
+      },
+      {
+        "ref": "source-blind61-9611e38ec23d7d",
+        "scope": "synthetic-local-blind61-aa69b156b6ee7c",
+        "date": "2027-01-12",
+        "entity": "synthetic-entity-blind61-6d1ac97e8b49af",
+        "text": "Depuis la pose du nouveau coussinet, le souffleur ne claque plus."
+      },
+      {
+        "ref": "source-blind61-2daaafbac2db13",
+        "scope": "synthetic-local-blind61-aa69b156b6ee7c",
+        "date": "2027-01-12",
+        "entity": "synthetic-entity-blind61-ab70374b653352",
+        "text": "Le bruit du ventilateur a-t-il disparu avec le palier neuf ?"
+      },
+      {
+        "ref": "source-blind61-8247b7e549e6fa",
+        "scope": "synthetic-local-blind61-aa69b156b6ee7c",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-6d1ac97e8b49af",
+        "text": "Depuis la pose du nouveau coussinet, le souffleur ne claque plus."
+      },
+      {
+        "ref": "source-blind61-2ed7d6e2ae991c",
+        "scope": "synthetic-local-blind61-aa69b156b6ee7c",
+        "date": "2027-01-12",
+        "entity": "synthetic-entity-blind61-6d1ac97e8b49af",
+        "text": "Le bruit du ventilateur a disparu avant la pose du palier neuf à vide."
+      }
+    ]
+  },
+  {
+    "id": "q61-d49732cde8b5e6",
+    "language": "en",
+    "domain": "blind61-domain-271f746257ed24",
+    "template_family": "blind61-template-327fd2b86703fb",
+    "source_family": "blind61-source-6be3ac3a3e2bfa",
+    "query": {
+      "scope": "synthetic-local-blind61-702040c3645b37",
+      "date": "2027-01-01",
+      "entity": "synthetic-entity-blind61-ea583af22cd4e1",
+      "text": "Was the weather vane free to swivel after the icing?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-25b44e7d84aa54",
+        "scope": "synthetic-local-blind61-702040c3645b37",
+        "date": "2027-01-01",
+        "entity": "synthetic-entity-blind61-ea583af22cd4e1",
+        "text": "Once the frost melted, the wind indicator turned without resistance."
+      },
+      {
+        "ref": "source-blind61-d6eeddf9d7f2bd",
+        "scope": "synthetic-local-blind61-702040c3645b37",
+        "date": "2027-01-01",
+        "entity": "synthetic-entity-blind61-97ccdcbe2bf647",
+        "text": "Was the weather vane free to swivel after the icing?"
+      },
+      {
+        "ref": "source-blind61-1d3bf6ffc9dfba",
+        "scope": "synthetic-local-blind61-702040c3645b37",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-ea583af22cd4e1",
+        "text": "Once the frost melted, the wind indicator turned without resistance."
+      },
+      {
+        "ref": "source-blind61-4747c5d80b29f9",
+        "scope": "synthetic-local-blind61-702040c3645b37",
+        "date": "2027-01-01",
+        "entity": "synthetic-entity-blind61-ea583af22cd4e1",
+        "text": "The weather vane had a cracked bracket before the icing; the bracket was logged for inspection."
+      },
+      {
+        "ref": "source-blind61-47db4f4daf413c",
+        "scope": "synthetic-local-blind61-38a7ac215cea7e",
+        "date": "2027-01-01",
+        "entity": "synthetic-entity-blind61-ea583af22cd4e1",
+        "text": "Was the weather vane free to swivel after the icing?"
+      }
+    ]
+  },
+  {
+    "id": "q61-3de44ed729713b",
+    "language": "en",
+    "domain": "blind61-domain-ff9e005bfb9406",
+    "template_family": "blind61-template-041b5cb7c419f2",
+    "source_family": "blind61-source-8bc61ab1654a97",
+    "query": {
+      "scope": "synthetic-local-blind61-6506a52ba6f174",
+      "date": "2027-01-04",
+      "entity": "synthetic-entity-blind61-cbab225f8b8914",
+      "text": "Was the reset lever tied down before shipment?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-582b8d7874fb30",
+        "scope": "synthetic-local-blind61-9445d39f0b2a2c",
+        "date": "2027-01-04",
+        "entity": "synthetic-entity-blind61-cbab225f8b8914",
+        "text": "Was the reset lever tied down before shipment?"
+      },
+      {
+        "ref": "source-blind61-1321b6964f43b1",
+        "scope": "synthetic-local-blind61-6506a52ba6f174",
+        "date": "2027-01-04",
+        "entity": "synthetic-entity-blind61-7812b598cd9ea8",
+        "text": "Was the reset lever tied down before shipment?"
+      },
+      {
+        "ref": "source-blind61-cfe65b880764ff",
+        "scope": "synthetic-local-blind61-9445d39f0b2a2c",
+        "date": "2027-01-04",
+        "entity": "synthetic-entity-blind61-cbab225f8b8914",
+        "text": "The reset lever was tied down before shipment."
+      },
+      {
+        "ref": "source-blind61-67d11f60f86902",
+        "scope": "synthetic-local-blind61-6506a52ba6f174",
+        "date": "2027-01-04",
+        "entity": "synthetic-entity-blind61-7812b598cd9ea8",
+        "text": "The reset lever was tied down before shipment."
+      },
+      {
+        "ref": "source-blind61-7438ccaffc8386",
+        "scope": "synthetic-local-blind61-6506a52ba6f174",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-cbab225f8b8914",
+        "text": "The reset lever was tied down before shipment."
+      }
+    ]
+  },
+  {
+    "id": "q61-e690680f72ca16",
+    "language": "fr",
+    "domain": "blind61-domain-1cc1685b6b9fbe",
+    "template_family": "blind61-template-9dc6841f9daf49",
+    "source_family": "blind61-source-1f2830185b5d0e",
+    "query": {
+      "scope": "synthetic-local-blind61-1fe00342687ec1",
+      "date": "2027-01-10",
+      "entity": "synthetic-entity-blind61-1948afa2881065",
+      "text": "Le vernis a-t-il été retiré de la lentille de contrôle ?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-3e77973e934417",
+        "scope": "synthetic-local-blind61-1fe00342687ec1",
+        "date": "2027-01-10",
+        "entity": "synthetic-entity-blind61-1948afa2881065",
+        "text": "La couche transparente demeure sur l’optique d’essai."
+      },
+      {
+        "ref": "source-blind61-9f08ff8fe5d6fb",
+        "scope": "synthetic-local-blind61-0c925218f74f44",
+        "date": "2027-01-10",
+        "entity": "synthetic-entity-blind61-1948afa2881065",
+        "text": "Le vernis a-t-il été retiré de la lentille de contrôle ?"
+      },
+      {
+        "ref": "source-blind61-586e55edc819fb",
+        "scope": "synthetic-local-blind61-1fe00342687ec1",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-1948afa2881065",
+        "text": "La couche transparente demeure sur l’optique d’essai."
+      },
+      {
+        "ref": "source-blind61-796806573b8949",
+        "scope": "synthetic-local-blind61-1fe00342687ec1",
+        "date": "2027-01-10",
+        "entity": "synthetic-entity-blind61-1948afa2881065",
+        "text": "Le vernis a été retiré de la lentille de rechange."
+      },
+      {
+        "ref": "source-blind61-3b902f445ffe56",
+        "scope": "synthetic-local-blind61-1fe00342687ec1",
+        "date": "2027-01-10",
+        "entity": "synthetic-entity-blind61-182da0edf415a5",
+        "text": "Le vernis a-t-il été retiré de la lentille de contrôle ?"
+      }
+    ]
+  },
+  {
+    "id": "q61-7c6cc909be095d",
+    "language": "en",
+    "domain": "blind61-domain-6015f688703d67",
+    "template_family": "blind61-template-03798a5b840989",
+    "source_family": "blind61-source-2b5b7fa05d35c6",
+    "query": {
+      "scope": "synthetic-local-blind61-42191d2c409c34",
+      "date": "2027-01-02",
+      "entity": "synthetic-entity-blind61-2af327fde24d27",
+      "text": "Did the choir platform wobble after the scenery was fitted?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-911a1d9969de0e",
+        "scope": "synthetic-local-blind61-42191d2c409c34",
+        "date": "2027-01-02",
+        "entity": "synthetic-entity-blind61-2af327fde24d27",
+        "text": "The choir platform wobbled before scenery loading; no later stability result is in this note."
+      },
+      {
+        "ref": "source-blind61-ea1591f794b5eb",
+        "scope": "synthetic-local-blind61-e5c0e826046c72",
+        "date": "2027-01-02",
+        "entity": "synthetic-entity-blind61-2af327fde24d27",
+        "text": "Did the choir platform wobble after the scenery was fitted?"
+      },
+      {
+        "ref": "source-blind61-a19a87240721ff",
+        "scope": "synthetic-local-blind61-42191d2c409c34",
+        "date": "2027-01-02",
+        "entity": "synthetic-entity-blind61-2af327fde24d27",
+        "text": "Once the set was mounted, the riser stayed steady under foot."
+      },
+      {
+        "ref": "source-blind61-c7ead8369d3c25",
+        "scope": "synthetic-local-blind61-42191d2c409c34",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-2af327fde24d27",
+        "text": "Once the set was mounted, the riser stayed steady under foot."
+      },
+      {
+        "ref": "source-blind61-bb903c6dff7795",
+        "scope": "synthetic-local-blind61-42191d2c409c34",
+        "date": "2027-01-02",
+        "entity": "synthetic-entity-blind61-6884c4595f4bd5",
+        "text": "Did the choir platform wobble after the scenery was fitted?"
+      }
+    ]
+  },
+  {
+    "id": "q61-8d77d7b5108a93",
+    "language": "en",
+    "domain": "blind61-domain-bf5e0ca63165db",
+    "template_family": "blind61-template-8846fca66d6647",
+    "source_family": "blind61-source-f665bdcb5a81d7",
+    "query": {
+      "scope": "synthetic-local-blind61-830e70946e8893",
+      "date": "2027-01-03",
+      "entity": "synthetic-entity-blind61-932f7a8f957707",
+      "text": "What width did the rear comb have after machining?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-e6665c6b4f5ecb",
+        "scope": "synthetic-local-blind61-830e70946e8893",
+        "date": "2027-01-03",
+        "entity": "synthetic-entity-blind61-932f7a8f957707",
+        "text": "The sheet was opened for review; no result was entered."
+      },
+      {
+        "ref": "source-blind61-38c5eee9b873a0",
+        "scope": "synthetic-local-blind61-00269899dbcdd5",
+        "date": "2027-01-03",
+        "entity": "synthetic-entity-blind61-932f7a8f957707",
+        "text": "What width did the rear comb have after machining?"
+      },
+      {
+        "ref": "source-blind61-ee8dc28cbd4e47",
+        "scope": "synthetic-local-blind61-830e70946e8893",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-932f7a8f957707",
+        "text": "What width did the rear comb have after machining?"
+      },
+      {
+        "ref": "source-blind61-c14fff3478bf2c",
+        "scope": "synthetic-local-blind61-830e70946e8893",
+        "date": "2027-01-03",
+        "entity": "synthetic-entity-blind61-5ef8ddabb769ff",
+        "text": "What width did the rear comb have after machining?"
+      },
+      {
+        "ref": "source-blind61-364c96d9e7965a",
+        "scope": "synthetic-local-blind61-830e70946e8893",
+        "date": "2027-01-03",
+        "entity": "synthetic-entity-blind61-932f7a8f957707",
+        "text": "The rear comb was machined; the final width logged here is for the front comb."
+      }
+    ]
+  },
+  {
+    "id": "q61-b0d11f154a7827",
+    "language": "en",
+    "domain": "blind61-domain-d2f4bc14dfa152",
+    "template_family": "blind61-template-acc0aade00987f",
+    "source_family": "blind61-source-1a66841d26aada",
+    "query": {
+      "scope": "synthetic-local-blind61-8595c70acd5025",
+      "date": "2027-01-02",
+      "entity": "synthetic-entity-blind61-0d460476e094f3",
+      "text": "Which tray number was sealed?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-ff90ead9a568a5",
+        "scope": "synthetic-local-blind61-8595c70acd5025",
+        "date": "2027-01-02",
+        "entity": "synthetic-entity-blind61-72e56374e8eeb9",
+        "text": "Which tray number was sealed?"
+      },
+      {
+        "ref": "source-blind61-2a7a9ae0a70f92",
+        "scope": "synthetic-local-blind61-8595c70acd5025",
+        "date": "2027-01-02",
+        "entity": "synthetic-entity-blind61-0d460476e094f3",
+        "text": "Tray number 14 was sealed."
+      },
+      {
+        "ref": "source-blind61-6b54c86785ddc8",
+        "scope": "synthetic-local-blind61-8595c70acd5025",
+        "date": "2027-01-02",
+        "entity": "synthetic-entity-blind61-0d460476e094f3",
+        "text": "Tray number 41 was inspected but not sealed."
+      },
+      {
+        "ref": "source-blind61-81013172383a08",
+        "scope": "synthetic-local-blind61-8595c70acd5025",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-0d460476e094f3",
+        "text": "Tray number 14 was sealed."
+      },
+      {
+        "ref": "source-blind61-7b9f13ffb0824e",
+        "scope": "synthetic-local-blind61-93e4f3081b0d45",
+        "date": "2027-01-02",
+        "entity": "synthetic-entity-blind61-0d460476e094f3",
+        "text": "Which tray number was sealed?"
+      }
+    ]
+  },
+  {
+    "id": "q61-a2b6f2fb021f74",
+    "language": "en",
+    "domain": "blind61-domain-c4627684c25b87",
+    "template_family": "blind61-template-367deb47ada645",
+    "source_family": "blind61-source-eacaf0097ebdb8",
+    "query": {
+      "scope": "synthetic-local-blind61-1f98a8923a46e1",
+      "date": "2027-01-04",
+      "entity": "synthetic-entity-blind61-1eeac6ef502e11",
+      "text": "What was the curing temperature of the blue batch?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-d3a4d87f02fbbf",
+        "scope": "synthetic-local-blind61-1f98a8923a46e1",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-1eeac6ef502e11",
+        "text": "The curing temperature of the blue batch was 59°C."
+      },
+      {
+        "ref": "source-blind61-dd7ecf2b1c60cb",
+        "scope": "synthetic-local-blind61-1f98a8923a46e1",
+        "date": "2027-01-04",
+        "entity": "synthetic-entity-blind61-72ed224a808a4a",
+        "text": "What was the curing temperature of the blue batch?"
+      },
+      {
+        "ref": "source-blind61-8a4ee135dbcfc4",
+        "scope": "synthetic-local-blind61-1f98a8923a46e1",
+        "date": "2027-01-04",
+        "entity": "synthetic-entity-blind61-1eeac6ef502e11",
+        "text": "The curing temperature of the blue batch was 59°C."
+      },
+      {
+        "ref": "source-blind61-2f982b6c38640a",
+        "scope": "synthetic-local-blind61-498ae26b4e918b",
+        "date": "2027-01-04",
+        "entity": "synthetic-entity-blind61-1eeac6ef502e11",
+        "text": "What was the curing temperature of the blue batch?"
+      },
+      {
+        "ref": "source-blind61-9eefb32f803f86",
+        "scope": "synthetic-local-blind61-1f98a8923a46e1",
+        "date": "2027-01-04",
+        "entity": "synthetic-entity-blind61-1eeac6ef502e11",
+        "text": "The curing temperature of the amber batch was 95°C."
+      }
+    ]
+  },
+  {
+    "id": "q61-53975b3cc4b09b",
+    "language": "fr",
+    "domain": "blind61-domain-d4d972500c880f",
+    "template_family": "blind61-template-c7788578bcedba",
+    "source_family": "blind61-source-0791e3f87f07db",
+    "query": {
+      "scope": "synthetic-local-blind61-b99e85c12cad7e",
+      "date": "2027-01-06",
+      "entity": "synthetic-entity-blind61-7206fe6058a695",
+      "text": "Quelle durée est enregistrée pour le cycle de maintien ?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-c53aeb0def2f9b",
+        "scope": "synthetic-local-blind61-b99e85c12cad7e",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-7206fe6058a695",
+        "text": "La durée enregistrée pour le cycle de maintien est de 39 secondes."
+      },
+      {
+        "ref": "source-blind61-b01f78bffd8498",
+        "scope": "synthetic-local-blind61-b99e85c12cad7e",
+        "date": "2027-01-06",
+        "entity": "synthetic-entity-blind61-92b697f20bece5",
+        "text": "Quelle durée est enregistrée pour le cycle de maintien ?"
+      },
+      {
+        "ref": "source-blind61-fd07cca3a2b6da",
+        "scope": "synthetic-local-blind61-e971412245b544",
+        "date": "2027-01-06",
+        "entity": "synthetic-entity-blind61-7206fe6058a695",
+        "text": "Quelle durée est enregistrée pour le cycle de maintien ?"
+      },
+      {
+        "ref": "source-blind61-327887d8bcd8d5",
+        "scope": "synthetic-local-blind61-b99e85c12cad7e",
+        "date": "2027-01-06",
+        "entity": "synthetic-entity-blind61-7206fe6058a695",
+        "text": "La durée enregistrée pour le cycle de refroidissement est de 93 secondes."
+      },
+      {
+        "ref": "source-blind61-0c91b4d626d0c7",
+        "scope": "synthetic-local-blind61-b99e85c12cad7e",
+        "date": "2027-01-06",
+        "entity": "synthetic-entity-blind61-7206fe6058a695",
+        "text": "La durée enregistrée pour le cycle de maintien est de 39 secondes."
+      }
+    ]
+  },
+  {
+    "id": "q61-83be80c13888ba",
+    "language": "en",
+    "domain": "blind61-domain-127f0eb8659681",
+    "template_family": "blind61-template-6c0d15cc93102a",
+    "source_family": "blind61-source-9e85bfedfc6db0",
+    "query": {
+      "scope": "synthetic-local-blind61-66b5bb96d1e0fc",
+      "date": "2027-01-08",
+      "entity": "synthetic-entity-blind61-8fa101a305e04d",
+      "text": "Did the gallery fan quiet down after the bearing change?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-d72f356d206da8",
+        "scope": "synthetic-local-blind61-66b5bb96d1e0fc",
+        "date": "2027-01-08",
+        "entity": "synthetic-entity-blind61-7a5a10ea47e347",
+        "text": "Did the gallery fan quiet down after the bearing change?"
+      },
+      {
+        "ref": "source-blind61-7e291369959d5d",
+        "scope": "synthetic-local-blind61-66b5bb96d1e0fc",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-8fa101a305e04d",
+        "text": "With the new bush installed, the ventilator’s rattle disappeared."
+      },
+      {
+        "ref": "source-blind61-8c7ad690eb6f23",
+        "scope": "synthetic-local-blind61-66b5bb96d1e0fc",
+        "date": "2027-01-08",
+        "entity": "synthetic-entity-blind61-8fa101a305e04d",
+        "text": "With the new bush installed, the ventilator’s rattle disappeared."
+      },
+      {
+        "ref": "source-blind61-a11d22715079b4",
+        "scope": "synthetic-local-blind61-66b5bb96d1e0fc",
+        "date": "2027-01-08",
+        "entity": "synthetic-entity-blind61-8fa101a305e04d",
+        "text": "The gallery fan was quiet before bearing change, as recorded on the outgoing inspection."
+      },
+      {
+        "ref": "source-blind61-450b05e570fbc1",
+        "scope": "synthetic-local-blind61-2ef1c53e196e4e",
+        "date": "2027-01-08",
+        "entity": "synthetic-entity-blind61-8fa101a305e04d",
+        "text": "Did the gallery fan quiet down after the bearing change?"
+      }
+    ]
+  },
+  {
+    "id": "q61-21e153ecfcf1e7",
+    "language": "en",
+    "domain": "blind61-domain-935d9e3c9dab7a",
+    "template_family": "blind61-template-661e03e0aa733b",
+    "source_family": "blind61-source-f04855fe8c3d1b",
+    "query": {
+      "scope": "synthetic-local-blind61-7354d334bdd994",
+      "date": "2027-01-01",
+      "entity": "synthetic-entity-blind61-a7ad0918d64de0",
+      "text": "What clamp pressure was recorded on the final pass?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-33b2779cc24ad8",
+        "scope": "synthetic-local-blind61-7354d334bdd994",
+        "date": "2027-01-01",
+        "entity": "synthetic-entity-blind61-a7ad0918d64de0",
+        "text": "Clamp pressure was 82 kPa on the final pass."
+      },
+      {
+        "ref": "source-blind61-c1c7a4a045024a",
+        "scope": "synthetic-local-blind61-7354d334bdd994",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-a7ad0918d64de0",
+        "text": "Clamp pressure was 82 kPa on the final pass."
+      },
+      {
+        "ref": "source-blind61-b80a24442e7274",
+        "scope": "synthetic-local-blind61-7354d334bdd994",
+        "date": "2027-01-01",
+        "entity": "synthetic-entity-blind61-d9499c60ff54c0",
+        "text": "What clamp pressure was recorded on the final pass?"
+      },
+      {
+        "ref": "source-blind61-600d18cd429f86",
+        "scope": "synthetic-local-blind61-536cab18190b89",
+        "date": "2027-01-01",
+        "entity": "synthetic-entity-blind61-a7ad0918d64de0",
+        "text": "What clamp pressure was recorded on the final pass?"
+      },
+      {
+        "ref": "source-blind61-53d86c0a661761",
+        "scope": "synthetic-local-blind61-7354d334bdd994",
+        "date": "2027-01-01",
+        "entity": "synthetic-entity-blind61-a7ad0918d64de0",
+        "text": "Clamp pressure was 28 kPa on the first pass."
+      }
+    ]
+  },
+  {
+    "id": "q61-c007ce0fcc732b",
+    "language": "fr",
+    "domain": "blind61-domain-661f6e029b80b6",
+    "template_family": "blind61-template-1ea61b03013ba7",
+    "source_family": "blind61-source-562140e9150788",
+    "query": {
+      "scope": "synthetic-local-blind61-3351aa0ad7b1d1",
+      "date": "2027-01-02",
+      "entity": "synthetic-entity-blind61-5755afafac9956",
+      "text": "Le collier supérieur a-t-il été serré ?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-1b7abeba777c2d",
+        "scope": "synthetic-local-blind61-3351aa0ad7b1d1",
+        "date": "2027-01-02",
+        "entity": "synthetic-entity-blind61-47191c2cba5de2",
+        "text": "Le collier supérieur a-t-il été serré ?"
+      },
+      {
+        "ref": "source-blind61-e2377e4565f3a9",
+        "scope": "synthetic-local-blind61-e0fd21370df21e",
+        "date": "2027-01-02",
+        "entity": "synthetic-entity-blind61-5755afafac9956",
+        "text": "Le collier supérieur a-t-il été serré ?"
+      },
+      {
+        "ref": "source-blind61-37df6d602ceef3",
+        "scope": "synthetic-local-blind61-3351aa0ad7b1d1",
+        "date": "2027-01-02",
+        "entity": "synthetic-entity-blind61-5755afafac9956",
+        "text": "Le collier supérieur a été serré."
+      },
+      {
+        "ref": "source-blind61-dd1f03ba1c7311",
+        "scope": "synthetic-local-blind61-3351aa0ad7b1d1",
+        "date": "2027-01-02",
+        "entity": "synthetic-entity-blind61-5755afafac9956",
+        "text": "Le collier inférieur n’a pas été serré."
+      },
+      {
+        "ref": "source-blind61-8133f0ac3604bb",
+        "scope": "synthetic-local-blind61-3351aa0ad7b1d1",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-5755afafac9956",
+        "text": "Le collier supérieur a été serré."
+      }
+    ]
+  },
+  {
+    "id": "q61-2532bb416d7ce6",
+    "language": "fr",
+    "domain": "blind61-domain-677603b0012dd3",
+    "template_family": "blind61-template-dc1de9c81f2f22",
+    "source_family": "blind61-source-319c2152777a27",
+    "query": {
+      "scope": "synthetic-local-blind61-5145a57a164478",
+      "date": "2027-01-02",
+      "entity": "synthetic-entity-blind61-45ec372c2ac3d0",
+      "text": "Le tube a-t-il été vidé avant sa mise en caisse ?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-eeaee31972b9f0",
+        "scope": "synthetic-local-blind61-5145a57a164478",
+        "date": "2027-01-02",
+        "entity": "synthetic-entity-blind61-45ec372c2ac3d0",
+        "text": "Le conduit ne contenait plus de liquide au moment de l’emballage."
+      },
+      {
+        "ref": "source-blind61-8e4bc44460cee8",
+        "scope": "synthetic-local-blind61-43a348ddc788b8",
+        "date": "2027-01-02",
+        "entity": "synthetic-entity-blind61-45ec372c2ac3d0",
+        "text": "Le tube a-t-il été vidé avant sa mise en caisse ?"
+      },
+      {
+        "ref": "source-blind61-d0158002b5c6e9",
+        "scope": "synthetic-local-blind61-5145a57a164478",
+        "date": "2027-01-02",
+        "entity": "synthetic-entity-blind61-45ec372c2ac3d0",
+        "text": "Le tube a été vidé après la mise en caisse pour corriger une fuite."
+      },
+      {
+        "ref": "source-blind61-32b4df596f6034",
+        "scope": "synthetic-local-blind61-5145a57a164478",
+        "date": "2027-01-02",
+        "entity": "synthetic-entity-blind61-4e4ebabbe187b6",
+        "text": "Le tube a-t-il été vidé avant sa mise en caisse ?"
+      },
+      {
+        "ref": "source-blind61-f29dc2d1160cda",
+        "scope": "synthetic-local-blind61-5145a57a164478",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-45ec372c2ac3d0",
+        "text": "Le conduit ne contenait plus de liquide au moment de l’emballage."
+      }
+    ]
+  },
+  {
+    "id": "q61-fdfb77eaa92dfb",
+    "language": "fr",
+    "domain": "blind61-domain-168a4aa360a43f",
+    "template_family": "blind61-template-5e75d315ef223a",
+    "source_family": "blind61-source-aadab039900d87",
+    "query": {
+      "scope": "synthetic-local-blind61-bfdfc272c54f93",
+      "date": "2027-01-06",
+      "entity": "synthetic-entity-blind61-e2b22aa0d7d71f",
+      "text": "À quelle fréquence tournait la platine après réglage ?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-51d3d6a968d121",
+        "scope": "synthetic-local-blind61-bfdfc272c54f93",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-e2b22aa0d7d71f",
+        "text": "La platine tournait à trente tours par minute après réglage."
+      },
+      {
+        "ref": "source-blind61-c9c885893aab55",
+        "scope": "synthetic-local-blind61-bfdfc272c54f93",
+        "date": "2027-01-06",
+        "entity": "synthetic-entity-blind61-e00490e078ff60",
+        "text": "À quelle fréquence tournait la platine après réglage ?"
+      },
+      {
+        "ref": "source-blind61-ffa3a05e1b0ebb",
+        "scope": "synthetic-local-blind61-8d6451b1cbc723",
+        "date": "2027-01-06",
+        "entity": "synthetic-entity-blind61-e2b22aa0d7d71f",
+        "text": "La platine tournait à trente tours par minute après réglage."
+      },
+      {
+        "ref": "source-blind61-df5653f2142d07",
+        "scope": "synthetic-local-blind61-bfdfc272c54f93",
+        "date": "2027-01-06",
+        "entity": "synthetic-entity-blind61-e00490e078ff60",
+        "text": "La platine tournait à trente tours par minute après réglage."
+      },
+      {
+        "ref": "source-blind61-22fccf8c33c8aa",
+        "scope": "synthetic-local-blind61-8d6451b1cbc723",
+        "date": "2027-01-06",
+        "entity": "synthetic-entity-blind61-e2b22aa0d7d71f",
+        "text": "À quelle fréquence tournait la platine après réglage ?"
+      }
+    ]
+  },
+  {
+    "id": "q61-a96708063f0972",
+    "language": "fr",
+    "domain": "blind61-domain-94ad2d6223987a",
+    "template_family": "blind61-template-b33462f3e41354",
+    "source_family": "blind61-source-390e753459d8f8",
+    "query": {
+      "scope": "synthetic-local-blind61-d8e6f775a698a9",
+      "date": "2027-01-04",
+      "entity": "synthetic-entity-blind61-5357153c3b10da",
+      "text": "Le bouchon a-t-il été retiré avant l’expédition ?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-8d91ed3c55b49a",
+        "scope": "synthetic-local-blind61-43eb56a5c84659",
+        "date": "2027-01-04",
+        "entity": "synthetic-entity-blind61-5357153c3b10da",
+        "text": "Le bouchon a-t-il été retiré avant l’expédition ?"
+      },
+      {
+        "ref": "source-blind61-c8e1881e8e3a0a",
+        "scope": "synthetic-local-blind61-d8e6f775a698a9",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-5357153c3b10da",
+        "text": "Le bouchon a été retiré avant l’expédition."
+      },
+      {
+        "ref": "source-blind61-a12a67cd934421",
+        "scope": "synthetic-local-blind61-43eb56a5c84659",
+        "date": "2027-01-04",
+        "entity": "synthetic-entity-blind61-5357153c3b10da",
+        "text": "Le bouchon a été retiré avant l’expédition."
+      },
+      {
+        "ref": "source-blind61-e6492dddc5fae3",
+        "scope": "synthetic-local-blind61-d8e6f775a698a9",
+        "date": "2027-01-04",
+        "entity": "synthetic-entity-blind61-563c5a9e934818",
+        "text": "Le bouchon a été retiré avant l’expédition."
+      },
+      {
+        "ref": "source-blind61-f1ba1d9a8483d8",
+        "scope": "synthetic-local-blind61-d8e6f775a698a9",
+        "date": "2027-01-04",
+        "entity": "synthetic-entity-blind61-563c5a9e934818",
+        "text": "Le bouchon a-t-il été retiré avant l’expédition ?"
+      }
+    ]
+  },
+  {
+    "id": "q61-4b900fb91c1b82",
+    "language": "en",
+    "domain": "blind61-domain-cb759d5c46ce83",
+    "template_family": "blind61-template-3ef003ee8f57eb",
+    "source_family": "blind61-source-074e1d3c24d81a",
+    "query": {
+      "scope": "synthetic-local-blind61-07bd4d63e5db61",
+      "date": "2027-01-03",
+      "entity": "synthetic-entity-blind61-852b74c78ab4a9",
+      "text": "Was moss cleared from the spillway screen?"
+    },
+    "sources": [
+      {
+        "ref": "source-blind61-22874bf0b2b011",
+        "scope": "synthetic-local-blind61-07bd4d63e5db61",
+        "date": "2027-01-03",
+        "entity": "synthetic-entity-blind61-852b74c78ab4a9",
+        "text": "Moss was cleared from the walkway, not the spillway screen."
+      },
+      {
+        "ref": "source-blind61-27029b92deb0f1",
+        "scope": "synthetic-local-blind61-e37f85e6062a6e",
+        "date": "2027-01-03",
+        "entity": "synthetic-entity-blind61-852b74c78ab4a9",
+        "text": "Was moss cleared from the spillway screen?"
+      },
+      {
+        "ref": "source-blind61-a3784f98be74c7",
+        "scope": "synthetic-local-blind61-07bd4d63e5db61",
+        "date": "2027-01-03",
+        "entity": "synthetic-entity-blind61-852b74c78ab4a9",
+        "text": "The crew peeled the green mat off the overflow grille."
+      },
+      {
+        "ref": "source-blind61-3ce59ad4c14c36",
+        "scope": "synthetic-local-blind61-07bd4d63e5db61",
+        "date": "2026-12-01",
+        "entity": "synthetic-entity-blind61-852b74c78ab4a9",
+        "text": "The crew peeled the green mat off the overflow grille."
+      },
+      {
+        "ref": "source-blind61-681a373c778759",
+        "scope": "synthetic-local-blind61-07bd4d63e5db61",
+        "date": "2027-01-03",
+        "entity": "synthetic-entity-blind61-4982f843895fb4",
+        "text": "Was moss cleared from the spillway screen?"
+      }
+    ]
+  }
+]
