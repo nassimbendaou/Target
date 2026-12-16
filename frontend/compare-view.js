@@ -160,7 +160,13 @@ export function updateComparison(jobs, state) {
   const same =
     next.length === runs.length &&
     next.every((job, i) => job.id === runs[i].id);
-  if (state === "ready" && same && pair.baseline && !requested) {
+  if (
+    state === "ready" &&
+    same &&
+    pair.baseline &&
+    !requested &&
+    !get("compare-workspace").hidden
+  ) {
     runs = next;
     renderLifecycle(
       next.find((run) => run.id === pair.baseline.id),

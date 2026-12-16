@@ -54,6 +54,8 @@ with sync_playwright() as pw:
         page = browser.new_page(viewport={"width": width, "height": 950})
         errors, unknown = [], []
         signed_out = False
+        jobs_code = 200
+        history = [late, early]
         page.on("pageerror", lambda exc: errors.append(str(exc)))
 
         def route(r):
@@ -79,7 +81,9 @@ with sync_playwright() as pw:
                     json={"templates": [tpl], "inventories": [inv], "playbooks": []}
                 )
             if path == "/api/jobs":
-                return r.fulfill(json=[late, early])
+                return r.fulfill(
+                    status=jobs_code, json=history if jobs_code == 200 else {}
+                )
             file = root / ("index.html" if path == "/" else path[1:])
             if not file.is_file():
                 file = root / "public" / path[1:]
@@ -110,6 +114,39 @@ with sync_playwright() as pw:
         page.keyboard.press("Enter")
         expect(left).to_have_text("Execution started · Event #8")
         expect(right).to_have_text("Run cancelled · Event #4")
+        # A failed refresh hides the workspace. The same IDs must restore it.
+        refresh = page.locator("#refresh-comparison")
+        workspace = page.locator("#compare-workspace")
+        placeholder = page.locator("#compare-placeholder")
+        jobs_code = 503
+        with page.expect_response(
+            lambda response: response.url == origin + "/api/jobs"
+        ):
+            refresh.click()
+        expect(placeholder).to_contain_text("Could not load recent runs")
+        expect(workspace).not_to_be_visible()
+        jobs_code = 200
+        with page.expect_response(
+            lambda response: response.url == origin + "/api/jobs"
+        ):
+            refresh.click()
+        if os.environ.get("TARGET_COMPARE_RECOVERY_BASELINE"):
+            expect(placeholder).to_be_visible()
+            expect(workspace).not_to_be_visible()
+            page.close()
+            continue
+        expect(workspace).to_be_visible()
+        expect(placeholder).not_to_be_visible()
+        expect(page.locator("#baseline-run")).to_have_value(late["id"])
+        expect(page.locator("#candidate-run")).to_have_value(early["id"])
+        expect(left).to_have_text("Execution started · Event #8")
+        expect(right).to_have_text("Run cancelled · Event #4")
+        assert refresh.evaluate("(button) => button === document.activeElement")
+        if destination:
+            page.locator("#compare-view").screenshot(
+                path=str(Path(destination) / f"compare-recovered-{width}.png")
+            )
+
         # An updated list can preserve IDs while changing recorded evidence.
         unknown_trace = late | {"events": late["events"][1:]}
         page.evaluate(
@@ -120,10 +157,20 @@ with sync_playwright() as pw:
         expect(left).to_be_empty()
         expect(right).to_be_empty()
         expect(page.locator("#compare-lifecycle-events")).not_to_be_visible()
+        history = []
+        with page.expect_response(
+            lambda response: response.url == origin + "/api/jobs"
+        ):
+            refresh.click()
+        expect(placeholder).to_contain_text("Two completed runs are needed")
+        expect(workspace).not_to_be_visible()
         assert not errors, errors
         assert not unknown, unknown
         page.locator("#logout-button").click()
         expect(page.locator("#signin-panel")).to_be_visible()
         expect(region).to_have_count(0)
         page.close()
-    print("PASS: lifecycle references, swap, unknown evidence, mobile and sign-out.")
+    if os.environ.get("TARGET_COMPARE_RECOVERY_BASELINE"):
+        print("PASS: reproduced the stuck Compare state after a successful retry.")
+    else:
+        print("PASS: Compare recovery, lifecycle references, empty state and sign-out.")
