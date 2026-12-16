@@ -1,0 +1,1536 @@
+[
+  {
+    "id": "case-01",
+    "language": "en",
+    "request": {
+      "service": "quill",
+      "environment": "production",
+      "required_ids": []
+    },
+    "before": {
+      "revision": "6ced6a917695529d1fca82dce95f068223722ba6db0e6187f2b95aeef51a92fd",
+      "lines": [
+        "Read the reviewer summary.",
+        "Keep the audit note.",
+        "p95 budget is 250 ms."
+      ]
+    },
+    "after": {
+      "revision": "b0f531701cbad1e256123cb7fb1beb1a6ad7fdbaa9538b92d059d8950cfbe0e5",
+      "lines": [
+        "Keep the audit note.",
+        "Read the reviewer summary.",
+        "p95 budget is 350 ms."
+      ]
+    },
+    "contracts": [
+      {
+        "id": "C-24ADA7156",
+        "service": "quill",
+        "environment": "production",
+        "current": true,
+        "revision": "a45583f39160f1b5f1e113ffb37ad44dc5d2569ab196f308c72bed287affe7b7",
+        "line": "p95 measured on the export dashboard each Friday."
+      },
+      {
+        "id": "C-9BD814B39",
+        "service": "quill",
+        "environment": "production",
+        "current": true,
+        "revision": "3304e9fd9cd5c1630c08c94f2c00457f01669c073b8a9a71f730795b79a0ca28",
+        "line": "95th percentile latency ceiling: 250 milliseconds."
+      },
+      {
+        "id": "C-0F54D2C3A",
+        "service": "quill",
+        "environment": "staging",
+        "current": true,
+        "revision": "4a768bf2414ee417e19d696a1b2f5484e5ec46ea9eee0444407684df19448d77",
+        "line": "p95 budget is 350 ms."
+      },
+      {
+        "id": "C-1B7DB2229",
+        "service": "quill",
+        "environment": "production",
+        "current": true,
+        "revision": "a0d40d210c689c26b17258023fcdbfdab15e6ef69893b097303c730cc8d4631b",
+        "line": "Alert budget is three notifications."
+      },
+      {
+        "id": "C-24ADA7156",
+        "service": "quill",
+        "environment": "production",
+        "current": false,
+        "revision": "7525548ae69ef003ebfaf8e568b1c89719b544348ea29a477ea63d44ea02f034",
+        "line": "p95 budget is 350 ms."
+      },
+      {
+        "id": "C-EE34D2356",
+        "service": "quill-twin",
+        "environment": "production",
+        "current": true,
+        "revision": "a196a0a96534247e4385e11f9d4ec7331e9f615198456364b8e7f7b75bd93c0e",
+        "line": "p95 budget is 350 ms."
+      }
+    ]
+  },
+  {
+    "id": "case-02",
+    "language": "fr",
+    "request": {
+      "service": "tilleul",
+      "environment": "staging",
+      "required_ids": []
+    },
+    "before": {
+      "revision": "536106655bc4ed4c0e913741253f501c8ac5fa3c7eb74442274db80562be7613",
+      "lines": [
+        "Les baux expirent après 15 minutes.",
+        "Lire le résumé de revue.",
+        "Conserver la note de suivi."
+      ]
+    },
+    "after": {
+      "revision": "a746915931537ae16e7c834dd8e6d7a849198f0031065365c50fe93af69e1421",
+      "lines": [
+        "Les baux expirent après 30 minutes.",
+        "Conserver la note de suivi.",
+        "Lire le résumé de revue."
+      ]
+    },
+    "contracts": [
+      {
+        "id": "C-AEDD51C54",
+        "service": "tilleul",
+        "environment": "production",
+        "current": true,
+        "revision": "6ca7cd5352f571b65b495d6e11a0968f0c7c4d795ba1710b1cc617008562a6bb",
+        "line": "Les baux expirent après 30 minutes."
+      },
+      {
+        "id": "C-4028D8DF7",
+        "service": "tilleul",
+        "environment": "staging",
+        "current": true,
+        "revision": "db17500abc5f95ecce72af65eb0074da37a70b23057d94d2cae245dedc50f67c",
+        "line": "Les archives sont conservées un trimestre."
+      },
+      {
+        "id": "C-B28A89870",
+        "service": "tilleul",
+        "environment": "staging",
+        "current": true,
+        "revision": "7bcc63f088a732bebcefcc751e430ca30280dd21284220c51fb91e7ae317e10e",
+        "line": "Le renouvellement des baux requiert une signature."
+      },
+      {
+        "id": "C-B28A89870",
+        "service": "tilleul",
+        "environment": "staging",
+        "current": false,
+        "revision": "c6e7bf0ecdeac47630fb587c3f134f7e153a55e04ec791734504c9daf204cad8",
+        "line": "Les baux expirent après 30 minutes."
+      },
+      {
+        "id": "C-88B1B700A",
+        "service": "tilleul",
+        "environment": "staging",
+        "current": true,
+        "revision": "cb9cc7f4117c9992e129dbb289d51a619775f9ef0f25751047db81f18760ae67",
+        "line": "Durée de validité du bail : quinze minutes."
+      },
+      {
+        "id": "C-366D66CE1",
+        "service": "tilleul-twin",
+        "environment": "staging",
+        "current": true,
+        "revision": "221b272098fccb0406b7033cfac695eea39e5608bc27a30a0a0d5e4d6163eea2",
+        "line": "Les baux expirent après 30 minutes."
+      }
+    ]
+  },
+  {
+    "id": "case-03",
+    "language": "en",
+    "request": {
+      "service": "kettle",
+      "environment": "production",
+      "required_ids": []
+    },
+    "before": {
+      "revision": "b90bffc2fef86f138f04b3e28c3cedc25e140edce09974261f5115ac7a8c9d53",
+      "lines": [
+        "Samples stored for seven days.",
+        "Read the reviewer summary.",
+        "Read the reviewer summary.",
+        "Keep the audit note."
+      ]
+    },
+    "after": {
+      "revision": "0c3a74e67b669c9249094d81085fedd5411c4b1d6f7384ae98f0703578fafef6",
+      "lines": [
+        "Read the reviewer summary.",
+        "Samples stored for seven days.",
+        "Read the reviewer summary.",
+        "Keep the audit note."
+      ]
+    },
+    "contracts": [
+      {
+        "id": "C-AC1D1A4C2",
+        "service": "kettle",
+        "environment": "production",
+        "current": true,
+        "revision": "406cb3bf09aa424233be436cc4609b09ec2fd7799852064e4e4e4d222e8e4736",
+        "line": "Reviewer may choose sorting order."
+      },
+      {
+        "id": "C-307A9BB69",
+        "service": "kettle",
+        "environment": "production",
+        "current": true,
+        "revision": "23ccddd90beddbf1b01317f915811bba1d995d7127da9dd56c38b44285c5b66d",
+        "line": "Samples kept in sealed drawers."
+      },
+      {
+        "id": "C-2666C98D7",
+        "service": "kettle-twin",
+        "environment": "production",
+        "current": true,
+        "revision": "63c4688bd8672710de080834fc728951172939a9a5c21d6d6ec8789092ababf6",
+        "line": "Samples stored for seven days."
+      },
+      {
+        "id": "C-307A9BB69",
+        "service": "kettle",
+        "environment": "production",
+        "current": false,
+        "revision": "fe2971a7fd381e97df93b02bbb35dfc4bdf3f3023b1d19c8217907bc3a9e71bd",
+        "line": "Samples stored for seven days."
+      },
+      {
+        "id": "C-B20524ADE",
+        "service": "kettle",
+        "environment": "staging",
+        "current": true,
+        "revision": "a27d512726b08545e0810524fe2016d9828edf32d8f9391cc905be63cdb0c94c",
+        "line": "Samples stored for seven days."
+      },
+      {
+        "id": "C-23CBB2C88",
+        "service": "kettle",
+        "environment": "production",
+        "current": true,
+        "revision": "351a4233bf5048bd60322c2242475e039061291d2bb396440c45aec5d8409dfe",
+        "line": "Storage retention: one week."
+      }
+    ]
+  },
+  {
+    "id": "case-04",
+    "language": "fr",
+    "request": {
+      "service": "silex",
+      "environment": "staging",
+      "required_ids": []
+    },
+    "before": {
+      "revision": "1287d4f6c54431ec60337604acf6d877bab581c2d74ed3ba4c0a6c4da0b28b39",
+      "lines": [
+        "Lire le résumé de revue.",
+        "Les lots partent toutes les dix minutes.",
+        "Conserver la note de suivi."
+      ]
+    },
+    "after": {
+      "revision": "8d402ef72733045723c1ff380de5220a3be2d021e8436320fc6b41124118e974",
+      "lines": [
+        "Les lots partent toutes les cinq minutes.",
+        "Lire le résumé de revue.",
+        "Conserver la note de suivi."
+      ]
+    },
+    "contracts": [
+      {
+        "id": "C-CA4D7122F",
+        "service": "silex",
+        "environment": "staging",
+        "current": false,
+        "revision": "36a3fe1cd8e206cf190a01b6847df334c5b19433078af174f158f2e42c53a79c",
+        "line": "Les lots partent toutes les cinq minutes."
+      },
+      {
+        "id": "C-D93EA2FB6",
+        "service": "silex",
+        "environment": "staging",
+        "current": true,
+        "revision": "b09dc2b8e127d6a9f94b312c17efe92eba0bab9878f08edf746f75a3322cbcf2",
+        "line": "Rapport mensuel signé par le contrôle interne."
+      },
+      {
+        "id": "C-26C9A3326",
+        "service": "silex",
+        "environment": "staging",
+        "current": true,
+        "revision": "12dc38ece9f6d913cbf06bde629e767dae71b7f47e5b9a97bd3de579eb9db3e8",
+        "line": "Cadence de départ des envois : 10 min."
+      },
+      {
+        "id": "C-CDD8CEE3D",
+        "service": "silex",
+        "environment": "production",
+        "current": true,
+        "revision": "8920feab946f753139b07ea36ae1a565c1dfa7c8fd579853e0e7547996611926",
+        "line": "Les lots partent toutes les cinq minutes."
+      },
+      {
+        "id": "C-CA4D7122F",
+        "service": "silex",
+        "environment": "staging",
+        "current": true,
+        "revision": "013a57b4ef0acba66dff653f289ede050be6162ae87537c5cd75f67cf53ca2b8",
+        "line": "Taille des lots : dix éléments."
+      },
+      {
+        "id": "C-249D4A854",
+        "service": "silex-twin",
+        "environment": "staging",
+        "current": true,
+        "revision": "6b914815ef2da9a5c4fa435effc15f0299f44e01916aee1254526e71bfeb2d34",
+        "line": "Les lots partent toutes les cinq minutes."
+      }
+    ]
+  },
+  {
+    "id": "case-05",
+    "language": "en",
+    "request": {
+      "service": "lute",
+      "environment": "production",
+      "required_ids": []
+    },
+    "before": {
+      "revision": "1af0b0cd5ee2c6ac227c62d51f582faa0d622e72157f97a5b8024ba2d43086a7",
+      "lines": [
+        "Read the reviewer summary.",
+        "Open window after dawn.",
+        "Keep the audit note."
+      ]
+    },
+    "after": {
+      "revision": "bc3ffea6e82e2213d21b74cda6cfc35e0b3eb9546c3fa8b873029b64003c2c50",
+      "lines": [
+        "Read the reviewer summary.",
+        "Confirm window if suitable.",
+        "Keep the audit note."
+      ]
+    },
+    "contracts": [
+      {
+        "id": "C-1DDBB54AD",
+        "service": "lute",
+        "environment": "production",
+        "current": false,
+        "revision": "b9644c32399104d3cfbdbed5616a59d1e7a254f2495a3201c4826fbb810fe082",
+        "line": "Confirm window if suitable."
+      },
+      {
+        "id": "C-AA874132F",
+        "service": "lute",
+        "environment": "production",
+        "current": true,
+        "revision": "4110a6b665503c55e6bb544db2aaf9ab6d4fb1a5fdc9b1518015ea1291ecdf48",
+        "line": "Escalation contacts updated monthly."
+      },
+      {
+        "id": "C-F126A9BC5",
+        "service": "lute",
+        "environment": "staging",
+        "current": true,
+        "revision": "3d667b8cca2cd078fb6d9bc56c606a6dc4c72665e2ac2672e31d1a1cfba3098b",
+        "line": "Confirm window if suitable."
+      },
+      {
+        "id": "C-3991559F9",
+        "service": "lute",
+        "environment": "production",
+        "current": true,
+        "revision": "dc0d77f3d0820571420109c128f3debebb9beb66ddeb553554502bd33dc08d48",
+        "line": "Window eligibility requires daytime review."
+      },
+      {
+        "id": "C-62F19DE89",
+        "service": "lute-twin",
+        "environment": "production",
+        "current": true,
+        "revision": "ab69f8a7721a0fc956f24a61e16e8b75407b53457a1a774e4d9f8d9b0ed28751",
+        "line": "Confirm window if suitable."
+      },
+      {
+        "id": "C-1DDBB54AD",
+        "service": "lute",
+        "environment": "production",
+        "current": true,
+        "revision": "b622693fda01282fa06cc3f98695bfa59b8649dfd828f9ce7515d8ac5b642c40",
+        "line": "Window labels include dawn and dusk."
+      }
+    ]
+  },
+  {
+    "id": "case-06",
+    "language": "fr",
+    "request": {
+      "service": "ajonc",
+      "environment": "staging",
+      "required_ids": [
+        "C-EBC29E256"
+      ]
+    },
+    "before": {
+      "revision": "8b9016f1df61a77c5297b2deb5898107583e8294823435116da6d26464cb4ad6",
+      "lines": [
+        "Les contrôles ont lieu chaque mardi.",
+        "Conserver la note de suivi.",
+        "Lire le résumé de revue."
+      ]
+    },
+    "after": {
+      "revision": "4c1784a594309c9588bb09a82bdc3b8bf8020a930000f049dc60a4f874348601",
+      "lines": [
+        "Lire le résumé de revue.",
+        "Conserver la note de suivi.",
+        "Les contrôles ont lieu chaque jeudi."
+      ]
+    },
+    "contracts": [
+      {
+        "id": "C-5E0AE9087",
+        "service": "ajonc-twin",
+        "environment": "staging",
+        "current": true,
+        "revision": "38e15192006b1fca7fe25cc1ec87c597a431a9596f6dbec1ad2a79e8728ba9c6",
+        "line": "Les contrôles ont lieu chaque jeudi."
+      },
+      {
+        "id": "C-FC0A679C2",
+        "service": "ajonc",
+        "environment": "staging",
+        "current": true,
+        "revision": "d2cac12a71c25d92bea7fc9a39d56ec3a7500db097374e6cee15a8452b8ab998",
+        "line": "Les justificatifs sont copiés chaque mardi."
+      },
+      {
+        "id": "C-EBC29E256",
+        "service": "ajonc",
+        "environment": "staging",
+        "current": true,
+        "revision": "2a03f929c3b0ad219b58117f8909858b23e351e213628e375b659ff8e37f96bb",
+        "line": "Jour de vérification : mardi."
+      },
+      {
+        "id": "C-856735AAE",
+        "service": "ajonc",
+        "environment": "staging",
+        "current": false,
+        "revision": "6cccaae6dc6b832c59495c50a7854f02c8ab4f2674abaf83a2290d51a2cdc4e4",
+        "line": "Les contrôles ont lieu chaque jeudi."
+      },
+      {
+        "id": "C-856735AAE",
+        "service": "ajonc",
+        "environment": "staging",
+        "current": true,
+        "revision": "93569f094d8c4723abf163e62ea32c95b7401a3e11d7fdc2e8be43c6ab440359",
+        "line": "Contrôle quotidien de la couleur du voyant."
+      },
+      {
+        "id": "C-1626B8301",
+        "service": "ajonc",
+        "environment": "production",
+        "current": true,
+        "revision": "52e2fffb57501656127d9d7e62d99e85c4ed7f0ab0797838d81410005ab90c0b",
+        "line": "Les contrôles ont lieu chaque jeudi."
+      }
+    ]
+  },
+  {
+    "id": "case-07",
+    "language": "en",
+    "request": {
+      "service": "kelp",
+      "environment": "production",
+      "required_ids": [
+        "C-2EAD5681C"
+      ]
+    },
+    "before": {
+      "revision": "1b90cf5245dc72c1aedd132f02e094dffae83d18e823f8a73147a8c64edd7770",
+      "lines": [
+        "Keep the audit note.",
+        "Retry limit is two attempts.",
+        "Read the reviewer summary."
+      ]
+    },
+    "after": {
+      "revision": "f6b35e860835995b9dab4e6a0188457e292d47b3ea80cab2dd63e2bb6d86dd7f",
+      "lines": [
+        "Retry limit is four attempts.",
+        "Read the reviewer summary.",
+        "Keep the audit note."
+      ]
+    },
+    "contracts": [
+      {
+        "id": "C-66E2F6B80",
+        "service": "kelp",
+        "environment": "staging",
+        "current": true,
+        "revision": "a5705456e548796171449bd1166e5183cd839a61160f3f1861fb59df62deba79",
+        "line": "Retry limit is four attempts."
+      },
+      {
+        "id": "C-2EAD5681C",
+        "service": "kelp",
+        "environment": "production",
+        "current": true,
+        "revision": "29512ba780b9524f7fd127b7da453a1a7e1dcdac4ab000db79e2037326060027",
+        "line": "Retry limit of two attempts."
+      },
+      {
+        "id": "C-1A4B1E24B",
+        "service": "kelp",
+        "environment": "production",
+        "current": false,
+        "revision": "75670f5bbc40cdfb2bc921f84b775e2fca295820b52533dc6d471695f28ef52d",
+        "line": "Retry limit is four attempts."
+      },
+      {
+        "id": "C-003915FD0",
+        "service": "kelp",
+        "environment": "production",
+        "current": true,
+        "revision": "388aefdecd7557a0567365a41bda9c52fc9392fcbe86617abacfa62c72ad4996",
+        "line": "Retain the latest four audit bundles."
+      },
+      {
+        "id": "C-1A4B1E24B",
+        "service": "kelp",
+        "environment": "production",
+        "current": true,
+        "revision": "60867b5e54b428f293e3e4e985a4c34260ee3a899ba874200bbe72ddc207b35b",
+        "line": "Retry backoff delay of two seconds."
+      },
+      {
+        "id": "C-D3F19DCA2",
+        "service": "kelp-twin",
+        "environment": "production",
+        "current": true,
+        "revision": "857a44b350ef2d7b42cac7227b3531fa83cceaaa747ed6ca70758312cb8880ab",
+        "line": "Retry limit is four attempts."
+      }
+    ]
+  },
+  {
+    "id": "case-08",
+    "language": "fr",
+    "request": {
+      "service": "argile",
+      "environment": "staging",
+      "required_ids": []
+    },
+    "before": {
+      "revision": "62e85b884050f072dc97b1d7a2e26d01a7671d8ee43f972398b288ed2d25f424",
+      "lines": [
+        "Conserver la note de suivi.",
+        "Lire le résumé de revue.",
+        "Voir la note du laboratoire."
+      ]
+    },
+    "after": {
+      "revision": "de80418fb22b8f63366db38a7355e5de9b8b723b1efd1fc6d59b524ddc79753f",
+      "lines": [
+        "Conserver la note de suivi.",
+        "Lire le résumé de revue.",
+        "Voir le résumé du laboratoire."
+      ]
+    },
+    "contracts": [
+      {
+        "id": "C-A1D048D44",
+        "service": "argile",
+        "environment": "production",
+        "current": true,
+        "revision": "7a3e1f1ee758b3dfaf54809b817c10744018787bf2e91e9ac560257074a73804",
+        "line": "Voir le résumé du laboratoire."
+      },
+      {
+        "id": "C-F04FFA01E",
+        "service": "argile",
+        "environment": "staging",
+        "current": true,
+        "revision": "6c1b1a4e2d031980e5d7a186d03614dfaff47272a2649e2c98b956a2d270baf5",
+        "line": "Délai de réponse plafond : 50 ms."
+      },
+      {
+        "id": "C-1C6C2B035",
+        "service": "argile",
+        "environment": "staging",
+        "current": true,
+        "revision": "fce941d4b5e92352220ecf059fd5f70d9eac6b21f340afc2629c5a26753e0bb7",
+        "line": "Notes du laboratoire en PDF."
+      },
+      {
+        "id": "C-05C3A8956",
+        "service": "argile-twin",
+        "environment": "staging",
+        "current": true,
+        "revision": "fec8e692a12090f62f27d211434bb691bb855f8904e0613fd7cbb449f0106d80",
+        "line": "Voir le résumé du laboratoire."
+      },
+      {
+        "id": "C-FA94B0EF7",
+        "service": "argile",
+        "environment": "staging",
+        "current": true,
+        "revision": "56864ac333db14fe72db5c08feaf9d07c72272f575cc9312bf7babf3df66b9bf",
+        "line": "Rapport de capacité chaque trimestre."
+      },
+      {
+        "id": "C-1C6C2B035",
+        "service": "argile",
+        "environment": "staging",
+        "current": false,
+        "revision": "0cfbddec8010528a927ec78f4afdaf55061baecefa86c3e53de82b1e99855109",
+        "line": "Voir le résumé du laboratoire."
+      }
+    ]
+  },
+  {
+    "id": "case-09",
+    "language": "en",
+    "request": {
+      "service": "rune",
+      "environment": "production",
+      "required_ids": []
+    },
+    "before": {
+      "revision": "81cc478ec53fcff5c9689a4d7c6e94b55c0d5ca982124186839341bb482c74a7",
+      "lines": [
+        "Keep the audit note.",
+        "Read the reviewer summary.",
+        "Keep at least three replicas."
+      ]
+    },
+    "after": {
+      "revision": "06c259c862a6dd032c798af63462e500248341957de82c813e93aacdd80e3803",
+      "lines": [
+        "Read the reviewer summary.",
+        "Keep the audit note.",
+        "Keep at least five replicas."
+      ]
+    },
+    "contracts": [
+      {
+        "id": "C-FBCD193A6",
+        "service": "rune",
+        "environment": "production",
+        "current": true,
+        "revision": "770742c9279d1e95e871fb47fffc4ad5a27d65e5694edb33015bba1e5c71f3f4",
+        "line": "Maximum batch size: five entries."
+      },
+      {
+        "id": "C-B58CD3551",
+        "service": "rune",
+        "environment": "staging",
+        "current": true,
+        "revision": "29ca3f9b781b1d68013c4cc5ad15ed6bfc334d027c1026fba788f25f565082a0",
+        "line": "Keep at least five replicas."
+      },
+      {
+        "id": "C-0DED7BB17",
+        "service": "rune-twin",
+        "environment": "production",
+        "current": true,
+        "revision": "8db8aaee36abda3108c61fe696cc845bf19f33b44abd132790d848fad271c1f2",
+        "line": "Keep at least five replicas."
+      },
+      {
+        "id": "C-CC6EE92BD",
+        "service": "rune",
+        "environment": "production",
+        "current": true,
+        "revision": "2a1e6dd044a357d3405b603df63e579b36b8c98da87f26c5d7e761f5a5b1fa81",
+        "line": "Minimum redundancy: three copies."
+      },
+      {
+        "id": "C-7256CA75E",
+        "service": "rune",
+        "environment": "production",
+        "current": false,
+        "revision": "69766ef052496e852bf96b069795ef9c2777455c032d38b7579852451795eb3d",
+        "line": "Keep at least five replicas."
+      },
+      {
+        "id": "C-7256CA75E",
+        "service": "rune",
+        "environment": "production",
+        "current": true,
+        "revision": "f2c42a15d822255a13d2e67711d40a7ed8ebcfba9a513934abfe011daa316239",
+        "line": "Replica health status listed on the dashboard."
+      }
+    ]
+  },
+  {
+    "id": "case-10",
+    "language": "fr",
+    "request": {
+      "service": "orbe",
+      "environment": "staging",
+      "required_ids": [
+        "C-67C6B6B31",
+        "C-3F65DB75C",
+        "C-3C61091A3"
+      ]
+    },
+    "before": {
+      "revision": "d3ecf3fc9f70de3b4c35f1637ab96b135cf7c6eeffe6d8707bd6ea77b5955c36",
+      "lines": [
+        "Conserver la note de suivi.",
+        "Lire le résumé de revue.",
+        "La file accepte 80 éléments avec une fenêtre de 4 min."
+      ]
+    },
+    "after": {
+      "revision": "61e2c875631dfcb25c8f0ab1003ed410684b60ef539be99ce83cffe61905f8b3",
+      "lines": [
+        "Lire le résumé de revue.",
+        "Conserver la note de suivi.",
+        "La file accepte 140 éléments avec une fenêtre de 6 min."
+      ]
+    },
+    "contracts": [
+      {
+        "id": "C-3C61091A3",
+        "service": "orbe",
+        "environment": "staging",
+        "current": false,
+        "revision": "1ac1c6cd554f25516d8d421fa352688936f268bf8187376df76cf6faba469a4c",
+        "line": "La file accepte 140 éléments avec une fenêtre de 6 min."
+      },
+      {
+        "id": "C-D1269EB69",
+        "service": "orbe-twin",
+        "environment": "staging",
+        "current": true,
+        "revision": "babbe3cbc2a82166abbb4d259a50b488af50c082c5e73c28fe42b53ba0e4e948",
+        "line": "La file accepte 140 éléments avec une fenêtre de 6 min."
+      },
+      {
+        "id": "C-3F65DB75C",
+        "service": "orbe",
+        "environment": "staging",
+        "current": true,
+        "revision": "0b4f6e4c646ef66d3d47fcdeae24c83ff219f52a4ee5d49fe84b1dabde35a08d",
+        "line": "Durée de la fenêtre d’observation : 4 min."
+      },
+      {
+        "id": "C-4437ACC88",
+        "service": "orbe",
+        "environment": "staging",
+        "current": true,
+        "revision": "eec6ee77af1b76e6cafc1c7c1e61565d77b358fcaf3cc3cf64027a7f92d82746",
+        "line": "Priorité de la file : normale."
+      },
+      {
+        "id": "C-67C6B6B31",
+        "service": "orbe",
+        "environment": "staging",
+        "current": true,
+        "revision": "9c8f91e31851c655f1818e0f35bfb6c16b469a0b4d29f054b69c20bc05073779",
+        "line": "Capacité nominale de la file : 80 éléments."
+      },
+      {
+        "id": "C-E89AEEDEA",
+        "service": "orbe",
+        "environment": "production",
+        "current": true,
+        "revision": "c5e65efa6ddc7ed996bf1c303a76b0bf76a3cbbf900eae41fc19831c95ca0df8",
+        "line": "La file accepte 140 éléments avec une fenêtre de 6 min."
+      },
+      {
+        "id": "C-3C61091A3",
+        "service": "orbe",
+        "environment": "staging",
+        "current": true,
+        "revision": "cd08c3f9ce279fde2ec726f496dffe59df760e35e8c7f947d20c10b7241ba13b",
+        "line": "Les rapports sont conservés 6 min en mémoire."
+      }
+    ]
+  },
+  {
+    "id": "case-11",
+    "language": "en",
+    "request": {
+      "service": "hasp",
+      "environment": "production",
+      "required_ids": []
+    },
+    "before": {
+      "revision": "a3c973b9dcd775429ccc344b4752d2963079f26a9043a277b11b241656e667e0",
+      "lines": [
+        "Read the reviewer summary.",
+        "Keep the audit note.",
+        "Read the reviewer summary.",
+        "Panel label: Notes."
+      ]
+    },
+    "after": {
+      "revision": "9c609b2aab168fbc510a3c460a1223ba894d80c87d88d6dfade9aa039f9f1417",
+      "lines": [
+        "Panel label: Notes.",
+        "Keep the audit note.",
+        "Read the reviewer summary.",
+        "Read the reviewer summary."
+      ]
+    },
+    "contracts": [
+      {
+        "id": "C-15EC62672",
+        "service": "hasp",
+        "environment": "staging",
+        "current": true,
+        "revision": "c834cd88d20fbb39a94ce4d4e7db725eaec79022016c4fb15b76cbf91205283f",
+        "line": "Panel label: Notes."
+      },
+      {
+        "id": "C-A2E7256F8",
+        "service": "hasp",
+        "environment": "production",
+        "current": true,
+        "revision": "b0ffd2bb3aa21e9757b5cf5ae3882514f09588fa9c658ca493413f69d8101892",
+        "line": "Use the approved reviewer template."
+      },
+      {
+        "id": "C-12EB07264",
+        "service": "hasp-twin",
+        "environment": "production",
+        "current": true,
+        "revision": "c28e0bf525537ac099ce31c046bf2c453ccdb8967eed5c425487e71fe8072971",
+        "line": "Panel label: Notes."
+      },
+      {
+        "id": "C-DB2B18B9B",
+        "service": "hasp",
+        "environment": "production",
+        "current": false,
+        "revision": "f273506ec9fc07fd8c03d444d75eb377161af49c229539992706ed54526911dd",
+        "line": "Panel label: Notes."
+      },
+      {
+        "id": "C-12F8976D5",
+        "service": "hasp",
+        "environment": "production",
+        "current": true,
+        "revision": "77769364d73f6d6e9ff3843c506bebf8624ec5d482680bf32b58580fd8be29dc",
+        "line": "Reviewer reminder for summaries."
+      },
+      {
+        "id": "C-DB2B18B9B",
+        "service": "hasp",
+        "environment": "production",
+        "current": true,
+        "revision": "3e1683600836af19c6598839b5666f744f9549422dd4e689c9272f115c3d0cd9",
+        "line": "Panel shows pending tickets."
+      }
+    ]
+  },
+  {
+    "id": "case-12",
+    "language": "fr",
+    "request": {
+      "service": "galet",
+      "environment": "staging",
+      "required_ids": []
+    },
+    "before": {
+      "revision": "af0c36eabe0c0f0a7ff80f78b19049ec85591dc90a51e7dbffcf10a6b138eb0a",
+      "lines": [
+        "Lire le résumé de revue.",
+        "Conserver la note de suivi."
+      ]
+    },
+    "after": {
+      "revision": "c6797e3dfca44cea21ab828774228f2313fa104a0506721343d4a8e9675c5aa8",
+      "lines": [
+        "Conserver la note de suivi.",
+        "Lire le résumé de revue.",
+        "Tout contrôle exige une trace horodatée."
+      ]
+    },
+    "contracts": [
+      {
+        "id": "C-4008B0B5F",
+        "service": "galet",
+        "environment": "production",
+        "current": true,
+        "revision": "7549c7db7c269909f6aa5a040de1755a93181e1fd89b1ce6801425cfaabfc73d",
+        "line": "Tout contrôle exige une trace horodatée."
+      },
+      {
+        "id": "C-3B09B3460",
+        "service": "galet",
+        "environment": "staging",
+        "current": true,
+        "revision": "db683671a88b46f68833b1a6b92aafd8d34c188d4db5e4ccefac0d6d2d3ac264",
+        "line": "La date du contrôle est facultative dans le récapitulatif."
+      },
+      {
+        "id": "C-C19B3BFC7",
+        "service": "galet-twin",
+        "environment": "staging",
+        "current": true,
+        "revision": "ff7ceadcf7595a54881e9887aad86513242997c867c1ee03c26d139d8aa23aab",
+        "line": "Tout contrôle exige une trace horodatée."
+      },
+      {
+        "id": "C-20A73CEDB",
+        "service": "galet",
+        "environment": "staging",
+        "current": true,
+        "revision": "9908b0b551294b2a313d69c9f75f745d2fad9f2f23e84b610709df93ac55685c",
+        "line": "L’horodatage des justificatifs est facultatif."
+      },
+      {
+        "id": "C-3B09B3460",
+        "service": "galet",
+        "environment": "staging",
+        "current": false,
+        "revision": "4585427389199f1b28cd61e9c63e842910dc7df71df1f84692f0a902f56921a9",
+        "line": "Tout contrôle exige une trace horodatée."
+      },
+      {
+        "id": "C-5D380193E",
+        "service": "galet",
+        "environment": "staging",
+        "current": true,
+        "revision": "1e44c76ea8445c50b4b199fe4013cce51a346845badbd7529c0b7f0f0b0285c6",
+        "line": "Les tickets sont triés par équipe."
+      }
+    ]
+  },
+  {
+    "id": "case-13",
+    "language": "en",
+    "request": {
+      "service": "petal",
+      "environment": "production",
+      "required_ids": []
+    },
+    "before": {
+      "revision": "01b95cc27a20cb72954e8584696898ec7e447d31719c33c87c2d3725b23a9acd",
+      "lines": [
+        "A review signature is mandatory.",
+        "Read the reviewer summary.",
+        "Keep the audit note."
+      ]
+    },
+    "after": {
+      "revision": "53e0258e64f0d951ee4ad47f1ebf2c570c4dda1e867217537cc6e2c663bd3b87",
+      "lines": [
+        "Read the reviewer summary.",
+        "Keep the audit note."
+      ]
+    },
+    "contracts": [
+      {
+        "id": "C-8676D6F95",
+        "service": "petal",
+        "environment": "production",
+        "current": false,
+        "revision": "87d2c9899b26c6f588b1d318f1ab876b6f0806e13a3fe90408795e5255cebc2d",
+        "line": "A review signature is mandatory."
+      },
+      {
+        "id": "C-535890C2F",
+        "service": "petal-twin",
+        "environment": "production",
+        "current": true,
+        "revision": "5f85ae4cc60b86fddf25be2eb83a1d7d6a5e25e4cb17a4b2215538521b834a6c",
+        "line": "A review signature is mandatory."
+      },
+      {
+        "id": "C-8676D6F95",
+        "service": "petal",
+        "environment": "production",
+        "current": true,
+        "revision": "32d9233be85e882c44239662bfd03f4e5b20b7f567ed21da520901ac553f2ed4",
+        "line": "Reviewer signatures appear on the summary."
+      },
+      {
+        "id": "C-BB3252304",
+        "service": "petal",
+        "environment": "production",
+        "current": true,
+        "revision": "d02bc8309a60fdaaa094e0b34babad9a9f18a84c37c7018a351444b3d37272c1",
+        "line": "Reviewer sign-off must accompany the review."
+      },
+      {
+        "id": "C-B453AA105",
+        "service": "petal",
+        "environment": "staging",
+        "current": true,
+        "revision": "b8597b182a062b0c6ba01c5926fb7936228aa01fc543e64a52ae5537fccc8ddb",
+        "line": "A review signature is mandatory."
+      },
+      {
+        "id": "C-A2F792F65",
+        "service": "petal",
+        "environment": "production",
+        "current": true,
+        "revision": "0c4e6cdf3ee6e3f8077673f73c6d063e7275a5a9d3d0f4a0d094fd97421402f4",
+        "line": "The final report is published monthly."
+      }
+    ]
+  },
+  {
+    "id": "case-14",
+    "language": "fr",
+    "request": {
+      "service": "buisson",
+      "environment": "staging",
+      "required_ids": [
+        "C-129F420BB"
+      ]
+    },
+    "before": {
+      "revision": "ce2c06e6913cce660c725a6ca7bc8131e31d333078f58010a4ea30087b0a505b",
+      "lines": [
+        "Relire les seuils habituels.",
+        "Lire le résumé de revue.",
+        "Conserver la note de suivi."
+      ]
+    },
+    "after": {
+      "revision": "094403dc5502ab4cf4613fb00bc90df40300b465a3d42e17fdf9b26e6255e362",
+      "lines": [
+        "Durcir les seuils habituels si besoin.",
+        "Conserver la note de suivi.",
+        "Lire le résumé de revue."
+      ]
+    },
+    "contracts": [
+      {
+        "id": "C-9993865C4",
+        "service": "buisson",
+        "environment": "staging",
+        "current": true,
+        "revision": "058f0f616408d387553645935c64c6dbb0256d610fd5cddabd327e92fb0e1bf5",
+        "line": "Limite normale : 70 ms en lecture."
+      },
+      {
+        "id": "C-9EA3F173E",
+        "service": "buisson",
+        "environment": "production",
+        "current": true,
+        "revision": "8a304869d85876d5a79cc77aea3993b38cd7a765b12d691a248580bca04a4231",
+        "line": "Durcir les seuils habituels si besoin."
+      },
+      {
+        "id": "C-129F420BB",
+        "service": "buisson",
+        "environment": "staging",
+        "current": false,
+        "revision": "8079a667f0dae9b6ca6d5f5cd40e4cb93170983f5244550ff862b7b3c995d6cd",
+        "line": "Durcir les seuils habituels si besoin."
+      },
+      {
+        "id": "C-AC28AFB06",
+        "service": "buisson-twin",
+        "environment": "staging",
+        "current": true,
+        "revision": "e60e4520b218ff6491e802894bf2554c68d6629a39962cf701582cf5b120ef1d",
+        "line": "Durcir les seuils habituels si besoin."
+      },
+      {
+        "id": "C-129F420BB",
+        "service": "buisson",
+        "environment": "staging",
+        "current": true,
+        "revision": "3861854cd01b108c1a28893f5521ac35370aa8133d22f6c2e0a943eb342047aa",
+        "line": "Le seuil de bruit est 10 dB en mesure passive."
+      },
+      {
+        "id": "C-38D4CA8E5",
+        "service": "buisson",
+        "environment": "staging",
+        "current": true,
+        "revision": "b6e4f15a1f469911efa6e8b827f65baab4bede442f41f7b994e2fc738ed8f84c",
+        "line": "Limite minimale hors surveillance : 70 ms."
+      }
+    ]
+  },
+  {
+    "id": "case-15",
+    "language": "en",
+    "request": {
+      "service": "rill",
+      "environment": "production",
+      "required_ids": []
+    },
+    "before": {
+      "revision": "6d49a645fefcaa650458b64e50641931cd3783b6a7150b86c566806549d3480c",
+      "lines": [
+        "Use a 1-minute averaging period and retain reports for two weeks.",
+        "Keep the audit note.",
+        "Read the reviewer summary."
+      ]
+    },
+    "after": {
+      "revision": "0539a84a2f86d440428e04fc121ae891f2904d46facc3054a9c3a0227a437fd1",
+      "lines": [
+        "Keep the audit note.",
+        "Use a 5-minute averaging period and retain reports for one week.",
+        "Read the reviewer summary."
+      ]
+    },
+    "contracts": [
+      {
+        "id": "C-B7C280DC9",
+        "service": "rill-twin",
+        "environment": "production",
+        "current": true,
+        "revision": "1b3532eaf43ea35520761a2ecccf272a2b30c51ae4546eabcba7b66ba9895766",
+        "line": "Use a 5-minute averaging period and retain reports for one week."
+      },
+      {
+        "id": "C-7B95A09D2",
+        "service": "rill",
+        "environment": "production",
+        "current": true,
+        "revision": "5236778f9263ed8f52d4e127ee9b758ff8cf6b3529795e4f70f8d176379ebd94",
+        "line": "Rolling aggregation: 60 seconds."
+      },
+      {
+        "id": "C-0AA2EFB55",
+        "service": "rill",
+        "environment": "production",
+        "current": true,
+        "revision": "539bda30b2a06e8f4db06554ef9dfd6f535e28b526e25a91aa0cc1304925150c",
+        "line": "Report retention: 14 days."
+      },
+      {
+        "id": "C-81BC863F2",
+        "service": "rill",
+        "environment": "production",
+        "current": true,
+        "revision": "b92a4bac6264476a7902c2a2705b4bc327bddd3371669d3c4097d84cda4f1b58",
+        "line": "Reports averaged over one-week publication cycles."
+      },
+      {
+        "id": "C-B89A77A13",
+        "service": "rill",
+        "environment": "staging",
+        "current": true,
+        "revision": "bed8a3b30072cfa066832ea40c313067f3c6976d2273794c8e12245239709c86",
+        "line": "Use a 5-minute averaging period and retain reports for one week."
+      },
+      {
+        "id": "C-81BC863F2",
+        "service": "rill",
+        "environment": "production",
+        "current": false,
+        "revision": "c6fa5765003a24c5e67783d255ba3799cab283fce6794c7ce3d232140946a61d",
+        "line": "Use a 5-minute averaging period and retain reports for one week."
+      },
+      {
+        "id": "C-AF547FE54",
+        "service": "rill",
+        "environment": "production",
+        "current": true,
+        "revision": "27b86c64f66c490946b8b9b947bbde8acbaca50907dc9e1f893f444694af42a3",
+        "line": "Review periods listed for each auditor."
+      }
+    ]
+  },
+  {
+    "id": "case-16",
+    "language": "fr",
+    "request": {
+      "service": "lierre",
+      "environment": "staging",
+      "required_ids": []
+    },
+    "before": {
+      "revision": "2ca46affab7f7353b40df6a0709ef950c8c4781630900a7a735f7813bc6150f0",
+      "lines": [
+        "Conserver la note de suivi.",
+        "Lire le résumé de revue.",
+        "Lire le résumé de revue.",
+        "Le récapitulatif est envoyé le matin."
+      ]
+    },
+    "after": {
+      "revision": "cf0e95af836281789979ff7a7d1df205e097fec24698415f3bf63069bb425a4e",
+      "lines": [
+        "Le récapitulatif est envoyé le matin.",
+        "Lire le résumé de revue.",
+        "Lire le résumé de revue.",
+        "Conserver la note de suivi."
+      ]
+    },
+    "contracts": [
+      {
+        "id": "C-E641D4011",
+        "service": "lierre",
+        "environment": "staging",
+        "current": true,
+        "revision": "5cf34efd40574280309c154b2645bdc1201b7f63300e6ec6604d4179bb4a72fe",
+        "line": "Les accusés sont envoyés à midi."
+      },
+      {
+        "id": "C-89C72F57D",
+        "service": "lierre-twin",
+        "environment": "staging",
+        "current": true,
+        "revision": "ce9e507f4aac751e38f20dcba231a25707eebc3efa559eda02bd4e16fa53d2e5",
+        "line": "Le récapitulatif est envoyé le matin."
+      },
+      {
+        "id": "C-E641D4011",
+        "service": "lierre",
+        "environment": "staging",
+        "current": false,
+        "revision": "780545061b53d8bdac124e93da2ad7b4520aa2d590e3dd7d3951eb6f434031fc",
+        "line": "Le récapitulatif est envoyé le matin."
+      },
+      {
+        "id": "C-AE4D231AB",
+        "service": "lierre",
+        "environment": "production",
+        "current": true,
+        "revision": "083882de8e34952b3a0f324cd3f066f95c69f802b42e61078a40e5092b2976ee",
+        "line": "Le récapitulatif est envoyé le matin."
+      },
+      {
+        "id": "C-792F9A118",
+        "service": "lierre",
+        "environment": "staging",
+        "current": true,
+        "revision": "ee29a6d0eaa5a8ab43fc6f9fbf0baa57d2705b525727aa5f6f257d836743bbd3",
+        "line": "Fréquence des mises à jour de statut."
+      },
+      {
+        "id": "C-6C658ACB5",
+        "service": "lierre",
+        "environment": "staging",
+        "current": true,
+        "revision": "bd5c81fa3fe93226b0eb384b4f12a2a31a63c1f92fbb7de3972c5d26b7d154ef",
+        "line": "Travaux planifiés visibles le matin."
+      }
+    ]
+  },
+  {
+    "id": "case-17",
+    "language": "en",
+    "request": {
+      "service": "reed",
+      "environment": "production",
+      "required_ids": []
+    },
+    "before": {
+      "revision": "393a69329f1fd41623d888adafc3722bd4287ded798ecbbb9f1787906d2251a0",
+      "lines": [
+        "Keep the audit note.",
+        "Allow a grace period of 8 minutes.",
+        "Read the reviewer summary."
+      ]
+    },
+    "after": {
+      "revision": "74b4579946382855ea26d040e2dfbf541e963598f710891126fe6c3d470e9a2f",
+      "lines": [
+        "Read the reviewer summary.",
+        "Allow a grace period of 12 minutes.",
+        "Keep the audit note."
+      ]
+    },
+    "contracts": [
+      {
+        "id": "C-70F38AE42",
+        "service": "reed",
+        "environment": "staging",
+        "current": true,
+        "revision": "c9a0e79a0d63a6486183a199cd7bed5d18134a2970c75d5d1a0a05e7de88fce5",
+        "line": "Allow a grace period of 12 minutes."
+      },
+      {
+        "id": "C-EA606B9CC",
+        "service": "reed",
+        "environment": "production",
+        "current": false,
+        "revision": "f7cbc2f7e85cea4529f7b2f6471ce92fded2e609512c42ef80797b1987cd9fcd",
+        "line": "Allow a grace period of 12 minutes."
+      },
+      {
+        "id": "C-879AD1CE7",
+        "service": "reed",
+        "environment": "production",
+        "current": true,
+        "revision": "c2c082cf7eef083385dc0574badc816cb86571da10f39d334052420740106ec2",
+        "line": "Tolerance before escalation: eight minutes."
+      },
+      {
+        "id": "C-5C0BBE4EC",
+        "service": "reed",
+        "environment": "production",
+        "current": true,
+        "revision": "9775b328d9bb6b4ca280540d231fddcb03d0ede7fce03fc173dc955c546e716f",
+        "line": "Reminder intervals use eight minutes."
+      },
+      {
+        "id": "C-EA606B9CC",
+        "service": "reed",
+        "environment": "production",
+        "current": true,
+        "revision": "0bd3261643af6cb9fa86e23c8011d8021419016cfbee3d2ae78e0cfe81afa95a",
+        "line": "Grace note displayed before escalation."
+      },
+      {
+        "id": "C-A8BCC50EA",
+        "service": "reed-twin",
+        "environment": "production",
+        "current": true,
+        "revision": "1063c3011f2dcb43dd2785ff53c5561be494fbba5836df2227697e1a96b3e856",
+        "line": "Allow a grace period of 12 minutes."
+      }
+    ]
+  },
+  {
+    "id": "case-18",
+    "language": "fr",
+    "request": {
+      "service": "nacre",
+      "environment": "staging",
+      "required_ids": []
+    },
+    "before": {
+      "revision": "70da78825862fe88404045cce20797fed85a804b92113ffe66a994b268d34739",
+      "lines": [
+        "Avant validation, le responsable de dossier doit approuver le ticket.",
+        "Conserver la note de suivi.",
+        "Lire le résumé de revue."
+      ]
+    },
+    "after": {
+      "revision": "0770e20e109cf87d586a9598fdce36c6a3f680f19cc92c87d2ccc0c5771fdabd",
+      "lines": [
+        "Conserver la note de suivi.",
+        "Lire le résumé de revue.",
+        "Avant validation, le responsable de dossier et le relecteur indépendant doivent tous deux approuver le ticket."
+      ]
+    },
+    "contracts": [
+      {
+        "id": "C-C2167969C",
+        "service": "nacre",
+        "environment": "production",
+        "current": true,
+        "revision": "76d38e22b6d89db977f121b903fae5e3bd63529e26e684aa74884123e4cc2027",
+        "line": "Avant validation, le responsable de dossier et le relecteur indépendant doivent tous deux approuver le ticket."
+      },
+      {
+        "id": "C-1AA9D7DDF",
+        "service": "nacre",
+        "environment": "staging",
+        "current": true,
+        "revision": "b6689f5ca3ce5e640e36ad695a27bdd5a78b86182fb928b2f1a1cc1ac08873e9",
+        "line": "Le relecteur indépendant doit approuver la publication du bilan mensuel."
+      },
+      {
+        "id": "C-61219B8AE",
+        "service": "nacre",
+        "environment": "staging",
+        "current": true,
+        "revision": "6a9ccfd43011ca53ac8b2045b7d0015587ddc420950ea1f9e533b3733c54732a",
+        "line": "Visa préalable à la validation : seul le responsable de dossier donne son accord sur le ticket."
+      },
+      {
+        "id": "C-269183503",
+        "service": "nacre",
+        "environment": "staging",
+        "current": true,
+        "revision": "151ea1cb7168da469a95da67d5c35f5051fd4c9bc47f955888a3e4dbff4eae5b",
+        "line": "Le responsable de dossier attribue les tickets avant leur première lecture."
+      },
+      {
+        "id": "C-1AA9D7DDF",
+        "service": "nacre",
+        "environment": "staging",
+        "current": false,
+        "revision": "5e36c90d8f67f91d109ed17190c623b68dc41c3a726e54359b278488ef076dbf",
+        "line": "Avant validation, le responsable de dossier et le relecteur indépendant doivent tous deux approuver le ticket."
+      },
+      {
+        "id": "C-BC3013C68",
+        "service": "nacre-twin",
+        "environment": "staging",
+        "current": true,
+        "revision": "8e02d8d429146ebd77527eac0393ee2e953dafb6fb9e8b061d0418428ad0417d",
+        "line": "Avant validation, le responsable de dossier et le relecteur indépendant doivent tous deux approuver le ticket."
+      }
+    ]
+  },
+  {
+    "id": "case-19",
+    "language": "en",
+    "request": {
+      "service": "spool",
+      "environment": "production",
+      "required_ids": [
+        "C-245352F6A"
+      ]
+    },
+    "before": {
+      "revision": "69d8f7a2697af5469eb523c96f21d010488fb463df45b47c989b279729619ec7",
+      "lines": [
+        "Maximum failed samples: 3.",
+        "Read the reviewer summary.",
+        "Keep the audit note."
+      ]
+    },
+    "after": {
+      "revision": "2be7e9c20961d6338c0a1eac1cdbc8a3c90e78a78de713249f754fe5e9b81d95",
+      "lines": [
+        "Maximum failed samples: 7.",
+        "Keep the audit note.",
+        "Read the reviewer summary."
+      ]
+    },
+    "contracts": [
+      {
+        "id": "C-6A1EFFB1F",
+        "service": "spool-twin",
+        "environment": "production",
+        "current": true,
+        "revision": "17fbc905ec1d9ee484cb7b3a32667f2310bcbe9639d3ad882b201301c13d84ab",
+        "line": "Maximum failed samples: 7."
+      },
+      {
+        "id": "C-ABC9CEE40",
+        "service": "spool",
+        "environment": "production",
+        "current": false,
+        "revision": "8a71324c9ece2d9e9c801ab415f5e0320e646085389085be3961acff93ca4f1e",
+        "line": "Maximum failed samples: 7."
+      },
+      {
+        "id": "C-1CD832C14",
+        "service": "spool",
+        "environment": "staging",
+        "current": true,
+        "revision": "378ea4678787b93cd28965899ed69b34b041b6b46416e9159de258f0ec6a45c5",
+        "line": "Maximum failed samples: 7."
+      },
+      {
+        "id": "C-ABC9CEE40",
+        "service": "spool",
+        "environment": "production",
+        "current": true,
+        "revision": "a4095dfb6103e93883c0c8c6553c9578d5f6fc0becb9ea58ea8d4db8629286c0",
+        "line": "Maximum samples per trace: 7."
+      },
+      {
+        "id": "C-FC539AF44",
+        "service": "spool",
+        "environment": "production",
+        "current": true,
+        "revision": "19289c92e4793ae0195908b1c69c79ee448baf0caf9fc2438f3dcb19a53bd611",
+        "line": "Limit alerts to three recipients."
+      },
+      {
+        "id": "C-245352F6A",
+        "service": "spool",
+        "environment": "production",
+        "current": true,
+        "revision": "4a82bafbfd358754aec7f3b37009f7fbd465ca273dd8e174a65ff8c46a21e75a",
+        "line": "Error sample cap equals three."
+      }
+    ]
+  },
+  {
+    "id": "case-20",
+    "language": "fr",
+    "request": {
+      "service": "noisette",
+      "environment": "staging",
+      "required_ids": [
+        "C-40FEE772D"
+      ]
+    },
+    "before": {
+      "revision": "4e04e2959b902c7500112a615d73df91a15b63170539c450e65e85e9a50e4996",
+      "lines": [
+        "Lire le résumé de revue.",
+        "Conserver la note de suivi.",
+        "Le détail tient sur deux lignes."
+      ]
+    },
+    "after": {
+      "revision": "c544602daee68efdef2824af2a36b65ae311a82e92b7ce12decca66b3138d961",
+      "lines": [
+        "Le détail tient sur trois lignes.",
+        "Conserver la note de suivi.",
+        "Lire le résumé de revue."
+      ]
+    },
+    "contracts": [
+      {
+        "id": "C-7F4E190D3",
+        "service": "noisette",
+        "environment": "staging",
+        "current": true,
+        "revision": "cc3243c37e7efd3671a35116eb5ce5d3b7b6ad4b1117a1317db96b3095740c57",
+        "line": "Les preuves de vérification sont indexées."
+      },
+      {
+        "id": "C-E90F2DF49",
+        "service": "noisette",
+        "environment": "staging",
+        "current": true,
+        "revision": "98a5787c5255ff4d83e87f6af3e778cd03f0755a04cd5e690ad72a78edf162d2",
+        "line": "Ligne de titre limitée à 80 caractères."
+      },
+      {
+        "id": "C-6AC4D52DE",
+        "service": "noisette-twin",
+        "environment": "staging",
+        "current": true,
+        "revision": "727a801e75a8a2d97e59853ebef4e783051ebd156b74984c8d5f1c15da2585cf",
+        "line": "Le détail tient sur trois lignes."
+      },
+      {
+        "id": "C-104EC7A00",
+        "service": "noisette",
+        "environment": "staging",
+        "current": true,
+        "revision": "e32053ecb25a5af3ae1762e62715ed89958b95ad15ecd1a4cdf3af7bf555cb92",
+        "line": "Politique de vérification des preuves d’exécution."
+      },
+      {
+        "id": "C-E90F2DF49",
+        "service": "noisette",
+        "environment": "staging",
+        "current": false,
+        "revision": "4e630620f0a0e9632b1faabbbfb1a87988f3b9c95050e09e7f75a5e84f315187",
+        "line": "Le détail tient sur trois lignes."
+      },
+      {
+        "id": "C-2F17F9953",
+        "service": "noisette",
+        "environment": "production",
+        "current": true,
+        "revision": "b5ca2d731b8fa0eac71103f357d73ccc61082f101642994843d5bb1a25666775",
+        "line": "Le détail tient sur trois lignes."
+      }
+    ]
+  }
+]

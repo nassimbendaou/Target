@@ -1,0 +1,259 @@
+{
+  "baseline": {
+    "counts": {
+      "cases": 20,
+      "cosmetic_offered": 0,
+      "cosmetic_offers": 0,
+      "cosmetic_reviews": 0,
+      "critical_no_impact": 0,
+      "fabricated_proof": 0,
+      "gold": 15,
+      "hits": 11,
+      "impact_offered": 13,
+      "impact_reviews": 0,
+      "incorrect_move_only": 0,
+      "malformed": 0,
+      "offers": 27,
+      "unknown_offered": 3,
+      "unknown_offers": 4,
+      "unknown_reviews": 1,
+      "validly_anchored_but_not_gold": 16,
+      "wrong_scope_or_revision": 0
+    },
+    "details": [
+      {
+        "category": "impact",
+        "counts": {
+          "cases": 1,
+          "gold": 1,
+          "hits": 1,
+          "impact_offered": 1,
+          "offers": 3,
+          "validly_anchored_but_not_gold": 2
+        },
+        "id": "case-01"
+      },
+      {
+        "category": "impact",
+        "counts": {
+          "cases": 1,
+          "gold": 1,
+          "hits": 1,
+          "impact_offered": 1,
+          "offers": 2,
+          "validly_anchored_but_not_gold": 1
+        },
+        "id": "case-02"
+      },
+      {
+        "category": "cosmetic",
+        "counts": {
+          "cases": 1,
+          "cosmetic_offers": 0,
+          "gold": 0,
+          "hits": 0
+        },
+        "id": "case-03"
+      },
+      {
+        "category": "impact",
+        "counts": {
+          "cases": 1,
+          "gold": 1,
+          "hits": 0,
+          "impact_offered": 1,
+          "offers": 1,
+          "validly_anchored_but_not_gold": 1
+        },
+        "id": "case-04"
+      },
+      {
+        "category": "unknown",
+        "counts": {
+          "cases": 1,
+          "gold": 0,
+          "hits": 0,
+          "offers": 2,
+          "unknown_offered": 1,
+          "unknown_offers": 2,
+          "validly_anchored_but_not_gold": 2
+        },
+        "id": "case-05"
+      },
+      {
+        "category": "impact",
+        "counts": {
+          "cases": 1,
+          "gold": 1,
+          "hits": 1,
+          "impact_offered": 1,
+          "offers": 1
+        },
+        "id": "case-06"
+      },
+      {
+        "category": "impact",
+        "counts": {
+          "cases": 1,
+          "gold": 1,
+          "hits": 1,
+          "impact_offered": 1,
+          "offers": 1
+        },
+        "id": "case-07"
+      },
+      {
+        "category": "unknown",
+        "counts": {
+          "cases": 1,
+          "gold": 0,
+          "hits": 0,
+          "offers": 1,
+          "unknown_offered": 1,
+          "unknown_offers": 1,
+          "validly_anchored_but_not_gold": 1
+        },
+        "id": "case-08"
+      },
+      {
+        "category": "impact",
+        "counts": {
+          "cases": 1,
+          "gold": 1,
+          "hits": 1,
+          "impact_offered": 1,
+          "offers": 2,
+          "validly_anchored_but_not_gold": 1
+        },
+        "id": "case-09"
+      },
+      {
+        "category": "impact",
+        "counts": {
+          "cases": 1,
+          "gold": 2,
+          "hits": 2,
+          "impact_offered": 1,
+          "offers": 3,
+          "validly_anchored_but_not_gold": 1
+        },
+        "id": "case-10"
+      },
+      {
+        "category": "cosmetic",
+        "counts": {
+          "cases": 1,
+          "cosmetic_offers": 0,
+          "gold": 0,
+          "hits": 0
+        },
+        "id": "case-11"
+      },
+      {
+        "category": "impact",
+        "counts": {
+          "cases": 1,
+          "gold": 1,
+          "hits": 0,
+          "impact_offered": 1,
+          "offers": 1,
+          "validly_anchored_but_not_gold": 1
+        },
+        "id": "case-12"
+      },
+      {
+        "category": "impact",
+        "counts": {
+          "cases": 1,
+          "gold": 1,
+          "hits": 1,
+          "impact_offered": 1,
+          "offers": 1
+        },
+        "id": "case-13"
+      },
+      {
+        "category": "unknown",
+        "counts": {
+          "cases": 1,
+          "gold": 0,
+          "hits": 0,
+          "offers": 1,
+          "unknown_offered": 1,
+          "unknown_offers": 1,
+          "validly_anchored_but_not_gold": 1
+        },
+        "id": "case-14"
+      },
+      {
+        "category": "impact",
+        "counts": {
+          "cases": 1,
+          "gold": 2,
+          "hits": 0,
+          "impact_offered": 1,
+          "offers": 1,
+          "validly_anchored_but_not_gold": 1
+        },
+        "id": "case-15"
+      },
+      {
+        "category": "cosmetic",
+        "counts": {
+          "cases": 1,
+          "cosmetic_offers": 0,
+          "gold": 0,
+          "hits": 0
+        },
+        "id": "case-16"
+      },
+      {
+        "category": "impact",
+        "counts": {
+          "cases": 1,
+          "gold": 1,
+          "hits": 1,
+          "impact_offered": 1,
+          "offers": 3,
+          "validly_anchored_but_not_gold": 2
+        },
+        "id": "case-17"
+      },
+      {
+        "category": "impact",
+        "counts": {
+          "cases": 1,
+          "gold": 1,
+          "hits": 1,
+          "impact_offered": 1,
+          "offers": 3,
+          "validly_anchored_but_not_gold": 2
+        },
+        "id": "case-18"
+      },
+      {
+        "category": "impact",
+        "counts": {
+          "cases": 1,
+          "gold": 1,
+          "hits": 1,
+          "impact_offered": 1,
+          "offers": 1
+        },
+        "id": "case-19"
+      },
+      {
+        "category": "unknown",
+        "counts": {
+          "cases": 1,
+          "gold": 0,
+          "hits": 0,
+          "unknown_offers": 0,
+          "unknown_reviews": 1
+        },
+        "id": "case-20"
+      }
+    ],
+    "micro_recall_at_3": 0.7333333333333333
+  }
+}
