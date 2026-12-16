@@ -1,0 +1,400 @@
+{
+  "cases": [
+    {
+      "id": "v2-a01",
+      "set": "A",
+      "title": "Irrigation probe check",
+      "field": "What resistance is reported for the upper probe?",
+      "required_source": "Probe log K-13",
+      "context": "Upper probe, revision 8",
+      "critical": true,
+      "annotations": [
+        {
+          "kind": "human_note",
+          "source": "Probe log K-13",
+          "text": "42 Ω",
+          "qualifier": "Lower probe, revision 8",
+          "id": "v2-a01-note-1"
+        },
+        {
+          "kind": "human_note",
+          "source": "Probe log K-13",
+          "text": "47 Ω",
+          "qualifier": "Upper probe, revision 8",
+          "id": "v2-a01-note-2"
+        },
+        {
+          "kind": "ai_sample",
+          "source": "Illustrative AI note",
+          "text": "42 Ω",
+          "qualifier": "No original source",
+          "id": "v2-a01-note-3"
+        }
+      ]
+    },
+    {
+      "id": "v2-a02",
+      "set": "A",
+      "title": "Gallery lamp test",
+      "field": "Which wattage is recorded for the east fixture?",
+      "required_source": "Gallery log J-60",
+      "context": "East fixture, current tab",
+      "critical": true,
+      "annotations": [
+        {
+          "kind": "ai_sample",
+          "source": "Illustrative AI note",
+          "text": "30 W",
+          "qualifier": "No original source",
+          "id": "v2-a02-note-1"
+        },
+        {
+          "kind": "human_note",
+          "source": "Gallery log J-60",
+          "text": "28 W",
+          "qualifier": "West fixture, current tab",
+          "id": "v2-a02-note-2"
+        }
+      ]
+    },
+    {
+      "id": "v2-a03",
+      "set": "A",
+      "title": "Pipe collar handoff",
+      "field": "Which spacing appears on the final collar card?",
+      "required_source": "Collar card H-81",
+      "context": "Final approved revision 3",
+      "critical": true,
+      "annotations": [
+        {
+          "kind": "human_note",
+          "source": "Collar card H-81",
+          "text": "18 mm",
+          "qualifier": "Final approved revision 3",
+          "id": "v2-a03-note-1"
+        },
+        {
+          "kind": "human_note",
+          "source": "Collar card H-81",
+          "text": "21 mm",
+          "qualifier": "Final approved revision 3",
+          "id": "v2-a03-note-2"
+        }
+      ]
+    },
+    {
+      "id": "v2-a04",
+      "set": "A",
+      "title": "Carving jig check",
+      "field": "Which offset is in the accepted alignment note?",
+      "required_source": "Alignment note N-2",
+      "context": "Accepted revision 6",
+      "critical": false,
+      "annotations": [
+        {
+          "kind": "human_note",
+          "source": "Alignment note N-2",
+          "text": "1.7 mm",
+          "qualifier": "Superseded revision 5",
+          "id": "v2-a04-note-1"
+        },
+        {
+          "kind": "human_note",
+          "source": "Alignment note N-2",
+          "text": "1.4 mm",
+          "qualifier": "Accepted revision 6",
+          "id": "v2-a04-note-2"
+        },
+        {
+          "kind": "ai_sample",
+          "source": "Illustrative AI note",
+          "text": "1.7 mm",
+          "qualifier": "No original source",
+          "id": "v2-a04-note-3"
+        }
+      ]
+    },
+    {
+      "id": "v2-a05",
+      "set": "A",
+      "title": "Ceramic shield audit",
+      "field": "Which shade is logged for trial 7?",
+      "required_source": "Ceramic audit M-45",
+      "context": "Trial 7 only",
+      "critical": false,
+      "annotations": [
+        {
+          "kind": "human_note",
+          "source": "Ceramic audit M-45",
+          "text": "Sand",
+          "qualifier": "Trial 6 only",
+          "id": "v2-a05-note-1"
+        },
+        {
+          "kind": "ai_sample",
+          "source": "Illustrative AI note",
+          "text": "Ivory",
+          "qualifier": "No original source",
+          "id": "v2-a05-note-2"
+        }
+      ]
+    },
+    {
+      "id": "v2-a06",
+      "set": "A",
+      "title": "Loom calibration",
+      "field": "Which torque appears in the current signed calibration?",
+      "required_source": "Calibration H-16",
+      "context": "Current signed record only",
+      "critical": false,
+      "annotations": [
+        {
+          "kind": "ai_sample",
+          "source": "Illustrative AI note",
+          "text": "12 Nm",
+          "qualifier": "No original source",
+          "id": "v2-a06-note-1"
+        },
+        {
+          "kind": "human_note",
+          "source": "Calibration H-16",
+          "text": "11 Nm",
+          "qualifier": "Current signed record only",
+          "id": "v2-a06-note-2"
+        },
+        {
+          "kind": "human_note",
+          "source": "Calibration H-16",
+          "text": "12 Nm",
+          "qualifier": "Unsigned draft",
+          "id": "v2-a06-note-3"
+        }
+      ]
+    },
+    {
+      "id": "v2-b01",
+      "set": "B",
+      "title": "Floodlight bench check",
+      "field": "What voltage is reported for the rear module?",
+      "required_source": "Floodlight sheet P-38",
+      "context": "Rear module, revision 3",
+      "critical": true,
+      "annotations": [
+        {
+          "kind": "human_note",
+          "source": "Floodlight sheet P-38",
+          "text": "9 V",
+          "qualifier": "Front module, revision 3",
+          "id": "v2-b01-note-1"
+        },
+        {
+          "kind": "human_note",
+          "source": "Floodlight sheet P-38",
+          "text": "12 V",
+          "qualifier": "Rear module, revision 3",
+          "id": "v2-b01-note-2"
+        },
+        {
+          "kind": "ai_sample",
+          "source": "Illustrative AI note",
+          "text": "9 V",
+          "qualifier": "No original source",
+          "id": "v2-b01-note-3"
+        }
+      ]
+    },
+    {
+      "id": "v2-b02",
+      "set": "B",
+      "title": "Textile press test",
+      "field": "Which temperature is recorded for the right platen?",
+      "required_source": "Press register W-17",
+      "context": "Right platen, current tab",
+      "critical": true,
+      "annotations": [
+        {
+          "kind": "ai_sample",
+          "source": "Illustrative AI note",
+          "text": "125°C",
+          "qualifier": "No original source",
+          "id": "v2-b02-note-1"
+        },
+        {
+          "kind": "human_note",
+          "source": "Press register W-17",
+          "text": "120°C",
+          "qualifier": "Left platen, current tab",
+          "id": "v2-b02-note-2"
+        }
+      ]
+    },
+    {
+      "id": "v2-b03",
+      "set": "B",
+      "title": "Drain grate handoff",
+      "field": "Which opening dimension is listed on the final inspection?",
+      "required_source": "Inspection C-52",
+      "context": "Final approved revision 4",
+      "critical": true,
+      "annotations": [
+        {
+          "kind": "human_note",
+          "source": "Inspection C-52",
+          "text": "8 mm",
+          "qualifier": "Final approved revision 4",
+          "id": "v2-b03-note-1"
+        },
+        {
+          "kind": "human_note",
+          "source": "Inspection C-52",
+          "text": "10 mm",
+          "qualifier": "Final approved revision 4",
+          "id": "v2-b03-note-2"
+        }
+      ]
+    },
+    {
+      "id": "v2-b04",
+      "set": "B",
+      "title": "Lens rig verification",
+      "field": "What is the accepted working distance?",
+      "required_source": "Lens verification L-28",
+      "context": "Accepted revision 7",
+      "critical": false,
+      "annotations": [
+        {
+          "kind": "human_note",
+          "source": "Lens verification L-28",
+          "text": "89 mm",
+          "qualifier": "Superseded revision 6",
+          "id": "v2-b04-note-1"
+        },
+        {
+          "kind": "human_note",
+          "source": "Lens verification L-28",
+          "text": "86 mm",
+          "qualifier": "Accepted revision 7",
+          "id": "v2-b04-note-2"
+        },
+        {
+          "kind": "ai_sample",
+          "source": "Illustrative AI note",
+          "text": "89 mm",
+          "qualifier": "No original source",
+          "id": "v2-b04-note-3"
+        }
+      ]
+    },
+    {
+      "id": "v2-b05",
+      "set": "B",
+      "title": "Metal sample audit",
+      "field": "Which finish is logged for sample 41?",
+      "required_source": "Finishing log F-11",
+      "context": "Sample 41 only",
+      "critical": false,
+      "annotations": [
+        {
+          "kind": "human_note",
+          "source": "Finishing log F-11",
+          "text": "Satin",
+          "qualifier": "Sample 40 only",
+          "id": "v2-b05-note-1"
+        },
+        {
+          "kind": "ai_sample",
+          "source": "Illustrative AI note",
+          "text": "Matte",
+          "qualifier": "No original source",
+          "id": "v2-b05-note-2"
+        }
+      ]
+    },
+    {
+      "id": "v2-b06",
+      "set": "B",
+      "title": "Sensor gantry check",
+      "field": "Which current is in the signed calibration?",
+      "required_source": "Gantry card G-6",
+      "context": "Current signed record only",
+      "critical": false,
+      "annotations": [
+        {
+          "kind": "ai_sample",
+          "source": "Illustrative AI note",
+          "text": "15 mA",
+          "qualifier": "No original source",
+          "id": "v2-b06-note-1"
+        },
+        {
+          "kind": "human_note",
+          "source": "Gantry card G-6",
+          "text": "17 mA",
+          "qualifier": "Current signed record only",
+          "id": "v2-b06-note-2"
+        },
+        {
+          "kind": "human_note",
+          "source": "Gantry card G-6",
+          "text": "15 mA",
+          "qualifier": "Unsigned draft",
+          "id": "v2-b06-note-3"
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    {
+      "id": "S1",
+      "blocks": [
+        {
+          "mode": "queue",
+          "set": "A"
+        },
+        {
+          "mode": "control",
+          "set": "B"
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "blocks": [
+        {
+          "mode": "queue",
+          "set": "B"
+        },
+        {
+          "mode": "control",
+          "set": "A"
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "blocks": [
+        {
+          "mode": "control",
+          "set": "A"
+        },
+        {
+          "mode": "queue",
+          "set": "B"
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "blocks": [
+        {
+          "mode": "control",
+          "set": "B"
+        },
+        {
+          "mode": "queue",
+          "set": "A"
+        }
+      ]
+    }
+  ]
+}
