@@ -1,6 +1,22 @@
 # Target
 
-Target is an early local prototype for running and inspecting Ansible jobs. It runs approved, read-only workflows against `localhost`, stores job history in SQLite, and shows real results in a Vite-powered browser dashboard.
+Target is a local Ansible operations prototype. It runs approved, read-only
+workflows against `localhost` and helps operators answer three questions:
+what is planned, what actually happened, and what evidence exists. Target
+records local job and schedule history in SQLite.
+
+| What you want to do                                    | Where to start                                                                  |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| Start the local dashboard and run an approved playbook | [Run it](#run-it)                                                               |
+| Preview a change before saving a schedule              | [Calendar preview and observed history](#calendar-preview-and-observed-history) |
+| Explain a scheduler decision or inspect a run          | [Occurrence receipt](#occurrence-receipt) and [Run timeline](#run-timeline)     |
+| Try a standalone synthetic evidence review             | [Offline experiments](#offline-experiments)                                     |
+| Follow project delivery                                | [Target Kanban](https://github.com/nassimbendaou/Target/issues/26)              |
+
+**Current boundary:** localhost development only. No shared deployment is
+documented here, and this prototype does not support remote execution, remote
+inventory, or production secrets. The local worker is not a security sandbox.
+See [Scope and safety](#scope-and-safety).
 
 ## Run it
 
@@ -61,6 +77,19 @@ All signed-in users can read schedules; only administrators can create, edit, pa
 
 A preview shows up to ten future **calendar** occurrences using the scheduler's time-zone and recurrence logic. It is not a promise that a run will be created. A paused or blocked schedule's preview is hypothetical, and previewing an unsaved draft does not create, change, or run anything.
 
+When editing a saved schedule, choose **Preview changes** to compare eligible
+occurrences across the full next 30 elapsed UTC days, not just the ten dates shown
+in the calendar. It shows added or removed slots and the longest gap **between
+two eligible occurrences** on each side. For example, a maintenance change can
+turn a daily 24-hour gap into 96 hours. Missing endpoints yield no duration; the
+result neither predicts downtime nor guarantees that any run will start. A
+preview never saves the draft, launches a job, or updates the journal.
+
+The **Planning** agenda separates planned occurrences from recorded evidence.
+Projected dates describe the calendar; a recorded decision describes what the
+local scheduler actually observed. A planned slot alone is not evidence that
+anything ran.
+
 The schedule journal records actual decisions in UTC: **Run created** (`enqueued`), **Worker busy** (`worker_busy`), **Maintenance window** (`maintenance_window`), **Before scheduler start** (`before_scheduler_start`), or **Past the dispatch window** (`past_dispatch_window`). Each entry separates the intended `scheduled_for` timestamp from the scheduler's `recorded_at` timestamp. A run being created means a job was queued, not that it started or succeeded. A timestamp before scheduler start is not proof of an outage. If the clock or process skips several occurrences, the journal describes only the persisted due occurrence the scheduler evaluated, not every elapsed calendar date. There is no backfill of earlier history and no catch-up execution.
 
 The latest 100 observed decisions per schedule are retained. Changes to a schedule's recurrence or time zone do not rewrite previously recorded UTC timestamps. Removing a schedule removes its journal but keeps its jobs and usual run evidence.
@@ -76,6 +105,12 @@ Each journal entry includes `receipt: {job_status, snapshot_revision}`. Both fie
 Use [Passages to verify](docs/RECEIPT-PASSAGES.md) within a receipt to find its
 recorded decision or jump to its linked run's exact timeline event. The
 search is read-only and local, with optional model ranking off by default.
+
+Use the Planning agenda to compare two recorded receipts from the same
+schedule's retained journal. Decision, linked run state, and captured revision
+remain separate; unknown evidence does not count as a match. A matching revision
+does not establish that the environment was identical or that a change caused an
+outcome.
 
 ### Schedule collision radar
 
@@ -105,6 +140,54 @@ Target can expose read-only, aggregate run counts by status through a Prometheus
 A separate, opt-in diagnostics scope can list a bounded page of run IDs and recorded outcome categories through REST and MCP. It never includes logs, users, host data, command parameters, or timestamps, and neither token grants application access.
 
 See [Monitoring and diagnostics setup](docs/INTEGRATIONS.md) for configuration and localhost requirements.
+
+## Offline experiments
+
+These are separate from the operational dashboard. They use synthetic inputs,
+do not connect to a real service, and cannot launch or approve changes.
+
+### Change contract lab
+
+Build the twelve-scenario demo from the repository root with Node.js. Choose an
+output path that does not exist; the builder will not overwrite a file.
+
+```sh
+node experiments/change_contract/build-demo.mjs /tmp/target-change-demo.html
+node --test experiments/change_contract/evaluator.test.js
+```
+
+Open the HTML directly in a modern browser. No server, npm install, credentials,
+or internet connection is needed. Inspect a frozen synthetic contract and its
+observations, then download an unsigned JSON reviewer dossier for one scenario.
+A synthetic verdict and its references are not an authentic audit record. See
+[the change contract demo guide](experiments/change_contract/DEMO.md).
+
+### Offline AWX / change-ticket reconciliation
+
+The [reconciliation experiment](experiments/offline_reconciliation/README.md)
+compares synthetic local JSON ledgers by exact AWX instance and job ID. Its
+expected target scope is declared independently of the execution ledger. A
+matching reference is not proof of coverage, and a missing record in the
+supplied ledger does not mean the job did not run. There is no live connection
+to AWX or ServiceNow, no import into Target, and no support for their real
+export schemas.
+
+Run the fixture tests from the repository root:
+
+```sh
+python -m unittest discover -s experiments/offline_reconciliation -q
+```
+
+### Evidence experiments
+
+The [frozen evidence oracle](experiments/evidence_oracle/README.md) defines 60
+core fixtures and 13 supplemental edge cases. Its acceptance criteria are
+specified before implementation; this is not evidence that a runtime evaluator
+passed them or that real sensors are trustworthy. The
+[NLI experiment](experiments/evidence_nli/README.md) and
+[reranking experiment](experiments/evidence_rerank/README.md) document separate
+evaluations. Ranking can bring relevant passages forward; it does not make
+them proof.
 
 ## Backend layout
 
