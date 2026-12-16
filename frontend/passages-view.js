@@ -149,6 +149,7 @@ export function createPassagesView({
         jump.className = "text-button";
         jump.addEventListener("click", async () => {
           const request = ++navigationRequest;
+          const searchAtClick = generation;
           navigationStatus.textContent = "";
           if (source.kind === "decision") {
             decision.focus();
@@ -163,7 +164,7 @@ export function createPassagesView({
           if (
             !opened &&
             request === navigationRequest &&
-            sequence === generation &&
+            searchAtClick === generation &&
             section.isConnected
           )
             navigationStatus.textContent = `Could not open event #${source.eventId} in Jobs. The receipt citation is still shown.`;

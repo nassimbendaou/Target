@@ -1,6 +1,7 @@
 """Mocked Chromium integration for the receipt passage-search component."""
 
 import os
+from time import monotonic
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -34,7 +35,7 @@ document.querySelector('#receipt').append(createPassagesView({{
 
 def result(mode, label):
     passage = {"kind": "decision", "title": label, "text": label}
-    if label == "Historical citation":
+    if label in {"Original evidence", "Historical citation"}:
         passage |= {"kind": "run_event", "job_id": job_id, "event_id": 8}
     return {"mode": mode, "passages": [passage]}
 
@@ -64,12 +65,11 @@ with sync_playwright() as pw:
         request.abort()
 
     def turn(received, label, mode="reranked", response_status=200):
-        # Wait on a particular request event rather than a fixed sleep.
-        if len(pending) < received:
-            page.wait_for_event(
-                "request", predicate=lambda req: req.url.endswith(endpoint)
-            )
-            page.wait_for_timeout(0)
+        # The request event may have fired before its intercepted route is queued.
+        deadline = monotonic() + 5
+        while len(pending) < received and monotonic() < deadline:
+            page.wait_for_timeout(20)
+        assert len(pending) >= received, requests
         pending[received - 1].fulfill(status=response_status, json=result(mode, label))
 
     page.route("**/*", route)
@@ -92,6 +92,13 @@ with sync_playwright() as pw:
     expect(status).to_contain_text("previous suggestions are unchanged")
     expect(page.get_by_text("Original evidence", exact=True).first).to_be_visible()
     expect(retry).to_be_focused()
+    page.get_by_role("button", name="Open run event", exact=True).click()
+    page.evaluate("window.finishNavigation(false)")
+    expect(
+        page.get_by_text("Could not open event #8 in Jobs.", exact=False)
+    ).to_be_visible()
+    expect(status).to_contain_text("previous suggestions are unchanged")
+    retry.focus()
     page.keyboard.press("Enter")
     turn(3, "Keyword evidence", mode="lexical")
     expect(status).to_contain_text("Keyword search")
