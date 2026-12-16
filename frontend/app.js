@@ -14,6 +14,7 @@ const elements = {
   groupFilter: document.querySelector("#group-filter"),
   templateFilter: document.querySelector("#template-filter"),
   notice: document.querySelector("#notice"),
+  historyNotice: document.querySelector("#history-notice"),
   body: document.querySelector("#jobs-body"),
   empty: document.querySelector("#empty-state"),
   detailEmpty: document.querySelector("#detail-empty"),
@@ -29,6 +30,7 @@ let selectedId = null;
 let displayedId = null;
 let catalog = null;
 let launchPending = false;
+let cancelPending = false;
 let session = null;
 let historyState = "loading";
 let historyRequest = 0;
@@ -44,6 +46,10 @@ function updateSession(value) {
     : "Signed out";
   if (!session) {
     historyRequest++;
+    launchPending = false;
+    cancelPending = false;
+    showNotice("");
+    showNotice("", false, elements.historyNotice);
     loadingHistory = false;
     inspectOnReturn = null;
     historyState = "signed-out";
@@ -195,10 +201,10 @@ function statusPill(status) {
   return pill;
 }
 
-function showNotice(message, error = false) {
-  elements.notice.textContent = message;
-  elements.notice.classList.toggle("error", error);
-  elements.notice.hidden = !message;
+function showNotice(message, error = false, target = elements.notice) {
+  if (target.textContent !== message) target.textContent = message;
+  target.classList.toggle("error", error);
+  if (target.hidden !== !message) target.hidden = !message;
 }
 
 function focusInspector(target = "detail") {
@@ -321,7 +327,7 @@ function renderDetails() {
   displayedId = job.id;
   elements.detailActions.hidden =
     !session?.can_operate || !["queued", "running"].includes(job.status);
-  elements.cancel.disabled = false;
+  elements.cancel.disabled = cancelPending;
 }
 
 function matchesJobFilters(job) {
@@ -454,15 +460,19 @@ async function loadJobs() {
     if (selectedId && !jobs.some((job) => job.id === selectedId))
       selectedId = null;
     if (!selectedId && jobs.length) selectedId = jobs[0].id;
-    showNotice("");
+    showNotice("", false, elements.historyNotice);
     render();
   } catch (error) {
-    if (request !== historyRequest) return;
+    if (request !== historyRequest || !session) return;
     historyState = "error";
     updateComparison([], historyState);
     triageView.render(jobs, historyState);
     if (location.hash !== "#triage")
-      showNotice(`Could not load jobs. ${error.message}`, true);
+      showNotice(
+        `Could not load jobs. ${error.message}`,
+        true,
+        elements.historyNotice,
+      );
     render();
   } finally {
     if (request === historyRequest) loadingHistory = false;
@@ -470,8 +480,10 @@ async function loadJobs() {
 }
 
 async function launch(templateId) {
-  if (launchPending) return;
+  if (!session || launchPending) return;
+  const actionSession = session;
   launchPending = true;
+  showNotice("");
   elements.launchTemplate.value = templateId;
   location.hash = "jobs";
   render();
@@ -484,13 +496,17 @@ async function launch(templateId) {
     const result = await response.json();
     if (!response.ok)
       throw new Error(result.error || `Server returned ${response.status}`);
+    if (session !== actionSession) return;
     selectedId = result.id;
     await loadJobs();
   } catch (error) {
-    showNotice(`Could not launch job. ${error.message}`, true);
+    if (session === actionSession)
+      showNotice(`Could not launch job. ${error.message}`, true);
   } finally {
-    launchPending = false;
-    render();
+    if (session === actionSession) {
+      launchPending = false;
+      render();
+    }
   }
 }
 elements.launch.addEventListener("click", () =>
@@ -498,8 +514,11 @@ elements.launch.addEventListener("click", () =>
 );
 elements.cancel.addEventListener("click", async () => {
   const jobId = selectedId;
-  if (!jobId) return;
-  elements.cancel.disabled = true;
+  if (!jobId || !session || cancelPending) return;
+  const actionSession = session;
+  cancelPending = true;
+  showNotice("");
+  render();
   try {
     const response = await api(`/api/jobs/${jobId}/cancel`, {
       method: "POST",
@@ -507,11 +526,17 @@ elements.cancel.addEventListener("click", async () => {
     const result = await response.json();
     if (!response.ok)
       throw new Error(result.error || `Server returned ${response.status}`);
+    if (session !== actionSession) return;
+    showNotice(`Cancellation requested for job ${jobId}.`);
     await loadJobs();
-    showNotice("Cancellation requested.");
   } catch (error) {
-    showNotice(`Could not cancel job. ${error.message}`, true);
-    elements.cancel.disabled = false;
+    if (session === actionSession)
+      showNotice(`Could not cancel job ${jobId}. ${error.message}`, true);
+  } finally {
+    if (session === actionSession) {
+      cancelPending = false;
+      render();
+    }
   }
 });
 function refreshHistory() {
