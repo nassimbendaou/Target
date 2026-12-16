@@ -1,6 +1,7 @@
 """Mocked Chromium integration for the receipt passage-search component."""
 
 import os
+from time import monotonic
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -11,6 +12,7 @@ app = Path(__file__).resolve().parents[2] / "frontend"
 due = "2026-04-06T09:00:00+00:00"
 schedule = "schedule-12345678-9abc-4def-abcd-123456789abc"
 endpoint = f"/api/schedules/{schedule}/passages"
+job_id = "12345678-9abc-4def-abcd-123456789abc"
 html = f"""
 <!doctype html><html lang="en"><title>Mock receipt</title>
 <body><main id="receipt"><h3 id="decision" tabindex="-1">Recorded decision</h3></main>
@@ -19,9 +21,12 @@ import {{ createPassagesView }} from '/passages-view.js';
 document.querySelector('#receipt').append(createPassagesView({{
   api: fetch,
   scheduleId: '{schedule}',
-  entry: {{ scheduled_for: '{due}', job_id: null }},
+  entry: {{ scheduled_for: '{due}', job_id: '{job_id}' }},
   decision: document.querySelector('#decision'),
-  openRun: () => false,
+  openRun: (id, event) => {{
+    if (id !== '{job_id}' || event !== 8) throw Error('Wrong navigation target');
+    return new Promise(resolve => {{ window.finishNavigation = resolve; }});
+  }},
 }}));
 </script>
 </body></html>
@@ -29,10 +34,10 @@ document.querySelector('#receipt').append(createPassagesView({{
 
 
 def result(mode, label):
-    return {
-        "mode": mode,
-        "passages": [{"kind": "decision", "title": label, "text": label}],
-    }
+    passage = {"kind": "decision", "title": label, "text": label}
+    if label in {"Original evidence", "Historical citation"}:
+        passage |= {"kind": "run_event", "job_id": job_id, "event_id": 8}
+    return {"mode": mode, "passages": [passage]}
 
 
 with sync_playwright() as pw:
@@ -60,12 +65,11 @@ with sync_playwright() as pw:
         request.abort()
 
     def turn(received, label, mode="reranked", response_status=200):
-        # Wait on a particular request event rather than a fixed sleep.
-        if len(pending) < received:
-            page.wait_for_event(
-                "request", predicate=lambda req: req.url.endswith(endpoint)
-            )
-            page.wait_for_timeout(0)
+        # The request event may have fired before its intercepted route is queued.
+        deadline = monotonic() + 5
+        while len(pending) < received and monotonic() < deadline:
+            page.wait_for_timeout(20)
+        assert len(pending) >= received, requests
         pending[received - 1].fulfill(status=response_status, json=result(mode, label))
 
     page.route("**/*", route)
@@ -73,7 +77,7 @@ with sync_playwright() as pw:
     search = page.get_by_role("searchbox", name="Search receipt evidence")
     submit = page.get_by_role("button", name="Find passages")
     retry = page.get_by_role("button", name="Retry using keywords only")
-    status = page.get_by_role("status")
+    status = page.get_by_role("status").first
     search.fill("  annulation  ")
     submit.click()
     turn(1, "Original evidence")
@@ -88,6 +92,13 @@ with sync_playwright() as pw:
     expect(status).to_contain_text("previous suggestions are unchanged")
     expect(page.get_by_text("Original evidence", exact=True).first).to_be_visible()
     expect(retry).to_be_focused()
+    page.get_by_role("button", name="Open run event", exact=True).click()
+    page.evaluate("window.finishNavigation(false)")
+    expect(
+        page.get_by_text("Could not open event #8 in Jobs.", exact=False)
+    ).to_be_visible()
+    expect(status).to_contain_text("previous suggestions are unchanged")
+    retry.focus()
     page.keyboard.press("Enter")
     turn(3, "Keyword evidence", mode="lexical")
     expect(status).to_contain_text("Keyword search")
@@ -117,6 +128,27 @@ with sync_playwright() as pw:
     turn(7, "Unexpected evidence", mode="unrecognized")
     expect(status).to_have_text("Passage search unavailable. Try again.")
     expect(page.get_by_text("Unexpected evidence", exact=True)).to_have_count(0)
+    search.fill("historical run")
+    submit.click()
+    turn(8, "Historical citation", mode="lexical")
+    jump = page.get_by_role("button", name="Open run event", exact=True)
+    jump.click()
+    page.evaluate("window.finishNavigation(false)")
+    unavailable = page.get_by_text(
+        "Could not open event #8 in Jobs. The receipt citation is still shown.",
+        exact=True,
+    )
+    expect(unavailable).to_be_visible()
+    expect(status).to_contain_text("Keyword search")
+    expect(page.get_by_text("Historical citation", exact=True).first).to_be_visible()
+
+    jump.click()
+    search.fill("different question")
+    submit.click()
+    turn(9, "Newer answer", mode="lexical")
+    page.evaluate("window.finishNavigation(false)")
+    expect(unavailable).to_have_count(0)
+    expect(page.get_by_text("Newer answer", exact=True).first).to_be_visible()
     assert not errors, errors
     assert not unexpected, unexpected
     print(

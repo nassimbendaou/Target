@@ -65,9 +65,12 @@ export function createPassagesView({
   const status = el("p");
   status.setAttribute("role", "status");
   const hits = el("ol");
+  const navigationStatus = el("p");
+  navigationStatus.setAttribute("role", "status");
   form.append(label, submit, keywordRetry);
-  section.append(heading, help, form, status, hits);
+  section.append(heading, help, form, status, hits, navigationStatus);
   let generation = 0;
+  let navigationRequest = 0;
   let retryQuery = null;
   input.addEventListener("input", () => {
     generation++;
@@ -76,6 +79,7 @@ export function createPassagesView({
     keywordRetry.removeAttribute("aria-disabled");
     submit.disabled = false;
     status.textContent = "";
+    navigationStatus.textContent = "";
     hits.replaceChildren();
   });
   form.addEventListener("submit", (event) => {
@@ -94,6 +98,7 @@ export function createPassagesView({
 
   async function search(query, keywordOnly) {
     const sequence = ++generation;
+    navigationStatus.textContent = "";
     if (query.length < 2 || query.length > 160) {
       status.textContent = "Enter 2 to 160 characters.";
       return;
@@ -143,15 +148,26 @@ export function createPassagesView({
         jump.type = "button";
         jump.className = "text-button";
         jump.addEventListener("click", async () => {
+          const request = ++navigationRequest;
+          const searchAtClick = generation;
+          navigationStatus.textContent = "";
           if (source.kind === "decision") {
             decision.focus();
             return;
           }
+          let opened = false;
+          try {
+            opened = await openRun(source.jobId, source.eventId);
+          } catch {
+            // A navigation error does not invalidate the cited passage.
+          }
           if (
-            !(await openRun(source.jobId, source.eventId)) &&
+            !opened &&
+            request === navigationRequest &&
+            searchAtClick === generation &&
             section.isConnected
           )
-            status.textContent = "The linked run event is unavailable.";
+            navigationStatus.textContent = `Could not open event #${source.eventId} in Jobs. The receipt citation is still shown.`;
         });
         item.append(el("strong", passage.title), el("p", passage.text), jump);
         hits.append(item);

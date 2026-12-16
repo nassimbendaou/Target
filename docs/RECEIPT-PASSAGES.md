@@ -4,7 +4,9 @@ Open a saved **Occurrence receipt** in **Schedules → Planning agenda**, then
 search **Passages to verify**. Try `success`, `annulation`, `maintenance` or
 `worker busy`. Up to three results open the selected decision or the exact
 linked run's timeline event. These are navigation suggestions, **not a
-verdict** about a claim or a reason to run a job.
+verdict** about a claim or a reason to run a job. If Jobs cannot open a cited
+event, the passage stays visible with its event reference; this is a navigation
+limit, not evidence that the event did not occur.
 
 The search covers the selected recorded decision and up to 32 known events
 from its explicitly linked job. It does not read logs, input snapshots, actor
