@@ -1,0 +1,114 @@
+[
+  {
+    "id": "train-01-a",
+    "twin_id": "train-01-b",
+    "preferred_ref": "source-t63-1-l",
+    "rejected_ref": "source-t63-1-r",
+    "decision": "reviewed"
+  },
+  {
+    "id": "train-01-b",
+    "twin_id": "train-01-a",
+    "preferred_ref": "source-t63-1-r",
+    "rejected_ref": "source-t63-1-l",
+    "decision": "reviewed"
+  },
+  {
+    "id": "train-02-a",
+    "twin_id": "train-02-b",
+    "preferred_ref": "source-t63-2-l",
+    "rejected_ref": "source-t63-2-r",
+    "decision": "reviewed"
+  },
+  {
+    "id": "train-02-b",
+    "twin_id": "train-02-a",
+    "preferred_ref": "source-t63-2-r",
+    "rejected_ref": "source-t63-2-l",
+    "decision": "reviewed"
+  },
+  {
+    "id": "train-03-a",
+    "twin_id": "train-03-b",
+    "preferred_ref": "source-t63-3-l",
+    "rejected_ref": "source-t63-3-r",
+    "decision": "reviewed"
+  },
+  {
+    "id": "train-03-b",
+    "twin_id": "train-03-a",
+    "preferred_ref": "source-t63-3-r",
+    "rejected_ref": "source-t63-3-l",
+    "decision": "reviewed"
+  },
+  {
+    "id": "train-04-a",
+    "twin_id": "train-04-b",
+    "preferred_ref": "source-t63-4-l",
+    "rejected_ref": "source-t63-4-r",
+    "decision": "reviewed"
+  },
+  {
+    "id": "train-04-b",
+    "twin_id": "train-04-a",
+    "preferred_ref": "source-t63-4-r",
+    "rejected_ref": "source-t63-4-l",
+    "decision": "reviewed"
+  },
+  {
+    "id": "train-05-a",
+    "twin_id": "train-05-b",
+    "preferred_ref": "source-t63-5-l",
+    "rejected_ref": "source-t63-5-r",
+    "decision": "reviewed"
+  },
+  {
+    "id": "train-05-b",
+    "twin_id": "train-05-a",
+    "preferred_ref": "source-t63-5-r",
+    "rejected_ref": "source-t63-5-l",
+    "decision": "reviewed"
+  },
+  {
+    "id": "train-06-a",
+    "twin_id": "train-06-b",
+    "preferred_ref": "source-t63-6-l",
+    "rejected_ref": "source-t63-6-r",
+    "decision": "reviewed"
+  },
+  {
+    "id": "train-06-b",
+    "twin_id": "train-06-a",
+    "preferred_ref": "source-t63-6-r",
+    "rejected_ref": "source-t63-6-l",
+    "decision": "reviewed"
+  },
+  {
+    "id": "train-07-a",
+    "twin_id": "train-07-b",
+    "preferred_ref": "source-t63-7-l",
+    "rejected_ref": "source-t63-7-r",
+    "decision": "reviewed"
+  },
+  {
+    "id": "train-07-b",
+    "twin_id": "train-07-a",
+    "preferred_ref": "source-t63-7-r",
+    "rejected_ref": "source-t63-7-l",
+    "decision": "reviewed"
+  },
+  {
+    "id": "train-08-a",
+    "twin_id": "train-08-b",
+    "preferred_ref": "source-t63-8-l",
+    "rejected_ref": "source-t63-8-r",
+    "decision": "reviewed"
+  },
+  {
+    "id": "train-08-b",
+    "twin_id": "train-08-a",
+    "preferred_ref": "source-t63-8-r",
+    "rejected_ref": "source-t63-8-l",
+    "decision": "reviewed"
+  }
+]

@@ -1,0 +1,1046 @@
+[
+  {
+    "id": "blind63-case-19ccc79885792",
+    "language": "fr",
+    "domain": "blind63-domain-8f7829761ebec",
+    "template_family": "blind63-template-a861b9f1371aa",
+    "source_family": "blind63-source-4eda7607a514d",
+    "query": {
+      "scope": "synthetic-local-blind63-5ea1dad9d5c9c",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-a2a30f7966211",
+      "text": "Trouver l’entrée où Nadir confie le cadran à Alba."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-90527314a5cf3",
+        "scope": "synthetic-local-blind63-5ea1dad9d5c9c",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-a2a30f7966211",
+        "text": "Nadir a confié le cadran à Alba, qui le conserve."
+      },
+      {
+        "ref": "source-blind63-f9b9b13e0b833",
+        "scope": "synthetic-local-blind63-5ea1dad9d5c9c",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-a2a30f7966211",
+        "text": "Alba a confié le cadran à Nadir, qui le conserve."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-1da07c8d35ade",
+    "language": "fr",
+    "domain": "blind63-domain-2ad0340104519",
+    "template_family": "blind63-template-ddd4795aef37c",
+    "source_family": "blind63-source-9912e1a749bdf",
+    "query": {
+      "scope": "synthetic-local-blind63-1d612951bd00d",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-bd43560ead42d",
+      "text": "Trouver la version finale où Nadia remplace Elsa comme responsable du pupitre."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-b71d4a489826d",
+        "scope": "synthetic-local-blind63-1d612951bd00d",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-bd43560ead42d",
+        "text": "Le premier registre nommait Elsa responsable du pupitre. La version finale l’a remplacée par Nadia."
+      },
+      {
+        "ref": "source-blind63-54b8c4612904d",
+        "scope": "synthetic-local-blind63-1d612951bd00d",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-bd43560ead42d",
+        "text": "Le premier registre nommait Nadia responsable du pupitre. La version finale l’a remplacée par Elsa."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-d0728dd8300d8",
+    "language": "en",
+    "domain": "blind63-domain-cb30e0b146db8",
+    "template_family": "blind63-template-ca2584c5f7cc7",
+    "source_family": "blind63-source-cdbf4d108a0ee",
+    "query": {
+      "scope": "synthetic-local-blind63-733fa0cf9a883",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-f6dca66e9402d",
+      "text": "Find the entry reporting Lio returned the gasket to Soraya after lunch."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-14f54fe4af867",
+        "scope": "synthetic-local-blind63-733fa0cf9a883",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-f6dca66e9402d",
+        "text": "Before lunch Lio returned the gasket to Soraya."
+      },
+      {
+        "ref": "source-blind63-ed6be83ce621c",
+        "scope": "synthetic-local-blind63-733fa0cf9a883",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-f6dca66e9402d",
+        "text": "After lunch Soraya returned the gasket to Lio."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-325f4f5c9c2d9",
+    "language": "fr",
+    "domain": "blind63-domain-b582646a5dd4b",
+    "template_family": "blind63-template-46d7009d7cf7d",
+    "source_family": "blind63-source-7fc3cd7b39bcc",
+    "query": {
+      "scope": "synthetic-local-blind63-2dfb3963bb7be",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-74ad822f19ca2",
+      "text": "Trouver l’entrée où Lina mandate Dora pour vérifier le réservoir."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-dc006a6b1a6ca",
+        "scope": "synthetic-local-blind63-2dfb3963bb7be",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-74ad822f19ca2",
+        "text": "Mandat de contrôle : Dora mandate Lina pour vérifier le réservoir."
+      },
+      {
+        "ref": "source-blind63-3987e0a845f83",
+        "scope": "synthetic-local-blind63-2dfb3963bb7be",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-74ad822f19ca2",
+        "text": "Mandat de contrôle : Lina mandate Dora pour vérifier le réservoir."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-afbef57b6a75d",
+    "language": "fr",
+    "domain": "blind63-domain-ee8b4f9e02b22",
+    "template_family": "blind63-template-5a5b728f7f39f",
+    "source_family": "blind63-source-4710caabd967b",
+    "query": {
+      "scope": "synthetic-local-blind63-10d31a7ccfc3f",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-44861efea0124",
+      "text": "Trouver l’entrée où le relevé du cadran précède la purge."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-cad957644aa5e",
+        "scope": "synthetic-local-blind63-10d31a7ccfc3f",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-44861efea0124",
+        "text": "La purge précède le relevé du cadran lors d’une autre séance."
+      },
+      {
+        "ref": "source-blind63-96e27fbf32266",
+        "scope": "synthetic-local-blind63-10d31a7ccfc3f",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-44861efea0124",
+        "text": "Le relevé du cadran précède le nettoyage."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-b3430d8700d73",
+    "language": "fr",
+    "domain": "blind63-domain-6c46f898c8835",
+    "template_family": "blind63-template-bc2fc8870d58a",
+    "source_family": "blind63-source-2c9151ed22b2b",
+    "query": {
+      "scope": "synthetic-local-blind63-54b33bcc8966a",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-b575724d4e5bb",
+      "text": "Trouver l’entrée où Lyne remet le double de la clé à Sami."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-11f8587eeda9e",
+        "scope": "synthetic-local-blind63-54b33bcc8966a",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-b575724d4e5bb",
+        "text": "Le double de la clé a été remis à Sami par Lyne après la réunion."
+      },
+      {
+        "ref": "source-blind63-6de90fff9aa13",
+        "scope": "synthetic-local-blind63-54b33bcc8966a",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-b575724d4e5bb",
+        "text": "Le double de la clé a été remis à Lyne par Sami après la réunion."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-1a2047b95eb8f",
+    "language": "en",
+    "domain": "blind63-domain-e30b10f5508f3",
+    "template_family": "blind63-template-61e1c2321e00e",
+    "source_family": "blind63-source-4b72099930224",
+    "query": {
+      "scope": "synthetic-local-blind63-87423ed4f6e2f",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-9064e7de36207",
+      "text": "Find the entry reporting transfer of the brass nozzle from optical bay to ceramic bay."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-33714fce65b1a",
+        "scope": "synthetic-local-blind63-87423ed4f6e2f",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-9064e7de36207",
+        "text": "Transfer register: destination ceramic bay; origin optical bay; item brass nozzle."
+      },
+      {
+        "ref": "source-blind63-d9f9aaec24371",
+        "scope": "synthetic-local-blind63-87423ed4f6e2f",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-9064e7de36207",
+        "text": "Transfer register: destination optical bay; origin ceramic bay; item brass nozzle."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-2b8d0273cad9d",
+    "language": "en",
+    "domain": "blind63-domain-b0805d4ad5cb8",
+    "template_family": "blind63-template-c5d612cae5cab",
+    "source_family": "blind63-source-ce511db42af08",
+    "query": {
+      "scope": "synthetic-local-blind63-f4f471bd3feed",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-10a10240977c3",
+      "text": "Find the entry placing the brass catch left of the copper latch when viewed from the access hatch."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-bc6f7633408a7",
+        "scope": "synthetic-local-blind63-f4f471bd3feed",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-10a10240977c3",
+        "text": "Viewed from the access hatch, the copper latch is left of the brass catch."
+      },
+      {
+        "ref": "source-blind63-28ef7d7adbe80",
+        "scope": "synthetic-local-blind63-f4f471bd3feed",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-10a10240977c3",
+        "text": "Viewed from the access hatch, the brass catch is left of the copper latch."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-2900d13624072",
+    "language": "fr",
+    "domain": "blind63-domain-8f7829761ebec",
+    "template_family": "blind63-template-a861b9f1371aa",
+    "source_family": "blind63-source-4eda7607a514d",
+    "query": {
+      "scope": "synthetic-local-blind63-5ea1dad9d5c9c",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-a2a30f7966211",
+      "text": "Trouver l’entrée où Alba confie le cadran à Nadir."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-f9b9b13e0b833",
+        "scope": "synthetic-local-blind63-5ea1dad9d5c9c",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-a2a30f7966211",
+        "text": "Alba a confié le cadran à Nadir, qui le conserve."
+      },
+      {
+        "ref": "source-blind63-90527314a5cf3",
+        "scope": "synthetic-local-blind63-5ea1dad9d5c9c",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-a2a30f7966211",
+        "text": "Nadir a confié le cadran à Alba, qui le conserve."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-988525f879361",
+    "language": "en",
+    "domain": "blind63-domain-8f5755088851c",
+    "template_family": "blind63-template-958d68c171909",
+    "source_family": "blind63-source-c63511f3fdc01",
+    "query": {
+      "scope": "synthetic-local-blind63-e07d4a3d25676",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-c7e04757ab2a8",
+      "text": "Find the entry reporting the varnish check before the drying check."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-44b2e03b78baf",
+        "scope": "synthetic-local-blind63-e07d4a3d25676",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-c7e04757ab2a8",
+        "text": "The varnish check was completed before the drying check, not after."
+      },
+      {
+        "ref": "source-blind63-42ca4ef4a4753",
+        "scope": "synthetic-local-blind63-e07d4a3d25676",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-c7e04757ab2a8",
+        "text": "The drying check was completed before the varnish check, not after."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-1de277bc344c5",
+    "language": "en",
+    "domain": "blind63-domain-34fcce7b5d8be",
+    "template_family": "blind63-template-bbd9f50db8e9a",
+    "source_family": "blind63-source-3f7d9951cc98e",
+    "query": {
+      "scope": "synthetic-local-blind63-ac57ce3500696",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-3c6cae8cca87f",
+      "text": "Find the entry placing the orange lamp below the blue lamp from the door."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-7c95e07b54e18",
+        "scope": "synthetic-local-blind63-ac57ce3500696",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-3c6cae8cca87f",
+        "text": "From the rear the orange lamp lies below the blue lamp; no door view was recorded."
+      },
+      {
+        "ref": "source-blind63-4405c5e38485c",
+        "scope": "synthetic-local-blind63-ac57ce3500696",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-3c6cae8cca87f",
+        "text": "From the door the orange lamp lies above the green lamp."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-eb90aaeeac48d",
+    "language": "en",
+    "domain": "blind63-domain-b0805d4ad5cb8",
+    "template_family": "blind63-template-c5d612cae5cab",
+    "source_family": "blind63-source-ce511db42af08",
+    "query": {
+      "scope": "synthetic-local-blind63-f4f471bd3feed",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-10a10240977c3",
+      "text": "Find the entry placing the copper latch left of the brass catch when viewed from the access hatch."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-28ef7d7adbe80",
+        "scope": "synthetic-local-blind63-f4f471bd3feed",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-10a10240977c3",
+        "text": "Viewed from the access hatch, the brass catch is left of the copper latch."
+      },
+      {
+        "ref": "source-blind63-bc6f7633408a7",
+        "scope": "synthetic-local-blind63-f4f471bd3feed",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-10a10240977c3",
+        "text": "Viewed from the access hatch, the copper latch is left of the brass catch."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-aecdb7e9825c3",
+    "language": "en",
+    "domain": "blind63-domain-998cb4d1ee22e",
+    "template_family": "blind63-template-86b5c17660949",
+    "source_family": "blind63-source-7e5eb8d50b155",
+    "query": {
+      "scope": "synthetic-local-blind63-e19564efc59a9",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-b58449ebc3840",
+      "text": "Find the entry reporting Keir loaned the dial to Tanya."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-1fe9ef13e15de",
+        "scope": "synthetic-local-blind63-e19564efc59a9",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-b58449ebc3840",
+        "text": "Keir cleaned the dial that Tanya loaned to Remy."
+      },
+      {
+        "ref": "source-blind63-b4db2d1bcd61c",
+        "scope": "synthetic-local-blind63-e19564efc59a9",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-b58449ebc3840",
+        "text": "Tanya received a dial from Uma, not from Keir."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-d077915fdc594",
+    "language": "en",
+    "domain": "blind63-domain-e30b10f5508f3",
+    "template_family": "blind63-template-61e1c2321e00e",
+    "source_family": "blind63-source-4b72099930224",
+    "query": {
+      "scope": "synthetic-local-blind63-87423ed4f6e2f",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-9064e7de36207",
+      "text": "Find the entry reporting transfer of the brass nozzle from ceramic bay to optical bay."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-33714fce65b1a",
+        "scope": "synthetic-local-blind63-87423ed4f6e2f",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-9064e7de36207",
+        "text": "Transfer register: destination ceramic bay; origin optical bay; item brass nozzle."
+      },
+      {
+        "ref": "source-blind63-d9f9aaec24371",
+        "scope": "synthetic-local-blind63-87423ed4f6e2f",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-9064e7de36207",
+        "text": "Transfer register: destination optical bay; origin ceramic bay; item brass nozzle."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-8af21fe6b1c67",
+    "language": "fr",
+    "domain": "blind63-domain-b582646a5dd4b",
+    "template_family": "blind63-template-46d7009d7cf7d",
+    "source_family": "blind63-source-7fc3cd7b39bcc",
+    "query": {
+      "scope": "synthetic-local-blind63-2dfb3963bb7be",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-74ad822f19ca2",
+      "text": "Trouver l’entrée où Dora mandate Lina pour vérifier le réservoir."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-3987e0a845f83",
+        "scope": "synthetic-local-blind63-2dfb3963bb7be",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-74ad822f19ca2",
+        "text": "Mandat de contrôle : Lina mandate Dora pour vérifier le réservoir."
+      },
+      {
+        "ref": "source-blind63-dc006a6b1a6ca",
+        "scope": "synthetic-local-blind63-2dfb3963bb7be",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-74ad822f19ca2",
+        "text": "Mandat de contrôle : Dora mandate Lina pour vérifier le réservoir."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-f92e265ac1409",
+    "language": "fr",
+    "domain": "blind63-domain-f37e3d370b4c6",
+    "template_family": "blind63-template-65598193ba2de",
+    "source_family": "blind63-source-bf5ac5d88653e",
+    "query": {
+      "scope": "synthetic-local-blind63-b39131c99f376",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-233eae222a8d3",
+      "text": "Trouver l’entrée où Ilan a prêté le foret à Sacha."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-333217ebf33f1",
+        "scope": "synthetic-local-blind63-b39131c99f376",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-233eae222a8d3",
+        "text": "Sacha a reçu le foret de Ruth, pas d’Ilan."
+      },
+      {
+        "ref": "source-blind63-14e1eb950a6f6",
+        "scope": "synthetic-local-blind63-b39131c99f376",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-233eae222a8d3",
+        "text": "Ilan a contrôlé le foret que Sacha a prêté à Noam."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-de0553dea83f2",
+    "language": "en",
+    "domain": "blind63-domain-9e7d65b30cdf7",
+    "template_family": "blind63-template-0c59e3f40c561",
+    "source_family": "blind63-source-7bacca7cea2a6",
+    "query": {
+      "scope": "synthetic-local-blind63-2512ad5f5e02f",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-01c9b96f39bea",
+      "text": "Find the entry reporting Enzo returned the cutting wheel to Hadi."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-17f9fabfac0f3",
+        "scope": "synthetic-local-blind63-2512ad5f5e02f",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-01c9b96f39bea",
+        "text": "The cutting wheel was returned to Hadi by Enzo after inspection."
+      },
+      {
+        "ref": "source-blind63-014d4801f0d25",
+        "scope": "synthetic-local-blind63-2512ad5f5e02f",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-01c9b96f39bea",
+        "text": "The cutting wheel was returned to Enzo by Hadi after inspection."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-a228ef2adf6ff",
+    "language": "en",
+    "domain": "blind63-domain-9e7d65b30cdf7",
+    "template_family": "blind63-template-0c59e3f40c561",
+    "source_family": "blind63-source-7bacca7cea2a6",
+    "query": {
+      "scope": "synthetic-local-blind63-2512ad5f5e02f",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-01c9b96f39bea",
+      "text": "Find the entry reporting Hadi returned the cutting wheel to Enzo."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-014d4801f0d25",
+        "scope": "synthetic-local-blind63-2512ad5f5e02f",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-01c9b96f39bea",
+        "text": "The cutting wheel was returned to Enzo by Hadi after inspection."
+      },
+      {
+        "ref": "source-blind63-17f9fabfac0f3",
+        "scope": "synthetic-local-blind63-2512ad5f5e02f",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-01c9b96f39bea",
+        "text": "The cutting wheel was returned to Hadi by Enzo after inspection."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-2865044edfa05",
+    "language": "en",
+    "domain": "blind63-domain-8eb2627a8c405",
+    "template_family": "blind63-template-15e9ab173ee3c",
+    "source_family": "blind63-source-e525916150721",
+    "query": {
+      "scope": "synthetic-local-blind63-ed85967f7b3da",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-1233657931dd5",
+      "text": "Find the entry reporting Sylva lent the prism to Orin."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-453d4125553ad",
+        "scope": "synthetic-local-blind63-ed85967f7b3da",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-1233657931dd5",
+        "text": "At midday, Orin lent the prism to Sylva, who kept it."
+      },
+      {
+        "ref": "source-blind63-c9cef3d27b03e",
+        "scope": "synthetic-local-blind63-ed85967f7b3da",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-1233657931dd5",
+        "text": "At midday, Sylva lent the prism to Orin, who kept it."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-6e8753b8672e9",
+    "language": "fr",
+    "domain": "blind63-domain-e9c9a56d1165b",
+    "template_family": "blind63-template-4bc76283e9f58",
+    "source_family": "blind63-source-54342e3d07ef5",
+    "query": {
+      "scope": "synthetic-local-blind63-1b50aafe9fa8a",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-2c2afe88c1dda",
+      "text": "Trouver l’entrée où la pose du joint suit le relevé de cote."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-5443bac231fad",
+        "scope": "synthetic-local-blind63-1b50aafe9fa8a",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-2c2afe88c1dda",
+        "text": "Le relevé de cote a suivi la pose du joint."
+      },
+      {
+        "ref": "source-blind63-c992c7367c441",
+        "scope": "synthetic-local-blind63-1b50aafe9fa8a",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-2c2afe88c1dda",
+        "text": "La pose du joint a suivi le relevé de cote."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-473e3b6753608",
+    "language": "fr",
+    "domain": "blind63-domain-6c46f898c8835",
+    "template_family": "blind63-template-bc2fc8870d58a",
+    "source_family": "blind63-source-2c9151ed22b2b",
+    "query": {
+      "scope": "synthetic-local-blind63-54b33bcc8966a",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-b575724d4e5bb",
+      "text": "Trouver l’entrée où Sami remet le double de la clé à Lyne."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-6de90fff9aa13",
+        "scope": "synthetic-local-blind63-54b33bcc8966a",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-b575724d4e5bb",
+        "text": "Le double de la clé a été remis à Lyne par Sami après la réunion."
+      },
+      {
+        "ref": "source-blind63-11f8587eeda9e",
+        "scope": "synthetic-local-blind63-54b33bcc8966a",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-b575724d4e5bb",
+        "text": "Le double de la clé a été remis à Sami par Lyne après la réunion."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-9b50140912423",
+    "language": "fr",
+    "domain": "blind63-domain-273c91762ec36",
+    "template_family": "blind63-template-4c580a57cdd98",
+    "source_family": "blind63-source-a845e911efb92",
+    "query": {
+      "scope": "synthetic-local-blind63-393aeff04f1a2",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-06f6462b1be32",
+      "text": "Trouver le prêt du moule par Maël à Joël."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-3b88778189a6f",
+        "scope": "synthetic-local-blind63-393aeff04f1a2",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-06f6462b1be32",
+        "text": "Registre du prêt du moule : bénéficiaire Maël ; donateur Joël ; objet moule."
+      },
+      {
+        "ref": "source-blind63-01c0ff89d07e2",
+        "scope": "synthetic-local-blind63-393aeff04f1a2",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-06f6462b1be32",
+        "text": "Registre du prêt du moule : bénéficiaire Joël ; donateur Maël ; objet moule."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-b51421004f514",
+    "language": "fr",
+    "domain": "blind63-domain-e59da9f3f2e1f",
+    "template_family": "blind63-template-35b295e5d8774",
+    "source_family": "blind63-source-867512b734c04",
+    "query": {
+      "scope": "synthetic-local-blind63-1a7ddf73a599e",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-6a2f1b2ac0500",
+      "text": "Trouver l’entrée actuelle nommant Sara responsable du gabarit."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-0313122abb187",
+        "scope": "synthetic-local-blind63-1a7ddf73a599e",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-6a2f1b2ac0500",
+        "text": "La fiche actuelle nomme Rémi responsable du gabarit ; Sara a relu la fiche."
+      },
+      {
+        "ref": "source-blind63-ced9ed2dec563",
+        "scope": "synthetic-local-blind63-1a7ddf73a599e",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-6a2f1b2ac0500",
+        "text": "Sara était responsable du gabarit dans la fiche retirée."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-f89edc83cd5a7",
+    "language": "fr",
+    "domain": "blind63-domain-0c296225cbf99",
+    "template_family": "blind63-template-8dc624456856e",
+    "source_family": "blind63-source-28fcb21773b0d",
+    "query": {
+      "scope": "synthetic-local-blind63-881c3f9f08ac2",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-1ccbd0000507f",
+      "text": "Trouver l’entrée où Mina confie le casque à Abel après midi."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-97f5e63acfbbf",
+        "scope": "synthetic-local-blind63-881c3f9f08ac2",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-1ccbd0000507f",
+        "text": "Avant midi Mina confie le casque à Abel."
+      },
+      {
+        "ref": "source-blind63-13bcf197514e4",
+        "scope": "synthetic-local-blind63-881c3f9f08ac2",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-1ccbd0000507f",
+        "text": "Après midi Abel confie le casque à Mina."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-e006ed8619fa6",
+    "language": "fr",
+    "domain": "blind63-domain-9d0461d85f163",
+    "template_family": "blind63-template-6812440e4e58a",
+    "source_family": "blind63-source-0752fdb911598",
+    "query": {
+      "scope": "synthetic-local-blind63-1c8efaef0fa93",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-1bf03d9a3a7ef",
+      "text": "Trouver l’entrée où le lot de verre passe du polissage à l’emballage."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-7653f4ae56af9",
+        "scope": "synthetic-local-blind63-1c8efaef0fa93",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-1bf03d9a3a7ef",
+        "text": "Le lot de cuivre passe du polissage à l’emballage."
+      },
+      {
+        "ref": "source-blind63-e1c5b619adfd3",
+        "scope": "synthetic-local-blind63-1c8efaef0fa93",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-1bf03d9a3a7ef",
+        "text": "Le lot de verre figure au contrôle ; aucun transfert n’est renseigné."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-ec906fda5d1de",
+    "language": "en",
+    "domain": "blind63-domain-8f5755088851c",
+    "template_family": "blind63-template-958d68c171909",
+    "source_family": "blind63-source-c63511f3fdc01",
+    "query": {
+      "scope": "synthetic-local-blind63-e07d4a3d25676",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-c7e04757ab2a8",
+      "text": "Find the entry reporting the drying check before the varnish check."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-42ca4ef4a4753",
+        "scope": "synthetic-local-blind63-e07d4a3d25676",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-c7e04757ab2a8",
+        "text": "The drying check was completed before the varnish check, not after."
+      },
+      {
+        "ref": "source-blind63-44b2e03b78baf",
+        "scope": "synthetic-local-blind63-e07d4a3d25676",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-c7e04757ab2a8",
+        "text": "The varnish check was completed before the drying check, not after."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-aeaf73617d692",
+    "language": "en",
+    "domain": "blind63-domain-fe72cb9932884",
+    "template_family": "blind63-template-cec8723fb25b7",
+    "source_family": "blind63-source-c2cf512bfaaf4",
+    "query": {
+      "scope": "synthetic-local-blind63-aee95d9da5ea8",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-5cd63e989191e",
+      "text": "Find the entry in which Iona replaces Tess as the signal flag holder in the finalized record."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-93ecf1ade38a0",
+        "scope": "synthetic-local-blind63-aee95d9da5ea8",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-5cd63e989191e",
+        "text": "Tess was listed against the signal flag on the draft. The finalized record replaced her with Iona."
+      },
+      {
+        "ref": "source-blind63-a81ed72f97384",
+        "scope": "synthetic-local-blind63-aee95d9da5ea8",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-5cd63e989191e",
+        "text": "Iona was listed against the signal flag on the draft. The finalized record replaced her with Tess."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-82d1c286abcf3",
+    "language": "fr",
+    "domain": "blind63-domain-e9c9a56d1165b",
+    "template_family": "blind63-template-4bc76283e9f58",
+    "source_family": "blind63-source-54342e3d07ef5",
+    "query": {
+      "scope": "synthetic-local-blind63-1b50aafe9fa8a",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-2c2afe88c1dda",
+      "text": "Trouver l’entrée où le relevé de cote suit la pose du joint."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-5443bac231fad",
+        "scope": "synthetic-local-blind63-1b50aafe9fa8a",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-2c2afe88c1dda",
+        "text": "Le relevé de cote a suivi la pose du joint."
+      },
+      {
+        "ref": "source-blind63-c992c7367c441",
+        "scope": "synthetic-local-blind63-1b50aafe9fa8a",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-2c2afe88c1dda",
+        "text": "La pose du joint a suivi le relevé de cote."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-646f910bf3faa",
+    "language": "fr",
+    "domain": "blind63-domain-2ad0340104519",
+    "template_family": "blind63-template-ddd4795aef37c",
+    "source_family": "blind63-source-9912e1a749bdf",
+    "query": {
+      "scope": "synthetic-local-blind63-1d612951bd00d",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-bd43560ead42d",
+      "text": "Trouver la version finale où Elsa remplace Nadia comme responsable du pupitre."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-b71d4a489826d",
+        "scope": "synthetic-local-blind63-1d612951bd00d",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-bd43560ead42d",
+        "text": "Le premier registre nommait Elsa responsable du pupitre. La version finale l’a remplacée par Nadia."
+      },
+      {
+        "ref": "source-blind63-54b8c4612904d",
+        "scope": "synthetic-local-blind63-1d612951bd00d",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-bd43560ead42d",
+        "text": "Le premier registre nommait Nadia responsable du pupitre. La version finale l’a remplacée par Elsa."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-7af4e3f983296",
+    "language": "en",
+    "domain": "blind63-domain-f4069ca59f942",
+    "template_family": "blind63-template-1c5a52ebc6f5a",
+    "source_family": "blind63-source-fca06f6ef4947",
+    "query": {
+      "scope": "synthetic-local-blind63-b4c6b4d08dbcb",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-e65db04d9e21b",
+      "text": "Find the entry reporting the current donor of the clamp is Ellis."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-fe7d06e17d575",
+        "scope": "synthetic-local-blind63-b4c6b4d08dbcb",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-e65db04d9e21b",
+        "text": "Ellis was listed as donor of the clamp on the superseded draft."
+      },
+      {
+        "ref": "source-blind63-25ed3cf8d59bd",
+        "scope": "synthetic-local-blind63-b4c6b4d08dbcb",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-e65db04d9e21b",
+        "text": "The current entry names Neri donor of the clamp; Ellis is the reviewer."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-fbd756e43cf3d",
+    "language": "en",
+    "domain": "blind63-domain-9225b3602a3cc",
+    "template_family": "blind63-template-d048443c68a6b",
+    "source_family": "blind63-source-0e3eeba3200b8",
+    "query": {
+      "scope": "synthetic-local-blind63-d2e664e77d33a",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-402f694c52b26",
+      "text": "Find the entry placing the stencil check before the hinge check."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-1c002a8c4c877",
+        "scope": "synthetic-local-blind63-d2e664e77d33a",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-402f694c52b26",
+        "text": "The hinge check came before the stencil check during a different rehearsal."
+      },
+      {
+        "ref": "source-blind63-328071c1c041b",
+        "scope": "synthetic-local-blind63-d2e664e77d33a",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-402f694c52b26",
+        "text": "The stencil check came before the cloth check."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-9018a6b54251e",
+    "language": "en",
+    "domain": "blind63-domain-8eb2627a8c405",
+    "template_family": "blind63-template-15e9ab173ee3c",
+    "source_family": "blind63-source-e525916150721",
+    "query": {
+      "scope": "synthetic-local-blind63-ed85967f7b3da",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-1233657931dd5",
+      "text": "Find the entry reporting Orin lent the prism to Sylva."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-453d4125553ad",
+        "scope": "synthetic-local-blind63-ed85967f7b3da",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-1233657931dd5",
+        "text": "At midday, Orin lent the prism to Sylva, who kept it."
+      },
+      {
+        "ref": "source-blind63-c9cef3d27b03e",
+        "scope": "synthetic-local-blind63-ed85967f7b3da",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-1233657931dd5",
+        "text": "At midday, Sylva lent the prism to Orin, who kept it."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-48281e8d3edb7",
+    "language": "en",
+    "domain": "blind63-domain-28ee67b0060af",
+    "template_family": "blind63-template-fb67c1debab6b",
+    "source_family": "blind63-source-8e75ebb45b821",
+    "query": {
+      "scope": "synthetic-local-blind63-cbfe0763f36a7",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-00754622d0dd0",
+      "text": "Find the entry reporting the zinc plate was sent from fitting to painting."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-66bb93d53249b",
+        "scope": "synthetic-local-blind63-cbfe0763f36a7",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-00754622d0dd0",
+        "text": "A steel plate was sent from fitting to painting."
+      },
+      {
+        "ref": "source-blind63-f1b665581a491",
+        "scope": "synthetic-local-blind63-cbfe0763f36a7",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-00754622d0dd0",
+        "text": "The register logs the zinc plate in packing, with no transfer fields completed."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-a0470f47c1460",
+    "language": "fr",
+    "domain": "blind63-domain-273c91762ec36",
+    "template_family": "blind63-template-4c580a57cdd98",
+    "source_family": "blind63-source-a845e911efb92",
+    "query": {
+      "scope": "synthetic-local-blind63-393aeff04f1a2",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-06f6462b1be32",
+      "text": "Trouver le prêt du moule par Joël à Maël."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-01c0ff89d07e2",
+        "scope": "synthetic-local-blind63-393aeff04f1a2",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-06f6462b1be32",
+        "text": "Registre du prêt du moule : bénéficiaire Joël ; donateur Maël ; objet moule."
+      },
+      {
+        "ref": "source-blind63-3b88778189a6f",
+        "scope": "synthetic-local-blind63-393aeff04f1a2",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-06f6462b1be32",
+        "text": "Registre du prêt du moule : bénéficiaire Maël ; donateur Joël ; objet moule."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-beadd3047b9d5",
+    "language": "fr",
+    "domain": "blind63-domain-be372b4b057bc",
+    "template_family": "blind63-template-4d517beb317f9",
+    "source_family": "blind63-source-d1453c6b350ae",
+    "query": {
+      "scope": "synthetic-local-blind63-92d782d25beb2",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-1dfa5d4ad1af0",
+      "text": "Trouver l’entrée plaçant le fil jaune à gauche du fil blanc depuis l’entrée."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-336f8efe6c350",
+        "scope": "synthetic-local-blind63-92d782d25beb2",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-1dfa5d4ad1af0",
+        "text": "Depuis le fond le fil jaune se trouve à gauche du fil blanc ; le point de vue de l’entrée n’est pas noté."
+      },
+      {
+        "ref": "source-blind63-21c0b7e318496",
+        "scope": "synthetic-local-blind63-92d782d25beb2",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-1dfa5d4ad1af0",
+        "text": "Depuis l’entrée le fil jaune se trouve à gauche du fil rouge."
+      }
+    ]
+  },
+  {
+    "id": "blind63-case-6ea1430d71810",
+    "language": "en",
+    "domain": "blind63-domain-fe72cb9932884",
+    "template_family": "blind63-template-cec8723fb25b7",
+    "source_family": "blind63-source-c2cf512bfaaf4",
+    "query": {
+      "scope": "synthetic-local-blind63-aee95d9da5ea8",
+      "date": "2027-02-13",
+      "entity": "synthetic-entity-blind63-5cd63e989191e",
+      "text": "Find the entry in which Tess replaces Iona as the signal flag holder in the finalized record."
+    },
+    "sources": [
+      {
+        "ref": "source-blind63-a81ed72f97384",
+        "scope": "synthetic-local-blind63-aee95d9da5ea8",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-5cd63e989191e",
+        "text": "Iona was listed against the signal flag on the draft. The finalized record replaced her with Tess."
+      },
+      {
+        "ref": "source-blind63-93ecf1ade38a0",
+        "scope": "synthetic-local-blind63-aee95d9da5ea8",
+        "date": "2027-02-13",
+        "entity": "synthetic-entity-blind63-5cd63e989191e",
+        "text": "Tess was listed against the signal flag on the draft. The finalized record replaced her with Iona."
+      }
+    ]
+  }
+]

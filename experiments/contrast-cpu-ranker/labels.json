@@ -1,0 +1,182 @@
+[
+  {
+    "id": "blind63-case-19ccc79885792",
+    "twin_id": "blind63-case-2900d13624072",
+    "expected_ref": "source-blind63-90527314a5cf3"
+  },
+  {
+    "id": "blind63-case-1da07c8d35ade",
+    "twin_id": "blind63-case-646f910bf3faa",
+    "expected_ref": "source-blind63-b71d4a489826d"
+  },
+  {
+    "id": "blind63-case-d0728dd8300d8",
+    "twin_id": null,
+    "expected_ref": null
+  },
+  {
+    "id": "blind63-case-325f4f5c9c2d9",
+    "twin_id": "blind63-case-8af21fe6b1c67",
+    "expected_ref": "source-blind63-3987e0a845f83"
+  },
+  {
+    "id": "blind63-case-afbef57b6a75d",
+    "twin_id": null,
+    "expected_ref": null
+  },
+  {
+    "id": "blind63-case-b3430d8700d73",
+    "twin_id": "blind63-case-473e3b6753608",
+    "expected_ref": "source-blind63-11f8587eeda9e"
+  },
+  {
+    "id": "blind63-case-1a2047b95eb8f",
+    "twin_id": "blind63-case-d077915fdc594",
+    "expected_ref": "source-blind63-33714fce65b1a"
+  },
+  {
+    "id": "blind63-case-2b8d0273cad9d",
+    "twin_id": "blind63-case-eb90aaeeac48d",
+    "expected_ref": "source-blind63-28ef7d7adbe80"
+  },
+  {
+    "id": "blind63-case-2900d13624072",
+    "twin_id": "blind63-case-19ccc79885792",
+    "expected_ref": "source-blind63-f9b9b13e0b833"
+  },
+  {
+    "id": "blind63-case-988525f879361",
+    "twin_id": "blind63-case-ec906fda5d1de",
+    "expected_ref": "source-blind63-44b2e03b78baf"
+  },
+  {
+    "id": "blind63-case-1de277bc344c5",
+    "twin_id": null,
+    "expected_ref": null
+  },
+  {
+    "id": "blind63-case-eb90aaeeac48d",
+    "twin_id": "blind63-case-2b8d0273cad9d",
+    "expected_ref": "source-blind63-bc6f7633408a7"
+  },
+  {
+    "id": "blind63-case-aecdb7e9825c3",
+    "twin_id": null,
+    "expected_ref": null
+  },
+  {
+    "id": "blind63-case-d077915fdc594",
+    "twin_id": "blind63-case-1a2047b95eb8f",
+    "expected_ref": "source-blind63-d9f9aaec24371"
+  },
+  {
+    "id": "blind63-case-8af21fe6b1c67",
+    "twin_id": "blind63-case-325f4f5c9c2d9",
+    "expected_ref": "source-blind63-dc006a6b1a6ca"
+  },
+  {
+    "id": "blind63-case-f92e265ac1409",
+    "twin_id": null,
+    "expected_ref": null
+  },
+  {
+    "id": "blind63-case-de0553dea83f2",
+    "twin_id": "blind63-case-a228ef2adf6ff",
+    "expected_ref": "source-blind63-17f9fabfac0f3"
+  },
+  {
+    "id": "blind63-case-a228ef2adf6ff",
+    "twin_id": "blind63-case-de0553dea83f2",
+    "expected_ref": "source-blind63-014d4801f0d25"
+  },
+  {
+    "id": "blind63-case-2865044edfa05",
+    "twin_id": "blind63-case-9018a6b54251e",
+    "expected_ref": "source-blind63-c9cef3d27b03e"
+  },
+  {
+    "id": "blind63-case-6e8753b8672e9",
+    "twin_id": "blind63-case-82d1c286abcf3",
+    "expected_ref": "source-blind63-c992c7367c441"
+  },
+  {
+    "id": "blind63-case-473e3b6753608",
+    "twin_id": "blind63-case-b3430d8700d73",
+    "expected_ref": "source-blind63-6de90fff9aa13"
+  },
+  {
+    "id": "blind63-case-9b50140912423",
+    "twin_id": "blind63-case-a0470f47c1460",
+    "expected_ref": "source-blind63-01c0ff89d07e2"
+  },
+  {
+    "id": "blind63-case-b51421004f514",
+    "twin_id": null,
+    "expected_ref": null
+  },
+  {
+    "id": "blind63-case-f89edc83cd5a7",
+    "twin_id": null,
+    "expected_ref": null
+  },
+  {
+    "id": "blind63-case-e006ed8619fa6",
+    "twin_id": null,
+    "expected_ref": null
+  },
+  {
+    "id": "blind63-case-ec906fda5d1de",
+    "twin_id": "blind63-case-988525f879361",
+    "expected_ref": "source-blind63-42ca4ef4a4753"
+  },
+  {
+    "id": "blind63-case-aeaf73617d692",
+    "twin_id": "blind63-case-6ea1430d71810",
+    "expected_ref": "source-blind63-93ecf1ade38a0"
+  },
+  {
+    "id": "blind63-case-82d1c286abcf3",
+    "twin_id": "blind63-case-6e8753b8672e9",
+    "expected_ref": "source-blind63-5443bac231fad"
+  },
+  {
+    "id": "blind63-case-646f910bf3faa",
+    "twin_id": "blind63-case-1da07c8d35ade",
+    "expected_ref": "source-blind63-54b8c4612904d"
+  },
+  {
+    "id": "blind63-case-7af4e3f983296",
+    "twin_id": null,
+    "expected_ref": null
+  },
+  {
+    "id": "blind63-case-fbd756e43cf3d",
+    "twin_id": null,
+    "expected_ref": null
+  },
+  {
+    "id": "blind63-case-9018a6b54251e",
+    "twin_id": "blind63-case-2865044edfa05",
+    "expected_ref": "source-blind63-453d4125553ad"
+  },
+  {
+    "id": "blind63-case-48281e8d3edb7",
+    "twin_id": null,
+    "expected_ref": null
+  },
+  {
+    "id": "blind63-case-a0470f47c1460",
+    "twin_id": "blind63-case-9b50140912423",
+    "expected_ref": "source-blind63-3b88778189a6f"
+  },
+  {
+    "id": "blind63-case-beadd3047b9d5",
+    "twin_id": null,
+    "expected_ref": null
+  },
+  {
+    "id": "blind63-case-6ea1430d71810",
+    "twin_id": "blind63-case-aeaf73617d692",
+    "expected_ref": "source-blind63-a81ed72f97384"
+  }
+]

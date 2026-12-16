@@ -1,0 +1,33 @@
+{
+  "features": [
+    "role",
+    "state",
+    "order",
+    "numeric",
+    "polarity"
+  ],
+  "shuffled": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "shuffled_blocks": [
+    "train-02-a",
+    "train-03-a",
+    "train-05-a",
+    "train-07-a"
+  ],
+  "source_sha256": "82befc5b04a9c283b318016b309725ca2e5b174a7ad9e2d7bd56a9a3efe7c94a",
+  "trained": [
+    0.12,
+    0.0,
+    0.12,
+    0.12,
+    0.12
+  ],
+  "training_queries": 16,
+  "training_sha256": "69a9a4217a9e74fe614bc67dc25fe50bd30e4a616796ad3df16aedb8e5f5b478",
+  "version": "target-contrast-residual-v1"
+}

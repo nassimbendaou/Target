@@ -1,0 +1,17 @@
+{
+  "blockers": [
+    "below_10_pairs",
+    "below_22_positives",
+    "fixed_competitor_margin_impossible"
+  ],
+  "cases": 36,
+  "cut": 1,
+  "fixed_whole_pairs": 0,
+  "mandatory_negative_offers": 0,
+  "positive_gate_allowed": 0,
+  "positive_upper_bound": 0,
+  "source_sha256": "82befc5b04a9c283b318016b309725ca2e5b174a7ad9e2d7bd56a9a3efe7c94a",
+  "status": "stop_before_fitted_inference",
+  "twins": 12,
+  "whole_pair_upper_bound": 0
+}

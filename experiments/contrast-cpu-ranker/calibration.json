@@ -1,0 +1,118 @@
+[
+  {
+    "id": "cal-01",
+    "language": "en",
+    "domain": "cal-order",
+    "template_family": "cal-order-t",
+    "source_family": "cal-order-s",
+    "query": {
+      "scope": "synthetic-local-c63-1",
+      "date": "2026-07-12",
+      "entity": "synthetic-entity-c63-1",
+      "text": "Was rain before mist?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-c63-1",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-c63-1",
+        "text": "Rain before mist.",
+        "ref": "source-c63-1-l"
+      },
+      {
+        "scope": "synthetic-local-c63-1",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-c63-1",
+        "text": "Mist before rain.",
+        "ref": "source-c63-1-r"
+      }
+    ]
+  },
+  {
+    "id": "cal-02",
+    "language": "fr",
+    "domain": "cal-number",
+    "template_family": "cal-number-t",
+    "source_family": "cal-number-s",
+    "query": {
+      "scope": "synthetic-local-c63-2",
+      "date": "2026-07-12",
+      "entity": "synthetic-entity-c63-2",
+      "text": "Est-ce que densite au moins 74 mg ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-c63-2",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-c63-2",
+        "text": "Densite mesure 71 mg.",
+        "ref": "source-c63-2-r"
+      },
+      {
+        "scope": "synthetic-local-c63-2",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-c63-2",
+        "text": "Densite mesure 78 mg.",
+        "ref": "source-c63-2-l"
+      }
+    ]
+  },
+  {
+    "id": "cal-03",
+    "language": "en",
+    "domain": "cal-role",
+    "template_family": "cal-role-t",
+    "source_family": "cal-role-s",
+    "query": {
+      "scope": "synthetic-local-c63-3",
+      "date": "2026-07-12",
+      "entity": "synthetic-entity-c63-3",
+      "text": "Did maple send key to larch?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-c63-3",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-c63-3",
+        "text": "Maple sent card to larch.",
+        "ref": "source-c63-3-l"
+      },
+      {
+        "scope": "synthetic-local-c63-3",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-c63-3",
+        "text": "Larch sent key to maple.",
+        "ref": "source-c63-3-r"
+      }
+    ]
+  },
+  {
+    "id": "cal-04",
+    "language": "fr",
+    "domain": "cal-state",
+    "template_family": "cal-state-t",
+    "source_family": "cal-state-s",
+    "query": {
+      "scope": "synthetic-local-c63-4",
+      "date": "2026-07-12",
+      "entity": "synthetic-entity-c63-4",
+      "text": "Est-ce que herbier termine ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-c63-4",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-c63-4",
+        "text": "Herbier n’a pas termine.",
+        "ref": "source-c63-4-r"
+      },
+      {
+        "scope": "synthetic-local-c63-4",
+        "date": "2026-07-12",
+        "entity": "synthetic-entity-c63-4",
+        "text": "Herbier a commence.",
+        "ref": "source-c63-4-l"
+      }
+    ]
+  }
+]
