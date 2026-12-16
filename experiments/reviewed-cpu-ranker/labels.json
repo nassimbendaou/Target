@@ -1,0 +1,314 @@
+[
+  {
+    "id": "q61-9547e9997bb3f5",
+    "family": "exact",
+    "expected_refs": [
+      "source-blind61-a28eaaa50bf5e4"
+    ]
+  },
+  {
+    "id": "q61-4a5ebb9c857eea",
+    "family": "paraphrase",
+    "expected_refs": [
+      "source-blind61-0729dee4d8fff8"
+    ]
+  },
+  {
+    "id": "q61-e30c74986df950",
+    "family": "paraphrase",
+    "expected_refs": [
+      "source-blind61-05c0c2b0004905"
+    ]
+  },
+  {
+    "id": "q61-a7fcd62982163e",
+    "family": "exact",
+    "expected_refs": [
+      "source-blind61-c791935fa76f70"
+    ]
+  },
+  {
+    "id": "q61-e71c3bc5ad85a0",
+    "family": "exact",
+    "expected_refs": [
+      "source-blind61-fb70c541677c2e"
+    ]
+  },
+  {
+    "id": "q61-bc6dd463c0a3b3",
+    "family": "exact",
+    "expected_refs": [
+      "source-blind61-35457d6ac0b712"
+    ]
+  },
+  {
+    "id": "q61-62228612870a33",
+    "family": "paraphrase",
+    "expected_refs": [
+      "source-blind61-af5261f2384371"
+    ]
+  },
+  {
+    "id": "q61-aec186090a9137",
+    "family": "exact",
+    "expected_refs": [
+      "source-blind61-7f9e657f540457"
+    ]
+  },
+  {
+    "id": "q61-cecd491625b259",
+    "family": "paraphrase",
+    "expected_refs": [
+      "source-blind61-8e5ebe6f513b27"
+    ]
+  },
+  {
+    "id": "q61-34d4f3a43cddfe",
+    "family": "absent",
+    "expected_refs": []
+  },
+  {
+    "id": "q61-ea6e60a65f0efd",
+    "family": "paraphrase",
+    "expected_refs": [
+      "source-blind61-12e55fcd70771a"
+    ]
+  },
+  {
+    "id": "q61-7b460050891ce6",
+    "family": "absent",
+    "expected_refs": []
+  },
+  {
+    "id": "q61-599a6dacc3cbb8",
+    "family": "paraphrase",
+    "expected_refs": [
+      "source-blind61-78046d89f31dd4"
+    ]
+  },
+  {
+    "id": "q61-367ef65a5827bb",
+    "family": "paraphrase",
+    "expected_refs": [
+      "source-blind61-2ff170c1b265ca"
+    ]
+  },
+  {
+    "id": "q61-49537e4bb4c8fe",
+    "family": "paraphrase",
+    "expected_refs": [
+      "source-blind61-afd65efb8149fb"
+    ]
+  },
+  {
+    "id": "q61-3b4466e6d0c3ee",
+    "family": "paraphrase",
+    "expected_refs": [
+      "source-blind61-41d8ca3d3b6191"
+    ]
+  },
+  {
+    "id": "q61-08a387ff8a7bce",
+    "family": "paraphrase",
+    "expected_refs": [
+      "source-blind61-0324ffa4c8dc66"
+    ]
+  },
+  {
+    "id": "q61-a2adffe000b722",
+    "family": "absent",
+    "expected_refs": []
+  },
+  {
+    "id": "q61-ef91bdb9185655",
+    "family": "paraphrase",
+    "expected_refs": [
+      "source-blind61-e44a021b7cf515"
+    ]
+  },
+  {
+    "id": "q61-61378214fb97d7",
+    "family": "paraphrase",
+    "expected_refs": [
+      "source-blind61-c3305d9e47c179"
+    ]
+  },
+  {
+    "id": "q61-0b8fac3fdd8177",
+    "family": "absent",
+    "expected_refs": []
+  },
+  {
+    "id": "q61-d9ac9171230762",
+    "family": "paraphrase",
+    "expected_refs": [
+      "source-blind61-f13d6a3cdfcbfd"
+    ]
+  },
+  {
+    "id": "q61-b87540571d0c32",
+    "family": "paraphrase",
+    "expected_refs": [
+      "source-blind61-97681778bbacef"
+    ]
+  },
+  {
+    "id": "q61-06eb8e26ca1db8",
+    "family": "absent",
+    "expected_refs": []
+  },
+  {
+    "id": "q61-4a01ea2aa0646c",
+    "family": "absent",
+    "expected_refs": []
+  },
+  {
+    "id": "q61-c36360ea9e2bec",
+    "family": "paraphrase",
+    "expected_refs": [
+      "source-blind61-2a1d64be8dd8ec"
+    ]
+  },
+  {
+    "id": "q61-ddfe46445924bf",
+    "family": "exact",
+    "expected_refs": [
+      "source-blind61-c107aef75bbe75"
+    ]
+  },
+  {
+    "id": "q61-34415964f8022c",
+    "family": "absent",
+    "expected_refs": []
+  },
+  {
+    "id": "q61-6fa5891e12c184",
+    "family": "absent",
+    "expected_refs": []
+  },
+  {
+    "id": "q61-5e3c76273aaf05",
+    "family": "paraphrase",
+    "expected_refs": [
+      "source-blind61-0bccf5329e782e"
+    ]
+  },
+  {
+    "id": "q61-5145937ba49200",
+    "family": "exact",
+    "expected_refs": [
+      "source-blind61-4ad6f1869df202"
+    ]
+  },
+  {
+    "id": "q61-57938fc802963f",
+    "family": "paraphrase",
+    "expected_refs": [
+      "source-blind61-d7f2be3f94c24d"
+    ]
+  },
+  {
+    "id": "q61-262d69a81c771a",
+    "family": "paraphrase",
+    "expected_refs": [
+      "source-blind61-9611e38ec23d7d"
+    ]
+  },
+  {
+    "id": "q61-d49732cde8b5e6",
+    "family": "paraphrase",
+    "expected_refs": [
+      "source-blind61-25b44e7d84aa54"
+    ]
+  },
+  {
+    "id": "q61-3de44ed729713b",
+    "family": "absent",
+    "expected_refs": []
+  },
+  {
+    "id": "q61-e690680f72ca16",
+    "family": "paraphrase",
+    "expected_refs": [
+      "source-blind61-3e77973e934417"
+    ]
+  },
+  {
+    "id": "q61-7c6cc909be095d",
+    "family": "paraphrase",
+    "expected_refs": [
+      "source-blind61-a19a87240721ff"
+    ]
+  },
+  {
+    "id": "q61-8d77d7b5108a93",
+    "family": "absent",
+    "expected_refs": []
+  },
+  {
+    "id": "q61-b0d11f154a7827",
+    "family": "exact",
+    "expected_refs": [
+      "source-blind61-2a7a9ae0a70f92"
+    ]
+  },
+  {
+    "id": "q61-a2b6f2fb021f74",
+    "family": "exact",
+    "expected_refs": [
+      "source-blind61-8a4ee135dbcfc4"
+    ]
+  },
+  {
+    "id": "q61-53975b3cc4b09b",
+    "family": "exact",
+    "expected_refs": [
+      "source-blind61-0c91b4d626d0c7"
+    ]
+  },
+  {
+    "id": "q61-83be80c13888ba",
+    "family": "paraphrase",
+    "expected_refs": [
+      "source-blind61-8c7ad690eb6f23"
+    ]
+  },
+  {
+    "id": "q61-21e153ecfcf1e7",
+    "family": "exact",
+    "expected_refs": [
+      "source-blind61-33b2779cc24ad8"
+    ]
+  },
+  {
+    "id": "q61-c007ce0fcc732b",
+    "family": "exact",
+    "expected_refs": [
+      "source-blind61-37df6d602ceef3"
+    ]
+  },
+  {
+    "id": "q61-2532bb416d7ce6",
+    "family": "paraphrase",
+    "expected_refs": [
+      "source-blind61-eeaee31972b9f0"
+    ]
+  },
+  {
+    "id": "q61-fdfb77eaa92dfb",
+    "family": "absent",
+    "expected_refs": []
+  },
+  {
+    "id": "q61-a96708063f0972",
+    "family": "absent",
+    "expected_refs": []
+  },
+  {
+    "id": "q61-4b900fb91c1b82",
+    "family": "paraphrase",
+    "expected_refs": [
+      "source-blind61-a3784f98be74c7"
+    ]
+  }
+]

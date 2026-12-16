@@ -1,0 +1,146 @@
+[
+  {
+    "id": "dev-01",
+    "language": "en",
+    "domain": "orchard-dev",
+    "template_family": "pump-dev",
+    "source_family": "green-dev",
+    "query": {
+      "scope": "synthetic-local-dev-01",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-dev-01",
+      "text": "When did the pump start?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-dev-01",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-01",
+        "ref": "source-dev-01-a",
+        "text": "The pump start field disappeared."
+      },
+      {
+        "scope": "synthetic-local-dev-01",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-01",
+        "ref": "source-dev-01-b",
+        "text": "The pump began at noon."
+      },
+      {
+        "scope": "synthetic-local-dev-01",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-wrong",
+        "ref": "source-dev-01-wrong",
+        "text": "The pump began at noon."
+      }
+    ]
+  },
+  {
+    "id": "dev-02",
+    "language": "fr",
+    "domain": "orchard-dev",
+    "template_family": "pump-dev",
+    "source_family": "green-dev",
+    "query": {
+      "scope": "synthetic-local-dev-02",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-dev-02",
+      "text": "Quand la pompe a démarré ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-dev-02",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-02",
+        "ref": "source-dev-02-a",
+        "text": "La pompe a commencé à midi."
+      },
+      {
+        "scope": "synthetic-local-dev-02",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-02",
+        "ref": "source-dev-02-b",
+        "text": "La case pompe démarré est grisée."
+      },
+      {
+        "scope": "synthetic-local-dev-02",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-wrong",
+        "ref": "source-dev-02-wrong",
+        "text": "La pompe a commencé à midi."
+      }
+    ]
+  },
+  {
+    "id": "dev-03",
+    "language": "en",
+    "domain": "ferry-dev",
+    "template_family": "cabin-dev",
+    "source_family": "blue-dev",
+    "query": {
+      "scope": "synthetic-local-dev-03",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-dev-03",
+      "text": "Was the cabin check complete?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-dev-03",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-wrong",
+        "ref": "source-dev-03-wrong",
+        "text": "Cabin check finished at noon."
+      },
+      {
+        "scope": "synthetic-local-dev-03",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-03",
+        "ref": "source-dev-03-b",
+        "text": "Cabin check finished at noon."
+      },
+      {
+        "scope": "synthetic-local-dev-03",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-03",
+        "ref": "source-dev-03-a",
+        "text": "Cabin check complete is a field."
+      }
+    ]
+  },
+  {
+    "id": "dev-04",
+    "language": "fr",
+    "domain": "ferry-dev",
+    "template_family": "cabin-dev",
+    "source_family": "blue-dev",
+    "query": {
+      "scope": "synthetic-local-dev-04",
+      "date": "2026-03-01",
+      "entity": "synthetic-entity-dev-04",
+      "text": "Le contrôle cabine est-il achevé ?"
+    },
+    "sources": [
+      {
+        "scope": "synthetic-local-dev-04",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-04",
+        "ref": "source-dev-04-a",
+        "text": "Le contrôle cabine est terminé."
+      },
+      {
+        "scope": "synthetic-local-dev-04",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-dev-04",
+        "ref": "source-dev-04-b",
+        "text": "Le libellé contrôle cabine achevé est tronqué."
+      },
+      {
+        "scope": "synthetic-local-dev-04",
+        "date": "2026-03-01",
+        "entity": "synthetic-entity-wrong",
+        "ref": "source-dev-04-wrong",
+        "text": "Le contrôle cabine est terminé."
+      }
+    ]
+  }
+]
