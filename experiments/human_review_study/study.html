@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Target · Offline review study</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ea;color:#222a23;font:1rem/1.5 system-ui,sans-serif;overflow-wrap:anywhere}header{background:#1b2821;color:#f5f6ea;padding:1.5rem max(1rem,calc((100vw - 58rem)/2))}main{max-width:60rem;margin:auto;padding:1rem}h1,h2,h3{line-height:1.18;margin:.35rem 0}p{margin:.5rem 0}.eyebrow{font-weight:700;letter-spacing:.07em;color:#c1e981;text-transform:uppercase}.rail,.actions{display:flex;align-items:end;gap:.7rem;flex-wrap:wrap}.rail,.card{border-bottom:1px solid #939f93;padding:1rem 0}.flat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.5rem}.note{border-inline-start:3px solid #879188;padding:.4rem .7rem;margin:.5rem 0;background:#e6eadf}.muted{color:#35453a;font-size:.92rem}.meta{font-family:ui-monospace,monospace;font-size:.9rem}.choice{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.65rem;min-height:44px}.actions{padding-top:.6rem}button,select{font:inherit;color:inherit;min-height:44px;border:1px solid #657462;background:#fff;padding:.45rem .65rem;max-width:100%}button{cursor:pointer}button.primary{background:#cbec91;border-color:#476132;font-weight:650}input[type=radio]{width:1.2rem;height:1.2rem}:focus-visible{outline:3px solid #254d73;outline-offset:3px}fieldset{margin:0;padding:0;border:0;min-inline-size:0}legend,label{font-weight:650}#status{min-height:1.5em}[hidden]{display:none!important}@media(max-width:700px){.flat{grid-template-columns:1fr}}
+</style></head><body>
+<header><p class="eyebrow">Target / Offline lab</p><h1>Review workflow study</h1><p>Synthetic evidence only. Responses are unsigned selections, not approvals.</p></header>
+<main><section id="setup" aria-labelledby="setup-title"><h2 id="setup-title">Start a local session</h2><p>Select the sequence assigned in the protocol, not a preferred layout.</p>
+<div class="rail"><div><label for="sequence">Assigned sequence</label><br><select id="sequence"></select></div><button id="start" type="button" class="primary">Start session</button></div></section>
+<p id="status" role="status"></p><h2 id="phase" tabindex="-1" hidden></h2>
+<p id="instruction" hidden>Choose one human note or leave the field unresolved. No correctness feedback is given.</p>
+<div id="cases"></div><div class="actions"><button id="next" type="button" class="primary" hidden>Start next block</button><button id="export" type="button" hidden>Export local responses</button></div>
+<p class="muted">No names, credentials, network requests, or persistent browser storage. Nothing is sent automatically. Closing or refreshing discards the session.</p>
+<noscript>This offline study requires JavaScript.</noscript></main><script>
+"use strict";
+const study = /* STUDY_FIXTURES */ null;
+const byId=id=>document.getElementById(id);
+const el=(tag,text)=>{const node=document.createElement(tag);node.textContent=text;return node;};
+const phase=byId("phase"), panel=byId("cases"), status=byId("status"), next=byId("next"), select=byId("sequence");
+let session, blockIndex=0, ordered=[], saved=[], startAt=0, active=null;
+const savedHere=()=>saved.filter(r=>r.block===blockIndex);
+const elapsed=()=>Math.round(performance.now()-startAt);
+function heading(text){phase.textContent=text;phase.hidden=false;phase.focus();}
+function render(){
+  const block=session.blocks[blockIndex], queue=block.mode==="queue";
+  const remaining=ordered.filter(row=>!savedHere().some(entry=>entry.response.case_id===row.id));
+  panel.className=queue?"":"flat";panel.replaceChildren();
+  status.textContent=`${savedHere().length} of ${ordered.length} responses recorded.`;
+  if(!remaining.length){
+    active.elapsed_ms=elapsed();byId("instruction").hidden=true;
+    if(blockIndex+1<session.blocks.length){heading("First block complete");next.hidden=false;}
+    else{heading("Session complete");byId("export").hidden=false;}
+    return;
+  }
+  for(const [index,row] of (queue?remaining.slice(0,1):remaining).entries()){
+    const item=el("section",""), title=el("h3",row.title);item.className="card";title.id=`task-${index}`;item.setAttribute("aria-labelledby",title.id);
+    item.append(title,el("p",row.field),el("p",row.context));
+    const source=el("p",`Requested source: ${row.required_source}`);source.className="meta";item.append(source);
+    const form=el("form",""), opts=el("fieldset","");opts.append(el("legend","Available notes"));
+    for(const annotation of row.annotations){
+      const note=el("div","");note.className="note";
+      if(annotation.kind==="human_note"){
+        const label=el("label",""), radio=el("input","");label.className="choice";radio.type="radio";radio.name="note";radio.value=annotation.id;label.append(radio,el("span",annotation.text));note.append(label);
+      }else note.append(el("p",`AI sample (not selectable): ${annotation.text}`));
+      const metadata=el("p",`Source: ${annotation.source}${annotation.qualifier ? ` · ${annotation.qualifier}` : ""}`);metadata.className="meta";note.append(metadata);opts.append(note);
+    }
+    const actions=el("div",""), submit=el("button","Record selection"), abstain=el("button","Leave unresolved");actions.className="actions";submit.type="submit";submit.className="primary";abstain.type="button";
+    actions.append(submit,abstain);form.append(opts,actions);item.append(form);panel.append(item);
+    const record=(decision,id=null)=>{
+      if(!active||active.elapsed_ms!==null||savedHere().some(entry=>entry.response.case_id===row.id))return;
+      saved.push({block:blockIndex,response:{case_id:row.id,decision,annotation_id:id,elapsed_ms:elapsed()}});
+      render();if(panel.firstElementChild){const title=panel.querySelector("h3");title.tabIndex=-1;title.focus();}
+    };
+    form.onsubmit=event=>{event.preventDefault();const choice=form.querySelector("input:checked");if(choice)record("select_note",choice.value);else status.textContent="Choose a human note or leave unresolved.";};
+    abstain.onclick=()=>record("abstain");
+  }
+}
+function beginBlock(){
+  const block=session.blocks[blockIndex];
+  ordered=study.cases.filter(row=>row.set===block.set);
+  if(block.mode==="queue")ordered.sort((a,b)=>Number(b.critical)-Number(a.critical));
+  active={elapsed_ms:null};session.timings.push(active);
+  next.hidden=true;byId("instruction").hidden=false;heading(`Block ${blockIndex+1} of ${session.blocks.length}`);render();startAt=performance.now();
+}
+if(study){
+  for(const seq of study.sequences){const option=el("option",seq.id);option.value=seq.id;select.append(option);}
+  byId("start").onclick=()=>{const seq=study.sequences.find(item=>item.id===select.value);if(!seq||session)return;session={...seq,timings:[]};byId("setup").hidden=true;beginBlock();};
+  next.onclick=()=>{if(!session||!active||active.elapsed_ms===null||blockIndex+1>=session.blocks.length)return;blockIndex++;beginBlock();};
+  byId("export").onclick=()=>{
+    if(!session||session.timings.length!==session.blocks.length||active.elapsed_ms===null)return;
+    const draft={format:"target-review-study-v1",synthetic:true,signed:false,sequence_id:session.id,blocks:session.blocks.map((_,i)=>({block_number:i+1,elapsed_ms:session.timings[i].elapsed_ms,responses:saved.filter(r=>r.block===i).map(r=>r.response)}))};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)+"\n"],{type:"application/json"}));
+    const link=el("a","");link.href=url;link.download="target-offline-study-responses.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+}else{byId("start").disabled=true;status.textContent="Build the standalone study before opening this file.";}
+</script></body></html>
