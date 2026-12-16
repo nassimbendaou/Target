@@ -1,0 +1,54 @@
+import copy,hashlib,importlib,json,sys
+from collections import Counter
+sys.path.insert(0,sys.argv[1])
+oracle=importlib.import_module('experiments.environment_scope.binder')
+OMIT=object()
+def fixture(i,lang,env):
+ service=['harp','planter','bronze','shutter','compass','pitot','rivet','tiller','loom','piston','sash','prism','latch','winder','rail','dial','capsule','handle','spring','pulley'][i]
+ metric=['delay','skew','jitter','drift'][i%4]
+ v=f'{i+12},25' if lang=='fr' else f'{i+12}.25'; d=str(i+35)
+ line=f'Sur {service}, {metric} doit rester >= {v} ms durant une fenêtre de {d} s.' if lang=='fr' else f'On {service}, {metric} must stay >= {v} ms throughout a window of {d} s.'
+ h=hashlib.sha256(line.encode()).hexdigest();r=dict(source_id='source-'+service,revision=h,text=line,normative=True,current=True)
+ keys=['service','metric','operator','threshold_value','threshold_unit','duration_value','duration_unit']
+ lits=[service,metric,'>=',v,'ms',d,'s']; inds=[line.index(x) for x in lits[:-1]]+[line.rindex('s.')]
+ ag={}
+ for k,x,pos in zip(keys,lits,inds):
+  start=len(line[:pos].encode());ag[k]=dict(start=start,end=start+len(x.encode()),literal=x)
+ c=dict(source_id=r['source_id'],revision=h,anchors=ag)
+ return r,c,dict(service=service,metric=metric,environment=env),dict(source_id=r['source_id'],revision=h,environment=env)
+def patch(d,key,value):
+ if value is OMIT:d.pop(key)
+ else:d[key]=value
+mutations=[
+ ('different environment',[(2,'environment','production')]),
+ ('missing request environment',[(2,'environment',OMIT)]),
+ ('missing declared environment',[(3,'environment',OMIT)]),
+ ('reserved unknown on both',[(2,'environment','unknown'),(3,'environment','unknown')]),
+ ('case variant on both',[(2,'environment','Staging'),(3,'environment','Staging')]),
+ ('whitespace on both',[(2,'environment','staging '),(3,'environment','staging ')]),
+ ('null declared environment',[(3,'environment',None)]),
+ ('list declaration',[(3,'environment',['staging','production'])]),
+ ('boolean request environment',[(2,'environment',True)]),
+ ('wrong declared source',[(3,'source_id','source-alternate')]),
+ ('wrong declared revision',[(3,'revision','0'*64)]),
+ ('wrong request service',[(2,'service','other-service')]),
+ ('wrong request metric',[(2,'metric','other-metric')]),
+ ('non-current source',[(0,'current',False)]),
+ ('nonnormative source',[(0,'normative',False)]),
+ ('declaration absent',[(3,None,None)]),
+ ('declaration wrong type',[(3,None,[])])
+]
+rows=[]
+for i,(reason,mods) in enumerate(mutations):
+ env='staging' if i==0 else ('development','staging','production')[i%3]
+ lang='en' if i%2 else 'fr'
+ b=fixture(i,lang,env); same=oracle.bind_scope(*b)
+ changed=list(copy.deepcopy(b))
+ for pos,key,val in mods:
+  if key is None:changed[pos]=val
+  else:patch(changed[pos],key,val)
+ result=oracle.bind_scope(*changed)
+ rows.append(dict(case=reason,language=lang,positive=same,decoy=result))
+for x in rows: print(json.dumps(x,ensure_ascii=False))
+print(json.dumps({'positive_statuses':Counter(x['positive']['status'] for x in rows),'decoy_statuses':Counter(x['decoy']['status'] for x in rows),'decoy_reasons':Counter(x['decoy'].get('reason') for x in rows)},sort_keys=True))
+assert all(x['positive']['status']=='consistent' and x['decoy']['status']=='needs_review' for x in rows)
