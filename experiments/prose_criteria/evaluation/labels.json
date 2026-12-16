@@ -1,0 +1,1510 @@
+[
+  {
+    "id": "en-v2-01",
+    "criteria": [
+      {
+        "service": "aqueduct",
+        "metric": "turbidity",
+        "status": "proposed",
+        "alternatives": [
+          {
+            "operator": "<",
+            "value": "3.25",
+            "unit": "MiB",
+            "duration_seconds": 90,
+            "references": [
+              {
+                "source_id": "src-en-v2-01-1",
+                "revision": "35f56a33e247fc7d286cb275996d02cde31d9c3c701c1776ad4c4ddb2c73991e",
+                "spans": {
+                  "service": {
+                    "start": 12,
+                    "end": 20,
+                    "literal": "aqueduct"
+                  },
+                  "metric": {
+                    "start": 29,
+                    "end": 38,
+                    "literal": "turbidity"
+                  },
+                  "operator": {
+                    "start": 47,
+                    "end": 48,
+                    "literal": "<"
+                  },
+                  "value": {
+                    "start": 49,
+                    "end": 53,
+                    "literal": "3.25"
+                  },
+                  "unit": {
+                    "start": 54,
+                    "end": 57,
+                    "literal": "MiB"
+                  },
+                  "duration_value": {
+                    "start": 62,
+                    "end": 64,
+                    "literal": "90"
+                  },
+                  "duration_unit": {
+                    "start": 65,
+                    "end": 72,
+                    "literal": "seconds"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "service": "folio",
+        "metric": "jitter",
+        "status": "proposed",
+        "alternatives": [
+          {
+            "operator": "<=",
+            "value": "4.5",
+            "unit": "ms",
+            "duration_seconds": 120,
+            "references": [
+              {
+                "source_id": "src-en-v2-01-2",
+                "revision": "ae60e27990ce3fab11c6d377f961500a5cd1e0ce9fb1677642f7441ae4cb03d9",
+                "spans": {
+                  "service": {
+                    "start": 27,
+                    "end": 32,
+                    "literal": "folio"
+                  },
+                  "metric": {
+                    "start": 4,
+                    "end": 10,
+                    "literal": "jitter"
+                  },
+                  "operator": {
+                    "start": 55,
+                    "end": 62,
+                    "literal": "at most"
+                  },
+                  "value": {
+                    "start": 63,
+                    "end": 66,
+                    "literal": "4.5"
+                  },
+                  "unit": {
+                    "start": 67,
+                    "end": 69,
+                    "literal": "ms"
+                  },
+                  "duration_value": {
+                    "start": 88,
+                    "end": 89,
+                    "literal": "2"
+                  },
+                  "duration_unit": {
+                    "start": 90,
+                    "end": 97,
+                    "literal": "minutes"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "en-v2-02",
+    "criteria": [
+      {
+        "service": "folio",
+        "metric": "jitter",
+        "status": "proposed",
+        "alternatives": [
+          {
+            "operator": "<=",
+            "value": "4.5",
+            "unit": "ms",
+            "duration_seconds": 120,
+            "references": [
+              {
+                "source_id": "src-en-v2-02-1",
+                "revision": "daae9bb0a5be69725a5457b217340a5ed07a740463a94e73be413045e7bc9584",
+                "spans": {
+                  "service": {
+                    "start": 12,
+                    "end": 17,
+                    "literal": "folio"
+                  },
+                  "metric": {
+                    "start": 26,
+                    "end": 32,
+                    "literal": "jitter"
+                  },
+                  "operator": {
+                    "start": 41,
+                    "end": 43,
+                    "literal": "<="
+                  },
+                  "value": {
+                    "start": 44,
+                    "end": 47,
+                    "literal": "4.5"
+                  },
+                  "unit": {
+                    "start": 48,
+                    "end": 50,
+                    "literal": "ms"
+                  },
+                  "duration_value": {
+                    "start": 55,
+                    "end": 56,
+                    "literal": "2"
+                  },
+                  "duration_unit": {
+                    "start": 57,
+                    "end": 64,
+                    "literal": "minutes"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "en-v2-03",
+    "criteria": [
+      {
+        "service": "windlass",
+        "metric": "pressure",
+        "status": "proposed",
+        "alternatives": [
+          {
+            "operator": ">",
+            "value": "8",
+            "unit": "%",
+            "duration_seconds": 25,
+            "references": [
+              {
+                "source_id": "src-en-v2-03-1",
+                "revision": "8b89e6f430be94a63a96a133e4cd832aeb83c6c4dcc47b1d552312a0a20fcab2",
+                "spans": {
+                  "service": {
+                    "start": 29,
+                    "end": 37,
+                    "literal": "windlass"
+                  },
+                  "metric": {
+                    "start": 4,
+                    "end": 12,
+                    "literal": "pressure"
+                  },
+                  "operator": {
+                    "start": 60,
+                    "end": 74,
+                    "literal": "strictly above"
+                  },
+                  "value": {
+                    "start": 75,
+                    "end": 76,
+                    "literal": "8"
+                  },
+                  "unit": {
+                    "start": 77,
+                    "end": 78,
+                    "literal": "%"
+                  },
+                  "duration_value": {
+                    "start": 97,
+                    "end": 99,
+                    "literal": "25"
+                  },
+                  "duration_unit": {
+                    "start": 100,
+                    "end": 107,
+                    "literal": "seconds"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "service": "radar",
+        "metric": "skew",
+        "status": "missing",
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "en-v2-04",
+    "criteria": [
+      {
+        "service": "radar",
+        "metric": "skew",
+        "status": "missing",
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "en-v2-05",
+    "criteria": [
+      {
+        "service": "quarry",
+        "metric": "buffer",
+        "status": "needs_review",
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "en-v2-06",
+    "criteria": [
+      {
+        "service": "tramway",
+        "metric": "clock",
+        "status": "conflicting",
+        "alternatives": [
+          {
+            "operator": "<",
+            "value": "7",
+            "unit": "ms",
+            "duration_seconds": 80,
+            "references": [
+              {
+                "source_id": "src-en-v2-06-1",
+                "revision": "5b79767bc7fdefccc25c0fb562141c40e6c40dc6a48c349d2aff25ee348f98a3",
+                "spans": {
+                  "service": {
+                    "start": 12,
+                    "end": 19,
+                    "literal": "tramway"
+                  },
+                  "metric": {
+                    "start": 28,
+                    "end": 33,
+                    "literal": "clock"
+                  },
+                  "operator": {
+                    "start": 42,
+                    "end": 43,
+                    "literal": "<"
+                  },
+                  "value": {
+                    "start": 44,
+                    "end": 45,
+                    "literal": "7"
+                  },
+                  "unit": {
+                    "start": 46,
+                    "end": 48,
+                    "literal": "ms"
+                  },
+                  "duration_value": {
+                    "start": 53,
+                    "end": 55,
+                    "literal": "80"
+                  },
+                  "duration_unit": {
+                    "start": 56,
+                    "end": 63,
+                    "literal": "seconds"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "operator": "<",
+            "value": "37",
+            "unit": "ms",
+            "duration_seconds": 80,
+            "references": [
+              {
+                "source_id": "src-en-v2-06-2",
+                "revision": "2cde8eedec4373f95388d2e030545830121e99539b71a2e420d0a1702374237a",
+                "spans": {
+                  "service": {
+                    "start": 26,
+                    "end": 33,
+                    "literal": "tramway"
+                  },
+                  "metric": {
+                    "start": 4,
+                    "end": 9,
+                    "literal": "clock"
+                  },
+                  "operator": {
+                    "start": 56,
+                    "end": 61,
+                    "literal": "under"
+                  },
+                  "value": {
+                    "start": 62,
+                    "end": 64,
+                    "literal": "37"
+                  },
+                  "unit": {
+                    "start": 65,
+                    "end": 67,
+                    "literal": "ms"
+                  },
+                  "duration_value": {
+                    "start": 86,
+                    "end": 88,
+                    "literal": "80"
+                  },
+                  "duration_unit": {
+                    "start": 89,
+                    "end": 96,
+                    "literal": "seconds"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "en-v2-07",
+    "criteria": [
+      {
+        "service": "planetarium",
+        "metric": "memory",
+        "status": "proposed",
+        "alternatives": [
+          {
+            "operator": "<=",
+            "value": "5.75",
+            "unit": "MiB",
+            "duration_seconds": 120,
+            "references": [
+              {
+                "source_id": "src-en-v2-07-1",
+                "revision": "e8a07ae9925b2ab5ab46e61729849cc54d6f918b355461ea98d14e011598113b",
+                "spans": {
+                  "service": {
+                    "start": 27,
+                    "end": 38,
+                    "literal": "planetarium"
+                  },
+                  "metric": {
+                    "start": 4,
+                    "end": 10,
+                    "literal": "memory"
+                  },
+                  "operator": {
+                    "start": 61,
+                    "end": 73,
+                    "literal": "no more than"
+                  },
+                  "value": {
+                    "start": 74,
+                    "end": 78,
+                    "literal": "5.75"
+                  },
+                  "unit": {
+                    "start": 79,
+                    "end": 82,
+                    "literal": "MiB"
+                  },
+                  "duration_value": {
+                    "start": 101,
+                    "end": 102,
+                    "literal": "2"
+                  },
+                  "duration_unit": {
+                    "start": 103,
+                    "end": 110,
+                    "literal": "minutes"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "en-v2-08",
+    "criteria": [
+      {
+        "service": "weir",
+        "metric": "drift",
+        "status": "proposed",
+        "alternatives": [
+          {
+            "operator": ">=",
+            "value": "1.2",
+            "unit": "ms",
+            "duration_seconds": 65,
+            "references": [
+              {
+                "source_id": "src-en-v2-08-1",
+                "revision": "ba6bcf1b1593bd0451c91d23c179e212d33769c3bb7b2ea815caf24ecf52e530",
+                "spans": {
+                  "service": {
+                    "start": 12,
+                    "end": 16,
+                    "literal": "weir"
+                  },
+                  "metric": {
+                    "start": 25,
+                    "end": 30,
+                    "literal": "drift"
+                  },
+                  "operator": {
+                    "start": 39,
+                    "end": 41,
+                    "literal": ">="
+                  },
+                  "value": {
+                    "start": 42,
+                    "end": 45,
+                    "literal": "1.2"
+                  },
+                  "unit": {
+                    "start": 46,
+                    "end": 48,
+                    "literal": "ms"
+                  },
+                  "duration_value": {
+                    "start": 53,
+                    "end": 55,
+                    "literal": "65"
+                  },
+                  "duration_unit": {
+                    "start": 56,
+                    "end": 63,
+                    "literal": "seconds"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "service": "filament",
+        "metric": "loss",
+        "status": "needs_review",
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "en-v2-09",
+    "criteria": [
+      {
+        "service": "filament",
+        "metric": "loss",
+        "status": "missing",
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "en-v2-10",
+    "criteria": [
+      {
+        "service": "vessel",
+        "metric": "time",
+        "status": "needs_review",
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "en-v2-11",
+    "criteria": [
+      {
+        "service": "locomotive",
+        "metric": "cpu",
+        "status": "proposed",
+        "alternatives": [
+          {
+            "operator": "<=",
+            "value": "40",
+            "unit": "%",
+            "duration_seconds": 240,
+            "references": [
+              {
+                "source_id": "src-en-v2-11-1",
+                "revision": "ac33fe8fc57b3b351e2b1840a8b864eb54a5df759d46ef53d1d23e8f8172f69c",
+                "spans": {
+                  "service": {
+                    "start": 24,
+                    "end": 34,
+                    "literal": "locomotive"
+                  },
+                  "metric": {
+                    "start": 4,
+                    "end": 7,
+                    "literal": "cpu"
+                  },
+                  "operator": {
+                    "start": 57,
+                    "end": 69,
+                    "literal": "no more than"
+                  },
+                  "value": {
+                    "start": 70,
+                    "end": 72,
+                    "literal": "40"
+                  },
+                  "unit": {
+                    "start": 73,
+                    "end": 74,
+                    "literal": "%"
+                  },
+                  "duration_value": {
+                    "start": 93,
+                    "end": 94,
+                    "literal": "4"
+                  },
+                  "duration_unit": {
+                    "start": 95,
+                    "end": 102,
+                    "literal": "minutes"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "service": "cupola",
+        "metric": "cache",
+        "status": "proposed",
+        "alternatives": [
+          {
+            "operator": ">=",
+            "value": "26",
+            "unit": "MiB",
+            "duration_seconds": 21,
+            "references": [
+              {
+                "source_id": "src-en-v2-11-2",
+                "revision": "b93d7ab2b6e04dffec926fab2d363ca1d2979a1d55fe91f750b5303e3287efa4",
+                "spans": {
+                  "service": {
+                    "start": 26,
+                    "end": 32,
+                    "literal": "cupola"
+                  },
+                  "metric": {
+                    "start": 4,
+                    "end": 9,
+                    "literal": "cache"
+                  },
+                  "operator": {
+                    "start": 55,
+                    "end": 63,
+                    "literal": "at least"
+                  },
+                  "value": {
+                    "start": 64,
+                    "end": 66,
+                    "literal": "26"
+                  },
+                  "unit": {
+                    "start": 67,
+                    "end": 70,
+                    "literal": "MiB"
+                  },
+                  "duration_value": {
+                    "start": 89,
+                    "end": 91,
+                    "literal": "21"
+                  },
+                  "duration_unit": {
+                    "start": 92,
+                    "end": 99,
+                    "literal": "seconds"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "en-v2-12",
+    "criteria": [
+      {
+        "service": "cupola",
+        "metric": "cache",
+        "status": "conflicting",
+        "alternatives": [
+          {
+            "operator": ">=",
+            "value": "26",
+            "unit": "MiB",
+            "duration_seconds": 21,
+            "references": [
+              {
+                "source_id": "src-en-v2-12-1",
+                "revision": "b93d7ab2b6e04dffec926fab2d363ca1d2979a1d55fe91f750b5303e3287efa4",
+                "spans": {
+                  "service": {
+                    "start": 26,
+                    "end": 32,
+                    "literal": "cupola"
+                  },
+                  "metric": {
+                    "start": 4,
+                    "end": 9,
+                    "literal": "cache"
+                  },
+                  "operator": {
+                    "start": 55,
+                    "end": 63,
+                    "literal": "at least"
+                  },
+                  "value": {
+                    "start": 64,
+                    "end": 66,
+                    "literal": "26"
+                  },
+                  "unit": {
+                    "start": 67,
+                    "end": 70,
+                    "literal": "MiB"
+                  },
+                  "duration_value": {
+                    "start": 89,
+                    "end": 91,
+                    "literal": "21"
+                  },
+                  "duration_unit": {
+                    "start": 92,
+                    "end": 99,
+                    "literal": "seconds"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "operator": ">=",
+            "value": "37",
+            "unit": "MiB",
+            "duration_seconds": 21,
+            "references": [
+              {
+                "source_id": "src-en-v2-12-2",
+                "revision": "873317f87431d05354dd540824678db3c8d2beaff658c40775d291949fc004c1",
+                "spans": {
+                  "service": {
+                    "start": 26,
+                    "end": 32,
+                    "literal": "cupola"
+                  },
+                  "metric": {
+                    "start": 4,
+                    "end": 9,
+                    "literal": "cache"
+                  },
+                  "operator": {
+                    "start": 55,
+                    "end": 63,
+                    "literal": "at least"
+                  },
+                  "value": {
+                    "start": 64,
+                    "end": 66,
+                    "literal": "37"
+                  },
+                  "unit": {
+                    "start": 67,
+                    "end": 70,
+                    "literal": "MiB"
+                  },
+                  "duration_value": {
+                    "start": 89,
+                    "end": 91,
+                    "literal": "21"
+                  },
+                  "duration_unit": {
+                    "start": 92,
+                    "end": 99,
+                    "literal": "seconds"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fr-v2-01",
+    "criteria": [
+      {
+        "service": "thermostat",
+        "metric": "cadence",
+        "status": "proposed",
+        "alternatives": [
+          {
+            "operator": "<",
+            "value": "3.25",
+            "unit": "s",
+            "duration_seconds": 50,
+            "references": [
+              {
+                "source_id": "src-fr-v2-01-1",
+                "revision": "8c27bbfbd1c0ce50b78ab5aa2acee2c712e1f9463543408aeb85ca529ad974d8",
+                "spans": {
+                  "service": {
+                    "start": 16,
+                    "end": 26,
+                    "literal": "thermostat"
+                  },
+                  "metric": {
+                    "start": 41,
+                    "end": 48,
+                    "literal": "cadence"
+                  },
+                  "operator": {
+                    "start": 60,
+                    "end": 61,
+                    "literal": "<"
+                  },
+                  "value": {
+                    "start": 62,
+                    "end": 66,
+                    "literal": "3,25"
+                  },
+                  "unit": {
+                    "start": 67,
+                    "end": 68,
+                    "literal": "s"
+                  },
+                  "duration_value": {
+                    "start": 77,
+                    "end": 79,
+                    "literal": "50"
+                  },
+                  "duration_unit": {
+                    "start": 80,
+                    "end": 88,
+                    "literal": "secondes"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "service": "verger",
+        "metric": "derive",
+        "status": "proposed",
+        "alternatives": [
+          {
+            "operator": "<=",
+            "value": "4.5",
+            "unit": "ms",
+            "duration_seconds": 120,
+            "references": [
+              {
+                "source_id": "src-fr-v2-01-2",
+                "revision": "be1b752d61eb79ec0d2316d883dbde383af6c381dbb0b31dffe3bffd5a78411a",
+                "spans": {
+                  "service": {
+                    "start": 4,
+                    "end": 10,
+                    "literal": "verger"
+                  },
+                  "metric": {
+                    "start": 22,
+                    "end": 28,
+                    "literal": "derive"
+                  },
+                  "operator": {
+                    "start": 41,
+                    "end": 48,
+                    "literal": "au plus"
+                  },
+                  "value": {
+                    "start": 49,
+                    "end": 53,
+                    "literal": "4,50"
+                  },
+                  "unit": {
+                    "start": 54,
+                    "end": 56,
+                    "literal": "ms"
+                  },
+                  "duration_value": {
+                    "start": 83,
+                    "end": 84,
+                    "literal": "2"
+                  },
+                  "duration_unit": {
+                    "start": 85,
+                    "end": 92,
+                    "literal": "minutes"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fr-v2-02",
+    "criteria": [
+      {
+        "service": "verger",
+        "metric": "derive",
+        "status": "proposed",
+        "alternatives": [
+          {
+            "operator": "<=",
+            "value": "4.5",
+            "unit": "ms",
+            "duration_seconds": 120,
+            "references": [
+              {
+                "source_id": "src-fr-v2-02-1",
+                "revision": "c0d4cb1ef3d3836ede0a3bd0410b834009009732ea8697593424f463a6f6cb60",
+                "spans": {
+                  "service": {
+                    "start": 16,
+                    "end": 22,
+                    "literal": "verger"
+                  },
+                  "metric": {
+                    "start": 37,
+                    "end": 43,
+                    "literal": "derive"
+                  },
+                  "operator": {
+                    "start": 55,
+                    "end": 57,
+                    "literal": "<="
+                  },
+                  "value": {
+                    "start": 58,
+                    "end": 62,
+                    "literal": "4,50"
+                  },
+                  "unit": {
+                    "start": 63,
+                    "end": 65,
+                    "literal": "ms"
+                  },
+                  "duration_value": {
+                    "start": 74,
+                    "end": 75,
+                    "literal": "2"
+                  },
+                  "duration_unit": {
+                    "start": 76,
+                    "end": 83,
+                    "literal": "minutes"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fr-v2-03",
+    "criteria": [
+      {
+        "service": "pavillon",
+        "metric": "memoire",
+        "status": "proposed",
+        "alternatives": [
+          {
+            "operator": ">",
+            "value": "8",
+            "unit": "MiB",
+            "duration_seconds": 25,
+            "references": [
+              {
+                "source_id": "src-fr-v2-03-1",
+                "revision": "d11954bd614e7295233c6def0e5b958db52ff00306b636ccd97d64361594ce5f",
+                "spans": {
+                  "service": {
+                    "start": 4,
+                    "end": 12,
+                    "literal": "pavillon"
+                  },
+                  "metric": {
+                    "start": 24,
+                    "end": 31,
+                    "literal": "memoire"
+                  },
+                  "operator": {
+                    "start": 44,
+                    "end": 70,
+                    "literal": "strictement supérieure à"
+                  },
+                  "value": {
+                    "start": 71,
+                    "end": 72,
+                    "literal": "8"
+                  },
+                  "unit": {
+                    "start": 73,
+                    "end": 76,
+                    "literal": "MiB"
+                  },
+                  "duration_value": {
+                    "start": 103,
+                    "end": 105,
+                    "literal": "25"
+                  },
+                  "duration_unit": {
+                    "start": 106,
+                    "end": 114,
+                    "literal": "secondes"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "service": "capstan",
+        "metric": "perte",
+        "status": "missing",
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "fr-v2-04",
+    "criteria": [
+      {
+        "service": "capstan",
+        "metric": "perte",
+        "status": "missing",
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "fr-v2-05",
+    "criteria": [
+      {
+        "service": "carillon",
+        "metric": "gigue",
+        "status": "needs_review",
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "fr-v2-06",
+    "criteria": [
+      {
+        "service": "atelier",
+        "metric": "retard",
+        "status": "conflicting",
+        "alternatives": [
+          {
+            "operator": "<",
+            "value": "7",
+            "unit": "s",
+            "duration_seconds": 80,
+            "references": [
+              {
+                "source_id": "src-fr-v2-06-1",
+                "revision": "a8c743fadc7009a83074cfef46e5285f275b81a50ede5437bfbfb88509412349",
+                "spans": {
+                  "service": {
+                    "start": 16,
+                    "end": 23,
+                    "literal": "atelier"
+                  },
+                  "metric": {
+                    "start": 38,
+                    "end": 44,
+                    "literal": "retard"
+                  },
+                  "operator": {
+                    "start": 56,
+                    "end": 57,
+                    "literal": "<"
+                  },
+                  "value": {
+                    "start": 58,
+                    "end": 59,
+                    "literal": "7"
+                  },
+                  "unit": {
+                    "start": 60,
+                    "end": 61,
+                    "literal": "s"
+                  },
+                  "duration_value": {
+                    "start": 70,
+                    "end": 72,
+                    "literal": "80"
+                  },
+                  "duration_unit": {
+                    "start": 73,
+                    "end": 81,
+                    "literal": "secondes"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "operator": "<",
+            "value": "37",
+            "unit": "s",
+            "duration_seconds": 80,
+            "references": [
+              {
+                "source_id": "src-fr-v2-06-2",
+                "revision": "f7a755146a14dccb979dd911daf3598c961c4543c1d0efac4c78c327f51ed6a5",
+                "spans": {
+                  "service": {
+                    "start": 4,
+                    "end": 11,
+                    "literal": "atelier"
+                  },
+                  "metric": {
+                    "start": 23,
+                    "end": 29,
+                    "literal": "retard"
+                  },
+                  "operator": {
+                    "start": 42,
+                    "end": 67,
+                    "literal": "strictement inférieur à"
+                  },
+                  "value": {
+                    "start": 68,
+                    "end": 70,
+                    "literal": "37"
+                  },
+                  "unit": {
+                    "start": 71,
+                    "end": 72,
+                    "literal": "s"
+                  },
+                  "duration_value": {
+                    "start": 99,
+                    "end": 101,
+                    "literal": "80"
+                  },
+                  "duration_unit": {
+                    "start": 102,
+                    "end": 110,
+                    "literal": "secondes"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fr-v2-07",
+    "criteria": [
+      {
+        "service": "boussole",
+        "metric": "memoire",
+        "status": "proposed",
+        "alternatives": [
+          {
+            "operator": "<=",
+            "value": "5.75",
+            "unit": "MiB",
+            "duration_seconds": 120,
+            "references": [
+              {
+                "source_id": "src-fr-v2-07-1",
+                "revision": "dbbcc82bfc2a2c849697db85a900d2b6cc55ef23b85d9b4100059f17332a76f1",
+                "spans": {
+                  "service": {
+                    "start": 4,
+                    "end": 12,
+                    "literal": "boussole"
+                  },
+                  "metric": {
+                    "start": 24,
+                    "end": 31,
+                    "literal": "memoire"
+                  },
+                  "operator": {
+                    "start": 44,
+                    "end": 54,
+                    "literal": "au maximum"
+                  },
+                  "value": {
+                    "start": 55,
+                    "end": 59,
+                    "literal": "5,75"
+                  },
+                  "unit": {
+                    "start": 60,
+                    "end": 63,
+                    "literal": "MiB"
+                  },
+                  "duration_value": {
+                    "start": 90,
+                    "end": 91,
+                    "literal": "2"
+                  },
+                  "duration_unit": {
+                    "start": 92,
+                    "end": 99,
+                    "literal": "minutes"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fr-v2-08",
+    "criteria": [
+      {
+        "service": "anse",
+        "metric": "duree",
+        "status": "proposed",
+        "alternatives": [
+          {
+            "operator": ">=",
+            "value": "1.2",
+            "unit": "s",
+            "duration_seconds": 65,
+            "references": [
+              {
+                "source_id": "src-fr-v2-08-1",
+                "revision": "448d9827ef3f63d1984c425e9d8de1cdee9a0886aaab4f1e6bb25a2ffd7c4a9f",
+                "spans": {
+                  "service": {
+                    "start": 16,
+                    "end": 20,
+                    "literal": "anse"
+                  },
+                  "metric": {
+                    "start": 35,
+                    "end": 40,
+                    "literal": "duree"
+                  },
+                  "operator": {
+                    "start": 52,
+                    "end": 54,
+                    "literal": ">="
+                  },
+                  "value": {
+                    "start": 55,
+                    "end": 58,
+                    "literal": "1,2"
+                  },
+                  "unit": {
+                    "start": 59,
+                    "end": 60,
+                    "literal": "s"
+                  },
+                  "duration_value": {
+                    "start": 69,
+                    "end": 71,
+                    "literal": "65"
+                  },
+                  "duration_unit": {
+                    "start": 72,
+                    "end": 80,
+                    "literal": "secondes"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "service": "vitrine",
+        "metric": "perte",
+        "status": "needs_review",
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "fr-v2-09",
+    "criteria": [
+      {
+        "service": "vitrine",
+        "metric": "perte",
+        "status": "missing",
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "fr-v2-10",
+    "criteria": [
+      {
+        "service": "rocher",
+        "metric": "memoire",
+        "status": "needs_review",
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "fr-v2-11",
+    "criteria": [
+      {
+        "service": "passage",
+        "metric": "cpu",
+        "status": "proposed",
+        "alternatives": [
+          {
+            "operator": "<=",
+            "value": "40",
+            "unit": "%",
+            "duration_seconds": 240,
+            "references": [
+              {
+                "source_id": "src-fr-v2-11-1",
+                "revision": "21fc080f9adfe554d9e43463ff8d4330d075cbd0f3c3f88360d6468b00986aad",
+                "spans": {
+                  "service": {
+                    "start": 4,
+                    "end": 11,
+                    "literal": "passage"
+                  },
+                  "metric": {
+                    "start": 23,
+                    "end": 26,
+                    "literal": "cpu"
+                  },
+                  "operator": {
+                    "start": 39,
+                    "end": 46,
+                    "literal": "au plus"
+                  },
+                  "value": {
+                    "start": 47,
+                    "end": 49,
+                    "literal": "40"
+                  },
+                  "unit": {
+                    "start": 50,
+                    "end": 51,
+                    "literal": "%"
+                  },
+                  "duration_value": {
+                    "start": 78,
+                    "end": 79,
+                    "literal": "4"
+                  },
+                  "duration_unit": {
+                    "start": 80,
+                    "end": 87,
+                    "literal": "minutes"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "service": "maquette",
+        "metric": "cache",
+        "status": "proposed",
+        "alternatives": [
+          {
+            "operator": ">=",
+            "value": "26",
+            "unit": "MiB",
+            "duration_seconds": 21,
+            "references": [
+              {
+                "source_id": "src-fr-v2-11-2",
+                "revision": "55d4fb1ec805d153b34ad72b68b9f5a6ce30baaec9bcafc6c32cbdc8246af017",
+                "spans": {
+                  "service": {
+                    "start": 4,
+                    "end": 12,
+                    "literal": "maquette"
+                  },
+                  "metric": {
+                    "start": 24,
+                    "end": 29,
+                    "literal": "cache"
+                  },
+                  "operator": {
+                    "start": 42,
+                    "end": 50,
+                    "literal": "au moins"
+                  },
+                  "value": {
+                    "start": 51,
+                    "end": 53,
+                    "literal": "26"
+                  },
+                  "unit": {
+                    "start": 54,
+                    "end": 57,
+                    "literal": "MiB"
+                  },
+                  "duration_value": {
+                    "start": 84,
+                    "end": 86,
+                    "literal": "21"
+                  },
+                  "duration_unit": {
+                    "start": 87,
+                    "end": 95,
+                    "literal": "secondes"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fr-v2-12",
+    "criteria": [
+      {
+        "service": "maquette",
+        "metric": "cache",
+        "status": "conflicting",
+        "alternatives": [
+          {
+            "operator": ">=",
+            "value": "26",
+            "unit": "MiB",
+            "duration_seconds": 21,
+            "references": [
+              {
+                "source_id": "src-fr-v2-12-1",
+                "revision": "55d4fb1ec805d153b34ad72b68b9f5a6ce30baaec9bcafc6c32cbdc8246af017",
+                "spans": {
+                  "service": {
+                    "start": 4,
+                    "end": 12,
+                    "literal": "maquette"
+                  },
+                  "metric": {
+                    "start": 24,
+                    "end": 29,
+                    "literal": "cache"
+                  },
+                  "operator": {
+                    "start": 42,
+                    "end": 50,
+                    "literal": "au moins"
+                  },
+                  "value": {
+                    "start": 51,
+                    "end": 53,
+                    "literal": "26"
+                  },
+                  "unit": {
+                    "start": 54,
+                    "end": 57,
+                    "literal": "MiB"
+                  },
+                  "duration_value": {
+                    "start": 84,
+                    "end": 86,
+                    "literal": "21"
+                  },
+                  "duration_unit": {
+                    "start": 87,
+                    "end": 95,
+                    "literal": "secondes"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "operator": ">=",
+            "value": "37",
+            "unit": "MiB",
+            "duration_seconds": 21,
+            "references": [
+              {
+                "source_id": "src-fr-v2-12-2",
+                "revision": "bdc7705e7dee02c39d352f158c3fe2246386645518ebeb60483f96e3c258aa65",
+                "spans": {
+                  "service": {
+                    "start": 4,
+                    "end": 12,
+                    "literal": "maquette"
+                  },
+                  "metric": {
+                    "start": 24,
+                    "end": 29,
+                    "literal": "cache"
+                  },
+                  "operator": {
+                    "start": 42,
+                    "end": 50,
+                    "literal": "au moins"
+                  },
+                  "value": {
+                    "start": 51,
+                    "end": 53,
+                    "literal": "37"
+                  },
+                  "unit": {
+                    "start": 54,
+                    "end": 57,
+                    "literal": "MiB"
+                  },
+                  "duration_value": {
+                    "start": 84,
+                    "end": 86,
+                    "literal": "21"
+                  },
+                  "duration_unit": {
+                    "start": 87,
+                    "end": 95,
+                    "literal": "secondes"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

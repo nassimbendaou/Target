@@ -1,0 +1,630 @@
+[
+  {
+    "id": "en-v2-01",
+    "language": "en",
+    "criteria": [
+      {
+        "service": "aqueduct",
+        "metric": "turbidity"
+      },
+      {
+        "service": "folio",
+        "metric": "jitter"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src-en-v2-01-1",
+        "revision": "35f56a33e247fc7d286cb275996d02cde31d9c3c701c1776ad4c4ddb2c73991e",
+        "text": "For service aqueduct, metric turbidity must be < 3.25 MiB for 90 seconds.\n",
+        "normative": true,
+        "current": true
+      },
+      {
+        "source_id": "src-en-v2-01-2",
+        "revision": "ae60e27990ce3fab11c6d377f961500a5cd1e0ce9fb1677642f7441ae4cb03d9",
+        "text": "The jitter measurement for folio is required to remain at most 4.5 ms continuously over 2 minutes.\n",
+        "normative": true,
+        "current": true
+      }
+    ]
+  },
+  {
+    "id": "en-v2-02",
+    "language": "en",
+    "criteria": [
+      {
+        "service": "folio",
+        "metric": "jitter"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src-en-v2-02-1",
+        "revision": "daae9bb0a5be69725a5457b217340a5ed07a740463a94e73be413045e7bc9584",
+        "text": "For service folio, metric jitter must be <= 4.5 ms for 2 minutes.\n",
+        "normative": true,
+        "current": true
+      },
+      {
+        "source_id": "src-en-v2-02-2",
+        "revision": "daae9bb0a5be69725a5457b217340a5ed07a740463a94e73be413045e7bc9584",
+        "text": "For service folio, metric jitter must be <= 4.5 ms for 2 minutes.\n",
+        "normative": true,
+        "current": false
+      }
+    ]
+  },
+  {
+    "id": "en-v2-03",
+    "language": "en",
+    "criteria": [
+      {
+        "service": "windlass",
+        "metric": "pressure"
+      },
+      {
+        "service": "radar",
+        "metric": "skew"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src-en-v2-03-1",
+        "revision": "8b89e6f430be94a63a96a133e4cd832aeb83c6c4dcc47b1d552312a0a20fcab2",
+        "text": "The pressure measurement for windlass is required to remain strictly above 8 % continuously over 25 seconds.\n",
+        "normative": true,
+        "current": true
+      },
+      {
+        "source_id": "src-en-v2-03-2",
+        "revision": "79260e74af62f7afd38bcc10b246ea755fc9e6bbb3c480c5626d455362606859",
+        "text": "For service radar, metric skew must be >= 2.1 s for 70 seconds.\n",
+        "normative": true,
+        "current": false
+      }
+    ]
+  },
+  {
+    "id": "en-v2-04",
+    "language": "en",
+    "criteria": [
+      {
+        "service": "radar",
+        "metric": "skew"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src-en-v2-04-1",
+        "revision": "79260e74af62f7afd38bcc10b246ea755fc9e6bbb3c480c5626d455362606859",
+        "text": "For service radar, metric skew must be >= 2.1 s for 70 seconds.\n",
+        "normative": true,
+        "current": false
+      },
+      {
+        "source_id": "src-en-v2-04-2",
+        "revision": "e0c30f87d0f790c39772de94a73b3561a0b23599220542a29af3d35710241185",
+        "text": "Example only: For service radar, metric skew must be >= 2.1 s for 70 seconds.",
+        "normative": false,
+        "current": true
+      }
+    ]
+  },
+  {
+    "id": "en-v2-05",
+    "language": "en",
+    "criteria": [
+      {
+        "service": "quarry",
+        "metric": "buffer"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src-en-v2-05-1",
+        "revision": "e12c5418db22e192c106da5f8aeb6600e4f2a9bbbaf5c2a0096d604e3b08d53f",
+        "text": "For practice only (not active):\nFor service quarry, metric buffer must be = 19 MiB for 3 minutes.",
+        "normative": true,
+        "current": true
+      }
+    ]
+  },
+  {
+    "id": "en-v2-06",
+    "language": "en",
+    "criteria": [
+      {
+        "service": "tramway",
+        "metric": "clock"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src-en-v2-06-1",
+        "revision": "5b79767bc7fdefccc25c0fb562141c40e6c40dc6a48c349d2aff25ee348f98a3",
+        "text": "For service tramway, metric clock must be < 7 ms for 80 seconds.\n",
+        "normative": true,
+        "current": true
+      },
+      {
+        "source_id": "src-en-v2-06-2",
+        "revision": "2cde8eedec4373f95388d2e030545830121e99539b71a2e420d0a1702374237a",
+        "text": "The clock measurement for tramway is required to remain under 37 ms continuously over 80 seconds.\n",
+        "normative": true,
+        "current": true
+      }
+    ]
+  },
+  {
+    "id": "en-v2-07",
+    "language": "en",
+    "criteria": [
+      {
+        "service": "planetarium",
+        "metric": "memory"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src-en-v2-07-1",
+        "revision": "e8a07ae9925b2ab5ab46e61729849cc54d6f918b355461ea98d14e011598113b",
+        "text": "The memory measurement for planetarium is required to remain no more than 5.75 MiB continuously over 2 minutes.\n",
+        "normative": true,
+        "current": true
+      },
+      {
+        "source_id": "src-en-v2-07-2",
+        "revision": "175e0de7d198e36cdc900db9d69dceacacc02e2bb05954d4e449701a13b8f559",
+        "text": "For service planetarium, metric memory must be <= 5.75 MiB for 2 minutes.\n",
+        "normative": true,
+        "current": false
+      }
+    ]
+  },
+  {
+    "id": "en-v2-08",
+    "language": "en",
+    "criteria": [
+      {
+        "service": "weir",
+        "metric": "drift"
+      },
+      {
+        "service": "filament",
+        "metric": "loss"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src-en-v2-08-1",
+        "revision": "ba6bcf1b1593bd0451c91d23c179e212d33769c3bb7b2ea815caf24ecf52e530",
+        "text": "For service weir, metric drift must be >= 1.2 ms for 65 seconds.\n",
+        "normative": true,
+        "current": true
+      },
+      {
+        "source_id": "src-en-v2-08-2",
+        "revision": "3700a398b17f38655333a62e51aea7ad57310e9418df3124b2fa2344d051dc86",
+        "text": "The loss measurement for filament must remain at most 12 ms; the duration is not defined.",
+        "normative": true,
+        "current": true
+      }
+    ]
+  },
+  {
+    "id": "en-v2-09",
+    "language": "en",
+    "criteria": [
+      {
+        "service": "filament",
+        "metric": "loss"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src-en-v2-09-1",
+        "revision": "dc8d9c27b897d0c0960c8d68ec303a81789bce22e0e987d58de8ecd0b072d36c",
+        "text": "For service filament, metric loss must be < 11 % for 4 minutes.\n",
+        "normative": true,
+        "current": false
+      },
+      {
+        "source_id": "src-en-v2-09-2",
+        "revision": "71b9435024f10ab2b9f0611ee2182558dc6b8db21444cb4fd1481636a4691f2f",
+        "text": "Example only: For service filament, metric loss must be < 11 % for 4 minutes.",
+        "normative": false,
+        "current": true
+      }
+    ]
+  },
+  {
+    "id": "en-v2-10",
+    "language": "en",
+    "criteria": [
+      {
+        "service": "vessel",
+        "metric": "time"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src-en-v2-10-1",
+        "revision": "11cdc59220e559f58fcf7de37ff69a21f8dae3e94187c39e8fc34e64fac7a050",
+        "text": "The time threshold for vessel remains undecided; 4 ms and 5 ms were discussed.",
+        "normative": true,
+        "current": true
+      }
+    ]
+  },
+  {
+    "id": "en-v2-11",
+    "language": "en",
+    "criteria": [
+      {
+        "service": "locomotive",
+        "metric": "cpu"
+      },
+      {
+        "service": "cupola",
+        "metric": "cache"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src-en-v2-11-1",
+        "revision": "ac33fe8fc57b3b351e2b1840a8b864eb54a5df759d46ef53d1d23e8f8172f69c",
+        "text": "The cpu measurement for locomotive is required to remain no more than 40 % continuously over 4 minutes.\n",
+        "normative": true,
+        "current": true
+      },
+      {
+        "source_id": "src-en-v2-11-2",
+        "revision": "b93d7ab2b6e04dffec926fab2d363ca1d2979a1d55fe91f750b5303e3287efa4",
+        "text": "The cache measurement for cupola is required to remain at least 26 MiB continuously over 21 seconds.\n",
+        "normative": true,
+        "current": true
+      }
+    ]
+  },
+  {
+    "id": "en-v2-12",
+    "language": "en",
+    "criteria": [
+      {
+        "service": "cupola",
+        "metric": "cache"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src-en-v2-12-1",
+        "revision": "b93d7ab2b6e04dffec926fab2d363ca1d2979a1d55fe91f750b5303e3287efa4",
+        "text": "The cache measurement for cupola is required to remain at least 26 MiB continuously over 21 seconds.\n",
+        "normative": true,
+        "current": true
+      },
+      {
+        "source_id": "src-en-v2-12-2",
+        "revision": "873317f87431d05354dd540824678db3c8d2beaff658c40775d291949fc004c1",
+        "text": "The cache measurement for cupola is required to remain at least 37 MiB continuously over 21 seconds.\n",
+        "normative": true,
+        "current": true
+      }
+    ]
+  },
+  {
+    "id": "fr-v2-01",
+    "language": "fr",
+    "criteria": [
+      {
+        "service": "thermostat",
+        "metric": "cadence"
+      },
+      {
+        "service": "verger",
+        "metric": "derive"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src-fr-v2-01-1",
+        "revision": "8c27bbfbd1c0ce50b78ab5aa2acee2c712e1f9463543408aeb85ca529ad974d8",
+        "text": "Pour le service thermostat, la métrique cadence doit être < 3,25 s pendant 50 secondes.\n",
+        "normative": true,
+        "current": true
+      },
+      {
+        "source_id": "src-fr-v2-01-2",
+        "revision": "be1b752d61eb79ec0d2316d883dbde383af6c381dbb0b31dffe3bffd5a78411a",
+        "text": "Sur verger, la mesure derive doit rester au plus 4,50 ms sans interruption pendant 2 minutes.\n",
+        "normative": true,
+        "current": true
+      }
+    ]
+  },
+  {
+    "id": "fr-v2-02",
+    "language": "fr",
+    "criteria": [
+      {
+        "service": "verger",
+        "metric": "derive"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src-fr-v2-02-1",
+        "revision": "c0d4cb1ef3d3836ede0a3bd0410b834009009732ea8697593424f463a6f6cb60",
+        "text": "Pour le service verger, la métrique derive doit être <= 4,50 ms pendant 2 minutes.\n",
+        "normative": true,
+        "current": true
+      },
+      {
+        "source_id": "src-fr-v2-02-2",
+        "revision": "c0d4cb1ef3d3836ede0a3bd0410b834009009732ea8697593424f463a6f6cb60",
+        "text": "Pour le service verger, la métrique derive doit être <= 4,50 ms pendant 2 minutes.\n",
+        "normative": true,
+        "current": false
+      }
+    ]
+  },
+  {
+    "id": "fr-v2-03",
+    "language": "fr",
+    "criteria": [
+      {
+        "service": "pavillon",
+        "metric": "memoire"
+      },
+      {
+        "service": "capstan",
+        "metric": "perte"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src-fr-v2-03-1",
+        "revision": "d11954bd614e7295233c6def0e5b958db52ff00306b636ccd97d64361594ce5f",
+        "text": "Sur pavillon, la mesure memoire doit rester strictement supérieure à 8 MiB sans interruption pendant 25 secondes.\n",
+        "normative": true,
+        "current": true
+      },
+      {
+        "source_id": "src-fr-v2-03-2",
+        "revision": "5a475933a2c8b29b618e05e107520aca645340ce2c8cacc64ff928cf8284f3c7",
+        "text": "Pour le service capstan, la métrique perte doit être >= 2,1 % pendant 70 secondes.\n",
+        "normative": true,
+        "current": false
+      }
+    ]
+  },
+  {
+    "id": "fr-v2-04",
+    "language": "fr",
+    "criteria": [
+      {
+        "service": "capstan",
+        "metric": "perte"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src-fr-v2-04-1",
+        "revision": "5a475933a2c8b29b618e05e107520aca645340ce2c8cacc64ff928cf8284f3c7",
+        "text": "Pour le service capstan, la métrique perte doit être >= 2,1 % pendant 70 secondes.\n",
+        "normative": true,
+        "current": false
+      },
+      {
+        "source_id": "src-fr-v2-04-2",
+        "revision": "763ce401e7ff1f37bbec486e0a0d15a32f0b2e2d35fec54376dfc5c9080076ba",
+        "text": "Exemple non applicable : Pour le service capstan, la métrique perte doit être >= 2,1 % pendant 70 secondes.",
+        "normative": false,
+        "current": true
+      }
+    ]
+  },
+  {
+    "id": "fr-v2-05",
+    "language": "fr",
+    "criteria": [
+      {
+        "service": "carillon",
+        "metric": "gigue"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src-fr-v2-05-1",
+        "revision": "f1f377d2fb2c7e68ffcee9758af2228f777152432ed1382bb553f475f74cbaad",
+        "text": "Démonstration seulement, non en vigueur :\nPour le service carillon, la métrique gigue doit être = 19 ms pendant 3 minutes.",
+        "normative": true,
+        "current": true
+      }
+    ]
+  },
+  {
+    "id": "fr-v2-06",
+    "language": "fr",
+    "criteria": [
+      {
+        "service": "atelier",
+        "metric": "retard"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src-fr-v2-06-1",
+        "revision": "a8c743fadc7009a83074cfef46e5285f275b81a50ede5437bfbfb88509412349",
+        "text": "Pour le service atelier, la métrique retard doit être < 7 s pendant 80 secondes.\n",
+        "normative": true,
+        "current": true
+      },
+      {
+        "source_id": "src-fr-v2-06-2",
+        "revision": "f7a755146a14dccb979dd911daf3598c961c4543c1d0efac4c78c327f51ed6a5",
+        "text": "Sur atelier, la mesure retard doit rester strictement inférieur à 37 s sans interruption pendant 80 secondes.\n",
+        "normative": true,
+        "current": true
+      }
+    ]
+  },
+  {
+    "id": "fr-v2-07",
+    "language": "fr",
+    "criteria": [
+      {
+        "service": "boussole",
+        "metric": "memoire"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src-fr-v2-07-1",
+        "revision": "dbbcc82bfc2a2c849697db85a900d2b6cc55ef23b85d9b4100059f17332a76f1",
+        "text": "Sur boussole, la mesure memoire doit rester au maximum 5,75 MiB sans interruption pendant 2 minutes.\n",
+        "normative": true,
+        "current": true
+      },
+      {
+        "source_id": "src-fr-v2-07-2",
+        "revision": "2e02eaf986e1bf5d92815eeff031bba4b267631548cfc49acd0939b854fd804c",
+        "text": "Pour le service boussole, la métrique memoire doit être <= 5,75 MiB pendant 2 minutes.\n",
+        "normative": true,
+        "current": false
+      }
+    ]
+  },
+  {
+    "id": "fr-v2-08",
+    "language": "fr",
+    "criteria": [
+      {
+        "service": "anse",
+        "metric": "duree"
+      },
+      {
+        "service": "vitrine",
+        "metric": "perte"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src-fr-v2-08-1",
+        "revision": "448d9827ef3f63d1984c425e9d8de1cdee9a0886aaab4f1e6bb25a2ffd7c4a9f",
+        "text": "Pour le service anse, la métrique duree doit être >= 1,2 s pendant 65 secondes.\n",
+        "normative": true,
+        "current": true
+      },
+      {
+        "source_id": "src-fr-v2-08-2",
+        "revision": "210fee88b77d0588db779dc24c7d05291c8e2c8ac3e352de79b57ccbe0a48814",
+        "text": "Sur vitrine, la mesure perte doit rester au plus 12 ms ; la durée n’est pas définie.",
+        "normative": true,
+        "current": true
+      }
+    ]
+  },
+  {
+    "id": "fr-v2-09",
+    "language": "fr",
+    "criteria": [
+      {
+        "service": "vitrine",
+        "metric": "perte"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src-fr-v2-09-1",
+        "revision": "a39a8c4fd6b045227269f37b5163ad6a1efd4d76be2cdf1ee8fec203b69a8b92",
+        "text": "Pour le service vitrine, la métrique perte doit être < 11 % pendant 4 minutes.\n",
+        "normative": true,
+        "current": false
+      },
+      {
+        "source_id": "src-fr-v2-09-2",
+        "revision": "505af3680734b412a56b453ee6738febe643e0a7d9f6975088abf0450300c1f2",
+        "text": "Exemple non applicable : Pour le service vitrine, la métrique perte doit être < 11 % pendant 4 minutes.",
+        "normative": false,
+        "current": true
+      }
+    ]
+  },
+  {
+    "id": "fr-v2-10",
+    "language": "fr",
+    "criteria": [
+      {
+        "service": "rocher",
+        "metric": "memoire"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src-fr-v2-10-1",
+        "revision": "d77fff7b3cf30d437d39af13a333c92a4f9e154bb96ac4b2fc5f98d148648b45",
+        "text": "Le seuil memoire de rocher reste indécis : 4 ms et 5 ms sont envisagés.",
+        "normative": true,
+        "current": true
+      }
+    ]
+  },
+  {
+    "id": "fr-v2-11",
+    "language": "fr",
+    "criteria": [
+      {
+        "service": "passage",
+        "metric": "cpu"
+      },
+      {
+        "service": "maquette",
+        "metric": "cache"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src-fr-v2-11-1",
+        "revision": "21fc080f9adfe554d9e43463ff8d4330d075cbd0f3c3f88360d6468b00986aad",
+        "text": "Sur passage, la mesure cpu doit rester au plus 40 % sans interruption pendant 4 minutes.\n",
+        "normative": true,
+        "current": true
+      },
+      {
+        "source_id": "src-fr-v2-11-2",
+        "revision": "55d4fb1ec805d153b34ad72b68b9f5a6ce30baaec9bcafc6c32cbdc8246af017",
+        "text": "Sur maquette, la mesure cache doit rester au moins 26 MiB sans interruption pendant 21 secondes.\n",
+        "normative": true,
+        "current": true
+      }
+    ]
+  },
+  {
+    "id": "fr-v2-12",
+    "language": "fr",
+    "criteria": [
+      {
+        "service": "maquette",
+        "metric": "cache"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src-fr-v2-12-1",
+        "revision": "55d4fb1ec805d153b34ad72b68b9f5a6ce30baaec9bcafc6c32cbdc8246af017",
+        "text": "Sur maquette, la mesure cache doit rester au moins 26 MiB sans interruption pendant 21 secondes.\n",
+        "normative": true,
+        "current": true
+      },
+      {
+        "source_id": "src-fr-v2-12-2",
+        "revision": "bdc7705e7dee02c39d352f158c3fe2246386645518ebeb60483f96e3c258aa65",
+        "text": "Sur maquette, la mesure cache doit rester au moins 37 MiB sans interruption pendant 21 secondes.\n",
+        "normative": true,
+        "current": true
+      }
+    ]
+  }
+]
