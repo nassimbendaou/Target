@@ -269,6 +269,67 @@ export function createPlanningView({ api, openRun }) {
     return response.json();
   }
 
+  function showProjection(schedule, preview) {
+    const zone = schedule.rule.timezone;
+    const state =
+      {
+        enabled: "Enabled · projection only",
+        paused: "Paused · hypothetical dates",
+        review_required: "Review required · hypothetical dates",
+      }[preview.state] ?? "Projection only";
+    message.textContent = `${state} · ${zone}`;
+    renderProjection(
+      projection,
+      preview.occurrences,
+      zone,
+      preview.maintenance_occurrences,
+      preview.collisions,
+    );
+    const window = get("planning-maintenance-window");
+    window.hidden = !preview.maintenance;
+    window.replaceChildren();
+    if (preview.maintenance)
+      window.append(
+        "Maintenance (UTC): ",
+        time(preview.maintenance.starts_at, "UTC", true),
+        " to ",
+        time(preview.maintenance.ends_at, "UTC", true),
+        " (end excluded).",
+      );
+    get("planning-no-projection").hidden = Boolean(preview.occurrences.length);
+  }
+
+  let peerPreviewRequest = 0;
+  async function refreshPeerProjection(schedule) {
+    const sequence = generation;
+    const request = ++peerPreviewRequest;
+    const current = () =>
+      sequence === generation && request === peerPreviewRequest;
+    try {
+      const preview = await getJson(
+        `/api/schedules/${encodeURIComponent(schedule.id)}/preview?count=5`,
+      );
+      if (current()) showProjection(schedule, preview);
+    } catch {
+      if (current())
+        message.textContent =
+          "Could not refresh the projection. Showing the previous dates; select Refresh planning to retry.";
+    }
+  }
+
+  function scheduleSignature(schedule) {
+    return schedule
+      ? [
+          schedule.id,
+          schedule.name,
+          schedule.version,
+          schedule.next_run_at,
+          schedule.last_occurrence_at,
+          schedule.pause_reason,
+        ]
+      : null;
+  }
+
   async function load() {
     const sequence = ++generation;
     loaded = false;
@@ -291,35 +352,7 @@ export function createPlanningView({ api, openRun }) {
         getJson(`${base}/journal?limit=10`),
       ]);
       if (sequence !== generation) return;
-      const zone = schedule.rule.timezone;
-      const state =
-        {
-          enabled: "Enabled · projection only",
-          paused: "Paused · hypothetical dates",
-          review_required: "Review required · hypothetical dates",
-        }[preview.state] ?? "Projection only";
-      message.textContent = `${state} · ${zone}`;
-      renderProjection(
-        projection,
-        preview.occurrences,
-        zone,
-        preview.maintenance_occurrences,
-        preview.collisions,
-      );
-      const window = get("planning-maintenance-window");
-      window.hidden = !preview.maintenance;
-      window.replaceChildren();
-      if (preview.maintenance)
-        window.append(
-          "Maintenance (UTC): ",
-          time(preview.maintenance.starts_at, "UTC", true),
-          " to ",
-          time(preview.maintenance.ends_at, "UTC", true),
-          " (end excluded).",
-        );
-      get("planning-no-projection").hidden = Boolean(
-        preview.occurrences.length,
-      );
+      showProjection(schedule, preview);
       get("planning-no-journal").hidden = Boolean(history.entries.length);
       comparison.update(schedule.id, history.entries);
       for (const entry of history.entries) {
@@ -408,25 +441,8 @@ export function createPlanningView({ api, openRun }) {
   return {
     update(items, force = false) {
       const value = select.value;
-      const key = JSON.stringify(
-        items.map(
-          ({
-            id,
-            name,
-            version,
-            next_run_at,
-            last_occurrence_at,
-            pause_reason,
-          }) => [
-            id,
-            name,
-            version,
-            next_run_at,
-            last_occurrence_at,
-            pause_reason,
-          ],
-        ),
-      );
+      const before = schedules.find(({ id }) => id === value);
+      const key = JSON.stringify(items.map(scheduleSignature));
       if (key === previous && !force) return;
       schedules = items;
       if (key !== previous) {
@@ -437,7 +453,19 @@ export function createPlanningView({ api, openRun }) {
       }
       select.disabled = !items.length;
       previous = key;
-      if (!loaded || force || key !== "[]") load();
+      const after = items.find(({ id }) => id === select.value);
+      if (
+        force ||
+        !loaded ||
+        JSON.stringify(scheduleSignature(before)) !==
+          JSON.stringify(scheduleSignature(after))
+      ) {
+        load();
+      } else if (after) {
+        // Peers can affect the collision projection, not this receipt's scope.
+        // Leave the journal mounted so an open search keeps its draft and focus.
+        refreshPeerProjection(after);
+      }
     },
     clear() {
       generation++;
