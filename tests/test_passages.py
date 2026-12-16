@@ -250,6 +250,26 @@ class PassageTests(unittest.TestCase):
         self.assertEqual(len(score.call_args.args[1]), 5)
         self.assertEqual(len(with_ranker["passages"]), 3)
         self.assertNotEqual(baseline["passages"], with_ranker["passages"])
+        score.reset_mock()
+        ask = self.start_api(Mock(score=score))
+        keyword = payload | {"keyword_only": True}
+        before = self.database.read_bytes()
+        self.assertEqual(ask(schedule, keyword), (200, baseline))
+        self.assertEqual(ask(schedule, keyword, role=None)[0], 401)
+        self.assertEqual(ask(schedule, keyword, csrf=False)[0], 403)
+        self.assertEqual(
+            ask(schedule, keyword | {"scheduled_for": iso(DUE + 1)})[0], 404
+        )
+        self.assertEqual(ask(schedule, keyword | {"job_id": job_id})[0], 400)
+        for invalid in (False, None, 1, 0, "true", [], {}):
+            with self.subTest(keyword_only=invalid):
+                self.assertEqual(
+                    ask(schedule, payload | {"keyword_only": invalid})[0], 400
+                )
+        score.assert_not_called()
+        self.assertEqual(ask(schedule, payload), (200, with_ranker))
+        score.assert_called_once()
+        self.assertEqual(self.database.read_bytes(), before)
         self.assertEqual(
             search(self.app.store, schedule["id"], payload | {"query": "échec"})[
                 "passages"

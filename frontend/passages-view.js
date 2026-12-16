@@ -21,7 +21,9 @@ export function passageStatus(mode, count) {
     ? `Ranking unavailable. Keyword matches only. ${match}`
     : mode === "lexical"
       ? `Keyword search. ${match}`
-      : match;
+      : mode === "reranked"
+        ? `Model reordered keyword matches. ${match}`
+        : `Ranking mode unavailable. ${match}`;
 }
 
 function el(tag, text = "") {
@@ -56,28 +58,49 @@ export function createPassagesView({
   const submit = el("button", "Find passages");
   submit.type = "submit";
   submit.className = "secondary-button";
+  const keywordRetry = el("button", "Retry using keywords only");
+  keywordRetry.type = "button";
+  keywordRetry.className = "secondary-button";
+  keywordRetry.hidden = true;
   const status = el("p");
   status.setAttribute("role", "status");
   const hits = el("ol");
-  form.append(label, submit);
+  form.append(label, submit, keywordRetry);
   section.append(heading, help, form, status, hits);
   let generation = 0;
+  let retryQuery = null;
   input.addEventListener("input", () => {
     generation++;
+    retryQuery = null;
+    keywordRetry.hidden = true;
+    keywordRetry.removeAttribute("aria-disabled");
     submit.disabled = false;
     status.textContent = "";
     hits.replaceChildren();
   });
-  form.addEventListener("submit", async (event) => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
+    retryQuery = null;
+    keywordRetry.hidden = true;
+    search(input.value.trim(), false);
+  });
+  keywordRetry.addEventListener("click", () => {
+    if (
+      retryQuery !== null &&
+      keywordRetry.getAttribute("aria-disabled") !== "true"
+    )
+      search(retryQuery, true);
+  });
+
+  async function search(query, keywordOnly) {
     const sequence = ++generation;
-    const query = input.value.trim();
     if (query.length < 2 || query.length > 160) {
       status.textContent = "Enter 2 to 160 characters.";
       return;
     }
     submit.disabled = true;
-    hits.replaceChildren();
+    keywordRetry.setAttribute("aria-disabled", "true");
+    if (!keywordOnly) hits.replaceChildren();
     status.textContent = "Searching receipt evidence…";
     try {
       const response = await api(
@@ -85,16 +108,30 @@ export function createPassagesView({
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ scheduled_for: entry.scheduled_for, query }),
+          body: JSON.stringify({
+            scheduled_for: entry.scheduled_for,
+            query,
+            ...(keywordOnly ? { keyword_only: true } : {}),
+          }),
         },
       );
       if (!response.ok) throw new Error("Search unavailable");
       const { mode, passages } = await response.json();
       if (sequence !== generation || !section.isConnected) return;
+      if (
+        !["lexical", "lexical_fallback", "reranked"].includes(mode) ||
+        (keywordOnly && mode !== "lexical")
+      )
+        throw new Error("Unexpected ranking mode");
       const visible = passages
         .map((passage) => [passage, passageSource(passage, entry.job_id)])
         .filter(([, source]) => source)
         .slice(0, 3);
+      // Move focus before hiding a control used by keyboard operators.
+      if (keywordOnly && document.activeElement === keywordRetry) input.focus();
+      retryQuery = mode === "reranked" ? query : null;
+      keywordRetry.hidden = retryQuery === null;
+      hits.replaceChildren();
       for (const [passage, source] of visible) {
         const item = el("li");
         const jump = el(
@@ -122,10 +159,15 @@ export function createPassagesView({
       status.textContent = passageStatus(mode, visible.length);
     } catch {
       if (sequence === generation && section.isConnected)
-        status.textContent = "Passage search unavailable. Try again.";
+        status.textContent = keywordOnly
+          ? "Keyword retry unavailable. The previous suggestions are unchanged."
+          : "Passage search unavailable. Try again.";
     } finally {
-      if (sequence === generation) submit.disabled = false;
+      if (sequence === generation && section.isConnected) {
+        submit.disabled = false;
+        keywordRetry.removeAttribute("aria-disabled");
+      }
     }
-  });
+  }
   return section;
 }
