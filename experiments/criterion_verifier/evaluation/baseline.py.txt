@@ -1,0 +1,22 @@
+"""Adapter for canonical phase 1 only: no candidates from any prose source."""
+import json
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(sys.argv[1])))
+from verifier import THRESHOLD, evaluate
+
+with open(sys.argv[2], encoding="utf-8") as f:
+    tickets=json.load(f)
+pred=[]
+for t in tickets:
+    criterion=t["criterion_id"]
+    candidates=[]
+    for source in t["sources"]:
+        text=source["text"]
+        literal=text[:-1] if text.endswith("\n") else text
+        match=THRESHOLD.fullmatch(literal)
+        if match and match[1]==criterion:
+            candidates.append(dict(criterion_id=criterion,source_id=source["source_id"],revision=source["revision"],start=0,end=len(literal.encode("utf-8")),literal=literal))
+    result=evaluate(dict(criteria=[criterion],sources=t["sources"],candidates=candidates))["criteria"][0]
+    pred.append(dict(id=t["id"],**result))
+print(json.dumps(pred,ensure_ascii=False,indent=2))

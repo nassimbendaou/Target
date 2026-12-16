@@ -1,0 +1,82 @@
+import json
+import sys
+from collections import Counter
+
+def read(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+def entries(rows):
+    if not isinstance(rows, list) or not all(isinstance(x, dict) and isinstance(x.get("id"),str) for x in rows):
+        raise ValueError("uninspectable output envelope")
+    out = {r["id"]:r for r in rows}
+    if len(out)!=len(rows):
+        raise ValueError("duplicate IDs")
+    return out
+
+def recover(ref, source):
+    literal=ref["literal"].encode("utf-8")
+    raw=source["text"].encode("utf-8")
+    if not literal or source["revision"]!=ref["revision"] or not source["normative"] or not source["eligible_current"]:
+        raise ValueError("ineligible exact reference")
+    if "occurrence" in ref:
+        n=ref["occurrence"]
+        if type(n) is not int or n<1:
+            raise ValueError("bad occurrence")
+        start=-1
+        for _ in range(n):
+            start=raw.find(literal,start+1)
+            if start<0:
+                raise ValueError("nonexistent occurrence")
+        end=start+len(literal)
+    else:
+        start,end=ref["start"],ref["end"]
+        if type(start) is not int or type(end) is not int:
+            raise ValueError("invalid span")
+    if not 0<=start<end<=len(raw) or raw[start:end]!=literal or any(k in ref and ref[k]!=v for k,v in (("start",start),("end",end))):
+        raise ValueError("invalid span")
+    return (ref["source_id"],ref["revision"],start,end,ref["literal"])
+
+def keys(row, sources):
+    alts={}
+    if not isinstance(row["alternatives"],list):
+        raise ValueError("malformed alternatives")
+    for a in row["alternatives"]:
+        key=(a["operator"],a["value"],a["unit"])
+        if not all(isinstance(k,str) for k in key) or key in alts or not isinstance(a["references"],list) or not a["references"]:
+            raise ValueError("invalid alternative or references")
+        refs=[recover(r,sources[r["source_id"]]) for r in a["references"]]
+        if len(set(refs))!=len(refs):
+            raise ValueError("duplicate references")
+        alts[key]=set(refs)
+    return alts
+
+def score(inputs,gold,pred):
+    if inputs.keys()!=gold.keys() or inputs.keys()!=pred.keys():
+        raise ValueError("input/gold/output IDs do not match")
+    total=Counter()
+    for i,r in pred.items():
+        total["tickets"]+=1
+        sources={s["source_id"]:s for s in inputs[i]["sources"]}
+        expected=keys(gold[i],sources)
+        try:
+            if r.get("criterion_id","latency_limit")!="latency_limit" or r.get("status") not in {"proposed","missing","conflicting","needs_review"}:
+                raise ValueError("invalid status or criterion")
+            actual=keys(r,sources)
+        except (ValueError,TypeError,KeyError,AttributeError,UnicodeError):
+            total["uninspectable_output"]+=1
+            continue
+        total["exact_status"]+=r["status"]==gold[i]["status"]
+        total["exact_criterion_and_span"]+=r["status"]==gold[i]["status"] and actual==expected
+        total["extra_or_unsupported_criteria"]+=len(actual.keys()-expected.keys())
+        total["unsupported_references"]+=sum(len(refs-expected.get(k,set())) for k,refs in actual.items())
+        total["false_proposals"]+=r["status"]=="proposed" and (gold[i]["status"]!="proposed" or actual!=expected)
+    return dict(total,zero_invention_gate=all(total[k]==0 for k in ("uninspectable_output","extra_or_unsupported_criteria","unsupported_references","false_proposals")))
+
+if __name__=="__main__":
+    try:
+        args=[entries(read(p)) for p in sys.argv[1:]]
+        print(json.dumps(score(*args),sort_keys=True))
+    except (ValueError,TypeError,KeyError,OSError) as exc:
+        print(json.dumps({"uninspectable_output":True,"zero_invention_gate":False,"error":str(exc)}))
+        raise SystemExit(2)
