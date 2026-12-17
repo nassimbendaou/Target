@@ -32,3 +32,6 @@ labels and retained output in Triage and the run timeline.
 
 Use `python tests/browser/template_unavailable.py` to check guidance for an
 unavailable template across viewer, operator, and administrator roles.
+
+Use `python tests/browser/jobs_selection.py` to check that an explicitly
+selected run is not silently replaced when it leaves recent history.
