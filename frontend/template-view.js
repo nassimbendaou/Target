@@ -76,6 +76,7 @@ export function createTemplateView({
         const card = node("article", "", "panel template-card");
         card.dataset.templateId = template.id;
         const isCustom = template.kind === "custom";
+        const canEdit = isCustom && canManage();
         const type = node(
           "p",
           isCustom ? "CUSTOM" : "BUILT-IN",
@@ -124,7 +125,9 @@ export function createTemplateView({
           card.append(
             node(
               "p",
-              "Inputs are no longer approved. Edit the template before running it.",
+              isCustom && !canEdit
+                ? "Inputs are no longer approved. An administrator must review them before this template can run."
+                : "Inputs are no longer approved. Edit the template before running it.",
               "template-unavailable",
             ),
           );
@@ -138,7 +141,7 @@ export function createTemplateView({
         run.disabled = !template.available || !canRun();
         run.addEventListener("click", () => launch(template.id));
         actions.append(run);
-        if (isCustom && canManage()) {
+        if (canEdit) {
           const edit = node("button", "Edit", "secondary-button");
           edit.type = "button";
           edit.prepend(icon("edit"));
