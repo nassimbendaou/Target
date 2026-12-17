@@ -252,7 +252,7 @@ function renderDetails() {
     succeeded: "Run succeeded",
     failed: "Run failed",
     timed_out: "Execution timed out",
-    interrupted: "Interrupted run detected at API startup",
+    interrupted: "Run interruption recorded",
   };
   const events = job.events || [];
   document.querySelector("#timeline-empty").hidden = events.length > 0;

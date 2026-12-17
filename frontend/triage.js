@@ -7,7 +7,7 @@ const reasons = {
   },
   interrupted: {
     label: "Interrupted",
-    hint: "Target detected an unfinished run at restart. Check the timeline for what was recorded.",
+    hint: "Target recorded an interruption before a normal completion was captured. Check the timeline and retained output for details.",
   },
   no_start: {
     label: "No recorded start",

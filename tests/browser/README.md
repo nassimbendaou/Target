@@ -26,3 +26,6 @@ load, a stale snapshot, and a confirmed zero failures on desktop and mobile.
 
 Use `python tests/browser/template_schedule_impact.py` to check the notice
 before saving changed execution inputs in the template editor.
+
+Use `python tests/browser/interruption_labels.py` to check the interruption
+labels and retained output in Triage and the run timeline.
