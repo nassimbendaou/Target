@@ -9,6 +9,7 @@ const groupBy = get("template-group-by");
 const errorLabel = get("editor-error");
 const fields = get("editor-fields");
 const confirmation = get("template-archive-confirmation");
+const scheduleImpact = get("template-schedule-impact");
 const field = (name) => form.elements.namedItem(name);
 
 function node(tag, content, className = "") {
@@ -174,8 +175,34 @@ export function createTemplateView({
     );
   }
 
+  function showScheduleImpact() {
+    const values = [
+      field("playbook_id").value,
+      field("inventory_id").value,
+      field("target_group").value,
+    ];
+    const saved = editing && [
+      editing.playbook_id,
+      editing.inventory.id,
+      editing.target_group,
+    ];
+    const changed = Boolean(
+      saved &&
+      !revealingArchive &&
+      values.every(Boolean) &&
+      values.some((value, index) => value !== saved[index]),
+    );
+    const message = changed
+      ? "If this template has linked schedules, saving will pause future launches until you review and re-enable them. Queued and running jobs are unchanged."
+      : "";
+    if (scheduleImpact.textContent !== message)
+      scheduleImpact.textContent = message;
+    scheduleImpact.hidden = !changed;
+  }
+
   function archiveView(reveal) {
     revealingArchive = reveal;
+    showScheduleImpact();
     confirmation.hidden = !reveal;
     get("template-save").hidden = reveal;
     get("template-archive").hidden = !editing || reveal;
@@ -315,6 +342,7 @@ export function createTemplateView({
     ])
       field(key).value = "";
     get("template-group-options").replaceChildren();
+    showScheduleImpact();
     notice("editor-error", "");
     notice("template-notice", "");
     catalog = null;
@@ -323,7 +351,12 @@ export function createTemplateView({
 
   starter.addEventListener("click", () => open());
   groupBy.addEventListener("change", () => render());
-  field("inventory_id").addEventListener("change", () => setTarget());
+  field("inventory_id").addEventListener("change", () => {
+    setTarget();
+    showScheduleImpact();
+  });
+  for (const name of ["playbook_id", "target_group"])
+    field(name).addEventListener("change", showScheduleImpact);
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!revealingArchive) save();
