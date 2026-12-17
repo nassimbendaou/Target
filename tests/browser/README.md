@@ -23,3 +23,6 @@ lifecycle panel in mocked Chromium on desktop and mobile.
 
 Use `python tests/browser/triage_history.py` to distinguish a failed history
 load, a stale snapshot, and a confirmed zero failures on desktop and mobile.
+
+Use `python tests/browser/template_schedule_impact.py` to check the notice
+before saving changed execution inputs in the template editor.
