@@ -86,12 +86,11 @@ with sync_playwright() as p:
         tables = page.locator("#jobs-body").locator("..")
         headers = tables.locator("thead th").all_text_contents()
         idx = headers.index("Started")
-        formatted = lambda s: page.evaluate(
+        formatted_start = page.evaluate(
             "(s)=>new Date(s).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})",
-            s,
+            started,
         )
-        expected = ["Start not recorded"] * 2
-        expected.append(formatted(started))
+        expected = ["Start not recorded", "Start not recorded", formatted_start]
         for fixture, value in zip(rows, expected):
             row = tables.locator("tbody tr").filter(has_text=fixture["id"])
             row.wait_for()
