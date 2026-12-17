@@ -424,7 +424,9 @@ function render() {
       const state = document.createElement("td");
       state.append(statusPill(job.status));
       const started = document.createElement("td");
-      started.textContent = date(job.started_at || job.created_at);
+      started.textContent = job.started_at
+        ? date(job.started_at)
+        : "Start not recorded";
       const elapsed = document.createElement("td");
       elapsed.textContent = duration(job);
       row.append(name, state, started, elapsed);
