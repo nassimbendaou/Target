@@ -33,6 +33,7 @@ let launchPending = false;
 let cancelPending = false;
 let session = null;
 let historyState = "loading";
+let hasHistorySnapshot = false;
 let historyRequest = 0;
 let loadingHistory = false;
 let inspectOnReturn = null;
@@ -53,9 +54,10 @@ function updateSession(value) {
     loadingHistory = false;
     inspectOnReturn = null;
     historyState = "signed-out";
+    hasHistorySnapshot = false;
     jobs = [];
     updateComparison(jobs, historyState);
-    triageView.render(jobs, historyState);
+    triageView.render(jobs, historyState, hasHistorySnapshot);
     for (const field of elements.detailContent.querySelectorAll(
       "dd, #detail-name, #detail-status, #run-timeline, #detail-output",
     )) {
@@ -112,7 +114,8 @@ function showView(focus = false) {
   document.querySelector("#current-section").textContent = label;
   document.title = `${label} · Target`;
   if (view === "compare" && session) updateComparison(jobs, historyState);
-  if (view === "triage" && session) triageView.render(jobs, historyState);
+  if (view === "triage" && session)
+    triageView.render(jobs, historyState, hasHistorySnapshot);
   if (view === "schedules" && session) schedulesView.refresh().catch(() => {});
   if (focus && session) {
     if (view === "jobs" && inspectOnReturn) {
@@ -439,7 +442,7 @@ function render() {
   if (location.hash === "#compare" && session)
     updateComparison(jobs, historyState);
   if (location.hash === "#triage" && session)
-    triageView.render(jobs, historyState);
+    triageView.render(jobs, historyState, hasHistorySnapshot);
 }
 
 async function loadJobs() {
@@ -455,6 +458,7 @@ async function loadJobs() {
     const history = await response.json();
     if (request !== historyRequest || !session) return;
     historyState = "ready";
+    hasHistorySnapshot = true;
     jobs = history;
     updateFilters();
     if (selectedId && !jobs.some((job) => job.id === selectedId))
@@ -466,7 +470,7 @@ async function loadJobs() {
     if (request !== historyRequest || !session) return;
     historyState = "error";
     updateComparison([], historyState);
-    triageView.render(jobs, historyState);
+    triageView.render(jobs, historyState, hasHistorySnapshot);
     if (location.hash !== "#triage")
       showNotice(
         `Could not load jobs. ${error.message}`,
@@ -579,7 +583,7 @@ async function initialize() {
       historyState = "error";
       render();
       updateComparison([], historyState);
-      triageView.render(jobs, historyState);
+      triageView.render(jobs, historyState, hasHistorySnapshot);
     }
     showNotice(
       `Could not load workflows and inventory. ${error.message}`,

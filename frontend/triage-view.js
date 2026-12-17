@@ -99,6 +99,7 @@ function card(row, inspect, compare) {
 export function createTriageView({ inspect, compare, refresh }) {
   let rows = [];
   let state = "loading";
+  let hasSnapshot = false;
   let printed;
 
   filter.add(new Option("All reasons", ""));
@@ -108,28 +109,38 @@ export function createTriageView({ inspect, compare, refresh }) {
   function draw() {
     const status = get("triage-status");
     const unavailable = state === "loading" || state === "signed-out";
+    const stale = state === "error";
+    const countsUnavailable = unavailable || stale;
     const visible = rows.filter(
       (row) => !filter.value || row.reason.kind === filter.value,
     );
-    const signature = JSON.stringify([state, filter.value, rows]);
+    const signature = JSON.stringify([state, hasSnapshot, filter.value, rows]);
     if (printed === signature) return;
     printed = signature;
     filter.disabled = rows.length === 0;
-    get("triage-count").textContent = unavailable ? "—" : String(rows.length);
-    get("triage-timed-out").textContent = unavailable
+    get("triage-count").textContent = countsUnavailable
+      ? "—"
+      : String(rows.length);
+    get("triage-timed-out").textContent = countsUnavailable
       ? "—"
       : String(rows.filter((row) => row.reason.kind === "timeout").length);
-    get("triage-with-baseline").textContent = unavailable
+    get("triage-with-baseline").textContent = countsUnavailable
       ? "—"
       : String(rows.filter((row) => row.baselineId).length);
-    status.hidden = state !== "error";
-    status.textContent = rows.length
-      ? "Could not refresh history. Showing the last loaded failures."
-      : "Could not load history. Refresh runs to try again.";
+    status.hidden = !stale;
+    status.textContent = !hasSnapshot
+      ? "Could not load history. Refresh runs to try again."
+      : rows.length
+        ? "Could not refresh history. Showing the last loaded failures."
+        : "Could not refresh history. The last loaded history contained no failures.";
     const label = get("triage-visible-count");
-    label.textContent = unavailable
-      ? "Loading recent runs…"
-      : `${visible.length} of ${rows.length} ${rows.length === 1 ? "failure" : "failures"}`;
+    const total = `${visible.length} of ${rows.length} ${rows.length === 1 ? "failure" : "failures"}`;
+    if (unavailable) label.textContent = "Loading recent runs…";
+    else if (!stale) label.textContent = total;
+    else if (!hasSnapshot) label.textContent = "History unavailable";
+    else if (!rows.length)
+      label.textContent = "No failures in last loaded history";
+    else label.textContent = `${total} in last loaded history`;
     list.replaceChildren(...visible.map((row) => card(row, inspect, compare)));
     list.hidden = !visible.length;
     const empty = get("triage-empty");
@@ -157,9 +168,10 @@ export function createTriageView({ inspect, compare, refresh }) {
   });
 
   return {
-    render(jobs, historyState) {
+    render(jobs, historyState, snapshotAvailable) {
       rows = historyState === "signed-out" ? [] : failureRows(jobs);
       state = historyState;
+      hasSnapshot = snapshotAvailable;
       if (state === "signed-out") filter.value = "";
       draw();
     },
