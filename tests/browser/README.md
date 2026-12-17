@@ -29,3 +29,6 @@ before saving changed execution inputs in the template editor.
 
 Use `python tests/browser/interruption_labels.py` to check the interruption
 labels and retained output in Triage and the run timeline.
+
+Use `python tests/browser/template_unavailable.py` to check guidance for an
+unavailable template across viewer, operator, and administrator roles.
