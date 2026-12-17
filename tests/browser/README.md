@@ -35,3 +35,7 @@ unavailable template across viewer, operator, and administrator roles.
 
 Use `python tests/browser/jobs_selection.py` to check that an explicitly
 selected run is not silently replaced when it leaves recent history.
+
+Use `python tests/browser/jobs_started.py` to check that the Jobs Started column
+shows a timestamp only when a start was recorded, on desktop and mobile. Set
+`TARGET_TEST_SCREENSHOTS` to an existing directory to save optional captures.
