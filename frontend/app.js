@@ -27,6 +27,7 @@ const elements = {
 
 let jobs = [];
 let selectedId = null;
+let selectionMode = "implicit";
 let displayedId = null;
 let catalog = null;
 let launchPending = false;
@@ -37,6 +38,11 @@ let hasHistorySnapshot = false;
 let historyRequest = 0;
 let loadingHistory = false;
 let inspectOnReturn = null;
+
+function selectRun(id) {
+  selectedId = id;
+  selectionMode = "explicit";
+}
 
 function updateSession(value) {
   session = value;
@@ -72,6 +78,7 @@ function updateSession(value) {
     );
     updateFilters();
     selectedId = null;
+    selectionMode = "implicit";
   }
   showView();
   render();
@@ -242,6 +249,12 @@ function renderDetails() {
     !job || ["queued", "running", "cancelling"].includes(job.status);
   elements.detailEmpty.hidden = Boolean(job);
   elements.detailContent.hidden = !job;
+  const emptyMessage =
+    selectionMode === "missing"
+      ? "The selected run is no longer in recent history. Select a run to inspect its output."
+      : "Select a run to inspect its output.";
+  if (elements.detailEmpty.textContent.trim() !== emptyMessage)
+    elements.detailEmpty.textContent = emptyMessage;
   if (!job) return;
 
   const eventLabels = {
@@ -400,7 +413,7 @@ function render() {
         `Inspect ${job.template.name} run ${job.id}`,
       );
       button.addEventListener("click", () => {
-        selectedId = job.id;
+        selectRun(job.id);
         render();
         focusInspector();
       });
@@ -461,9 +474,12 @@ async function loadJobs() {
     hasHistorySnapshot = true;
     jobs = history;
     updateFilters();
-    if (selectedId && !jobs.some((job) => job.id === selectedId))
+    if (selectedId && !jobs.some((job) => job.id === selectedId)) {
       selectedId = null;
-    if (!selectedId && jobs.length) selectedId = jobs[0].id;
+      if (selectionMode === "explicit") selectionMode = "missing";
+    }
+    if (selectionMode === "implicit" && !selectedId && jobs.length)
+      selectedId = jobs[0].id;
     showNotice("", false, elements.historyNotice);
     render();
   } catch (error) {
@@ -501,7 +517,7 @@ async function launch(templateId) {
     if (!response.ok)
       throw new Error(result.error || `Server returned ${response.status}`);
     if (session !== actionSession) return;
-    selectedId = result.id;
+    selectRun(result.id);
     await loadJobs();
   } catch (error) {
     if (session === actionSession)
@@ -555,7 +571,7 @@ document
   .addEventListener("click", () => compareFrom(selectedId));
 for (const side of ["baseline", "candidate"]) {
   document.querySelector(`#inspect-${side}`).addEventListener("click", () => {
-    selectedId = document.querySelector(`#${side}-run`).value;
+    selectRun(document.querySelector(`#${side}-run`).value);
     inspectOnReturn = "detail";
     location.hash = "jobs";
     render();
@@ -611,7 +627,7 @@ function inspectFromTriage(jobId, target) {
     elements.groupFilter.value = "";
     elements.templateFilter.value = "";
   }
-  selectedId = jobId;
+  selectRun(jobId);
   inspectOnReturn = target;
   location.hash = "jobs";
   render();
