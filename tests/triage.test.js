@@ -40,11 +40,11 @@ test("only failed and timed-out jobs enter Triage, newest first", () => {
 
 test("only recorded metadata supplies reasons; do not infer a root cause", () => {
   assert.equal(failureReason(job("x", "timed_out")).kind, "timeout");
-  assert.equal(
-    failureReason(job("x", "failed", { events: [{ event: "interrupted" }] }))
-      .kind,
-    "interrupted",
+  const interrupted = failureReason(
+    job("x", "failed", { events: [{ event: "interrupted" }] }),
   );
+  assert.equal(interrupted.kind, "interrupted");
+  assert.doesNotMatch(interrupted.hint, /startup|restart|shutdown/i);
   assert.equal(
     failureReason(job("x", "failed", { started_at: null })).label,
     "No recorded start",
