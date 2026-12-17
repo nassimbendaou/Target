@@ -20,3 +20,6 @@ a peer update refreshes collisions without clearing the selected receipt draft.
 
 Use `python tests/browser/compare_lifecycle.py` to check Compare's recorded
 lifecycle panel in mocked Chromium on desktop and mobile.
+
+Use `python tests/browser/triage_history.py` to distinguish a failed history
+load, a stale snapshot, and a confirmed zero failures on desktop and mobile.
