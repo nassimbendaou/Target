@@ -161,13 +161,20 @@ with sync_playwright() as pw:
     receipt = page.locator("details.planning-receipt").first
     summary = receipt.locator("summary")
     start = receipt.get_by_role("button", name="Check recorded start")
-    status = receipt.locator(":scope > p[role=status]")
+    status = receipt.locator(".receipt-start-evidence [role=status]")
     expect(summary).to_be_visible()
     assert not proof_calls
     summary.focus()
     page.keyboard.press("Enter")
     page.keyboard.press("Tab")
     expect(start).to_be_focused()
+    assert start.bounding_box()["height"] >= 44
+    assert (
+        start.evaluate("(button) => getComputedStyle(button).outlineStyle") == "solid"
+    )
+    timeline = receipt.get_by_role("button", name="View run timeline")
+    assert timeline.bounding_box()["height"] >= 44
+    assert receipt.evaluate("(row) => row.scrollWidth <= row.clientWidth")
     before = len(requests)
     page.keyboard.press("Enter")
     expect(status).to_have_text("Start recorded · Event #41")
