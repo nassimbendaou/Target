@@ -536,14 +536,12 @@ export function createPlanningView({ api, openRun }) {
                   : "No linked snapshot",
               ),
         );
-        row("Captured input revision · SHA-256", digest);
-        receipt.append(summary, facts);
         if (entry.decision === "enqueued" && entry.job_id) {
           const checkStart = node("button", "Check recorded start");
           checkStart.type = "button";
-          checkStart.className = "text-button";
+          checkStart.className = "text-button receipt-start-check";
           const startStatus = node("p", "");
-          startStatus.className = "planning-note";
+          startStatus.className = "receipt-start-status";
           startStatus.setAttribute("role", "status");
           let request = 0;
           let busy = false;
@@ -597,15 +595,20 @@ export function createPlanningView({ api, openRun }) {
               }
             }
           });
-          receipt.append(checkStart, startStatus);
+          const startEvidence = node("dd", "");
+          startEvidence.className = "receipt-start-evidence";
+          startEvidence.append(checkStart, startStatus);
+          row("Recorded start evidence", startEvidence);
         }
+        row("Captured input revision · SHA-256", digest);
+        receipt.append(summary, facts);
         if (
           entry.job_id &&
           Object.hasOwn(runStates, entry.receipt?.job_status)
         ) {
           const inspect = node("button", "View run timeline");
           inspect.type = "button";
-          inspect.className = "text-button";
+          inspect.className = "text-button receipt-timeline-link";
           inspect.addEventListener("click", async () => {
             if (!(await openRun(entry.job_id)) && sequence === generation)
               message.textContent = "The linked run is unavailable.";

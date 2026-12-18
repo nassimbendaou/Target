@@ -514,6 +514,36 @@
 .planning-receipt dd:last-child {
   margin-bottom: 0;
 }
+.planning-receipt .receipt-start-evidence {
+  display: grid;
+  justify-items: start;
+  min-inline-size: 0;
+  margin-block-end: 10px;
+}
+.receipt-start-check,
+.receipt-timeline-link {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  text-align: start;
+  white-space: normal;
+}
+.receipt-start-check {
+  padding-inline: 8px;
+}
+.receipt-start-check:focus-visible,
+.receipt-timeline-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.receipt-start-status {
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.receipt-start-status:not(:empty) {
+  margin-block-start: 5px;
+}
 @media (max-width: 660px) {
   .planning-receipt summary {
     min-height: 44px;
