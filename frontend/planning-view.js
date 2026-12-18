@@ -21,12 +21,12 @@ const decisions = {
 };
 
 export function describeDecision(decision) {
-  return (
-    decisions[decision] ?? [
-      "Decision unavailable",
-      "No explanation is available for this entry.",
-    ]
-  );
+  if (typeof decision === "string" && Object.hasOwn(decisions, decision))
+    return decisions[decision];
+  return [
+    "Decision unavailable",
+    "No explanation is available for this entry.",
+  ];
 }
 
 export function projectedDates(values) {
@@ -53,7 +53,7 @@ export function describeReceipt(entry) {
       ? entry.decision === "enqueued"
         ? "Linked run unavailable"
         : "No run linked"
-      : Object.hasOwn(runStates, status)
+      : typeof status === "string" && Object.hasOwn(runStates, status)
         ? runStates[status]
         : "State unavailable",
     revision:
@@ -153,14 +153,133 @@ export function renderProjection(
   );
 }
 
+const reviewFields = [
+  [
+    "decision",
+    "Recorded decision",
+    (entry) => describeDecision(entry.decision)[0],
+  ],
+  [
+    "revision",
+    "Captured input fingerprint · SHA-256",
+    (entry) =>
+      describeReceipt(entry).revision ?? "Captured fingerprint unavailable",
+  ],
+  [
+    "state",
+    "Linked run · current state",
+    (entry) => describeReceipt(entry).status,
+  ],
+];
+
+function hasReviewField(entry, key) {
+  if (key === "decision")
+    return (
+      typeof entry.decision === "string" &&
+      Object.hasOwn(decisions, entry.decision)
+    );
+  if (key === "revision") return Boolean(describeReceipt(entry).revision);
+  return (
+    Boolean(entry.job_id) &&
+    typeof entry.receipt?.job_status === "string" &&
+    Object.hasOwn(runStates, entry.receipt.job_status)
+  );
+}
+
 function createReceiptComparison(get) {
   const selectorA = get("receipt-compare-a");
   const selectorB = get("receipt-compare-b");
   const reset = get("receipt-compare-reset");
   const recap = get("receipt-compare-recap");
   const cards = get("receipt-compare-cards");
+  const reviewPanel = node("div", "");
+  cards.after(reviewPanel);
   let source = null;
   let entries = new Map();
+  let activePair = "";
+  let marked = [];
+
+  function review(left, right) {
+    const section = node("section", "");
+    section.className = "receipt-compare-card receipt-review-path";
+    const choices = node("fieldset", "");
+    choices.className = "receipt-review-choices";
+    const instructions = node(
+      "p",
+      "Mark the fields in the order you want to review them.",
+    );
+    instructions.id = "receipt-review-instructions";
+    instructions.className = "planning-note";
+    choices.setAttribute("aria-describedby", instructions.id);
+    choices.append(node("legend", "Mark evidence in Receipt A"), instructions);
+    const replay = node("button", "Replay on Receipt B");
+    replay.type = "button";
+    replay.className = "text-button";
+    const feedback = node("p", "No review replayed.");
+    feedback.setAttribute("role", "status");
+    const result = node("ol", "");
+    result.className = "receipt-review-result";
+    const controls = [];
+    function sync() {
+      replay.disabled = !marked.length;
+      for (const [key, order] of controls) {
+        const position = marked.indexOf(key);
+        order.textContent = position < 0 ? "" : ` · Step ${position + 1}`;
+      }
+    }
+    for (const [key, label] of reviewFields) {
+      if (!hasReviewField(left, key)) continue;
+      const group = node("div", "");
+      group.className = "receipt-review-choice";
+      const field = node("label", "");
+      const checkbox = node("input", "");
+      checkbox.type = "checkbox";
+      checkbox.checked = marked.includes(key);
+      const order = node("span", "");
+      order.className = "receipt-review-step";
+      order.id = `receipt-review-order-${key}`;
+      checkbox.setAttribute(
+        "aria-describedby",
+        `${instructions.id} ${order.id}`,
+      );
+      controls.push([key, order]);
+      checkbox.addEventListener("change", () => {
+        marked = checkbox.checked
+          ? [...marked, key]
+          : marked.filter((id) => id !== key);
+        result.replaceChildren();
+        feedback.textContent =
+          "Selection updated. Replay to refresh the review.";
+        sync();
+      });
+      field.append(checkbox, " ", label);
+      group.append(field, order);
+      choices.append(group);
+    }
+    if (!controls.length)
+      choices.append(node("p", "No available evidence to mark."));
+    replay.addEventListener("click", () => {
+      if (!marked.length) return;
+      result.replaceChildren(
+        ...marked.map((key) => {
+          const [, label, valueFor] = reviewFields.find(([id]) => id === key);
+          const item = node("li", "");
+          item.append(node("strong", label), ": ", valueFor(right));
+          return item;
+        }),
+      );
+      feedback.textContent = `${marked.length} review ${marked.length === 1 ? "step" : "steps"} replayed on Receipt B.`;
+    });
+    sync();
+    section.append(
+      node("h4", "Review path"),
+      choices,
+      replay,
+      feedback,
+      result,
+    );
+    return section;
+  }
 
   function card(entry, label) {
     const section = node("section", "");
@@ -199,12 +318,20 @@ function createReceiptComparison(get) {
       for (const option of select.options)
         option.disabled = Boolean(
           option.value &&
-          option.value === other.value &&
-          option.value !== select.value,
+            option.value === other.value &&
+            option.value !== select.value,
         );
     }
+    const pair =
+      left && right && left !== right
+        ? JSON.stringify([source, selectorA.value, selectorB.value])
+        : "";
+    if (!pair || pair !== activePair) marked = [];
+    activePair = pair;
+    if (left) marked = marked.filter((key) => hasReviewField(left, key));
     reset.disabled = !left && !right;
     cards.replaceChildren();
+    reviewPanel.replaceChildren();
     if (entries.size < 2) {
       recap.textContent = "Two recorded occurrences are needed to compare.";
     } else if (!left || !right || left === right) {
@@ -212,6 +339,7 @@ function createReceiptComparison(get) {
     } else {
       recap.textContent = `Captured fingerprints: ${compareReceiptFingerprints(left, right)}.`;
       cards.append(card(left, "Receipt A"), card(right, "Receipt B"));
+      reviewPanel.append(review(left, right));
     }
   }
 
@@ -262,6 +390,7 @@ export function createPlanningView({ api, openRun }) {
   let generation = 0;
   let previous = "";
   let loaded = false;
+  let comparisonSchedule = null;
 
   async function getJson(path) {
     const response = await api(path);
@@ -334,6 +463,10 @@ export function createPlanningView({ api, openRun }) {
     const sequence = ++generation;
     loaded = false;
     const schedule = schedules.find(({ id }) => id === select.value);
+    if (comparisonSchedule !== (schedule?.id ?? null)) {
+      comparisonSchedule = schedule?.id ?? null;
+      comparison.update(comparisonSchedule, []);
+    }
     content.hidden = true;
     projection.replaceChildren();
     journal.replaceChildren();
@@ -471,6 +604,7 @@ export function createPlanningView({ api, openRun }) {
       generation++;
       schedules = [];
       comparison.update(null, []);
+      comparisonSchedule = null;
       previous = "";
       loaded = false;
       select.replaceChildren();

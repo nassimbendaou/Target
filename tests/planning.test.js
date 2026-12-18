@@ -26,6 +26,14 @@ test("queued does not mean success; missed decisions have distinct explanations"
   assert.equal(describeDecision("new status")[0], "Decision unavailable");
 });
 
+test("unknown decision names do not resolve inherited object properties", () => {
+  for (const decision of ["constructor", "__proto__", "toString", ["enqueued"]])
+    assert.deepEqual(describeDecision(decision), [
+      "Decision unavailable",
+      "No explanation is available for this entry.",
+    ]);
+});
+
 test("maintenance annotates but never hides projected dates and cannot add dates", () => {
   const ordinary = "2026-03-23T09:00:00+00:00";
   const blocked = "2026-03-24T09:00:00+00:00";
@@ -80,6 +88,17 @@ test("receipt keeps current linked-run state and valid snapshot digest distinct"
       receipt: { job_status: "bad", snapshot_revision: "secret" },
     }),
     { status: "State unavailable", revision: null },
+  );
+});
+
+test("array status is not a recorded linked-run result", () => {
+  assert.equal(
+    describeReceipt({
+      decision: "enqueued",
+      job_id: "job-id",
+      receipt: { job_status: ["succeeded"] },
+    }).status,
+    "State unavailable",
   );
 });
 
