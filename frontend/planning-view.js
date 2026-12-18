@@ -318,8 +318,8 @@ function createReceiptComparison(get) {
       for (const option of select.options)
         option.disabled = Boolean(
           option.value &&
-            option.value === other.value &&
-            option.value !== select.value,
+          option.value === other.value &&
+          option.value !== select.value,
         );
     }
     const pair =
