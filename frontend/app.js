@@ -85,16 +85,28 @@ function updateSession(value) {
 }
 
 async function api(url, options = {}) {
+  const { acceptResponse, readScopedJson, ...fetchOptions } = options;
+  const requestSession = session;
   const response = await fetch(url, {
-    ...options,
+    ...fetchOptions,
     headers: { "X-CSRF-Token": session?.csrf || "", ...options.headers },
     cache: "no-store",
   });
+  const assertCurrent = () => {
+    if (acceptResponse && (session !== requestSession || !acceptResponse())) {
+      throw new Error("Request context changed.");
+    }
+  };
+  assertCurrent();
   if (response.status === 401) {
     updateSession(null);
     throw new Error("Session expired. Sign in again.");
   }
-  return response;
+  if (!readScopedJson) return response;
+  if (!response.ok) throw new Error("Could not check the recorded start.");
+  const data = await response.json();
+  assertCurrent();
+  return data;
 }
 
 function showView(focus = false) {
