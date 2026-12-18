@@ -649,6 +649,44 @@ class ScheduleStore:
                 return preview
             return self._with_collisions(db, preview, instant, schedule_id)
 
+    def occurrence_start(self, schedule_id, scheduled_for):
+        """Return at most one stored start ID for this exact occurrence."""
+        if len(scheduled_for) != 25 or not scheduled_for.endswith("+00:00"):
+            raise ValueError("Invalid occurrence")
+        try:
+            due = int(datetime.fromisoformat(scheduled_for).timestamp())
+            if iso(due) != scheduled_for:
+                raise ValueError("Invalid occurrence")
+        except (OverflowError, OSError, ValueError):
+            raise ValueError("Invalid occurrence") from None
+        with self.store.connect() as db:
+            db.execute("BEGIN")
+            if (
+                db.execute(
+                    "SELECT 1 FROM schedules WHERE id = ?", (schedule_id,)
+                ).fetchone()
+                is None
+            ):
+                raise KeyError(schedule_id)
+            linked = db.execute(
+                """SELECT job.id FROM schedule_journal AS journal
+                   JOIN jobs AS job ON job.id = journal.job_id
+                   WHERE journal.schedule_id = ? AND journal.scheduled_for = ?
+                     AND journal.decision = 'enqueued' LIMIT 2""",
+                (schedule_id, due),
+            ).fetchall()
+            proof = None
+            if len(linked) == 1 and (job_id := job_reference(linked[0]["id"])):
+                starts = db.execute(
+                    """SELECT id FROM job_events
+                       WHERE job_id = ? AND event = 'started'
+                       ORDER BY id LIMIT 2""",
+                    (job_id,),
+                ).fetchall()
+                if len(starts) == 1 and 1 <= starts[0]["id"] <= 2**53 - 1:
+                    proof = {"job_id": job_id, "event_id": starts[0]["id"]}
+        return {"scheduled_for": scheduled_for, "started": proof}
+
     def journal(self, schedule_id, limit):
         if not _integer(limit, 1, MAX_JOURNAL_LIMIT):
             raise ValueError(f"Journal limit must be between 1 and {MAX_JOURNAL_LIMIT}")

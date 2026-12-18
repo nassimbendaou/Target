@@ -13,6 +13,7 @@ from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from unittest.mock import patch
+from urllib.parse import urlencode
 from uuid import uuid4
 
 from backend.api import make_handler
@@ -239,3 +240,118 @@ class ScheduleReceiptTests(unittest.TestCase):
             },
         )
         self.assertEqual(self.database.read_bytes(), before)
+
+    def test_exact_start_projection_is_compact_scoped_and_session_bound(self):
+        schedule = self.save()
+        other = self.save(CONFIG | {"name": "Other schedule"})
+        with patch.object(self.app, "_start_job"):
+            self.app.tick_schedules(DUE, DUE - 10)
+        pair = [(row, self.entry(row["id"])) for row in (schedule, other)]
+        selected, enqueued = next(x for x in pair if x[1]["decision"] == "enqueued")
+        busy, _ = next(x for x in pair if x[1]["decision"] == "worker_busy")
+        job_id = enqueued["job_id"]
+
+        auth = AuthManager(self.app.store)
+        token, _ = auth.create_session(
+            {"name": "viewer", "sub": "viewer", "issuer": ISSUER, "roles": ["viewer"]},
+            time.time() + 60,
+        )
+        cookie = f"{SESSION_COOKIE}={token}"
+        server = ThreadingHTTPServer(
+            ("127.0.0.1", 0), make_handler(self.app, auth, "a" * 64, "b" * 64)
+        )
+        thread = threading.Thread(
+            target=server.serve_forever, kwargs={"poll_interval": 0.01}
+        )
+        thread.start()
+        self.addCleanup(thread.join)
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+
+        query = urlencode({"start_for": iso(DUE)})
+
+        def get(schedule_id, qs=query, headers=None):
+            path = f"/api/schedules/{schedule_id}/journal?{qs}"
+            with closing(
+                HTTPConnection("127.0.0.1", server.server_port, timeout=5)
+            ) as http:
+                http.request(
+                    "GET",
+                    path,
+                    headers=headers if headers is not None else {"Cookie": cookie},
+                )
+                with http.getresponse() as response:
+                    return response.status, json.loads(response.read())
+
+        def event(kind):
+            with self.app.store.connect() as db:
+                return db.execute(
+                    "INSERT INTO job_events(job_id,event,occurred_at) VALUES (?,?,?)",
+                    (job_id, kind, iso(DUE)),
+                ).lastrowid
+
+        expected_unknown = (200, {"scheduled_for": iso(DUE), "started": None})
+        self.assertEqual(get(selected["id"]), expected_unknown)
+        event("interrupted")
+        self.assertEqual(get(selected["id"]), expected_unknown)
+        event_id = event("started")
+        connect = self.app.store.connect
+        sensitive = {
+            ("schedules", "spec"),
+            ("schedules", "name"),
+            ("schedules", "approved_revision"),
+            ("schedules", "template_name"),
+            ("jobs", "status"),
+            ("jobs", "template"),
+            ("jobs", "output"),
+            ("job_inputs", "files"),
+            ("job_events", "actor"),
+            ("job_events", "occurred_at"),
+        }
+
+        def authorize(op, table, column, *_):
+            if op == sqlite3.SQLITE_READ and (table, column) in sensitive:
+                return sqlite3.SQLITE_DENY
+            return sqlite3.SQLITE_OK
+
+        @contextmanager
+        def monitored():
+            with connect() as db:
+                db.set_authorizer(authorize)
+                yield db
+
+        with patch.object(self.app.store, "connect", monitored):
+            self.assertEqual(
+                get(selected["id"]),
+                (
+                    200,
+                    {
+                        "scheduled_for": iso(DUE),
+                        "started": {"job_id": job_id, "event_id": event_id},
+                    },
+                ),
+            )
+            self.assertEqual(get(busy["id"]), expected_unknown)
+            self.assertEqual(get(f"schedule-{uuid4()}")[0], 404)
+            self.assertEqual(
+                get(selected["id"], urlencode({"start_for": iso(DUE + 1)})),
+                (200, {"scheduled_for": iso(DUE + 1), "started": None}),
+            )
+            for qs in [
+                query + "&" + query,
+                query + "&limit=1",
+                urlencode({"start_for": iso(DUE).replace("+00:00", "Z")}),
+                urlencode({"start_for": iso(DUE).replace("T", " ")}),
+            ]:
+                self.assertEqual(get(selected["id"], qs)[0], 400)
+            self.assertEqual(get(selected["id"], headers={})[0], 401)
+            self.assertEqual(
+                get(selected["id"], headers={"Authorization": f"Bearer {'a' * 64}"})[0],
+                401,
+            )
+
+        event("started")
+        self.assertEqual(get(selected["id"]), expected_unknown)
+        self.assertIn("entries", get(selected["id"], "limit=1")[1])
+        auth.logout(cookie)
+        self.assertEqual(get(selected["id"])[0], 401)

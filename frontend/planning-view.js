@@ -391,6 +391,8 @@ export function createPlanningView({ api, openRun }) {
   let previous = "";
   let loaded = false;
   let comparisonSchedule = null;
+  let clearStartProof = () => {};
+  window.addEventListener("hashchange", () => clearStartProof());
 
   async function getJson(path) {
     const response = await api(path);
@@ -460,6 +462,7 @@ export function createPlanningView({ api, openRun }) {
   }
 
   async function load() {
+    clearStartProof();
     const sequence = ++generation;
     loaded = false;
     const schedule = schedules.find(({ id }) => id === select.value);
@@ -535,6 +538,67 @@ export function createPlanningView({ api, openRun }) {
         );
         row("Captured input revision · SHA-256", digest);
         receipt.append(summary, facts);
+        if (entry.decision === "enqueued" && entry.job_id) {
+          const checkStart = node("button", "Check recorded start");
+          checkStart.type = "button";
+          checkStart.className = "text-button";
+          const startStatus = node("p", "");
+          startStatus.className = "planning-note";
+          startStatus.setAttribute("role", "status");
+          let request = 0;
+          let busy = false;
+          const reset = () => {
+            request++;
+            busy = false;
+            startStatus.textContent = "";
+            checkStart.removeAttribute("aria-disabled");
+          };
+          receipt.addEventListener("toggle", () => {
+            if (!receipt.open) reset();
+            else if (clearStartProof !== reset) clearStartProof();
+          });
+          checkStart.addEventListener("click", async () => {
+            if (busy || !receipt.open || select.value !== schedule.id) return;
+            if (clearStartProof !== reset) clearStartProof();
+            clearStartProof = reset;
+            busy = true;
+            const attempt = ++request;
+            const view = location.hash;
+            const current = () =>
+              attempt === request &&
+              sequence === generation &&
+              receipt.isConnected &&
+              receipt.open &&
+              select.value === schedule.id &&
+              location.hash === view;
+            checkStart.setAttribute("aria-disabled", "true");
+            startStatus.textContent = "Checking the recorded start…";
+            try {
+              const proof = await api(
+                `${base}/journal?start_for=${encodeURIComponent(entry.scheduled_for)}`,
+                { acceptResponse: current, readScopedJson: true },
+              );
+              if (!current()) return;
+              const start = proof?.started;
+              startStatus.textContent =
+                proof?.scheduled_for === entry.scheduled_for &&
+                start?.job_id === entry.job_id &&
+                Number.isSafeInteger(start.event_id) &&
+                start.event_id > 0
+                  ? `Start recorded · Event #${start.event_id}`
+                  : "No unique start could be verified for this occurrence.";
+            } catch {
+              if (current())
+                startStatus.textContent = "Could not check the recorded start.";
+            } finally {
+              if (current()) {
+                busy = false;
+                checkStart.removeAttribute("aria-disabled");
+              }
+            }
+          });
+          receipt.append(checkStart, startStatus);
+        }
         if (
           entry.job_id &&
           Object.hasOwn(runStates, entry.receipt?.job_status)
@@ -601,6 +665,7 @@ export function createPlanningView({ api, openRun }) {
       }
     },
     clear() {
+      clearStartProof();
       generation++;
       schedules = [];
       comparison.update(null, []);
