@@ -1,0 +1,44 @@
+name: Citation navigation isolated browser validation
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  citation_browser:
+    if: github.event.pull_request.draft == true && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'check/citation-navigation-chrome'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Confirm exact product and only two validation files
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD^)" = 43b1609bb5a0ca416a328fc53b1d89ad812b70ec
+          test "$(git rev-parse HEAD^^{tree})" = 3cd255b14fdd6dca5afa16ee50caafafaadcfab1
+          diff -u <(printf '%s\n' $'A\t.github/workflows/citation-browser-validation.yml' $'A\ttests/verify_citation_navigation.py') <(git diff --name-status HEAD^ HEAD)
+      - name: Build exact product
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+      - name: Prepare installed Chrome and pinned Playwright
+        id: prepare
+        shell: bash
+        run: |
+          chrome="$(command -v google-chrome || command -v google-chrome-stable)"
+          test -x "$chrome"
+          "$chrome" --version
+          envdir="$RUNNER_TEMP/citation-venv"
+          python3 -m venv "$envdir"
+          "$envdir/bin/python" -m pip install --disable-pip-version-check --only-binary=:all: playwright==1.57.0
+          printf 'TARGET_TEST_CHROMIUM=%s\n' "$chrome" >> "$GITHUB_ENV"
+      - name: Verify exact citation navigation and active or stale HTTP 401 routing
+        if: always() && steps.prepare.outcome == 'success'
+        run: "$RUNNER_TEMP/citation-venv/bin/python tests/verify_citation_navigation.py"
