@@ -180,6 +180,7 @@ export function createPassagesView({
         jump.addEventListener("click", async () => {
           const request = ++navigationRequest;
           const searchAtClick = generation;
+          const hashAtClick = location.hash;
           navigationStatus.textContent = "";
           if (source.kind === "decision") {
             decision.focus();
@@ -195,7 +196,9 @@ export function createPassagesView({
             !opened &&
             request === navigationRequest &&
             searchAtClick === generation &&
-            current()
+            section.isConnected &&
+            receipt.open &&
+            location.hash === hashAtClick
           )
             navigationStatus.textContent = `Could not open event #${source.eventId} in Jobs. The receipt citation is still shown.`;
         });

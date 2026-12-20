@@ -65,18 +65,24 @@ test("in-flight keyword takeover uses same scope once and fences stale responses
   });
   const receipt = new Element();
   receipt.open = true;
-  const entry = { scheduled_for: "2026-04-06T09:00:00+00:00" };
+  const entry = {
+    scheduled_for: "2026-04-06T09:00:00+00:00",
+    job_id: "12345678-9abc-4def-abcd-123456789abc",
+  };
+  const jumps = [];
   const section = createPassagesView({
     api: runInNewContext(api + "\napi", sandbox),
     scheduleId: "schedule-fixture",
     entry,
     receipt,
     decision: new Element(),
-    openRun() {
-      assert.fail("search must not open a job");
+    openRun(jobId, eventId) {
+      assert.equal(jobId, entry.job_id);
+      assert.equal(eventId, 8);
+      return new Promise((resolve) => jumps.push(resolve));
     },
   });
-  const [form, status, hits] = section.children.slice(2);
+  const [form, status, hits, navigationStatus] = section.children.slice(2);
   const [label, submit, keyword] = form.children;
   const [input] = label.children;
   const dispatch = (node, name) => node.dispatchEvent(new Event(name));
@@ -143,4 +149,38 @@ test("in-flight keyword takeover uses same scope once and fences stale responses
   pending[6].resolve(reply(401, {}));
   await tick();
   assert.equal(sandbox.session, null);
+  assert.equal(jumps.length, 0, "search must not auto-open a job");
+
+  sandbox.session = { csrf: "synthetic" };
+  search("ranked linked event");
+  pending.at(-1).resolve(
+    reply(200, {
+      mode: "reranked",
+      passages: [
+        {
+          kind: "run_event",
+          job_id: entry.job_id,
+          event_id: 8,
+          title: "Synthetic evidence",
+          text: "Synthetic evidence",
+        },
+      ],
+    }),
+  );
+  await tick();
+  dispatch(keyword, "click");
+  pending.at(-1).resolve(reply(500, {}));
+  await tick();
+  assert.match(status.textContent, /previous suggestions are unchanged/);
+
+  const jump = hits.children[0].children[2];
+  dispatch(jump, "click");
+  jumps[0](false);
+  await tick();
+  assert.match(navigationStatus.textContent, /Could not open event #8 in Jobs/);
+  dispatch(jump, "click");
+  location.hash = "#jobs";
+  jumps[1](false);
+  await tick();
+  assert.equal(navigationStatus.textContent, "");
 });
