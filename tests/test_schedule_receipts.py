@@ -290,6 +290,98 @@ class ScheduleReceiptTests(unittest.TestCase):
                     (job_id, kind, iso(DUE)),
                 ).lastrowid
 
+        origin_query = urlencode({"origin_for": iso(DUE)})
+        origin_unknown = (200, {"scheduled_for": iso(DUE), "enqueue_origin": None})
+        origin_proved = (
+            200,
+            {"scheduled_for": iso(DUE), "enqueue_origin": "scheduler"},
+        )
+        self.assertEqual(get(selected["id"], origin_query), origin_proved)
+        for role in ("operator", "admin"):
+            role_token, _ = auth.create_session(
+                {"name": role, "sub": role, "issuer": ISSUER, "roles": [role]},
+                time.time() + 60,
+            )
+            self.assertEqual(
+                get(
+                    selected["id"],
+                    origin_query,
+                    {"Cookie": f"{SESSION_COOKIE}={role_token}"},
+                ),
+                origin_proved,
+            )
+        self.assertEqual(get(busy["id"], origin_query), origin_unknown)
+        self.assertEqual(get(selected["id"], origin_query, {})[0], 401)
+        self.assertEqual(
+            get(selected["id"], origin_query, {"Authorization": f"Bearer {'a' * 64}"})[
+                0
+            ],
+            401,
+        )
+        self.assertEqual(get(selected["id"], origin_query + "&" + query)[0], 400)
+        self.assertEqual(
+            get(selected["id"], urlencode({"origin_for": iso(DUE + 1)})),
+            (200, {"scheduled_for": iso(DUE + 1), "enqueue_origin": None}),
+        )
+        with self.app.store.connect() as db:
+            queued = db.execute(
+                "SELECT id, actor FROM job_events WHERE job_id=? AND event='queued'",
+                (job_id,),
+            ).fetchone()
+            actor_id, raw_actor = queued["id"], queued["actor"]
+        actor = json.loads(raw_actor)
+
+        def replace_actor(value):
+            with self.app.store.connect() as db:
+                db.execute(
+                    "UPDATE job_events SET actor=? WHERE id=?", (value, actor_id)
+                )
+
+        for changes in (
+            {"issuer": ISSUER},
+            {"kind": "human"},
+            {"sub": busy["id"]},
+            {"scheduled_for": iso(DUE + 1)},
+            {"schedule_name": None},
+        ):
+            with self.subTest(changes=changes):
+                replace_actor(json.dumps(actor | changes))
+                self.assertEqual(get(selected["id"], origin_query), origin_unknown)
+        for malformed in (None, "not json", raw_actor[:-1] + ', "kind": "system"}'):
+            replace_actor(malformed)
+            self.assertEqual(get(selected["id"], origin_query), origin_unknown)
+        replace_actor(
+            json.dumps(
+                actor
+                | {
+                    "name": "Previous scheduler label",
+                    "schedule_name": "Old schedule label",
+                }
+            )
+        )
+        self.assertEqual(get(selected["id"], origin_query), origin_proved)
+        duplicate = event("queued")
+        self.assertEqual(get(selected["id"], origin_query), origin_unknown)
+        with self.app.store.connect() as db:
+            db.execute("DELETE FROM job_events WHERE id=?", (duplicate,))
+            db.execute(
+                "UPDATE schedule_journal SET job_id=? WHERE schedule_id=?",
+                (job_id, busy["id"]),
+            )
+        self.assertEqual(get(selected["id"], origin_query), origin_unknown)
+        with self.app.store.connect() as db:
+            db.execute(
+                "UPDATE schedule_journal SET job_id=NULL WHERE schedule_id=?",
+                (busy["id"],),
+            )
+            db.execute(
+                "UPDATE job_events SET event='interrupted' WHERE id=?", (actor_id,)
+            )
+        self.assertEqual(get(selected["id"], origin_query), origin_unknown)
+        with self.app.store.connect() as db:
+            db.execute("UPDATE job_events SET event='queued' WHERE id=?", (actor_id,))
+        self.assertEqual(get(selected["id"], origin_query), origin_proved)
+
         expected_unknown = (200, {"scheduled_for": iso(DUE), "started": None})
         self.assertEqual(get(selected["id"]), expected_unknown)
         event("interrupted")

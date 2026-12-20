@@ -649,8 +649,55 @@ class ScheduleStore:
                 return preview
             return self._with_collisions(db, preview, instant, schedule_id)
 
+    @staticmethod
+    def _scheduler_origin(db, schedule_id, scheduled_for, job_id):
+        # Multiple journal bindings make origin ambiguous even if one row matches.
+        links = db.execute(
+            "SELECT 1 FROM schedule_journal WHERE job_id = ? LIMIT 2", (job_id,)
+        ).fetchall()
+        if len(links) != 1:
+            return None
+        queued = db.execute(
+            """SELECT CASE WHEN length(actor) <= 4096 THEN actor END AS actor
+               FROM job_events WHERE job_id = ? AND event = 'queued' LIMIT 2""",
+            (job_id,),
+        ).fetchall()
+        if len(queued) != 1 or not isinstance(queued[0]["actor"], str):
+            return None
+
+        def unique(pairs):
+            obj = dict(pairs)
+            if len(obj) != len(pairs):
+                raise ValueError("Duplicate actor field")
+            return obj
+
+        try:
+            actor = json.loads(queued[0]["actor"], object_pairs_hook=unique)
+        except (ValueError, RecursionError):
+            return None
+        if (
+            not isinstance(actor, dict)
+            or set(actor)
+            != {"issuer", "kind", "sub", "name", "schedule_name", "scheduled_for"}
+            or not all(isinstance(value, str) for value in actor.values())
+            or actor["issuer"] != "target:local-scheduler"
+            or actor["kind"] != "system"
+            or actor["sub"] != schedule_id
+            or actor["scheduled_for"] != scheduled_for
+            or not 1 <= len(actor["schedule_name"]) <= 80
+        ):
+            return None
+        return "scheduler"
+
+    def occurrence_origin(self, schedule_id, scheduled_for):
+        """Project scheduler origin without exposing the stored actor."""
+        return self._occurrence_evidence(schedule_id, scheduled_for, origin=True)
+
     def occurrence_start(self, schedule_id, scheduled_for):
         """Return at most one stored start ID for this exact occurrence."""
+        return self._occurrence_evidence(schedule_id, scheduled_for, origin=False)
+
+    def _occurrence_evidence(self, schedule_id, scheduled_for, *, origin):
         if len(scheduled_for) != 25 or not scheduled_for.endswith("+00:00"):
             raise ValueError("Invalid occurrence")
         try:
@@ -676,7 +723,14 @@ class ScheduleStore:
                 (schedule_id, due),
             ).fetchall()
             proof = None
-            if len(linked) == 1 and (job_id := job_reference(linked[0]["id"])):
+            job_id = job_reference(linked[0]["id"]) if len(linked) == 1 else None
+            if origin:
+                if job_id:
+                    proof = self._scheduler_origin(
+                        db, schedule_id, scheduled_for, job_id
+                    )
+                return {"scheduled_for": scheduled_for, "enqueue_origin": proof}
+            if job_id:
                 starts = db.execute(
                     """SELECT id FROM job_events
                        WHERE job_id = ? AND event = 'started'
