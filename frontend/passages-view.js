@@ -36,6 +36,7 @@ export function createPassagesView({
   api,
   scheduleId,
   entry,
+  receipt,
   decision,
   openRun,
 }) {
@@ -58,7 +59,7 @@ export function createPassagesView({
   const submit = el("button", "Find passages");
   submit.type = "submit";
   submit.className = "secondary-button";
-  const keywordRetry = el("button", "Retry using keywords only");
+  const keywordRetry = el("button", "Search by keywords");
   keywordRetry.type = "button";
   keywordRetry.className = "secondary-button";
   keywordRetry.hidden = true;
@@ -72,21 +73,26 @@ export function createPassagesView({
   let generation = 0;
   let navigationRequest = 0;
   let retryQuery = null;
-  input.addEventListener("input", () => {
+  let hasRankedSuggestions = false;
+  function reset() {
     generation++;
     retryQuery = null;
+    hasRankedSuggestions = false;
     keywordRetry.hidden = true;
     keywordRetry.removeAttribute("aria-disabled");
     submit.disabled = false;
     status.textContent = "";
     navigationStatus.textContent = "";
     hits.replaceChildren();
+  }
+  input.addEventListener("input", reset);
+  section.addEventListener("reset-passages", reset);
+  receipt.addEventListener("toggle", () => {
+    if (!receipt.open) reset();
   });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    retryQuery = null;
-    keywordRetry.hidden = true;
-    search(input.value.trim(), false);
+    if (!submit.disabled) search(input.value.trim(), false);
   });
   keywordRetry.addEventListener("click", () => {
     if (
@@ -96,22 +102,47 @@ export function createPassagesView({
       search(retryQuery, true);
   });
 
+  function hideKeyword() {
+    if (document.activeElement === keywordRetry) input.focus();
+    keywordRetry.hidden = true;
+  }
+
   async function search(query, keywordOnly) {
+    if (!section.isConnected || !receipt.open) return;
     const sequence = ++generation;
+    const hash = location.hash;
+    const current = () =>
+      sequence === generation &&
+      section.isConnected &&
+      receipt.open &&
+      location.hash === hash;
     navigationStatus.textContent = "";
     if (query.length < 2 || query.length > 160) {
+      retryQuery = null;
+      hideKeyword();
       status.textContent = "Enter 2 to 160 characters.";
       return;
     }
+    const canRetry = keywordOnly && hasRankedSuggestions;
     submit.disabled = true;
-    keywordRetry.setAttribute("aria-disabled", "true");
-    if (!keywordOnly) hits.replaceChildren();
-    status.textContent = "Searching receipt evidence…";
+    if (!keywordOnly) hasRankedSuggestions = false;
+    retryQuery = keywordOnly ? null : query;
+    if (keywordOnly) {
+      keywordRetry.setAttribute("aria-disabled", "true");
+    } else {
+      keywordRetry.hidden = false;
+      keywordRetry.removeAttribute("aria-disabled");
+      hits.replaceChildren();
+    }
+    status.textContent = keywordOnly
+      ? "Searching by keywords…"
+      : "Searching receipt evidence…";
     try {
       const response = await api(
         `/api/schedules/${encodeURIComponent(scheduleId)}/passages`,
         {
           method: "POST",
+          acceptResponse: current,
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             scheduled_for: entry.scheduled_for,
@@ -122,7 +153,7 @@ export function createPassagesView({
       );
       if (!response.ok) throw new Error("Search unavailable");
       const { mode, passages } = await response.json();
-      if (sequence !== generation || !section.isConnected) return;
+      if (!current()) return;
       if (
         !["lexical", "lexical_fallback", "reranked"].includes(mode) ||
         (keywordOnly && mode !== "lexical")
@@ -132,10 +163,9 @@ export function createPassagesView({
         .map((passage) => [passage, passageSource(passage, entry.job_id)])
         .filter(([, source]) => source)
         .slice(0, 3);
-      // Move focus before hiding a control used by keyboard operators.
-      if (keywordOnly && document.activeElement === keywordRetry) input.focus();
-      retryQuery = mode === "reranked" ? query : null;
-      keywordRetry.hidden = retryQuery === null;
+      hasRankedSuggestions = mode === "reranked";
+      retryQuery = hasRankedSuggestions ? query : null;
+      if (retryQuery === null) hideKeyword();
       hits.replaceChildren();
       for (const [passage, source] of visible) {
         const item = el("li");
@@ -165,7 +195,7 @@ export function createPassagesView({
             !opened &&
             request === navigationRequest &&
             searchAtClick === generation &&
-            section.isConnected
+            current()
           )
             navigationStatus.textContent = `Could not open event #${source.eventId} in Jobs. The receipt citation is still shown.`;
         });
@@ -174,12 +204,17 @@ export function createPassagesView({
       }
       status.textContent = passageStatus(mode, visible.length);
     } catch {
-      if (sequence === generation && section.isConnected)
-        status.textContent = keywordOnly
+      if (current()) {
+        retryQuery = canRetry ? query : null;
+        if (!canRetry) hideKeyword();
+        status.textContent = canRetry
           ? "Keyword retry unavailable. The previous suggestions are unchanged."
-          : "Passage search unavailable. Try again.";
+          : keywordOnly
+            ? "Keyword search unavailable. Submit the query again to retry."
+            : "Passage search unavailable. Try again.";
+      }
     } finally {
-      if (sequence === generation && section.isConnected) {
+      if (current()) {
         submit.disabled = false;
         keywordRetry.removeAttribute("aria-disabled");
       }
