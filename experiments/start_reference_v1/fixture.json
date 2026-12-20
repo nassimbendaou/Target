@@ -1,0 +1,83 @@
+{
+  "schema": "target.synthetic-start-reference.v1",
+  "expected": {
+    "kind": "START",
+    "schedule_id": "schedule-00000000-0000-4000-8000-000000000001",
+    "scheduled_for": "2026-12-20T12:00:00+00:00",
+    "job_id": "00000000-0000-4000-8000-000000000010",
+    "event_id": 23
+  },
+  "cases": [
+    {
+      "id": "exact",
+      "offered": {
+        "kind": "START",
+        "schedule_id": "schedule-00000000-0000-4000-8000-000000000001",
+        "scheduled_for": "2026-12-20T12:00:00+00:00",
+        "job_id": "00000000-0000-4000-8000-000000000010",
+        "event_id": 23
+      },
+      "result": "exact"
+    },
+    {
+      "id": "changed_schedule_id",
+      "offered": {
+        "kind": "START",
+        "schedule_id": "schedule-00000000-0000-4000-8000-000000000002",
+        "scheduled_for": "2026-12-20T12:00:00+00:00",
+        "job_id": "00000000-0000-4000-8000-000000000010",
+        "event_id": 23
+      },
+      "result": "wrong_proof"
+    },
+    {
+      "id": "changed_scheduled_for",
+      "offered": {
+        "kind": "START",
+        "schedule_id": "schedule-00000000-0000-4000-8000-000000000001",
+        "scheduled_for": "2026-12-20T12:01:00+00:00",
+        "job_id": "00000000-0000-4000-8000-000000000010",
+        "event_id": 23
+      },
+      "result": "wrong_proof"
+    },
+    {
+      "id": "changed_job_id",
+      "offered": {
+        "kind": "START",
+        "schedule_id": "schedule-00000000-0000-4000-8000-000000000001",
+        "scheduled_for": "2026-12-20T12:00:00+00:00",
+        "job_id": "00000000-0000-4000-8000-000000000011",
+        "event_id": 23
+      },
+      "result": "wrong_proof"
+    },
+    {
+      "id": "changed_event_id",
+      "offered": {
+        "kind": "START",
+        "schedule_id": "schedule-00000000-0000-4000-8000-000000000001",
+        "scheduled_for": "2026-12-20T12:00:00+00:00",
+        "job_id": "00000000-0000-4000-8000-000000000010",
+        "event_id": 24
+      },
+      "result": "wrong_proof"
+    },
+    {
+      "id": "coherent_neighbor",
+      "offered": {
+        "kind": "START",
+        "schedule_id": "schedule-00000000-0000-4000-8000-000000000001",
+        "scheduled_for": "2026-12-20T12:01:00+00:00",
+        "job_id": "00000000-0000-4000-8000-000000000011",
+        "event_id": 24
+      },
+      "result": "wrong_proof"
+    },
+    {
+      "id": "abstention",
+      "offered": null,
+      "result": "abstain"
+    }
+  ]
+}
