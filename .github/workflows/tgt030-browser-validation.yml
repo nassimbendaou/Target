@@ -1,0 +1,44 @@
+name: TGT-030 isolated browser validation
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  revisit_browser:
+    if: github.event.pull_request.draft == true && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'validate/tgt-030-browser-030'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Confirm exact product and only two validation files
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD^)" = 1aa3dac494c897dc880c43b9155bef60c00ab6e8
+          test "$(git rev-parse HEAD^^{tree})" = 3e6a6aba3e08ba6b08d176dfe53e93a6d46d12f5
+          diff -u <(printf '%s\n' $'A\t.github/workflows/tgt030-browser-validation.yml' $'A\ttests/verify_receipt_revisit.py') <(git diff --name-status HEAD^ HEAD)
+      - name: Build exact product
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+      - name: Prepare installed Chrome and pinned Playwright
+        id: prepare
+        shell: bash
+        run: |
+          chrome="$(command -v google-chrome || command -v google-chrome-stable)"
+          test -x "$chrome"
+          "$chrome" --version
+          envdir="$RUNNER_TEMP/tgt030-venv"
+          python3 -m venv "$envdir"
+          "$envdir/bin/python" -m pip install --disable-pip-version-check --only-binary=:all: playwright==1.57.0
+          printf 'TARGET_TEST_CHROMIUM=%s\n' "$chrome" >> "$GITHUB_ENV"
+      - name: Verify same-key receipt revisits and HTTP 401 routing in built app
+        if: always() && steps.prepare.outcome == 'success'
+        run: "$RUNNER_TEMP/tgt030-venv/bin/python tests/verify_receipt_revisit.py"
