@@ -15,11 +15,19 @@ endpoint = f"/api/schedules/{schedule}/passages"
 job_id = "12345678-9abc-4def-abcd-123456789abc"
 html = f"""
 <!doctype html><html lang="en"><title>Mock receipt</title>
-<body><main id="receipt"><h3 id="decision" tabindex="-1">Recorded decision</h3></main>
+<body><main><details id="receipt" open><summary>Occurrence receipt</summary><h3 id="decision" tabindex="-1">Recorded decision</h3></details></main>
 <script type="module">
 import {{ createPassagesView }} from '/passages-view.js';
-document.querySelector('#receipt').append(createPassagesView({{
-  api: fetch,
+const receipt = document.querySelector('#receipt');
+window.expirations = 0;
+receipt.append(createPassagesView({{
+  receipt,
+  api: async (url, {{ acceptResponse, ...options }}) => {{
+    const response = await fetch(url, options);
+    if (!acceptResponse()) throw Error('Stale request');
+    if (response.status === 401) window.expirations++;
+    return response;
+  }},
   scheduleId: '{schedule}',
   entry: {{ scheduled_for: '{due}', job_id: '{job_id}' }},
   decision: document.querySelector('#decision'),
@@ -76,7 +84,7 @@ with sync_playwright() as pw:
     page.goto(origin)
     search = page.get_by_role("searchbox", name="Search receipt evidence")
     submit = page.get_by_role("button", name="Find passages")
-    retry = page.get_by_role("button", name="Retry using keywords only")
+    retry = page.get_by_role("button", name="Search by keywords")
     status = page.get_by_role("status").first
     search.fill("  annulation  ")
     submit.click()
@@ -111,7 +119,7 @@ with sync_playwright() as pw:
     submit.click()
     turn(4, "Second ordered result")
     retry.click()
-    expect(status).to_have_text("Searching receipt evidence…")
+    expect(status).to_have_text("Searching by keywords…")
     search.fill("maintenance")
     expect(retry).to_have_count(0)
     # Dispatch the newer request before allowing the prior keyword response.
@@ -149,6 +157,26 @@ with sync_playwright() as pw:
     page.evaluate("window.finishNavigation(false)")
     expect(unavailable).to_have_count(0)
     expect(page.get_by_text("Newer answer", exact=True).first).to_be_visible()
+    search.fill("pending takeover")
+    submit.click()
+    expect(retry).to_be_visible()
+    retry.focus()
+    page.keyboard.press("Enter")
+    page.keyboard.press("Enter")
+    turn(11, "Immediate keywords", mode="lexical")
+    expect(search).to_be_focused()
+    turn(10, "Stale ranker response", response_status=401)
+    expect(page.get_by_text("Immediate keywords", exact=True).first).to_be_visible()
+    expect(page.get_by_text("Stale ranker response", exact=True)).to_have_count(0)
+    assert page.evaluate("window.expirations") == 0
+    assert len(requests) == 11
+    assert requests[10] == requests[9] | {"keyword_only": True}
+
+    search.fill("active expiry")
+    submit.click()
+    turn(12, "Synthetic expired response", response_status=401)
+    expect(status).to_have_text("Passage search unavailable. Try again.")
+    assert page.evaluate("window.expirations") == 1
     assert not errors, errors
     assert not unexpected, unexpected
     print(

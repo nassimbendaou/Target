@@ -421,7 +421,11 @@ export function createPlanningView({ api, openRun }) {
         ? "Receipt unavailable."
         : "Loading planning…";
   }
-  window.addEventListener("hashchange", () => clearStartProof());
+  window.addEventListener("hashchange", () => {
+    clearStartProof();
+    for (const section of journal.querySelectorAll(".receipt-passages"))
+      section.dispatchEvent(new Event("reset-passages"));
+  });
 
   async function getJson(path, acceptResponse) {
     const response = await api(path, { acceptResponse });
@@ -663,6 +667,7 @@ export function createPlanningView({ api, openRun }) {
             api,
             scheduleId: schedule.id,
             entry,
+            receipt,
             decision,
             openRun,
           }),
