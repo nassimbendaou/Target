@@ -477,18 +477,25 @@ function render() {
     triageView.render(jobs, historyState, hasHistorySnapshot);
 }
 
-async function loadJobs() {
+async function loadJobs(acceptResponse) {
   const request = ++historyRequest;
+  const current = () =>
+    request === historyRequest &&
+    Boolean(session) &&
+    (!acceptResponse || acceptResponse());
   loadingHistory = true;
-  if (!jobs.length && historyState !== "ready") {
+  if (!acceptResponse && !jobs.length && historyState !== "ready") {
     historyState = "loading";
     render();
   }
   try {
-    const response = await api("/api/jobs");
+    const response = await api(
+      "/api/jobs",
+      acceptResponse ? { acceptResponse: current } : undefined,
+    );
     if (!response.ok) throw new Error(`Server returned ${response.status}`);
     const history = await response.json();
-    if (request !== historyRequest || !session) return;
+    if (!current()) return;
     historyState = "ready";
     hasHistorySnapshot = true;
     jobs = history;
@@ -502,7 +509,7 @@ async function loadJobs() {
     showNotice("", false, elements.historyNotice);
     render();
   } catch (error) {
-    if (request !== historyRequest || !session) return;
+    if (!current()) return;
     historyState = "error";
     updateComparison([], historyState);
     triageView.render(jobs, historyState, hasHistorySnapshot);
@@ -662,8 +669,16 @@ const schedulesView = createScheduleView({
   api,
   canManage: () => Boolean(session?.can_manage_schedules),
   getCatalog: () => catalog,
-  openRun: async (id, eventId) => {
-    if (!jobs.some((job) => job.id === id)) await loadJobs();
+  openRun: async (id, eventId, acceptResponse) => {
+    const actionSession = session;
+    const current = () =>
+      Boolean(session) &&
+      session === actionSession &&
+      (!acceptResponse || acceptResponse());
+    if (!current()) return false;
+    if (!jobs.some((job) => job.id === id))
+      await loadJobs(acceptResponse ? current : undefined);
+    if (!current()) return false;
     const job = jobs.find((item) => item.id === id);
     if (!job || (eventId && !job.events?.some((event) => event.id === eventId)))
       return false;
