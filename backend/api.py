@@ -161,13 +161,24 @@ def make_handler(
                 if kind == "preview":
                     count = _optional_count(query, "count", DEFAULT_PREVIEW_COUNT)
                     evidence = app.schedules.preview(schedule_id, time.time(), count)
-                elif query.startswith("start_for="):
+                elif query.startswith(("start_for=", "origin_for=")):
                     if len(query) > 64:
                         raise ValueError("Invalid occurrence query")
                     pairs = parse_qsl(query, strict_parsing=True, max_num_fields=1)
-                    if len(pairs) != 1 or pairs[0][0] != "start_for":
-                        raise ValueError("Expected only the start_for parameter")
-                    evidence = app.schedules.occurrence_start(schedule_id, pairs[0][1])
+                    if len(pairs) != 1 or pairs[0][0] not in {
+                        "start_for",
+                        "origin_for",
+                    }:
+                        raise ValueError("Expected only one occurrence parameter")
+                    field, scheduled_for = pairs[0]
+                    if field == "start_for":
+                        evidence = app.schedules.occurrence_start(
+                            schedule_id, scheduled_for
+                        )
+                    else:
+                        evidence = app.schedules.occurrence_origin(
+                            schedule_id, scheduled_for
+                        )
                 else:
                     limit = _optional_count(query, "limit", DEFAULT_JOURNAL_LIMIT)
                     evidence = app.schedules.journal(schedule_id, limit)
