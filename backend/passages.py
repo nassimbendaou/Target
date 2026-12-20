@@ -81,7 +81,7 @@ EVENTS = {
     ),
     "interrupted": (
         "Run interrupted",
-        "Recovery recorded that Target stopped before this run finished.",
+        "Target recorded this run as interrupted.",
         "interrupted interruption restart recovery interrompu redemarrage reprise arret execution",
     ),
 }
