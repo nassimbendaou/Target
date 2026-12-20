@@ -1,3 +1,4 @@
+import { exactReceipt, receiptHref } from "./receipt-link.js";
 import { createPassagesView } from "./passages-view.js";
 
 const decisions = {
@@ -392,10 +393,38 @@ export function createPlanningView({ api, openRun }) {
   let loaded = false;
   let comparisonSchedule = null;
   let clearStartProof = () => {};
+  let link = null;
+  let linkHash = null;
+  const back = get("planning-back");
+
+  function receiptUnavailable() {
+    if (link) message.textContent = "Receipt unavailable.";
+  }
+
+  function setReceiptRoute(next) {
+    const hash = next ? location.hash : null;
+    if (hash === linkHash) return;
+    generation++;
+    clearStartProof();
+    link = next;
+    linkHash = hash;
+    back.hidden = !link;
+    loaded = false;
+    content.hidden = true;
+    projection.replaceChildren();
+    journal.replaceChildren();
+    comparison.update(null, []);
+    comparisonSchedule = null;
+    message.textContent = link?.scheduleId
+      ? "Loading receipt…"
+      : link
+        ? "Receipt unavailable."
+        : "Loading planning…";
+  }
   window.addEventListener("hashchange", () => clearStartProof());
 
-  async function getJson(path) {
-    const response = await api(path);
+  async function getJson(path, acceptResponse) {
+    const response = await api(path, { acceptResponse });
     if (!response.ok) throw new Error("Could not load planning");
     return response.json();
   }
@@ -465,7 +494,12 @@ export function createPlanningView({ api, openRun }) {
     clearStartProof();
     const sequence = ++generation;
     loaded = false;
-    const schedule = schedules.find(({ id }) => id === select.value);
+    const target = link;
+    const hash = location.hash;
+    const current = () => sequence === generation && location.hash === hash;
+    const schedule = schedules.find(
+      ({ id }) => id === (target ? target.scheduleId : select.value),
+    );
     if (comparisonSchedule !== (schedule?.id ?? null)) {
       comparisonSchedule = schedule?.id ?? null;
       comparison.update(comparisonSchedule, []);
@@ -475,23 +509,32 @@ export function createPlanningView({ api, openRun }) {
     journal.replaceChildren();
     if (!schedule) {
       refresh.disabled = true;
-      message.textContent =
-        "Create a schedule to see its projected dates and recorded decisions.";
+      message.textContent = target
+        ? "Receipt unavailable."
+        : "Create a schedule to see its projected dates and recorded decisions.";
       return;
     }
     refresh.disabled = false;
-    message.textContent = "Loading planning…";
+    message.textContent = target ? "Loading receipt…" : "Loading planning…";
     const base = `/api/schedules/${encodeURIComponent(schedule.id)}`;
     try {
       const [preview, history] = await Promise.all([
-        getJson(`${base}/preview?count=5`),
-        getJson(`${base}/journal?limit=10`),
+        getJson(`${base}/preview?count=5`, current),
+        getJson(`${base}/journal?limit=10`, current),
       ]);
-      if (sequence !== generation) return;
+      if (!current()) return;
+      const match = target
+        ? exactReceipt(target, schedule.id, history.entries)
+        : null;
+      if (target && !match) {
+        receiptUnavailable();
+        return;
+      }
       showProjection(schedule, preview);
-      get("planning-no-journal").hidden = Boolean(history.entries.length);
-      comparison.update(schedule.id, history.entries);
-      for (const entry of history.entries) {
+      const entries = match ? [match] : history.entries;
+      get("planning-no-journal").hidden = Boolean(entries.length);
+      comparison.update(schedule.id, match ? [] : entries);
+      for (const entry of entries) {
         const item = document.createElement("li");
         const [title, detail] = describeDecision(entry.decision);
         item.className = "planning-decision-row";
@@ -624,21 +667,40 @@ export function createPlanningView({ api, openRun }) {
             openRun,
           }),
         );
+        receipt.open = Boolean(match);
+        if (!match) {
+          const href = receiptHref(schedule.id, entry.scheduled_for);
+          if (href) {
+            const direct = node("a", "Open exact receipt");
+            direct.href = href;
+            direct.setAttribute(
+              "aria-label",
+              `Open exact receipt due ${entry.scheduled_for}`,
+            );
+            receipt.append(direct);
+          }
+        }
         item.append(receipt);
         journal.append(item);
       }
       content.hidden = false;
       loaded = true;
     } catch {
-      if (sequence === generation)
-        message.textContent =
-          "Planning unavailable. Select Refresh planning to retry.";
+      if (current())
+        message.textContent = target
+          ? "Receipt unavailable."
+          : "Planning unavailable. Select Refresh planning to retry.";
     }
   }
 
-  select.addEventListener("change", load);
+  select.addEventListener("change", () => {
+    if (link) location.hash = "#schedules";
+    else load();
+  });
   refresh.addEventListener("click", load);
   return {
+    setReceiptRoute,
+    receiptUnavailable,
     update(items, force = false) {
       const value = select.value;
       const before = schedules.find(({ id }) => id === value);
@@ -651,6 +713,7 @@ export function createPlanningView({ api, openRun }) {
         );
         if (items.some(({ id }) => id === value)) select.value = value;
       }
+      if (link) select.value = link.scheduleId ?? "";
       select.disabled = !items.length;
       previous = key;
       const after = items.find(({ id }) => id === select.value);
@@ -681,7 +744,7 @@ export function createPlanningView({ api, openRun }) {
       content.hidden = true;
       projection.replaceChildren();
       journal.replaceChildren();
-      message.textContent = "Loading planning…";
+      message.textContent = link ? "Receipt unavailable." : "Loading planning…";
     },
   };
 }

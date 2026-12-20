@@ -492,6 +492,7 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
       } catch (error) {
         if (session !== generation) return;
         if (!quiet) {
+          planning.receiptUnavailable();
           if (schedules === null)
             empty.textContent =
               "Schedules unavailable. Select Refresh schedules to try again.";
@@ -811,6 +812,7 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
 
   return {
     refresh,
+    setReceiptRoute: planning.setReceiptRoute,
     updateCatalog: draw,
     clear() {
       generation++;

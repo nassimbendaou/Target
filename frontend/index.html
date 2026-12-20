@@ -110,6 +110,9 @@
           hidden
         ></div>
         <div id="signin-panel" class="panel auth-panel" hidden>
+          <p id="receipt-signin-status" role="status" hidden>
+            Receipt unavailable. Sign in to open Planning.
+          </p>
           <p class="eyebrow">LOCAL IDENTITY</p>
           <h1>Sign in to Target</h1>
           <p class="intro">
@@ -878,6 +881,9 @@
               <label for="planning-schedule">Schedule</label>
               <select id="planning-schedule" disabled></select>
               <p id="planning-status" role="status">Loading planning…</p>
+              <a id="planning-back" href="#schedules" hidden
+                >Back to Planning</a
+              >
             </div>
             <div class="planning-columns" id="planning-content" hidden>
               <div class="planning-lane planning-lane-planned">

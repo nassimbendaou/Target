@@ -1,3 +1,4 @@
+import { parseReceiptLink } from "./receipt-link.js";
 import { compareFrom, updateComparison } from "./compare-view.js";
 import { renderInventory } from "./inventory.js";
 import { createTemplateView } from "./template-view.js";
@@ -110,7 +111,11 @@ async function api(url, options = {}) {
 }
 
 function showView(focus = false) {
-  const name = location.hash.slice(1);
+  const receiptLink = parseReceiptLink(location.hash);
+  const name = receiptLink ? "schedules" : location.hash.slice(1);
+  document.querySelector("#receipt-signin-status").hidden =
+    !receiptLink || Boolean(session);
+  schedulesView.setReceiptRoute(receiptLink);
   const view = [
     "jobs",
     "triage",
