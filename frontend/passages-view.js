@@ -181,6 +181,13 @@ export function createPassagesView({
           const request = ++navigationRequest;
           const searchAtClick = generation;
           const hashAtClick = location.hash;
+          const currentClick = () =>
+            request === navigationRequest &&
+            searchAtClick === generation &&
+            section.isConnected &&
+            receipt.open &&
+            location.hash === hashAtClick;
+          if (!currentClick()) return;
           navigationStatus.textContent = "";
           if (source.kind === "decision") {
             decision.focus();
@@ -188,18 +195,11 @@ export function createPassagesView({
           }
           let opened = false;
           try {
-            opened = await openRun(source.jobId, source.eventId);
+            opened = await openRun(source.jobId, source.eventId, currentClick);
           } catch {
             // A navigation error does not invalidate the cited passage.
           }
-          if (
-            !opened &&
-            request === navigationRequest &&
-            searchAtClick === generation &&
-            section.isConnected &&
-            receipt.open &&
-            location.hash === hashAtClick
-          )
+          if (!opened && currentClick())
             navigationStatus.textContent = `Could not open event #${source.eventId} in Jobs. The receipt citation is still shown.`;
         });
         item.append(el("strong", passage.title), el("p", passage.text), jump);

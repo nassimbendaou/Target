@@ -184,3 +184,130 @@ test("in-flight keyword takeover uses same scope once and fences stale responses
   await tick();
   assert.equal(navigationStatus.textContent, "");
 });
+
+test("linked citation navigation and jobs 401 require the click to still be current", async () => {
+  const loadJobs = app.slice(
+    app.indexOf("async function loadJobs("),
+    app.indexOf("async function launch("),
+  );
+  const scheduleConfig = app.slice(
+    app.indexOf("const schedulesView = createScheduleView("),
+    app.indexOf("const templateView = createTemplateView("),
+  );
+  const fixture = {
+    scheduled_for: "2026-04-06T09:00:00+00:00",
+    job_id: "12345678-9abc-4def-abcd-123456789abc",
+  };
+
+  for (const [transition, httpStatus] of [
+    ["current", 200],
+    ["leave", 200],
+    ["new query", 200],
+    ["close receipt", 200],
+    ["new query", 401],
+    ["current", 401],
+  ]) {
+    const pending = [];
+    const navigated = [];
+    const noop = () => {};
+    Object.assign(globalThis, {
+      document: { createElement: () => new Element(), activeElement: null },
+      location: { hash: "#schedules" },
+    });
+    let config;
+    const session = { csrf: "synthetic" };
+    const vm = {
+      session,
+      jobs: [],
+      catalog: null,
+      historyRequest: 0,
+      historyState: "ready",
+      hasHistorySnapshot: true,
+      loadingHistory: false,
+      selectedId: null,
+      selectionMode: "implicit",
+      render: noop,
+      updateFilters: noop,
+      updateComparison: noop,
+      triageView: { render: noop },
+      elements: {},
+      showNotice: noop,
+      location,
+      createScheduleView(value) {
+        config = value;
+      },
+      fetch(path, options) {
+        return new Promise((resolve) =>
+          pending.push({ path, options, resolve }),
+        );
+      },
+      updateSession(value) {
+        vm.session = value;
+      },
+      inspectFromTriage(...args) {
+        navigated.push(args);
+        location.hash = "#jobs";
+      },
+    };
+    runInNewContext(api + "\n" + loadJobs + "\n" + scheduleConfig, vm);
+    const receipt = new Element();
+    receipt.open = true;
+    const section = createPassagesView({
+      api: config.api,
+      openRun: config.openRun,
+      scheduleId: "schedule-fixture",
+      entry: fixture,
+      receipt,
+      decision: new Element(),
+    });
+    const [form, , hits] = section.children.slice(2);
+    const [input] = form.children[0].children;
+    input.value = "worker start";
+    form.dispatchEvent(new Event("submit"));
+    pending[0].resolve(
+      reply(200, {
+        mode: "lexical",
+        passages: [
+          {
+            kind: "run_event",
+            job_id: fixture.job_id,
+            event_id: 8,
+            title: "Synthetic evidence",
+            text: "Synthetic evidence",
+          },
+        ],
+      }),
+    );
+    await tick();
+    hits.children[0].children[2].dispatchEvent(new Event("click"));
+    assert.equal(pending[1].path, "/api/jobs");
+    if (transition === "leave") location.hash = "#triage";
+    if (transition === "new query") {
+      input.value = "new receipt query";
+      input.dispatchEvent(new Event("input"));
+      form.dispatchEvent(new Event("submit"));
+      pending[2].resolve(reply(200, matches("New answer")));
+      await tick();
+    }
+    if (transition === "close receipt") {
+      receipt.open = false;
+      receipt.dispatchEvent(new Event("toggle"));
+    }
+    pending[1].resolve(
+      reply(httpStatus, [{ id: fixture.job_id, events: [{ id: 8 }] }]),
+    );
+    await tick();
+    const context = `${transition}, HTTP ${httpStatus}`;
+    const shouldNavigate = transition === "current" && httpStatus === 200;
+    assert.equal(navigated.length, Number(shouldNavigate), context);
+    if (shouldNavigate) {
+      assert.equal(navigated[0][0], fixture.job_id);
+      assert.equal(navigated[0][1].eventId, 8);
+    }
+    assert.equal(
+      vm.session,
+      transition === "current" && httpStatus === 401 ? null : session,
+      context,
+    );
+  }
+});
