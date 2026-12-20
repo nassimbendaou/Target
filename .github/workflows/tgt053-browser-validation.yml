@@ -1,0 +1,40 @@
+name: TGT-053 isolated browser validation
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  receipt_browser:
+    if: github.event.pull_request.draft == true && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'validate/tgt-053-browser-107'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Confirm exact product and only two validation files
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD^)" = ed396017099f3c56396a10b146b95394f29dfa63
+          test "$(git rev-parse HEAD^^{tree})" = 3b712f90e4351937b3b69cd262a11850d19abbb2
+          diff -u <(printf '%s\n' $'A\t.github/workflows/tgt053-browser-validation.yml' $'A\ttests/verify_receipt_browser.py') <(git diff --name-status HEAD^ HEAD)
+      - name: Build exact product
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+      - name: Verify synthetic receipt navigation in installed Chrome
+        shell: bash
+        run: |
+          chrome="$(command -v google-chrome || command -v google-chrome-stable)"
+          test -x "$chrome"
+          "$chrome" --version
+          envdir="$RUNNER_TEMP/tgt053-venv"
+          python3 -m venv "$envdir"
+          "$envdir/bin/python" -m pip install --disable-pip-version-check --only-binary=:all: playwright==1.57.0
+          TGT053_CHROMIUM="$chrome" "$envdir/bin/python" tests/verify_receipt_browser.py
