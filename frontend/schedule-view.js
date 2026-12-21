@@ -1,3 +1,4 @@
+import { replaceTemplateOptions } from "./template-options.js";
 import {
   createPlanningView,
   renderCollisionCoverage,
@@ -567,17 +568,13 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
     form.reset();
     slotList.replaceChildren();
     const templates = availableTemplates();
-    field("template_id").replaceChildren(
-      new Option("Choose a template…", ""),
-      ...templates.map(({ name, id }) => new Option(name, id)),
+    replaceTemplateOptions(
+      field("template_id"),
+      templates,
+      schedule?.template_id,
     );
     if (schedule) {
       field("name").value = schedule.name;
-      field("template_id").value = templates.some(
-        ({ id }) => id === schedule.template_id,
-      )
-        ? schedule.template_id
-        : "";
       for (const key of ["frequency", "time", "timezone", "day"])
         if (schedule.rule[key] !== undefined)
           field(key).value = schedule.rule[key];
