@@ -7,6 +7,8 @@ import {
   describeReceipt,
   projectedDates,
   projectionRows,
+  renderCollisionCoverage,
+  renderProjection,
 } from "../frontend/planning-view.js";
 
 test("deduplicates projected occurrences and orders them chronologically", () => {
@@ -142,4 +144,97 @@ test("two receipts compare captured fingerprints only, with missing evidence unk
     compareReceiptFingerprints(a, receipt("invalid", "enqueued", null)),
     "Unknown",
   );
+});
+
+test("collision coverage marks only server-confirmed and strictly out-of-horizon dates", () => {
+  class Element {
+    children = [];
+    append(...children) {
+      this.children.push(...children);
+    }
+    replaceChildren(...children) {
+      this.children = children;
+    }
+  }
+  globalThis.document = { createElement: () => new Element() };
+  const list = new Element();
+  const status = new Element();
+  const day29 = "2026-03-28T08:30:00+00:00";
+  const day30 = "2026-03-29T08:30:00+00:00";
+  const day31 = "2026-03-30T08:30:00+00:00";
+  const maintenance = "2026-03-31T08:30:00+00:00";
+  const ordinary = "2026-03-27T08:30:00+00:00";
+  const dates = [day31, day30, day29, maintenance, ordinary];
+  const covered = {
+    status: "available",
+    horizon_end: day30,
+    checked_occurrences: [day29, day30],
+  };
+  const markings = () =>
+    list.children.map((row) =>
+      row.children.slice(1).map((child) => child.textContent),
+    );
+  renderProjection(list, dates, "Europe/Paris", [maintenance], [], covered);
+  assert.deepEqual(markings(), [
+    [],
+    ["Checked by collision radar"],
+    ["Checked by collision radar"],
+    ["Outside collision radar horizon"],
+    ["Would skip · Maintenance"],
+  ]);
+  const exactMarkings = markings();
+  renderProjection(list, dates, "Europe/Paris", [maintenance], [], {
+    ...covered,
+    horizon_end: day30.replace("+00:00", ".123456+00:00"),
+  });
+  assert.deepEqual(markings(), exactMarkings);
+  assert.match(list.children[1].children[0].textContent, /9:30/);
+  assert.match(list.children[2].children[0].textContent, /10:30/);
+  renderCollisionCoverage(status, covered);
+  assert.equal(status.hidden, true);
+
+  const actualPeer = [
+    {
+      scheduled_for: day30,
+      schedules: [{ id: "fixture", name: "Synthetic peer", timezone: "UTC" }],
+    },
+  ];
+  renderProjection(list, [day30], "UTC", [], actualPeer);
+  assert.equal(list.children[0].children.length, 2);
+  assert.match(
+    list.children[0].children[1].children[0].textContent,
+    /Shared worker risk/,
+  );
+  renderCollisionCoverage(status);
+  assert.equal(status.hidden, true);
+
+  for (const [missing, expected] of [
+    [
+      { status: "unavailable", horizon_end: null, checked_occurrences: [] },
+      /radar unavailable/,
+    ],
+    [
+      { status: "not_applicable", horizon_end: null, checked_occurrences: [] },
+      /does not apply/,
+    ],
+    [
+      { ...covered, horizon_end: "2026-02-31T08:30:00+00:00" },
+      /radar unavailable/,
+    ],
+  ]) {
+    renderProjection(list, [day29, day31], "UTC", [], [], missing);
+    assert.deepEqual(markings(), [[], []]);
+    renderCollisionCoverage(status, missing);
+    assert.equal(status.hidden, false);
+    assert.match(status.textContent, expected);
+  }
+  renderProjection(list, [day29, day30], "UTC", [], [], {
+    ...covered,
+    checked_occurrences: [],
+  });
+  assert.deepEqual(markings(), [[], []]);
+  renderCollisionCoverage(status);
+  assert.equal(status.hidden, true);
+  assert.equal(status.textContent, "");
+  delete globalThis.document;
 });

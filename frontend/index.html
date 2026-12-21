@@ -894,10 +894,16 @@
                   availability.
                 </p>
                 <p class="planning-note planning-radar-help">
-                  Radar checks these dates over the next 30 days. Same-time
-                  schedules can compete for one worker; a warning is not a
-                  predicted skip.
+                  The collision radar has a 30-day horizon. Warnings indicate
+                  shared worker risk, not predicted skips. An unmarked date does
+                  not confirm coverage.
                 </p>
+                <p
+                  id="planning-coverage-status"
+                  class="planning-note"
+                  role="status"
+                  hidden
+                ></p>
                 <p
                   id="planning-maintenance-window"
                   class="planning-note"
@@ -1182,10 +1188,16 @@
                     Preview the rule without saving.
                   </p>
                   <p class="planning-radar-help">
-                    Radar checks these dates over the next 30 days. If schedules
-                    share a time, change this draft and preview again; nothing
-                    changes until you save.
+                    The collision radar has a 30-day horizon. An unmarked date
+                    does not confirm coverage. Try another time and preview
+                    again; nothing changes until you save.
                   </p>
+                  <p
+                    id="schedule-preview-coverage"
+                    class="planning-note"
+                    role="status"
+                    hidden
+                  ></p>
                   <section
                     id="schedule-whatif"
                     class="schedule-whatif"

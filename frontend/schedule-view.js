@@ -1,4 +1,8 @@
-import { createPlanningView, renderProjection } from "./planning-view.js";
+import {
+  createPlanningView,
+  renderCollisionCoverage,
+  renderProjection,
+} from "./planning-view.js";
 import { renderScheduleComparison } from "./schedule-whatif.js";
 
 const get = (id) => document.getElementById(id);
@@ -126,6 +130,7 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
   let draftSequence = 0;
 
   const comparison = get("schedule-whatif");
+  const radarStatus = get("schedule-preview-coverage");
 
   function clearComparison() {
     comparison.hidden = true;
@@ -135,6 +140,7 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
   function resetPreview() {
     draftSequence++;
     clearComparison();
+    renderCollisionCoverage(radarStatus);
     get("schedule-preview").disabled = pending;
     get("schedule-preview").textContent = selected
       ? "Preview changes"
@@ -167,6 +173,7 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
     const dates = get("schedule-preview-dates");
     const baseline = selected;
     clearComparison();
+    renderCollisionCoverage(radarStatus);
     dates.replaceChildren();
     let data;
     try {
@@ -207,7 +214,9 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
         rule.timezone,
         result.maintenance_occurrences,
         result.collisions,
+        result.collision_coverage,
       );
+      renderCollisionCoverage(radarStatus, result.collision_coverage);
       if (baseline && result.comparison) {
         const summary = renderScheduleComparison(comparison, result.comparison);
         status.textContent = `${summary}. Draft not saved.`;
@@ -216,6 +225,7 @@ export function createScheduleView({ api, canManage, getCatalog, openRun }) {
       if (sequence !== draftSequence || !dialog.open || selected !== baseline)
         return;
       clearComparison();
+      renderCollisionCoverage(radarStatus);
       dates.replaceChildren();
       status.textContent =
         error.status === 409 || (baseline && error.status === 404)
