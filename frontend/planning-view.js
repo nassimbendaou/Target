@@ -130,13 +130,50 @@ function collisionNote(value, peers) {
   return group;
 }
 
+const canonicalUtc =
+  /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?\+00:00$/;
+
+function coverageHorizon(coverage) {
+  const end = coverage?.horizon_end;
+  if (
+    coverage?.status !== "available" ||
+    typeof end !== "string" ||
+    !canonicalUtc.test(end) ||
+    !Array.isArray(coverage.checked_occurrences)
+  )
+    return NaN;
+  const value = Date.parse(end);
+  return Number.isFinite(value) &&
+    new Date(value).toISOString().slice(0, 19) === end.slice(0, 19)
+    ? value
+    : NaN;
+}
+
+export function renderCollisionCoverage(note, coverage) {
+  const text =
+    coverage?.status === "not_applicable"
+      ? "Collision radar does not apply to this projection."
+      : coverage?.status === "unavailable" ||
+          (coverage?.status === "available" &&
+            !Number.isFinite(coverageHorizon(coverage)))
+        ? "Collision radar unavailable for these projected dates."
+        : "";
+  if (note.textContent !== text) note.textContent = text;
+  note.hidden = !text;
+}
+
 export function renderProjection(
   list,
   values,
   zone,
   blocked = [],
   collisions = [],
+  coverage,
 ) {
+  const horizon = coverageHorizon(coverage);
+  const checked = new Set(
+    Number.isFinite(horizon) ? coverage.checked_occurrences : [],
+  );
   const peersByTime = collisionPeersByTime(collisions);
   list.replaceChildren(
     ...projectionRows(values, blocked).map(({ value, skipped }) => {
@@ -147,7 +184,21 @@ export function renderProjection(
         label.className = "planning-maintenance";
         item.append(label);
       }
-      const peers = peersByTime.get(Date.parse(value));
+      const instant = Date.parse(value);
+      if (!skipped && Number.isFinite(horizon) && Number.isFinite(instant)) {
+        const label =
+          instant > horizon
+            ? "Outside collision radar horizon"
+            : checked.has(value)
+              ? "Checked by collision radar"
+              : "";
+        if (label) {
+          const note = node("p", label);
+          note.className = "planning-note radar-coverage-mark";
+          item.append(note);
+        }
+      }
+      const peers = peersByTime.get(instant);
       if (!skipped && peers?.size) item.append(collisionNote(value, peers));
       return item;
     }),
@@ -384,6 +435,7 @@ export function createPlanningView({ api, openRun }) {
   const refresh = get("planning-refresh");
   const message = get("planning-status");
   const projection = get("planning-projection");
+  const coverageStatus = get("planning-coverage-status");
   const journal = get("planning-journal");
   const comparison = createReceiptComparison(get);
   const content = get("planning-content");
@@ -412,6 +464,7 @@ export function createPlanningView({ api, openRun }) {
     loaded = false;
     content.hidden = true;
     projection.replaceChildren();
+    renderCollisionCoverage(coverageStatus);
     journal.replaceChildren();
     comparison.update(null, []);
     comparisonSchedule = null;
@@ -448,7 +501,9 @@ export function createPlanningView({ api, openRun }) {
       zone,
       preview.maintenance_occurrences,
       preview.collisions,
+      preview.collision_coverage,
     );
+    renderCollisionCoverage(coverageStatus, preview.collision_coverage);
     const window = get("planning-maintenance-window");
     window.hidden = !preview.maintenance;
     window.replaceChildren();
@@ -475,9 +530,13 @@ export function createPlanningView({ api, openRun }) {
       );
       if (current()) showProjection(schedule, preview);
     } catch {
-      if (current())
+      if (current()) {
+        renderCollisionCoverage(coverageStatus);
+        for (const mark of projection.querySelectorAll(".radar-coverage-mark"))
+          mark.remove();
         message.textContent =
           "Could not refresh the projection. Showing the previous dates; select Refresh planning to retry.";
+      }
     }
   }
 
@@ -510,6 +569,7 @@ export function createPlanningView({ api, openRun }) {
     }
     content.hidden = true;
     projection.replaceChildren();
+    renderCollisionCoverage(coverageStatus);
     journal.replaceChildren();
     if (!schedule) {
       refresh.disabled = true;
@@ -748,6 +808,7 @@ export function createPlanningView({ api, openRun }) {
       refresh.disabled = true;
       content.hidden = true;
       projection.replaceChildren();
+      renderCollisionCoverage(coverageStatus);
       journal.replaceChildren();
       message.textContent = link ? "Receipt unavailable." : "Loading planning…";
     },

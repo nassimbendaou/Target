@@ -452,6 +452,15 @@ class ScheduleStore:
             return None
         return execution_revision(template)
 
+    @staticmethod
+    def _set_collision_coverage(preview, status, horizon=None, checked=()):
+        preview["collision_coverage"] = {
+            "status": status,
+            "horizon_end": iso(horizon),
+            "checked_occurrences": list(checked),
+        }
+        return preview
+
     def _with_collisions(self, db, preview, instant, schedule_id):
         blocked = set(preview["maintenance_occurrences"])
         horizon = instant + COLLISION_HORIZON_SECONDS
@@ -460,6 +469,14 @@ class ScheduleStore:
             due = int(datetime.fromisoformat(date).timestamp())
             if date not in blocked and due <= horizon:
                 overlaps[due] = {"scheduled_for": date, "schedules": []}
+        # The horizon alone cannot establish whether a displayed occurrence
+        # was offered to the radar (for example during maintenance).
+        self._set_collision_coverage(
+            preview,
+            "available",
+            horizon,
+            (v["scheduled_for"] for v in overlaps.values()),
+        )
         if not overlaps:
             return preview
 
@@ -539,7 +556,7 @@ class ScheduleStore:
                 self.maintenance(row),
             )
             if state != "enabled":
-                return preview
+                return self._set_collision_coverage(preview, "not_applicable")
             return self._with_collisions(db, preview, instant, schedule_id)
 
     def _compare_draft(self, db, row, payload, instant, revision, draft_floor):
@@ -599,7 +616,7 @@ class ScheduleStore:
     def preview_draft(self, payload, instant):
         preview = draft_preview(payload, instant)
         if "version" not in payload and not payload.get("enabled", True):
-            return preview
+            return self._set_collision_coverage(preview, "not_applicable")
         schedule_id = payload.get("schedule_id")
         with self.store.connect() as db:
             db.execute("BEGIN")
@@ -613,7 +630,7 @@ class ScheduleStore:
                 and "template_id" in payload
                 and revision is None
             ):
-                return preview
+                return self._set_collision_coverage(preview, "unavailable")
             if schedule_id is not None:
                 row = db.execute(
                     "SELECT * FROM schedules WHERE id = ?", (schedule_id,)
@@ -643,10 +660,10 @@ class ScheduleStore:
                         preview["comparison"] = self._compare_draft(
                             db, row, payload, instant, revision, floor
                         )
-            if not payload.get("enabled", True) or (
-                "template_id" in payload and revision is None
-            ):
-                return preview
+            if not payload.get("enabled", True):
+                return self._set_collision_coverage(preview, "not_applicable")
+            if "template_id" in payload and revision is None:
+                return self._set_collision_coverage(preview, "unavailable")
             return self._with_collisions(db, preview, instant, schedule_id)
 
     @staticmethod
