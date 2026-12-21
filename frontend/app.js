@@ -1,3 +1,4 @@
+import { replaceTemplateOptions } from "./template-options.js";
 import { parseReceiptLink } from "./receipt-link.js";
 import { compareFrom, updateComparison } from "./compare-view.js";
 import { renderInventory } from "./inventory.js";
@@ -183,16 +184,15 @@ async function loadCatalog() {
   if (!response.ok) throw new Error(`Server returned ${response.status}`);
   const result = await response.json();
   if (identity !== session) return;
+  const firstCatalog = catalog === null;
   catalog = result;
-  const selected = elements.launchTemplate.value;
   const templateOptions = catalog.templates.filter(
     (template) => template.available,
   );
-  elements.launchTemplate.replaceChildren(
-    ...templateOptions.map(({ name, id }) => new Option(name, id)),
-  );
-  if (templateOptions.some((template) => template.id === selected))
-    elements.launchTemplate.value = selected;
+  const selected = firstCatalog
+    ? templateOptions[0]?.id
+    : elements.launchTemplate.value;
+  replaceTemplateOptions(elements.launchTemplate, templateOptions, selected);
   updateFilters();
   templateView.render(catalog);
   schedulesView.updateCatalog();
@@ -385,12 +385,12 @@ function render() {
   const active = jobs.some((job) =>
     ["queued", "running", "cancelling"].includes(job.status),
   );
-  elements.launch.disabled =
+  elements.launchTemplate.disabled =
     active || launchPending || !catalog || !session?.can_operate;
-  elements.launchTemplate.disabled = elements.launch.disabled;
+  updateLaunchSelection();
   for (const button of document.querySelectorAll("[data-template-run]"))
     button.disabled =
-      elements.launch.disabled || button.dataset.unavailable === "true";
+      elements.launchTemplate.disabled || button.dataset.unavailable === "true";
   elements.launchLabel.textContent = active
     ? "Run in progress"
     : launchPending
@@ -525,8 +525,20 @@ async function loadJobs(acceptResponse) {
   }
 }
 
+function updateLaunchSelection() {
+  elements.launch.disabled =
+    elements.launchTemplate.disabled || !elements.launchTemplate.value;
+}
+
 async function launch(templateId) {
-  if (!session || launchPending) return;
+  if (
+    !session ||
+    launchPending ||
+    !catalog?.templates.some(
+      (template) => template.id === templateId && template.available,
+    )
+  )
+    return;
   const actionSession = session;
   launchPending = true;
   showNotice("");
@@ -555,6 +567,7 @@ async function launch(templateId) {
     }
   }
 }
+elements.launchTemplate.addEventListener("change", updateLaunchSelection);
 elements.launch.addEventListener("click", () =>
   launch(elements.launchTemplate.value),
 );
@@ -690,7 +703,7 @@ const schedulesView = createScheduleView({
 const templateView = createTemplateView({
   api,
   canManage: () => Boolean(session?.can_manage_templates),
-  canRun: () => !elements.launch.disabled,
+  canRun: () => !elements.launchTemplate.disabled,
   launch,
   refresh: async () => {
     await loadCatalog();
